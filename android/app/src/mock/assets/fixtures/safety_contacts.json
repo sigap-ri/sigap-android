@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Ibu",
+    "channel": "whatsapp",
+    "emergency": true,
+    "selected": true
+  },
+  {
+    "name": "Andi (suami)",
+    "channel": "sms",
+    "emergency": true,
+    "selected": true
+  },
+  {
+    "name": "Grup RT 04",
+    "channel": "whatsapp",
+    "emergency": false,
+    "selected": false
+  }
+]

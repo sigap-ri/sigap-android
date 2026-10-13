@@ -1,0 +1,14 @@
+Baca CLAUDE.md dan docs/frontend-plan.md.
+
+Buat proyek Android (Kotlin, Compose, Material 3, Hilt) dengan dua build variant: mock dan prod. Lalu bangun modul :designsystem berisi tema saja.
+
+Sumber nilai: design/tokens/colors.css, typography.css, spacing.css, fonts.css. Salin nilainya persis.
+- SigapColors: semua token dasar (navy-*, paper*, ink-*, line*, cat-*-{color,ink,soft,on}, success/error, map-*) dan alias semantik. lightColorScheme dan darkColorScheme dibuat manual dari blok :root dan [data-theme="dark"]. Amber hanya ada sebagai konstanta logo, tidak masuk ColorScheme.
+- SigapTypography: Plus Jakarta Sans (400/600/700/800) sebagai font bundel di res/font. Skala dari typography.css dalam sp. Jangan buat style display untuk dipakai di layar.
+- SigapDimens (space-1..10, screenMargin 16, touchMin 48), SigapShapes (radius xs..xl, full), elevasi dan durasi/easing motion.
+- Material Symbols Rounded sebagai font ikon variabel, plus composable Icon(name, size, filled, weight).
+- SigapTheme yang membungkus semuanya, mendukung terang/gelap.
+
+Buat satu layar katalog token (warna, tipografi, spacing, radius) dengan @Preview terang, gelap, dan fontScale 1.3.
+
+Selesai jika: semua nilai cocok dengan file CSS (tulis unit test yang membandingkan beberapa nilai kunci), katalog tampil benar di dua mode, dan tidak ada warna hardcode di luar SigapColors.

@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copy akun: Area Pantau, notifikasi, profil, dokumen, pengajuan instansi, mode petugas. Disalin dari
+     design/ui_kits/android (file disebut per kelompok). Baris bertanda "Bukan dari design" memakai kalimat baku (Keputusan tambahan 2026-10-11). -->
+<resources>
+    <!-- Area Pantau (watch-areas.jsx, empty-states.jsx WatchAreasEmpty) -->
+    <string name="areas_title">Area Pantau</string>
+    <string name="areas_new_name">Area baru</string>
+    <string name="areas_far">%1$s · %2$s dari sini</string>
+    <!-- Bukan dari design; kalimat baku (Keputusan tambahan 2026-10-11). -->
+    <string name="areas_error_title">Gagal memuat Area Pantau</string>
+    <string name="areas_info_title">Notifikasi dikirim berdasarkan area ini</string>
+    <string name="areas_info_body">Kamu diberi tahu jika ada kejadian di dalam lingkaran yang kamu pilih. SIGAP RI tidak melacak lokasimu di latar belakang; “Lokasi saat ini” hanya diperbarui saat kamu membuka aplikasi.</string>
+    <string name="areas_yours">Area kamu</string>
+    <string name="areas_count">%1$d dari %2$d area</string>
+    <string name="areas_notif_off">Notifikasi mati</string>
+    <string name="areas_current_updated">Diperbarui %1$s saat aplikasi dibuka</string>
+    <string name="areas_add">Tambah area</string>
+    <string name="areas_empty_title">Belum ada area yang dipantau</string>
+    <string name="areas_empty_body">Pilih area seperti Rumah atau Kantor. Kamu diberi tahu jika ada kejadian di dalam lingkaran itu.</string>
+    <string name="areas_empty_note">SIGAP RI tidak melacak lokasimu di latar belakang. Notifikasi dikirim berdasarkan area yang kamu pilih sendiri.</string>
+    <string name="areas_edit_new">Tambah area</string>
+    <string name="areas_edit_title">Ubah area</string>
+    <string name="areas_hint_current">Titik pusat mengikuti lokasimu</string>
+    <string name="areas_hint_pick">Ketuk peta untuk memindahkan titik pusat</string>
+    <string name="areas_current_note">Titik pusat hanya diperbarui saat kamu membuka aplikasi. SIGAP RI tidak melacak lokasimu di latar belakang.</string>
+    <string name="areas_name">Nama area</string>
+    <string name="areas_name_placeholder">Contoh: Sekolah anak</string>
+    <string name="areas_address">Alamat atau patokan</string>
+    <string name="areas_radius">Radius</string>
+    <!-- Kalimat "asumsi desain" dihapus (Keputusan tambahan #10). -->
+    <string name="areas_radius_note">Kamu diberi tahu jika ada kejadian baru, update resmi, atau perubahan status di dalam lingkaran ini.</string>
+    <string name="areas_delete">Hapus</string>
+    <string name="areas_save">Simpan area</string>
+    <string name="areas_toast_saved">Area %1$s disimpan · radius %2$s</string>
+    <string name="areas_toast_deleted">Area %1$s dihapus</string>
+    <string name="areas_toast_on">Notifikasi area %1$s dinyalakan</string>
+    <string name="areas_toast_off">Notifikasi area %1$s dimatikan</string>
+
+    <!-- Notifikasi (notifications.jsx, empty-states.jsx NotificationsEmpty, settings.jsx NotifSettingsScreen) -->
+    <string name="notifs_settings">Pengaturan notifikasi</string>
+    <string name="notifs_mark_all">Tandai semua dibaca</string>
+    <!-- Bukan dari design; kalimat baku (Keputusan tambahan 2026-10-11). -->
+    <string name="notifs_error_title">Gagal memuat notifikasi</string>
+    <string name="notifs_banner">Dari Area Pantau dan kejadian yang kamu ikuti.</string>
+    <string name="notifs_banner_action">Atur</string>
+    <string name="notifs_today">Hari ini</string>
+    <string name="notifs_yesterday">Kemarin</string>
+    <string name="notifs_resolved">Kejadian ini sudah selesai. Lihat lewat filter Riwayat di peta.</string>
+    <string name="notifs_empty_title">Belum ada notifikasi</string>
+    <string name="notifs_empty_body">Notifikasi muncul saat ada kejadian baru di Area Pantau, update resmi dari instansi, atau perubahan pada kejadian yang kamu ikuti.</string>
+    <string name="notifs_empty_action">Atur Area Pantau</string>
+    <string name="notifs_empty_quiet">Jam senyap aktif %1$s–%2$s. Update resmi berstatus darurat tetap masuk.</string>
+    <string name="notif_types_title">Jenis notifikasi</string>
+    <string name="notif_types_note">Notifikasi dikirim berdasarkan Area Pantau, bukan dengan melacak lokasimu di latar belakang.</string>
+    <string name="notif_type_area">Kejadian baru di Area Pantau</string>
+    <string name="notif_type_area_desc">Kejadian baru di dalam lingkaran yang kamu pilih.</string>
+    <string name="notif_type_official">Update resmi dari instansi</string>
+    <string name="notif_type_official_desc">BPBD, Damkar, Dinas SDA, dan instansi lain.</string>
+    <string name="notif_type_following">Kejadian yang kamu ikuti</string>
+    <string name="notif_type_following_desc">Termasuk perubahan status dan penggabungan.</string>
+    <string name="notif_type_mine">Laporan Saya</string>
+    <string name="notif_type_mine_desc">Saat laporanmu terkirim atau tergabung.</string>
+    <string name="notif_type_ask">Pertanyaan “Masih terjadi?”</string>
+    <string name="notif_type_ask_desc">Hanya untuk kejadian yang statusnya mereda.</string>
+    <string name="notif_quiet_title">Jam senyap</string>
+    <string name="notif_quiet_note">Update resmi berstatus darurat tetap masuk agar kamu tidak melewatkan imbauan evakuasi.</string>
+    <string name="notif_quiet_switch">Nyalakan jam senyap</string>
+    <string name="notif_quiet_desc">Notifikasi ditahan dan ditampilkan pagi berikutnya.</string>
+    <string name="notif_quiet_from">Mulai</string>
+    <string name="notif_quiet_to">Selesai</string>
+    <string name="notif_distance_title">Jarak</string>
+    <string name="notif_distance_note">Berlaku untuk kejadian baru. Kejadian yang kamu ikuti tetap memberi notifikasi.</string>
+    <string name="notif_distance_label">Beri tahu jika dalam</string>
+    <string name="notif_areas_note">Area Pantau menentukan lokasi notifikasi.</string>
+    <string name="notif_areas_action">Atur area</string>
+    <!-- Notifikasi sistem (notifications.jsx PushShade): nama kanal & aksi. -->
+    <string name="push_channel">Notifikasi</string>
+    <string name="push_action_map">Lihat di peta</string>
+    <string name="push_action_areas">Atur area</string>
+
+    <!-- Profil (profile.jsx) -->
+    <string name="profile_title">Profil</string>
+    <string name="profile_joined">Bergabung %1$s</string>
+    <string name="profile_anon_on">Kamu melapor sebagai Anonim</string>
+    <string name="profile_anon_off">Namamu tampil di laporan</string>
+    <string name="profile_anon_body">Nama dan nomor HP tidak pernah ditampilkan ke warga lain. Nomor HP hanya dipakai untuk masuk.</string>
+    <string name="profile_contrib">Kontribusi kamu</string>
+    <string name="profile_stat_reports">Laporan terkirim</string>
+    <string name="profile_stat_merged">Tergabung ke kejadian</string>
+    <string name="profile_stat_confirm">Konfirmasi diberikan</string>
+    <string name="profile_contrib_note">Angka ini hanya untuk kamu. SIGAP RI tidak membuat peringkat atau lencana antarwarga.</string>
+    <string name="profile_account">Akun</string>
+    <string name="profile_name">Nama tampilan</string>
+    <!-- Bukan dari design; kalimat baku (Keputusan tambahan 2026-10-11). -->
+    <string name="profile_name_save">Simpan</string>
+    <string name="profile_phone">Nomor HP</string>
+    <!-- Kata terlarang di profile.jsx:58 diganti "· terdaftar" (CLAUDE.md » Penggantian copy). -->
+    <string name="profile_phone_value">%1$s · terdaftar</string>
+    <string name="profile_agency">Ajukan akun instansi</string>
+    <string name="profile_agency_value">Untuk petugas BPBD, Damkar, Dishub</string>
+    <string name="profile_agency_badge">Nama Instansi</string>
+    <string name="profile_agency_body">Akun instansi bisa menulis Update Resmi dan mengubah status kejadian sesuai kewenangannya. Pengajuan diverifikasi manual oleh admin SIGAP RI.</string>
+    <string name="profile_agency_req1">Surat tugas atau ID pegawai</string>
+    <string name="profile_agency_req2">Email dinas aktif</string>
+    <string name="profile_agency_req3">Verifikasi 2–3 hari kerja</string>
+    <string name="profile_agency_start">Mulai pengajuan</string>
+    <string name="profile_settings">Pengaturan</string>
+    <string name="profile_areas">Area Pantau</string>
+    <string name="profile_areas_value_on">%1$d area · notifikasi aktif</string>
+    <string name="profile_areas_value_off">%1$d area · notifikasi mati</string>
+    <string name="profile_notifications">Notifikasi</string>
+    <string name="profile_notifications_value">Jenis, jam senyap, jarak</string>
+    <string name="profile_privacy_value">Konten sensitif, anonim, Wi-Fi</string>
+    <string name="profile_history_value">Kejadian yang sudah selesai</string>
+    <string name="profile_about">Tentang</string>
+    <string name="profile_help_value">Laporan, penggabungan, dan status</string>
+    <string name="profile_rules_value">Yang berguna dan yang tidak boleh</string>
+    <string name="profile_privacy_policy_value">Data, lokasi, dan hak kamu</string>
+    <string name="profile_logout">Keluar</string>
+    <string name="profile_logout_title">Keluar dari SIGAP RI?</string>
+    <string name="profile_logout_body">Laporan yang belum terkirim tetap tersimpan di HP ini dan akan dikirim setelah kamu masuk lagi.</string>
+    <string name="profile_version">SIGAP RI versi %1$s</string>
+
+    <!-- Privasi & konten (settings.jsx PrivacySettingsScreen; foto saja, tinjauan 2×24 jam kerja) -->
+    <string name="privacy_settings_title">Privasi &amp; konten</string>
+    <string name="privacy_sensitive_title">Foto sensitif</string>
+    <string name="privacy_sensitive_hide">Selalu sembunyikan</string>
+    <string name="privacy_sensitive_hide_desc">Ditutup dengan peringatan; bisa dibuka satu per satu.</string>
+    <string name="privacy_sensitive_ask">Tanya setiap kali</string>
+    <string name="privacy_sensitive_ask_desc">Sama seperti di atas, tapi pilihanmu diingat per kejadian.</string>
+    <string name="privacy_sensitive_show">Selalu tampilkan</string>
+    <string name="privacy_sensitive_show_desc">Tidak disarankan. Foto kejadian bisa mengganggu.</string>
+    <string name="privacy_identity">Identitas</string>
+    <string name="privacy_identity_note">Berlaku untuk laporan baru. Laporan yang sudah terkirim tidak berubah.</string>
+    <string name="privacy_anon">Lapor sebagai Anonim secara default</string>
+    <string name="privacy_data">Data &amp; kuota</string>
+    <string name="privacy_data_note">Teks laporan selalu dikirim lebih dulu, walau media masih menunggu Wi-Fi.</string>
+    <string name="privacy_wifi">Unggah foto hanya via Wi-Fi</string>
+    <string name="privacy_wifi_desc">Hemat kuota. Foto kecil (di bawah 1 MB) tetap dikirim lewat data.</string>
+    <string name="privacy_moderation">Moderasi</string>
+    <string name="privacy_moderation_body">Laporan yang dilaporkan warga diperiksa moderator dalam 2×24 jam kerja dan disembunyikan sementara selama pemeriksaan.</string>
+
+    <!-- Riwayat kejadian (history.jsx) -->
+    <string name="history_title">Riwayat kejadian</string>
+    <string name="history_pick_range">Pilih rentang tanggal</string>
+    <string name="history_mine_filter">Laporan saya</string>
+    <string name="history_note">Kejadian yang sudah selesai tidak tampil di peta. Disimpan 90 hari.</string>
+    <string name="history_mine">Kamu melapor</string>
+    <string name="history_duration">Berlangsung %1$s</string>
+    <string name="history_closed_by">Ditutup oleh %1$s</string>
+    <string name="history_empty_title">Tidak ada yang cocok</string>
+    <string name="history_empty_body">Coba lepas beberapa filter kategori.</string>
+    <string name="history_clear">Lepas semua filter</string>
+
+    <!-- Dokumen (docs.jsx, rules.jsx; isi dari assets/content/*.json) -->
+    <string name="help_title">Cara SIGAP RI bekerja</string>
+    <string name="help_heading">Banyak laporan, satu gambaran</string>
+    <string name="help_flow">Alur satu laporan</string>
+    <string name="help_statuses">Arti setiap status</string>
+    <string name="help_statuses_sub">Status dibedakan lewat gaya pin, bukan warna. Warna menandai kategori.</string>
+    <string name="help_sources">Tiga sumber informasi</string>
+    <string name="help_sources_sub">Tingkat kepastiannya berbeda, jadi tampilannya juga dibedakan.</string>
+    <string name="help_guidance">Kalau ada imbauan instansi</string>
+    <string name="help_guidance_sub">Imbauan resmi tampil paling atas di halaman kejadian.</string>
+    <string name="help_guidance_example">Hindari Jl. Jatinegara Barat · genangan 50–70 cm</string>
+    <string name="help_guidance_source">Imbauan BPBD DKI Jakarta · 15.20</string>
+    <string name="help_faq">Pertanyaan yang sering muncul</string>
+    <string name="help_112">SIGAP RI tidak mengirim petugas. Untuk keadaan yang mengancam nyawa, hubungi 112.</string>
+    <string name="help_read_rules">Baca aturan komunitas</string>
+    <string name="rules_title">Aturan komunitas</string>
+    <string name="rules_heading">Empat aturan dasar</string>
+    <string name="rules_useful">Yang membuat laporan berguna</string>
+    <string name="rules_forbidden">Yang tidak boleh</string>
+    <string name="rules_forbidden_sub">Laporan seperti ini disembunyikan dan bisa membuat akunmu dibatasi.</string>
+    <string name="rules_enforcement">Kalau ada yang melanggar</string>
+    <string name="rules_honest">Kesalahan jujur bukan pelanggaran. Kalau kamu salah menilai keadaan lalu memperbaikinya lewat jawaban “Masih terjadi?”, itu justru membantu.</string>
+    <string name="rules_read_privacy">Baca kebijakan privasi</string>
+    <string name="privacy_policy_title">Kebijakan privasi</string>
+    <string name="privacy_policy_heading">Ringkasnya</string>
+    <string name="privacy_collected">Data yang dikumpulkan</string>
+    <string name="privacy_collected_sub">Untuk apa dipakai, dan apa yang terlihat warga lain.</string>
+    <string name="privacy_retention">Lama penyimpanan</string>
+    <string name="privacy_rights">Hak kamu</string>
+
+    <!-- Pengajuan akun instansi (agency-apply.jsx; email wajib .go.id, Keputusan tambahan #9) -->
+    <string name="agency_title">Pengajuan akun instansi</string>
+    <string name="agency_step1_title">Instansi dan kewenangan</string>
+    <string name="agency_step1_body">Kewenangan menentukan kategori kejadian yang bisa kamu ubah statusnya. Update resmi tetap bisa ditulis untuk semua kategori.</string>
+    <string name="agency_agency">Instansi</string>
+    <string name="agency_scope">Kategori kewenangan</string>
+    <string name="agency_scope_selected">Dipilih: %1$s</string>
+    <string name="agency_scope_none">Pilih minimal satu kategori.</string>
+    <string name="agency_step2_title">Bukti kepegawaian</string>
+    <string name="agency_step2_body">Dipakai admin SIGAP RI untuk memastikan kamu memang petugas instansi tersebut.</string>
+    <string name="agency_email">Email dinas</string>
+    <string name="agency_email_error">Gunakan email dinas resmi, misalnya nama@bpbd.jakarta.go.id</string>
+    <string name="agency_email_helper">Kode verifikasi dikirim ke email ini.</string>
+    <string name="agency_nip">NIP atau nomor ID pegawai</string>
+    <string name="agency_nip_helper">Hanya dilihat admin, tidak ditampilkan ke warga.</string>
+    <string name="agency_doc">Surat tugas atau kartu pegawai</string>
+    <string name="agency_doc_hint">PDF atau foto, maks 5 MB</string>
+    <string name="agency_doc_note">Dokumen disimpan terenkripsi dan dihapus 30 hari setelah verifikasi selesai.</string>
+    <string name="agency_doc_added">Lampiran ditambahkan.</string>
+    <string name="agency_doc_removed">Lampiran dihapus.</string>
+    <string name="agency_step3_title">Periksa dan kirim</string>
+    <string name="agency_summary_scope">Kewenangan</string>
+    <string name="agency_summary_nip">NIP</string>
+    <string name="agency_summary_doc">Lampiran</string>
+    <string name="agency_summary_no_doc">Belum ada</string>
+    <string name="agency_can_do">Yang bisa kamu lakukan nanti</string>
+    <string name="agency_can_update">Menulis Update Resmi</string>
+    <string name="agency_can_update_body">Tampil dengan badge “Resmi · %1$s”.</string>
+    <string name="agency_can_status">Mengubah status kejadian</string>
+    <string name="agency_can_status_body">Terbatas pada kategori kewenanganmu, selalu dengan alasan.</string>
+    <string name="agency_can_split">Memisahkan laporan yang salah gabung</string>
+    <string name="agency_can_split_body">Semua perubahan tercatat di Riwayat perubahan.</string>
+    <string name="agency_agree">Saya menyatakan data di atas benar</string>
+    <string name="agency_agree_desc">Pemberian data palsu membatalkan pengajuan dan bisa menutup akun.</string>
+    <string name="agency_badge_example">Contoh tampilan badge kamu</string>
+    <string name="agency_submit">Kirim pengajuan</string>
+    <string name="agency_footer">Verifikasi manual · perkiraan 2–3 hari kerja</string>
+    <string name="agency_pending_title">Pengajuan sedang diperiksa</string>
+    <string name="agency_pending_body">Kamu tetap bisa memakai SIGAP RI seperti biasa sebagai warga. Kami beri tahu lewat notifikasi dan email dinas setelah selesai.</string>
+    <string name="agency_pending_waiting">Menunggu</string>
+    <string name="agency_pending_you">Kamu · %1$s</string>
+    <string name="agency_pending_sent">Pengajuan dikirim</string>
+    <string name="agency_pending_admin">Admin SIGAP RI · Perkiraan selesai %1$s</string>
+    <string name="agency_pending_review">Menunggu pemeriksaan dokumen</string>
+    <string name="agency_pending_note">Kalau pengajuan ditolak, kami sebutkan alasannya dan kamu bisa mengajukan ulang dengan dokumen yang diperbaiki.</string>
+
+    <!-- Mode petugas (officer.jsx, detail-screen.jsx) -->
+    <string name="officer_note_scope">Update dan perubahan status tercatat atas nama %1$s.</string>
+    <string name="officer_note_out">%1$s di luar kewenangan %2$s. Kamu masih bisa menulis update resmi.</string>
+    <!-- Bukan dari design; kalimat baku (Keputusan tambahan 2026-10-11). -->
+    <string name="officer_note_out_region">Kejadian ini berada di luar wilayah tugas %2$s (%1$s). Kamu tetap dapat menerbitkan update resmi.</string>
+    <string name="officer_change_status">Ubah status</string>
+    <string name="officer_write_update">Update Resmi</string>
+    <string name="officer_split_button">Pisahkan laporan</string>
+    <string name="officer_review">Tinjau laporan</string>
+    <string name="officer_status_title">Ubah status kejadian</string>
+    <string name="officer_status_current"> · saat ini</string>
+    <string name="officer_status_active_desc">Kejadian masih berlangsung. Pin penuh di peta.</string>
+    <string name="officer_status_monitoring_desc">Kondisi membaik, masih dipantau. Pin pudar; warga sekitar ditanya “Masih terjadi?”.</string>
+    <string name="officer_status_resolved_desc">Kejadian berakhir. Hilang dari peta, pindah ke Riwayat.</string>
+    <string name="officer_reason">Alasan</string>
+    <string name="officer_reason_active_1">Genangan naik lagi</string>
+    <string name="officer_reason_active_2">Ada laporan baru dari petugas lapangan</string>
+    <string name="officer_reason_monitoring_1">Air mulai surut</string>
+    <string name="officer_reason_monitoring_2">Pompa sudah beroperasi</string>
+    <string name="officer_reason_monitoring_3">Arus lalu lintas dialihkan</string>
+    <string name="officer_reason_resolved_1">Air sudah surut</string>
+    <string name="officer_reason_resolved_2">Jalan sudah bisa dilalui</string>
+    <string name="officer_reason_resolved_3">Posko pengungsian ditutup</string>
+    <string name="officer_reason_placeholder">Tulis alasan singkat</string>
+    <string name="officer_reason_helper">Ditampilkan ke warga bersama nama instansi.</string>
+    <string name="officer_resolved_note">Pengikut kejadian dan warga di Area Pantau sekitar akan diberi tahu.</string>
+    <string name="officer_status_save">Simpan status</string>
+    <string name="officer_split_title">Pisahkan laporan</string>
+    <string name="officer_split_body">Pilih laporan yang bukan bagian dari kejadian ini. Laporan terpilih akan membentuk kejadian baru.</string>
+    <string name="officer_split_reason">Alasan pemisahan</string>
+    <string name="officer_split_helper">Dicatat di Riwayat perubahan kedua kejadian.</string>
+    <string name="officer_split_confirm">Pisahkan</string>
+    <string name="officer_form_title">Tulis Update Resmi</string>
+    <string name="officer_form_reports">%1$d laporan warga</string>
+    <string name="officer_form_body">Isi update</string>
+    <string name="officer_form_body_helper">Tulis fakta dan imbauan yang bisa langsung dilakukan warga.</string>
+    <string name="officer_form_source">Tautan sumber (opsional)</string>
+    <string name="officer_form_source_placeholder">Rilis pers atau situs instansi</string>
+    <string name="officer_form_notify">Kirim notifikasi ke warga</string>
+    <string name="officer_form_notify_desc">Warga dengan Area Pantau di sekitar lokasi dan pengikut kejadian ini.</string>
+    <string name="officer_form_preview">Pratinjau untuk warga</string>
+    <string name="officer_form_publish">Terbitkan update</string>
+    <string name="officer_form_footer">Tercatat atas nama %1$s · %2$s · masuk di Riwayat perubahan</string>
+    <string name="officer_toast_update_notify">Update resmi terbit dan dikirim ke warga sekitar.</string>
+    <string name="officer_toast_update">Update resmi terbit.</string>
+    <string name="officer_toast_status">Status diubah menjadi %1$s.</string>
+    <string name="officer_toast_split">%1$d laporan dipisahkan menjadi kejadian baru.</string>
+</resources>

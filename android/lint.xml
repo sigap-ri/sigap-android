@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Konfigurasi lint seluruh proyek Android (berlaku juga di Android Studio). -->
+<lint>
+    <!-- Versi Gradle/AGP/pustaka dipatok sengaja: AGP dibatasi versi Android Studio pemilik proyek (CLAUDE.md » Stack).
+         Naikkan manual lewat libs.versions.toml / gradle-wrapper.properties, bukan karena peringatan ini. -->
+    <issue id="NewerVersionAvailable" severity="ignore" />
+    <issue id="AndroidGradlePluginVersion" severity="ignore" />
+    <issue id="GradleDependency" severity="ignore" />
+</lint>

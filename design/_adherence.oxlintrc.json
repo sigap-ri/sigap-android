@@ -1,0 +1,828 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/alerts/**",
+              "components/brand/**",
+              "components/core/**",
+              "components/feedback/**",
+              "components/forms/**",
+              "components/incident/**",
+              "components/navigation/**",
+              "components/official/**",
+              "components/report/**",
+              "ui_kits/admin/**",
+              "ui_kits/android/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Plus Jakarta Sans|Material Symbols Rounded))/i]",
+        "message": "Font not provided by the design system. Available: Plus Jakarta Sans, Material Symbols Rounded."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='AccuracyChip'] > JSXAttribute > JSXIdentifier[name!=/^(?:meters|label|source|key|ref|className|style|children)$/]",
+        "message": "<AccuracyChip> doesn't accept that prop. Declared props: meters, label, source."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='AccuracyChip'] > JSXAttribute[name.name='source'] > Literal[value!=/^(?:gps|network)$/]",
+        "message": "<AccuracyChip> source must be one of 'gps' | 'network'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='AILabel'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|key|ref|className|style|children)$/]",
+        "message": "<AILabel> doesn't accept that prop. Declared props: label."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='AISummaryCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:summary|updatedText|basis|key|ref|className|style|children)$/]",
+        "message": "<AISummaryCard> doesn't accept that prop. Declared props: summary, updatedText, basis."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='AuditItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:kind|actor|official|action|reason|time|last|key|ref|className|style|children)$/]",
+        "message": "<AuditItem> doesn't accept that prop. Declared props: kind, actor, official, action, reason, time, last."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='AuditItem'] > JSXAttribute[name.name='kind'] > Literal[value!=/^(?:status|update|merge|split|create)$/]",
+        "message": "<AuditItem> kind must be one of 'status' | 'update' | 'merge' | 'split' | 'create'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='BottomNavItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:key|label|icon|key|ref|className|style|children)$/]",
+        "message": "<BottomNavItem> doesn't accept that prop. Declared props: key, label, icon."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='BottomSheet'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|modal|onDismiss|style|key|ref|className|style|children)$/]",
+        "message": "<BottomSheet> doesn't accept that prop. Declared props: children, modal, onDismiss, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|size|icon|trailingIcon|fullWidth|disabled|children|onClick|style|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: variant, size, icon, trailingIcon, fullWidth, disabled, children, onClick, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:primary|secondary|tonal|text)$/]",
+        "message": "<Button> variant must be one of 'primary' | 'secondary' | 'tonal' | 'text'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:md|lg)$/]",
+        "message": "<Button> size must be one of 'md' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='CategoryChip'] > JSXAttribute > JSXIdentifier[name!=/^(?:category|label|icon|selected|onMap|count|onClick|key|ref|className|style|children)$/]",
+        "message": "<CategoryChip> doesn't accept that prop. Declared props: category, label, icon, selected, onMap, count, onClick."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='CategoryChip'] > JSXAttribute[name.name='category'] > Literal[value!=/^(?:fire|flood|road|landslide|other)$/]",
+        "message": "<CategoryChip> category must be one of 'fire' | 'flood' | 'road' | 'landslide' | 'other'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='CategoryGlyph'] > JSXAttribute > JSXIdentifier[name!=/^(?:category|status|size|key|ref|className|style|children)$/]",
+        "message": "<CategoryGlyph> doesn't accept that prop. Declared props: category, status, size."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='CategoryGlyph'] > JSXAttribute[name.name='category'] > Literal[value!=/^(?:fire|flood|road|landslide|other)$/]",
+        "message": "<CategoryGlyph> category must be one of 'fire' | 'flood' | 'road' | 'landslide' | 'other'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='CategoryGlyph'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:single_report|active|monitoring|resolved)$/]",
+        "message": "<CategoryGlyph> status must be one of 'single_report' | 'active' | 'monitoring' | 'resolved'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ClusterPin'] > JSXAttribute > JSXIdentifier[name!=/^(?:count|categories|x|y|selected|onClick|key|ref|className|style|children)$/]",
+        "message": "<ClusterPin> doesn't accept that prop. Declared props: count, categories, x, y, selected, onClick."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='CommentItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|agency|text|time|distance|helpfulCount|helpful|onHelpful|onReport|key|ref|className|style|children)$/]",
+        "message": "<CommentItem> doesn't accept that prop. Declared props: name, agency, text, time, distance, helpfulCount, helpful, onHelpful, onReport."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='EmergencyCallout'] > JSXAttribute > JSXIdentifier[name!=/^(?:number|key|ref|className|style|children)$/]",
+        "message": "<EmergencyCallout> doesn't accept that prop. Declared props: number."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='EmptyState'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|layout|icon|title|body|primaryLabel|onPrimary|secondaryLabel|onSecondary|key|ref|className|style|children)$/]",
+        "message": "<EmptyState> doesn't accept that prop. Declared props: variant, layout, icon, title, body, primaryLabel, onPrimary, secondaryLabel, onSecondary."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='EmptyState'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:empty|error)$/]",
+        "message": "<EmptyState> variant must be one of 'empty' | 'error'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='EmptyState'] > JSXAttribute[name.name='layout'] > Literal[value!=/^(?:center|inline)$/]",
+        "message": "<EmptyState> layout must be one of 'center' | 'inline'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Fab'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|icon|extended|onClick|style|key|ref|className|style|children)$/]",
+        "message": "<Fab> doesn't accept that prop. Declared props: label, icon, extended, onClick, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GuidanceBar'] > JSXAttribute > JSXIdentifier[name!=/^(?:text|source|icon|tone|key|ref|className|style|children)$/]",
+        "message": "<GuidanceBar> doesn't accept that prop. Declared props: text, source, icon, tone."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GuidanceBar'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:official|neutral)$/]",
+        "message": "<GuidanceBar> tone must be one of 'official' | 'neutral'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Icon'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|size|fill|weight|color|label|style|key|ref|className|style|children)$/]",
+        "message": "<Icon> doesn't accept that prop. Declared props: name, size, fill, weight, color, label, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='IconButton'] > JSXAttribute > JSXIdentifier[name!=/^(?:icon|label|variant|selected|disabled|badge|color|onClick|style|key|ref|className|style|children)$/]",
+        "message": "<IconButton> doesn't accept that prop. Declared props: icon, label, variant, selected, disabled, badge, color, onClick, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='IconButton'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:standard|filled|tonal|outlined|surface)$/]",
+        "message": "<IconButton> variant must be one of 'standard' | 'filled' | 'tonal' | 'outlined' | 'surface'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='IncidentCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:category|status|statusMeta|title|subtitle|reports|confirmations|official|variant|showStatus|onClick|key|ref|className|style|children)$/]",
+        "message": "<IncidentCard> doesn't accept that prop. Declared props: category, status, statusMeta, title, subtitle, reports, confirmations, official, variant, showStatus, onClick."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='IncidentCard'] > JSXAttribute[name.name='category'] > Literal[value!=/^(?:fire|flood|road|landslide|other)$/]",
+        "message": "<IncidentCard> category must be one of 'fire' | 'flood' | 'road' | 'landslide' | 'other'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='IncidentCard'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:single_report|active|monitoring|resolved)$/]",
+        "message": "<IncidentCard> status must be one of 'single_report' | 'active' | 'monitoring' | 'resolved'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='IncidentCard'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:row|card)$/]",
+        "message": "<IncidentCard> variant must be one of 'row' | 'card'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='IncidentFeedCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:category|status|statusMeta|title|area|distance|age|reports|confirmations|comments|official|summary|summaryUpdated|media|inconsistent|confirmed|onOpen|onConfirm|onComment|key|ref|className|style|children)$/]",
+        "message": "<IncidentFeedCard> doesn't accept that prop. Declared props: category, status, statusMeta, title, area, distance, age, reports, confirmations, comments, official, summary, summaryUpdated, media, inconsistent, confirmed, onOpen, onConfirm, onComment."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='IncidentFeedCard'] > JSXAttribute[name.name='category'] > Literal[value!=/^(?:fire|flood|road|landslide|other)$/]",
+        "message": "<IncidentFeedCard> category must be one of 'fire' | 'flood' | 'road' | 'landslide' | 'other'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='IncidentFeedCard'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:single_report|active|monitoring|resolved)$/]",
+        "message": "<IncidentFeedCard> status must be one of 'single_report' | 'active' | 'monitoring' | 'resolved'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Logo'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|onDark|height|tagline|key|ref|className|style|children)$/]",
+        "message": "<Logo> doesn't accept that prop. Declared props: variant, onDark, height, tagline."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Logo'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:full|mark|wordmark|appIcon)$/]",
+        "message": "<Logo> variant must be one of 'full' | 'mark' | 'wordmark' | 'appIcon'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MapPin'] > JSXAttribute > JSXIdentifier[name!=/^(?:category|status|count|label|selected|x|y|onClick|key|ref|className|style|children)$/]",
+        "message": "<MapPin> doesn't accept that prop. Declared props: category, status, count, label, selected, x, y, onClick."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MapPin'] > JSXAttribute[name.name='category'] > Literal[value!=/^(?:fire|flood|road|landslide|other)$/]",
+        "message": "<MapPin> category must be one of 'fire' | 'flood' | 'road' | 'landslide' | 'other'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MapPin'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:single_report|active|monitoring|resolved)$/]",
+        "message": "<MapPin> status must be one of 'single_report' | 'active' | 'monitoring' | 'resolved'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MediaAddTile'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|hint|size|onClick|disabled|key|ref|className|style|children)$/]",
+        "message": "<MediaAddTile> doesn't accept that prop. Declared props: label, hint, size, onClick, disabled."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MediaTile'] > JSXAttribute > JSXIdentifier[name!=/^(?:kind|sensitive|duration|caption|src|width|height|onOpen|key|ref|className|style|children)$/]",
+        "message": "<MediaTile> doesn't accept that prop. Declared props: kind, sensitive, duration, caption, src, width, height, onOpen."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MediaTile'] > JSXAttribute[name.name='kind'] > Literal[value!=/^(?:photo|video)$/]",
+        "message": "<MediaTile> kind must be one of 'photo' | 'video'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MyReportCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:category|place|text|reportedAt|sentAt|step|outcome|incidentTitle|outcomeDetail|media|adjustment|onDisputeCategory|moderation|onModerationInfo|onAppeal|highlight|onOpenIncident|key|ref|className|style|children)$/]",
+        "message": "<MyReportCard> doesn't accept that prop. Declared props: category, place, text, reportedAt, sentAt, step, outcome, incidentTitle, outcomeDetail, media, adjustment, onDisputeCategory, moderation, onModerationInfo, onAppeal, highlight, onOpenIncident."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MyReportCard'] > JSXAttribute[name.name='category'] > Literal[value!=/^(?:fire|flood|road|landslide|other)$/]",
+        "message": "<MyReportCard> category must be one of 'fire' | 'flood' | 'road' | 'landslide' | 'other'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MyReportCard'] > JSXAttribute[name.name='outcome'] > Literal[value!=/^(?:merged|new)$/]",
+        "message": "<MyReportCard> outcome must be one of 'merged' | 'new'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='NotificationItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:category|status|icon|title|body|time|context|agency|unread|onClick|key|ref|className|style|children)$/]",
+        "message": "<NotificationItem> doesn't accept that prop. Declared props: category, status, icon, title, body, time, context, agency, unread, onClick."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='NotificationItem'] > JSXAttribute[name.name='category'] > Literal[value!=/^(?:fire|flood|road|landslide|other)$/]",
+        "message": "<NotificationItem> category must be one of 'fire' | 'flood' | 'road' | 'landslide' | 'other'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='NotificationItem'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:single_report|active|monitoring|resolved)$/]",
+        "message": "<NotificationItem> status must be one of 'single_report' | 'active' | 'monitoring' | 'resolved'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='OfficerModeBar'] > JSXAttribute > JSXIdentifier[name!=/^(?:agency|officer|key|ref|className|style|children)$/]",
+        "message": "<OfficerModeBar> doesn't accept that prop. Declared props: agency, officer."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='OfficialBadge'] > JSXAttribute > JSXIdentifier[name!=/^(?:agency|size|key|ref|className|style|children)$/]",
+        "message": "<OfficialBadge> doesn't accept that prop. Declared props: agency, size."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='OfficialBadge'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md)$/]",
+        "message": "<OfficialBadge> size must be one of 'sm' | 'md'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='OfficialNotice'] > JSXAttribute > JSXIdentifier[name!=/^(?:agency|time|title|body|sourceLabel|onSource|key|ref|className|style|children)$/]",
+        "message": "<OfficialNotice> doesn't accept that prop. Declared props: agency, time, title, body, sourceLabel, onSource."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='OfflineBanner'] > JSXAttribute > JSXIdentifier[name!=/^(?:lastSync|detail|variant|onRetry|key|ref|className|style|children)$/]",
+        "message": "<OfflineBanner> doesn't accept that prop. Declared props: lastSync, detail, variant, onRetry."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='OfflineBanner'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:bar|floating)$/]",
+        "message": "<OfflineBanner> variant must be one of 'bar' | 'floating'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='OtpInput'] > JSXAttribute > JSXIdentifier[name!=/^(?:length|value|defaultValue|error|disabled|onChange|onComplete|key|ref|className|style|children)$/]",
+        "message": "<OtpInput> doesn't accept that prop. Declared props: length, value, defaultValue, error, disabled, onChange, onComplete."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PageDots'] > JSXAttribute > JSXIdentifier[name!=/^(?:count|index|key|ref|className|style|children)$/]",
+        "message": "<PageDots> doesn't accept that prop. Declared props: count, index."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PhoneField'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|value|defaultValue|prefix|placeholder|helper|error|onChange|key|ref|className|style|children)$/]",
+        "message": "<PhoneField> doesn't accept that prop. Declared props: label, value, defaultValue, prefix, placeholder, helper, error, onChange."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='RadioOption'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|description|selected|disabled|trailing|onSelect|key|ref|className|style|children)$/]",
+        "message": "<RadioOption> doesn't accept that prop. Declared props: label, description, selected, disabled, trailing, onSelect."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ReportItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|distance|text|reportedAt|sentAt|media|onReport|key|ref|className|style|children)$/]",
+        "message": "<ReportItem> doesn't accept that prop. Declared props: name, distance, text, reportedAt, sentAt, media, onReport."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ReportStatusTrack'] > JSXAttribute > JSXIdentifier[name!=/^(?:step|outcome|key|ref|className|style|children)$/]",
+        "message": "<ReportStatusTrack> doesn't accept that prop. Declared props: step, outcome."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ReportStatusTrack'] > JSXAttribute[name.name='outcome'] > Literal[value!=/^(?:merged|new)$/]",
+        "message": "<ReportStatusTrack> outcome must be one of 'merged' | 'new'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Skeleton'] > JSXAttribute > JSXIdentifier[name!=/^(?:width|height|radius|circle|style|key|ref|className|style|children)$/]",
+        "message": "<Skeleton> doesn't accept that prop. Declared props: width, height, radius, circle, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SliderMark'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|label|key|ref|className|style|children)$/]",
+        "message": "<SliderMark> doesn't accept that prop. Declared props: value, label."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Snackbar'] > JSXAttribute > JSXIdentifier[name!=/^(?:message|actionLabel|onAction|style|key|ref|className|style|children)$/]",
+        "message": "<Snackbar> doesn't accept that prop. Declared props: message, actionLabel, onAction, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='StatusChip'] > JSXAttribute > JSXIdentifier[name!=/^(?:status|meta|label|key|ref|className|style|children)$/]",
+        "message": "<StatusChip> doesn't accept that prop. Declared props: status, meta, label."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='StatusChip'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:single_report|active|monitoring|resolved)$/]",
+        "message": "<StatusChip> status must be one of 'single_report' | 'active' | 'monitoring' | 'resolved'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Switch'] > JSXAttribute > JSXIdentifier[name!=/^(?:checked|defaultChecked|onChange|label|description|disabled|key|ref|className|style|children)$/]",
+        "message": "<Switch> doesn't accept that prop. Declared props: checked, defaultChecked, onChange, label, description, disabled."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SystemNote'] > JSXAttribute > JSXIdentifier[name!=/^(?:kind|title|body|time|actionLabel|onAction|key|ref|className|style|children)$/]",
+        "message": "<SystemNote> doesn't accept that prop. Declared props: kind, title, body, time, actionLabel, onAction."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SystemNote'] > JSXAttribute[name.name='kind'] > Literal[value!=/^(?:adjustment|inconsistency|merge|moderation)$/]",
+        "message": "<SystemNote> kind must be one of 'adjustment' | 'inconsistency' | 'merge' | 'moderation'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TextArea'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|value|defaultValue|placeholder|maxLength|rows|helper|disabled|onChange|key|ref|className|style|children)$/]",
+        "message": "<TextArea> doesn't accept that prop. Declared props: label, value, defaultValue, placeholder, maxLength, rows, helper, disabled, onChange."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TextField'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|value|defaultValue|placeholder|helper|error|leadingIcon|type|disabled|onChange|key|ref|className|style|children)$/]",
+        "message": "<TextField> doesn't accept that prop. Declared props: label, value, defaultValue, placeholder, helper, error, leadingIcon, type, disabled, onChange."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TopAppBarAction'] > JSXAttribute > JSXIdentifier[name!=/^(?:icon|label|onClick|key|ref|className|style|children)$/]",
+        "message": "<TopAppBarAction> doesn't accept that prop. Declared props: icon, label, onClick."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='UploadProgress'] > JSXAttribute > JSXIdentifier[name!=/^(?:kind|name|state|progress|sizeText|key|ref|className|style|children)$/]",
+        "message": "<UploadProgress> doesn't accept that prop. Declared props: kind, name, state, progress, sizeText."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='UploadProgress'] > JSXAttribute[name.name='kind'] > Literal[value!=/^(?:photo|video)$/]",
+        "message": "<UploadProgress> kind must be one of 'photo' | 'video'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='UploadProgress'] > JSXAttribute[name.name='state'] > Literal[value!=/^(?:waiting|uploading|retrying|done)$/]",
+        "message": "<UploadProgress> state must be one of 'waiting' | 'uploading' | 'retrying' | 'done'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='WatchAreaItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:kind|name|address|radiusText|activeCount|note|enabled|onToggle|onEdit|key|ref|className|style|children)$/]",
+        "message": "<WatchAreaItem> doesn't accept that prop. Declared props: kind, name, address, radiusText, activeCount, note, enabled, onToggle, onEdit."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='WatchAreaItem'] > JSXAttribute[name.name='kind'] > Literal[value!=/^(?:current|home|work|other)$/]",
+        "message": "<WatchAreaItem> kind must be one of 'current' | 'home' | 'work' | 'other'."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "AccuracyChip": {
+        "replaces": []
+      },
+      "AILabel": {
+        "replaces": []
+      },
+      "AISummaryCard": {
+        "replaces": []
+      },
+      "AuditItem": {
+        "replaces": []
+      },
+      "BottomNavItem": {
+        "replaces": []
+      },
+      "BottomSheet": {
+        "replaces": []
+      },
+      "Button": {
+        "replaces": []
+      },
+      "CategoryChip": {
+        "replaces": []
+      },
+      "CategoryGlyph": {
+        "replaces": []
+      },
+      "ClusterPin": {
+        "replaces": []
+      },
+      "CommentItem": {
+        "replaces": []
+      },
+      "EmergencyCallout": {
+        "replaces": []
+      },
+      "EmptyState": {
+        "replaces": []
+      },
+      "Fab": {
+        "replaces": []
+      },
+      "GuidanceBar": {
+        "replaces": []
+      },
+      "Icon": {
+        "replaces": []
+      },
+      "IconButton": {
+        "replaces": []
+      },
+      "IncidentCard": {
+        "replaces": []
+      },
+      "IncidentFeedCard": {
+        "replaces": []
+      },
+      "Logo": {
+        "replaces": []
+      },
+      "MapPin": {
+        "replaces": []
+      },
+      "MediaAddTile": {
+        "replaces": []
+      },
+      "MediaTile": {
+        "replaces": []
+      },
+      "MyReportCard": {
+        "replaces": []
+      },
+      "NotificationItem": {
+        "replaces": []
+      },
+      "OfficerModeBar": {
+        "replaces": []
+      },
+      "OfficialBadge": {
+        "replaces": []
+      },
+      "OfficialNotice": {
+        "replaces": []
+      },
+      "OfflineBanner": {
+        "replaces": []
+      },
+      "OtpInput": {
+        "replaces": []
+      },
+      "PageDots": {
+        "replaces": []
+      },
+      "PhoneField": {
+        "replaces": []
+      },
+      "RadioOption": {
+        "replaces": []
+      },
+      "ReportItem": {
+        "replaces": []
+      },
+      "ReportStatusTrack": {
+        "replaces": []
+      },
+      "Skeleton": {
+        "replaces": []
+      },
+      "SliderMark": {
+        "replaces": []
+      },
+      "Snackbar": {
+        "replaces": []
+      },
+      "StatusChip": {
+        "replaces": []
+      },
+      "Switch": {
+        "replaces": []
+      },
+      "SystemNote": {
+        "replaces": []
+      },
+      "TextArea": {
+        "replaces": []
+      },
+      "TextField": {
+        "replaces": []
+      },
+      "TopAppBarAction": {
+        "replaces": []
+      },
+      "UploadProgress": {
+        "replaces": []
+      },
+      "WatchAreaItem": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--action-primary",
+      "--action-primary-pressed",
+      "--action-tonal",
+      "--amber-on-dark",
+      "--amber-on-light",
+      "--border-ai",
+      "--border-default",
+      "--border-official",
+      "--border-strong",
+      "--cat-fire",
+      "--cat-fire-ink",
+      "--cat-fire-on",
+      "--cat-fire-soft",
+      "--cat-flood",
+      "--cat-flood-ink",
+      "--cat-flood-on",
+      "--cat-flood-soft",
+      "--cat-other",
+      "--cat-other-ink",
+      "--cat-other-on",
+      "--cat-other-soft",
+      "--cat-resolved",
+      "--cat-road",
+      "--cat-road-ink",
+      "--cat-road-on",
+      "--cat-road-soft",
+      "--cat-slide",
+      "--cat-slide-ink",
+      "--cat-slide-on",
+      "--cat-slide-soft",
+      "--dur-long",
+      "--dur-medium",
+      "--dur-short",
+      "--ease-accelerate",
+      "--ease-decelerate",
+      "--ease-standard",
+      "--elev-1",
+      "--elev-2",
+      "--elev-3",
+      "--elev-sheet",
+      "--error",
+      "--error-soft",
+      "--font-sans",
+      "--frame-h",
+      "--frame-w",
+      "--fs-body-l",
+      "--fs-body-m",
+      "--fs-body-s",
+      "--fs-display",
+      "--fs-headline-l",
+      "--fs-headline-m",
+      "--fs-label-l",
+      "--fs-label-m",
+      "--fs-title-l",
+      "--fs-title-m",
+      "--fs-title-s",
+      "--fw-bold",
+      "--fw-extrabold",
+      "--fw-regular",
+      "--fw-semibold",
+      "--ink-1",
+      "--ink-2",
+      "--ink-3",
+      "--ink-disabled",
+      "--lh-body-l",
+      "--lh-body-m",
+      "--lh-body-s",
+      "--lh-display",
+      "--lh-headline-l",
+      "--lh-headline-m",
+      "--lh-label-l",
+      "--lh-label-m",
+      "--lh-title-l",
+      "--lh-title-m",
+      "--lh-title-s",
+      "--line",
+      "--line-strong",
+      "--logo-amber",
+      "--logo-pin",
+      "--logo-tile",
+      "--logo-tile-ink",
+      "--map-block",
+      "--map-label",
+      "--map-land",
+      "--map-park",
+      "--map-road",
+      "--map-road-casing",
+      "--map-water",
+      "--navy-100",
+      "--navy-200",
+      "--navy-50",
+      "--navy-600",
+      "--navy-700",
+      "--navy-800",
+      "--navy-900",
+      "--navy-950",
+      "--on-action",
+      "--overlay-strong",
+      "--paper",
+      "--paper-2",
+      "--paper-3",
+      "--pin-ring",
+      "--radius-full",
+      "--radius-lg",
+      "--radius-md",
+      "--radius-sm",
+      "--radius-xl",
+      "--radius-xs",
+      "--screen-margin",
+      "--scrim",
+      "--snackbar-action",
+      "--snackbar-bg",
+      "--snackbar-fg",
+      "--space-1",
+      "--space-10",
+      "--space-2",
+      "--space-3",
+      "--space-4",
+      "--space-5",
+      "--space-6",
+      "--space-8",
+      "--state-hover",
+      "--state-pressed",
+      "--success",
+      "--success-soft",
+      "--surface-ai",
+      "--surface-app",
+      "--surface-card",
+      "--surface-inverse",
+      "--surface-official",
+      "--surface-sunken",
+      "--text-brand",
+      "--text-on-inverse",
+      "--text-on-inverse-muted",
+      "--text-on-primary",
+      "--text-primary",
+      "--text-secondary",
+      "--text-tertiary",
+      "--touch-min",
+      "--type-body-l",
+      "--type-body-m",
+      "--type-body-s",
+      "--type-display",
+      "--type-headline-l",
+      "--type-headline-m",
+      "--type-label-l",
+      "--type-label-m",
+      "--type-title-l",
+      "--type-title-m",
+      "--type-title-s",
+      "--user-location",
+      "--white"
+    ],
+    "tokenKinds": {
+      "--navy-950": "color",
+      "--navy-900": "color",
+      "--navy-800": "color",
+      "--navy-700": "color",
+      "--navy-600": "color",
+      "--navy-200": "color",
+      "--navy-100": "color",
+      "--navy-50": "color",
+      "--amber-on-dark": "color",
+      "--amber-on-light": "color",
+      "--paper": "color",
+      "--paper-2": "color",
+      "--paper-3": "color",
+      "--white": "color",
+      "--ink-1": "color",
+      "--ink-2": "color",
+      "--ink-3": "color",
+      "--ink-disabled": "color",
+      "--line": "color",
+      "--line-strong": "color",
+      "--cat-fire": "color",
+      "--cat-fire-ink": "color",
+      "--cat-fire-soft": "color",
+      "--cat-fire-on": "color",
+      "--cat-flood": "color",
+      "--cat-flood-ink": "color",
+      "--cat-flood-soft": "color",
+      "--cat-flood-on": "color",
+      "--cat-road": "color",
+      "--cat-road-ink": "color",
+      "--cat-road-soft": "color",
+      "--cat-road-on": "color",
+      "--cat-slide": "color",
+      "--cat-slide-ink": "color",
+      "--cat-slide-soft": "color",
+      "--cat-slide-on": "color",
+      "--cat-other": "color",
+      "--cat-other-ink": "color",
+      "--cat-other-soft": "color",
+      "--cat-other-on": "color",
+      "--cat-resolved": "color",
+      "--success": "color",
+      "--success-soft": "color",
+      "--error": "color",
+      "--error-soft": "color",
+      "--user-location": "color",
+      "--map-land": "color",
+      "--map-block": "color",
+      "--map-park": "color",
+      "--map-water": "color",
+      "--map-road": "color",
+      "--map-road-casing": "color",
+      "--map-label": "color",
+      "--surface-app": "color",
+      "--surface-card": "color",
+      "--surface-sunken": "color",
+      "--surface-inverse": "color",
+      "--surface-official": "color",
+      "--border-official": "color",
+      "--surface-ai": "color",
+      "--border-ai": "color",
+      "--text-primary": "font",
+      "--text-secondary": "font",
+      "--text-tertiary": "font",
+      "--text-on-primary": "font",
+      "--text-brand": "font",
+      "--text-on-inverse": "font",
+      "--text-on-inverse-muted": "font",
+      "--action-primary": "color",
+      "--action-primary-pressed": "color",
+      "--action-tonal": "color",
+      "--border-default": "color",
+      "--border-strong": "color",
+      "--on-action": "color",
+      "--pin-ring": "color",
+      "--overlay-strong": "color",
+      "--snackbar-bg": "color",
+      "--snackbar-fg": "color",
+      "--snackbar-action": "color",
+      "--logo-pin": "color",
+      "--logo-amber": "color",
+      "--logo-tile": "color",
+      "--logo-tile-ink": "color",
+      "--scrim": "color",
+      "--state-pressed": "other",
+      "--state-hover": "other",
+      "--font-sans": "font",
+      "--fw-regular": "font",
+      "--fw-semibold": "font",
+      "--fw-bold": "font",
+      "--fw-extrabold": "font",
+      "--fs-display": "spacing",
+      "--lh-display": "spacing",
+      "--fs-headline-l": "spacing",
+      "--lh-headline-l": "spacing",
+      "--fs-headline-m": "spacing",
+      "--lh-headline-m": "spacing",
+      "--fs-title-l": "spacing",
+      "--lh-title-l": "spacing",
+      "--fs-title-m": "spacing",
+      "--lh-title-m": "spacing",
+      "--fs-title-s": "spacing",
+      "--lh-title-s": "spacing",
+      "--fs-body-l": "spacing",
+      "--lh-body-l": "spacing",
+      "--fs-body-m": "spacing",
+      "--lh-body-m": "spacing",
+      "--fs-body-s": "spacing",
+      "--lh-body-s": "spacing",
+      "--fs-label-l": "spacing",
+      "--lh-label-l": "spacing",
+      "--fs-label-m": "spacing",
+      "--lh-label-m": "spacing",
+      "--type-display": "font",
+      "--type-headline-l": "font",
+      "--type-headline-m": "font",
+      "--type-title-l": "font",
+      "--type-title-m": "font",
+      "--type-title-s": "font",
+      "--type-body-l": "font",
+      "--type-body-m": "font",
+      "--type-body-s": "font",
+      "--type-label-l": "font",
+      "--type-label-m": "font",
+      "--space-1": "spacing",
+      "--space-2": "spacing",
+      "--space-3": "spacing",
+      "--space-4": "spacing",
+      "--space-5": "spacing",
+      "--space-6": "spacing",
+      "--space-8": "spacing",
+      "--space-10": "spacing",
+      "--screen-margin": "spacing",
+      "--touch-min": "spacing",
+      "--frame-w": "spacing",
+      "--frame-h": "spacing",
+      "--radius-xs": "radius",
+      "--radius-sm": "radius",
+      "--radius-md": "radius",
+      "--radius-lg": "radius",
+      "--radius-xl": "radius",
+      "--radius-full": "radius",
+      "--elev-1": "shadow",
+      "--elev-2": "shadow",
+      "--elev-3": "shadow",
+      "--elev-sheet": "shadow",
+      "--ease-standard": "other",
+      "--ease-decelerate": "other",
+      "--ease-accelerate": "other",
+      "--dur-short": "other",
+      "--dur-medium": "other",
+      "--dur-long": "other"
+    },
+    "fontFamilies": [
+      "Material Symbols Rounded",
+      "Plus Jakarta Sans"
+    ]
+  }
+}

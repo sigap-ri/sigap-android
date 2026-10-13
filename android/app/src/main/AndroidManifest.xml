@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Lokasi hanya saat aplikasi digunakan. ACCESS_BACKGROUND_LOCATION sengaja TIDAK dideklarasikan (diuji). -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Kamera hanya untuk foto laporan (tanpa video/mikrofon di rilis pertama). Galeri lewat Photo Picker sistem,
+         jadi tidak ada izin penyimpanan/media. Perangkat tanpa kamera tetap bisa memasang aplikasi (galeri saja). -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Notifikasi sistem Area Pantau & kejadian yang diikuti (Android 13+ minta izin saat pengguna menyalakannya). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+
+    <!-- tools:ignore RemoveWorkManagerInitializer: inspeksi IDE keliru membaca manifest sumber; initializer bawaan memang
+         dihapus di <provider> di bawah (dibuktikan ManifestPermissionsTest pada manifest hasil merge). -->
+    <application
+        android:name=".SigapApp"
+        tools:ignore="RemoveWorkManagerInitializer"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Sigap">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Deep link: sigapri://incident/{id} (notifikasi, berbagi); sigapri://debug hanya di varian mock. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="sigapri" />
+            </intent-filter>
+        </activity>
+
+        <!-- WorkManager diinisialisasi oleh SigapApp (Configuration.Provider) dengan SigapWorkerFactory. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
+    </application>
+</manifest>

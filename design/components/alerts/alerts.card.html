@@ -1,0 +1,21 @@
+<!-- @dsCard group="Components" viewport="700x330" name="Alerts · NotificationItem, WatchAreaItem" subtitle="Every notification states why it was sent" -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css"><script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script><script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script><script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script><script src="../../_ds_bundle.js"></script><style>body{margin:0;padding:20px;background:#F5F3EE;font-family:var(--font-sans)}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.col{display:flex;flex-direction:column;gap:14px}.lbl{font:600 11px/14px var(--font-sans);color:var(--ink-3)}</style></head><body><div id="root"></div><script type="text/babel">
+const NS = window.SIGAPRIDesignSystem_796cd8;
+
+const { NotificationItem, WatchAreaItem, IconButton } = NS;
+ReactDOM.createRoot(document.getElementById('root')).render(<div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:16,alignItems:'start'}}>
+ <div style={{background:'var(--paper)',borderRadius:12,overflow:'hidden',border:'1px solid var(--line)'}}>
+  <NotificationItem category="flood" context="Area Pantau · Rumah" title="Banjir 400 m dari Rumah" body="Jl. Bidara Raya, Bidara Cina · 11 laporan warga" time="17.02" unread/>
+  <div style={{height:1,background:'var(--line)'}}></div>
+  <NotificationItem icon="call_merge" context="Kejadian yang kamu ikuti" title="Incident ini telah digabung dengan kejadian lain" body="Ketuk untuk membuka “Banjir Jalan Kemanggisan Raya”." time="16.40"/>
+ </div>
+ <div className="col">
+  <div style={{background:'#fff',borderRadius:12,border:'1px solid var(--line)'}}>
+   <WatchAreaItem kind="current" name="Lokasi saat ini" radiusText="1 km" note="Diperbarui 16.52 saat aplikasi dibuka" activeCount={3}/>
+   <div style={{height:1,background:'var(--line)',marginLeft:68}}></div>
+   <WatchAreaItem kind="work" name="Kantor" radiusText="500 m" address="Jl. H.R. Rasuna Said, Kuningan" activeCount={0} enabled={false}/>
+  </div>
+  <div className="row"><IconButton icon="notifications" label="Notifikasi" badge={3}/><IconButton icon="notifications" label="Notifikasi" badge/><IconButton icon="notifications" label="Notifikasi"/></div>
+ </div>
+</div>);
+</script></body></html>

@@ -1,0 +1,86 @@
+{
+  "intro": "Laporan warga tentang kejadian yang sama digabung menjadi satu kejadian, supaya peta menampilkan satu titik per kejadian — bukan satu titik per laporan.",
+  "flow": [
+    {
+      "icon": "edit_note",
+      "title": "1. Kamu melapor",
+      "body": "Pilih jenis kejadian, tandai titiknya, tulis apa yang kamu lihat. Laporan disimpan di HP dulu, jadi tombol kirim tidak pernah gagal karena jaringan."
+    },
+    {
+      "icon": "call_merge",
+      "title": "2. Laporan dicocokkan",
+      "body": "Sistem membandingkan jenis, lokasi, dan waktu. Laporan yang cocok digabung ke kejadian yang sudah ada. Kalau belum ada yang cocok, laporanmu membentuk kejadian baru."
+    },
+    {
+      "icon": "map",
+      "title": "3. Satu titik di peta",
+      "body": "Warga lain melihat satu pin berisi semua laporan, bukan tumpukan pin yang sama."
+    },
+    {
+      "icon": "update",
+      "title": "4. Kejadian diperbarui",
+      "body": "Laporan baru, konfirmasi warga, dan update instansi menambah gambaran. Status berubah saat kondisi berubah."
+    }
+  ],
+  "statuses": [
+    {
+      "key": "single_report",
+      "title": "Belum terkonfirmasi",
+      "body": "Baru satu laporan. Pin tampil sebagai garis luar. Belum tentu keliru, tapi belum ada yang menguatkan."
+    },
+    {
+      "key": "active",
+      "title": "Berlangsung",
+      "body": "Kejadian sedang terjadi. Pin tampil penuh dengan jumlah laporan."
+    },
+    {
+      "key": "monitoring",
+      "title": "Mereda",
+      "body": "Kondisi membaik tapi masih dipantau. Pin tampil pudar. Warga di dekat lokasi ditanya “Masih terjadi?”."
+    },
+    {
+      "key": "resolved",
+      "title": "Selesai",
+      "body": "Kejadian berakhir. Hilang dari peta dan pindah ke Riwayat."
+    }
+  ],
+  "sources": [
+    {
+      "kind": "official",
+      "title": "Informasi Resmi",
+      "body": "Dari instansi seperti BPBD, Damkar, atau Dishub. Ini yang paling bisa dipegang. Selalu ditandai “Resmi” dengan nama instansinya."
+    },
+    {
+      "kind": "ai",
+      "title": "Ringkasan SIGAP AI",
+      "body": "Rangkuman otomatis dari laporan warga supaya kamu tidak perlu membaca semuanya. Dibuat mesin, jadi bisa keliru. Selalu ada waktu pembaruannya."
+    },
+    {
+      "kind": "citizen",
+      "title": "Laporan & konfirmasi warga",
+      "body": "Sinyal dari orang di sekitar lokasi, bukan bukti. “8 orang di sekitar lokasi mengonfirmasi” berarti delapan orang melihat hal serupa — bukan verifikasi resmi."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kenapa laporan saya digabung ke kejadian lain?",
+      "a": "Karena jenis, lokasi, dan waktunya mirip dengan laporan yang sudah ada. Laporanmu tetap tercatat dan ikut menambah jumlah laporan kejadian itu. Kalau menurutmu penggabungannya keliru, buka kejadian tersebut dan ketuk “Bukan kejadian yang sama?”."
+    },
+    {
+      "q": "Apakah SIGAP RI mengirim petugas?",
+      "a": "Tidak. SIGAP RI hanya membagikan informasi antarwarga dan menampilkan update instansi. Untuk keadaan yang mengancam nyawa, hubungi 112."
+    },
+    {
+      "q": "Apakah lokasi saya dilacak?",
+      "a": "Tidak di latar belakang. Lokasi dipakai saat kamu membuka aplikasi dan saat membuat laporan. Notifikasi dikirim berdasarkan Area Pantau yang kamu pilih sendiri."
+    },
+    {
+      "q": "Bagaimana kalau tidak ada sinyal?",
+      "a": "Kamu tetap bisa melapor. Laporan disimpan di HP dan dikirim otomatis saat sinyal kembali. Peta menampilkan data terakhir yang tersimpan beserta waktunya."
+    },
+    {
+      "q": "Siapa yang bisa menutup kejadian?",
+      "a": "Instansi yang berwenang atas kategori itu, atau sistem setelah cukup banyak warga menjawab “Sudah selesai”. Setiap perubahan tercatat di Riwayat perubahan kejadian."
+    }
+  ]
+}

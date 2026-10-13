@@ -1,0 +1,74 @@
+{
+  "recent": [
+    "Jl. Jatinegara Barat",
+    "Kampung Melayu",
+    "Jl. Otista Raya"
+  ],
+  "results": [
+    {
+      "kind": "street",
+      "name": "Jl. Jatinegara Barat",
+      "admin_hierarchy": "Kampung Melayu, Jatinegara",
+      "distance_m": 350,
+      "active_incident_count": 1,
+      "active_category": "flood",
+      "center": {
+        "lat": -6.221846,
+        "lng": 106.865932
+      },
+      "incident_id": "14194e10-0380-4e85-a618-b99f0725fb37"
+    },
+    {
+      "kind": "area",
+      "name": "Kampung Melayu",
+      "admin_hierarchy": "Kelurahan · Jatinegara, Jakarta Timur",
+      "distance_m": null,
+      "active_incident_count": 2,
+      "active_category": null,
+      "center": {
+        "lat": -6.2249,
+        "lng": 106.8667
+      },
+      "incident_id": null
+    },
+    {
+      "kind": "street",
+      "name": "Jl. Jatinegara Timur",
+      "admin_hierarchy": "Bali Mester, Jatinegara",
+      "distance_m": 900,
+      "active_incident_count": 0,
+      "active_category": null,
+      "center": {
+        "lat": -6.23191,
+        "lng": 106.870771
+      },
+      "incident_id": null
+    },
+    {
+      "kind": "place",
+      "name": "Terminal Kampung Melayu",
+      "admin_hierarchy": "Patokan · Jl. Jatinegara Barat",
+      "distance_m": 420,
+      "active_incident_count": 0,
+      "active_category": null,
+      "center": {
+        "lat": -6.221629,
+        "lng": 106.8648
+      },
+      "incident_id": null
+    },
+    {
+      "kind": "area",
+      "name": "Jatinegara Kaum",
+      "admin_hierarchy": "Kelurahan · Pulo Gadung, Jakarta Timur",
+      "distance_m": null,
+      "active_incident_count": 0,
+      "active_category": null,
+      "center": {
+        "lat": -6.189923,
+        "lng": 106.901881
+      },
+      "incident_id": null
+    }
+  ]
+}

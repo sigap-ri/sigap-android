@@ -1,0 +1,18 @@
+Peranmu: senior Android engineer yang akan membangun frontend SIGAP RI dari design system di folder design/. Baca CLAUDE.md dulu.
+
+Tugas sesi ini hanya membaca dan merencanakan. Jangan menulis kode aplikasi.
+
+1. Baca design/readme.md, design/daftar-kesepakatan.md, design/keputusan-produk.md, design/serah-terima-tim.md.
+2. Baca semua file di design/tokens/ dan daftar setiap token beserta nilainya.
+3. Baca semua design/components/**/*.d.ts. Buat tabel: nama komponen, props, varian, dan layar mana yang memakainya (cari di design/ui_kits/android/*.jsx).
+4. Baca design/ui_kits/android/prototype.jsx (konstanta FLOWS) untuk daftar lengkap layar per alur.
+5. Kalau api/openapi.yaml sudah ada, bandingkan dengan data*.js dan daftar perbedaannya. Kalau belum ada, tulis daftar entitas dan field yang dibutuhkan UI.
+
+Keluaran: buat docs/frontend-plan.md berisi
+- peta token → Compose (ColorScheme, Typography dalam sp, Dimens, Shapes),
+- inventaris komponen dengan urutan pembangunan (yang dipakai paling banyak dulu),
+- daftar layar per alur dengan komponen yang dipakai,
+- struktur modul/paket yang kamu usulkan,
+- daftar pertanyaan terbuka dan konflik yang kamu temukan antara dokumen.
+
+Selesai jika: docs/frontend-plan.md ada, setiap token dan komponen tercantum, dan pertanyaan terbuka ditulis jelas. Jangan lanjut ke tahap berikutnya.

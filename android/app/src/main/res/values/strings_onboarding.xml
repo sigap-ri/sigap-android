@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copy onboarding, masuk (OTP), dan izin; disalin dari design/ui_kits/android (file disebut per kelompok). Penggantian copy video → foto
+     (Keputusan tambahan #2) dan SLA moderasi 2×24 jam kerja (#1) tercatat di docs/visual-diff.md. -->
+<resources>
+    <!-- Onboarding (onboarding.jsx; judul & isi halaman dari assets/content/onboarding.json) -->
+    <string name="onboarding_skip">Lewati</string>
+    <string name="onboarding_next">Lanjut</string>
+    <string name="onboarding_start">Mulai</string>
+    <string name="onboarding_v0_a_initials">RS</string>
+    <string name="onboarding_v0_a">Air masuk rumah RT 04</string>
+    <string name="onboarding_v0_b_initials">DA</string>
+    <string name="onboarding_v0_b">Motor tidak bisa lewat</string>
+    <string name="onboarding_v0_c_initials">W</string>
+    <string name="onboarding_v0_c">Arus deras dari kali</string>
+    <string name="onboarding_v0_note">Tersimpan dulu, terkirim saat ada sinyal</string>
+    <string name="onboarding_v1_a">Air sepinggang</string>
+    <string name="onboarding_v1_b">Motor mogok</string>
+    <string name="onboarding_v1_card">Banjir · Jl. Jatinegara Barat</string>
+    <string name="onboarding_v1_card_sub">Kampung Melayu</string>
+    <string name="onboarding_v2_agency">BPBD DKI Jakarta</string>
+    <string name="onboarding_v2_official">Dari instansi. Paling bisa dipegang.</string>
+    <string name="onboarding_v2_confirm">8 orang mengonfirmasi</string>
+    <string name="onboarding_v2_citizen">Sinyal dari warga, bukan bukti.</string>
+
+    <!-- Masuk (onboarding.jsx LoginPhone) -->
+    <string name="login_title">Masuk dengan nomor HP</string>
+    <string name="login_body">Nomor HP membantu menjaga laporan tetap bisa dipercaya. Nomormu tidak ditampilkan ke warga lain.</string>
+    <string name="login_helper">Kami kirim kode 6 digit lewat SMS.</string>
+    <string name="login_send">Kirim kode</string>
+    <string name="login_guest_note">Peta dan info kejadian bisa dilihat tanpa masuk. Masuk hanya diperlukan untuk melapor dan mengonfirmasi.</string>
+    <string name="login_guest">Lihat peta tanpa masuk</string>
+    <string name="login_agree_lead">Dengan melanjutkan, kamu menyetujui</string>
+    <string name="login_terms_link">Ketentuan</string>
+    <string name="login_agree_and">dan</string>
+    <string name="login_privacy_link">Kebijakan Privasi</string>
+
+    <!-- Kode OTP (onboarding.jsx LoginOtp) -->
+    <string name="otp_title">Masukkan kode</string>
+    <string name="otp_body_lead">Kode 6 digit dikirim lewat SMS ke</string>
+    <string name="otp_change_number">Ubah nomor</string>
+    <string name="otp_wrong">Kode salah. Sisa %1$d percobaan.</string>
+    <string name="otp_autofill">Kode terisi otomatis jika SMS masuk ke HP ini.</string>
+    <string name="otp_resend_in">Kirim ulang kode dalam %1$d:%2$02d</string>
+    <string name="otp_resend_sms">Kirim ulang lewat SMS</string>
+    <string name="otp_resend_whatsapp">Kirim lewat WhatsApp</string>
+    <string name="otp_submit">Masuk</string>
+    <!-- Hanya varian mock (prototype.jsx FLOWS "Isi 000000 untuk melihat kode salah"). -->
+    <string name="otp_mock_hint">Ketik 000000 untuk melihat kondisi kode salah.</string>
+
+    <!-- Izin (permissions.jsx PERMISSION_COPY) -->
+    <string name="perm_step">Langkah %1$d dari %2$d</string>
+    <string name="perm_continue">Lanjutkan</string>
+    <string name="perm_later">Nanti saja</string>
+    <string name="perm_loc_title">Izinkan akses lokasi</string>
+    <string name="perm_loc_body">SIGAP RI memakai lokasi untuk menandai tempat kejadian yang kamu laporkan dan menampilkan kejadian di sekitarmu.</string>
+    <string name="perm_loc_p1">Hanya saat aplikasi dipakai</string>
+    <string name="perm_loc_p1_body">Lokasimu tidak diambil saat aplikasi ditutup.</string>
+    <string name="perm_loc_p2">Lokasimu tidak ditampilkan</string>
+    <string name="perm_loc_p2_body">Warga lain hanya melihat lokasi kejadian, bukan posisimu.</string>
+    <string name="perm_loc_p3">Bisa diubah kapan saja</string>
+    <string name="perm_loc_p3_body">Atur lagi lewat Pengaturan HP.</string>
+    <string name="perm_loc_later">Tanpa izin lokasi, kamu tetap bisa melapor dengan memilih titik di peta.</string>
+    <string name="perm_cam_title">Izinkan akses kamera</string>
+    <string name="perm_cam_body">Kamera dipakai untuk memotret kejadian sebagai bukti, maksimal 3 foto per laporan.</string>
+    <string name="perm_cam_p1">Aktif hanya saat kamu memotret</string>
+    <string name="perm_cam_p1_body">Kamera menyala setelah kamu menekan tombol foto.</string>
+    <string name="perm_cam_p2">Dikirim setelah kamu setuju</string>
+    <string name="perm_cam_p2_body">Foto baru dikirim saat kamu menekan Kirim Laporan.</string>
+    <string name="perm_cam_p3">Bisa pilih dari galeri</string>
+    <string name="perm_cam_p3_body">Tanpa izin kamera, kamu tetap bisa melapor dengan teks atau foto dari galeri.</string>
+    <string name="perm_cam_later">Kamu bisa mengizinkan kamera nanti saat pertama kali menambah foto.</string>
+
+    <!-- Izin ditolak (permissions.jsx PERMISSION_DENIED; kamera: foto saja) -->
+    <string name="denied_works">Tetap bisa dipakai</string>
+    <string name="denied_blocked">Tidak tersedia</string>
+    <string name="denied_how">Cara menyalakan lagi</string>
+    <string name="denied_open_settings">Buka Pengaturan HP</string>
+    <string name="denied_continue">Lanjut tanpa izin ini</string>
+    <string name="denied_loc_title">Izin lokasi dimatikan</string>
+    <string name="denied_loc_body">Kamu tetap bisa memakai SIGAP RI. Tanpa izin lokasi, titik kejadian harus kamu pilih sendiri di peta dan indikator akurasi tidak tersedia.</string>
+    <string name="denied_loc_w1">Melihat peta dan detail kejadian</string>
+    <string name="denied_loc_w2">Membuat laporan dengan memilih titik di peta</string>
+    <string name="denied_loc_w3">Area Pantau yang dipilih manual</string>
+    <string name="denied_loc_b1">Daftar \"Kejadian di sekitarmu\" menurut jarak</string>
+    <string name="denied_loc_b2">Area \"Lokasi saat ini\"</string>
+    <string name="denied_loc_b3">Tombol \"Saya melihat ini\" yang butuh radius 500 m</string>
+    <string name="denied_loc_steps">Pengaturan HP → Aplikasi → SIGAP RI → Izin → Lokasi → pilih “Saat aplikasi digunakan”.</string>
+    <string name="denied_cam_title">Izin kamera dimatikan</string>
+    <string name="denied_cam_body">Kamu tetap bisa melapor dengan teks, atau melampirkan foto yang sudah ada di galeri HP.</string>
+    <string name="denied_cam_w1">Laporan berisi teks</string>
+    <string name="denied_cam_w2">Melampirkan foto dari galeri</string>
+    <string name="denied_cam_w3">Melihat foto warga lain</string>
+    <string name="denied_cam_b1">Memotret langsung dari aplikasi</string>
+    <string name="denied_cam_steps">Pengaturan HP → Aplikasi → SIGAP RI → Izin → Kamera → pilih “Izinkan”.</string>
+</resources>

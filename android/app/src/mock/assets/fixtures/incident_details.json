@@ -1,0 +1,336 @@
+{
+  "14194e10-0380-4e85-a618-b99f0725fb37": {
+    "guidance": {
+      "text": "Hindari Jl. Jatinegara Barat · genangan 50–70 cm",
+      "agency": "BPBD DKI Jakarta",
+      "issued_at": "2026-09-26T08:20:00.000Z"
+    },
+    "official_updates": [
+      {
+        "id": "7c693e36-d988-4d9f-ae40-ffbc34cf9481",
+        "agency": "BPBD DKI Jakarta",
+        "title": null,
+        "body": "Tinggi muka air Pos Manggarai berstatus Siaga 2. Warga bantaran Kali Ciliwung di Kampung Melayu dan Bukit Duri diimbau bersiap mengungsi. Posko pengungsian dibuka di GOR Jatinegara.",
+        "published_at": "2026-09-26T08:20:00.000Z",
+        "source_url": null
+      }
+    ],
+    "ai_summary": {
+      "summary": "Genangan 50–70 cm di Jl. Jatinegara Barat, dari depan Terminal Kampung Melayu ke arah Kampung Pulo. Motor tidak bisa melintas. Sebagian warga RT 04 dan RT 05 mulai memindahkan barang ke lantai atas. Belum ada laporan korban.",
+      "generated_at": "2026-09-26T10:24:00.000Z",
+      "basis_report_count": 23
+    },
+    "reports": [
+      {
+        "id": "e8eccf43-0135-4990-b5e1-1326155b5d6d",
+        "display_name": "Rina S.",
+        "distance_m": 250,
+        "text": "Air sudah masuk rumah warga RT 04, kira-kira setinggi pinggang orang dewasa.",
+        "reported_at": "2026-09-26T09:52:00.000Z",
+        "received_at": "2026-09-26T09:52:00.000Z",
+        "photo_count": 2
+      },
+      {
+        "id": "3bf0d7d0-b6e3-449d-8b75-173e7aa05181",
+        "display_name": "Dimas A.",
+        "distance_m": 120,
+        "text": "Air mulai naik dari arah kali. Motor sudah tidak bisa lewat depan terminal.",
+        "reported_at": "2026-09-26T07:05:00.000Z",
+        "received_at": "2026-09-26T09:40:00.000Z",
+        "photo_count": 0
+      },
+      {
+        "id": "c2171a9b-64e9-47f0-8c71-cbf3ee312298",
+        "display_name": "Warga (anonim)",
+        "distance_m": 400,
+        "text": "Kendaraan dialihkan petugas ke Jl. Otista Raya.",
+        "reported_at": "2026-09-26T08:58:00.000Z",
+        "received_at": "2026-09-26T08:58:00.000Z",
+        "photo_count": 0
+      }
+    ],
+    "comments": [
+      {
+        "id": "36f101f9-cb9a-4cc5-bf6a-0f070673d359",
+        "author_type": "agency",
+        "display_name": null,
+        "agency": "BPBD DKI Jakarta",
+        "text": "Posko pengungsian di GOR Jatinegara buka 24 jam. Bawa KTP bila memungkinkan.",
+        "created_at": "2026-09-26T09:40:00.000Z",
+        "helpful_count": 34,
+        "author_distance_m": null
+      },
+      {
+        "id": "02b0b248-3435-49e3-95de-71874577cd1d",
+        "author_type": "citizen",
+        "display_name": "Sari W.",
+        "agency": null,
+        "text": "Jalur alternatif lewat Jl. Otista Raya masih bisa dilewati motor, tapi macet panjang.",
+        "created_at": "2026-09-26T10:02:00.000Z",
+        "helpful_count": 12,
+        "author_distance_m": 600
+      },
+      {
+        "id": "7455b338-7ec9-428f-9ef3-c0d397b28c24",
+        "author_type": "citizen",
+        "display_name": "Warga (anonim)",
+        "agency": null,
+        "text": "Ada yang tahu apakah SD Kampung Melayu 01 diliburkan besok?",
+        "created_at": "2026-09-26T10:10:00.000Z",
+        "helpful_count": 2,
+        "author_distance_m": 1200
+      },
+      {
+        "id": "05ad79d8-9b3d-4d40-b51f-97df05896554",
+        "author_type": "citizen",
+        "display_name": "Hendra T.",
+        "agency": null,
+        "text": "Pompa di Kampung Melayu sudah jalan sejak 14.45, air di gang saya turun sedikit.",
+        "created_at": "2026-09-26T10:18:00.000Z",
+        "helpful_count": 8,
+        "author_distance_m": 300
+      }
+    ],
+    "changes": [
+      {
+        "id": "ab6b7394-7bdd-46d6-9d45-97a30ebc6a73",
+        "occurred_at": "2026-09-26T08:20:00.000Z",
+        "actor_type": "agency",
+        "actor_display": "BPBD DKI Jakarta · Andi P.",
+        "official": true,
+        "kind": "update",
+        "action": "Update resmi diterbitkan",
+        "reason": null
+      },
+      {
+        "id": "c25e60f5-d2a0-42c6-8c4f-7cef5fef7df9",
+        "occurred_at": "2026-09-26T07:48:00.000Z",
+        "actor_type": "system",
+        "actor_display": "Sistem SIGAP",
+        "official": false,
+        "kind": "merge",
+        "action": "3 laporan baru digabung ke kejadian ini",
+        "reason": null
+      },
+      {
+        "id": "ceae1d3b-bc45-4cf3-be44-6071028b17e8",
+        "occurred_at": "2026-09-26T06:58:00.000Z",
+        "actor_type": "system",
+        "actor_display": "Sistem SIGAP · aturan otomatis",
+        "official": false,
+        "kind": "status",
+        "action": "Status diubah Belum terkonfirmasi → Berlangsung",
+        "reason": "tiga akun berbeda melapor atau mengonfirmasi dalam radius 500 m"
+      },
+      {
+        "id": "5a8e9cd9-bbdd-4e56-a440-242597700f2c",
+        "occurred_at": "2026-09-26T06:40:00.000Z",
+        "actor_type": "system",
+        "actor_display": "Sistem SIGAP",
+        "official": false,
+        "kind": "create",
+        "action": "Kejadian dibuat dari 1 laporan warga",
+        "reason": null
+      }
+    ],
+    "media": [
+      {
+        "id": "b7a60caa-5252-4fa6-96ef-dd6dd4b8a274",
+        "kind": "photo",
+        "sensitive": false,
+        "captured_at": "2026-09-26T09:10:00.000Z",
+        "reporter_name": "Rina S."
+      },
+      {
+        "id": "22bad6b9-8269-45db-8e32-941c1e2d9cd0",
+        "kind": "photo",
+        "sensitive": false,
+        "captured_at": "2026-09-26T08:58:00.000Z",
+        "reporter_name": "Dimas A."
+      },
+      {
+        "id": "e4192a75-f0fb-41fa-920b-bec73edf6aab",
+        "kind": "photo",
+        "sensitive": true,
+        "captured_at": null,
+        "reporter_name": "Warga (anonim)"
+      },
+      {
+        "id": "687d6665-c2c7-4c8e-bce8-215207b80bf6",
+        "kind": "photo",
+        "sensitive": false,
+        "captured_at": "2026-09-26T08:42:00.000Z",
+        "reporter_name": "Bayu P."
+      }
+    ],
+    "merged_from": null
+  },
+  "5315307b-a115-4645-bd63-571eacee6e90": {
+    "guidance": null,
+    "official_updates": [],
+    "ai_summary": null,
+    "reports": [
+      {
+        "id": "2aa2b396-c9a2-4957-83c9-83d8c1f38460",
+        "display_name": "Warga (anonim)",
+        "distance_m": 30,
+        "text": "Pohon tumbang menutup dua lajur arah Cawang.",
+        "reported_at": "2026-09-26T09:40:00.000Z",
+        "received_at": "2026-09-26T09:40:00.000Z",
+        "photo_count": 0
+      }
+    ],
+    "comments": [],
+    "changes": [],
+    "media": [],
+    "merged_from": null
+  },
+  "fcb29a59-6134-4fe9-a1c8-832b3a046dab": {
+    "guidance": {
+      "text": "Beri jalan untuk unit Damkar dari arah Jl. Matraman Raya",
+      "agency": "Damkar Jakarta Timur",
+      "issued_at": "2026-09-26T09:40:00.000Z"
+    },
+    "official_updates": [
+      {
+        "id": "2f84d94f-3e0d-41e8-b3ac-cdd95eeda771",
+        "agency": "Damkar Jakarta Timur",
+        "title": null,
+        "body": "Empat unit dikerahkan. Warga diminta menjauh 50 meter dari lokasi dan memberi jalan untuk kendaraan pemadam.",
+        "published_at": "2026-09-26T09:40:00.000Z",
+        "source_url": null
+      }
+    ],
+    "ai_summary": {
+      "summary": "Api terlihat dari lantai dua rumah di deret padat Jl. Tegalan. Asap tebal ke arah barat. Warga sekitar sudah keluar rumah.",
+      "generated_at": "2026-09-26T10:27:00.000Z",
+      "basis_report_count": 9
+    },
+    "reports": [
+      {
+        "id": "3d3cc3cd-c600-4297-9334-62fa086baac2",
+        "display_name": "Warga (anonim)",
+        "distance_m": 60,
+        "text": "Api dari lantai dua, asap tebal.",
+        "reported_at": "2026-09-26T09:12:00.000Z",
+        "received_at": "2026-09-26T09:12:00.000Z",
+        "photo_count": 0
+      },
+      {
+        "id": "3d0c4567-f20c-4806-9759-0989a6517876",
+        "display_name": "Bayu P.",
+        "distance_m": 150,
+        "text": "Damkar sudah masuk gang, warga diminta menyingkir.",
+        "reported_at": "2026-09-26T09:45:00.000Z",
+        "received_at": "2026-09-26T09:45:00.000Z",
+        "photo_count": 0
+      }
+    ],
+    "comments": [],
+    "changes": [
+      {
+        "id": "e72d8973-0709-4ddb-9c00-19c45f7e34c0",
+        "occurred_at": "2026-09-26T09:25:00.000Z",
+        "actor_type": "agency",
+        "actor_display": "Damkar Jakarta Timur · Rizal H.",
+        "official": true,
+        "kind": "status",
+        "action": "Status diubah Belum terkonfirmasi → Berlangsung",
+        "reason": "unit tiba di lokasi"
+      },
+      {
+        "id": "7eb21115-52d4-4ed2-b544-6eb70083bad7",
+        "occurred_at": "2026-09-26T09:10:00.000Z",
+        "actor_type": "system",
+        "actor_display": "Sistem SIGAP",
+        "official": false,
+        "kind": "create",
+        "action": "Kejadian dibuat dari 1 laporan warga",
+        "reason": null
+      }
+    ],
+    "media": [
+      {
+        "id": "59f22176-4f81-4a62-a4fb-9ca7c8a5c97f",
+        "kind": "photo",
+        "sensitive": false,
+        "captured_at": "2026-09-26T09:32:00.000Z",
+        "reporter_name": null
+      },
+      {
+        "id": "41a893aa-79ed-401d-8bfa-bd6802937946",
+        "kind": "photo",
+        "sensitive": true,
+        "captured_at": null,
+        "reporter_name": null
+      }
+    ],
+    "merged_from": null
+  },
+  "db26097e-2f85-4c70-8ab0-534e30de9a59": {
+    "guidance": null,
+    "official_updates": [
+      {
+        "id": "ac0f1e77-bb70-4005-a75a-cf5f754c2ca8",
+        "agency": "BPBD DKI Jakarta",
+        "title": null,
+        "body": "Genangan 40–60 cm di Jl. Kemanggisan Raya dan Kemanggisan Ilir. Pompa mobile dikerahkan. Hindari ruas ini; gunakan Jl. Palmerah Barat.",
+        "published_at": "2026-09-26T09:30:00.000Z",
+        "source_url": null
+      }
+    ],
+    "ai_summary": {
+      "summary": "Genangan 40–60 cm dari pertigaan Kemanggisan Ilir sampai depan Pasar Kemanggisan. Arus dari Kali Grogol cukup deras. Kendaraan kecil dialihkan ke Jl. Palmerah Barat.",
+      "generated_at": "2026-09-26T10:26:00.000Z",
+      "basis_report_count": 15
+    },
+    "reports": [
+      {
+        "id": "69e42335-bab2-45ab-9d89-0c64a0629151",
+        "display_name": "Warga (anonim)",
+        "distance_m": 90,
+        "text": "Air sudah sepaha di depan musala, arus deras dari arah Kali Grogol.",
+        "reported_at": "2026-09-26T07:05:00.000Z",
+        "received_at": "2026-09-26T07:20:00.000Z",
+        "photo_count": 0
+      },
+      {
+        "id": "a152d2e1-d276-47c7-b1fb-fe18022bb335",
+        "display_name": "Sari W.",
+        "distance_m": 200,
+        "text": "Mobil putar balik di depan pasar.",
+        "reported_at": "2026-09-26T09:48:00.000Z",
+        "received_at": "2026-09-26T09:48:00.000Z",
+        "photo_count": 0
+      }
+    ],
+    "comments": [],
+    "changes": [],
+    "media": [
+      {
+        "id": "bdedcd38-dfc0-4d40-b0c5-7d9ee6242b1c",
+        "kind": "photo",
+        "sensitive": false,
+        "captured_at": "2026-09-26T09:55:00.000Z",
+        "reporter_name": null
+      },
+      {
+        "id": "3839d2c1-064b-4842-a08c-33a54acd49de",
+        "kind": "photo",
+        "sensitive": false,
+        "captured_at": "2026-09-26T09:20:00.000Z",
+        "reporter_name": null
+      },
+      {
+        "id": "1f0a60c8-2b3a-4642-95b8-486ec5ff347b",
+        "kind": "photo",
+        "sensitive": false,
+        "captured_at": "2026-09-26T08:02:00.000Z",
+        "reporter_name": null
+      }
+    ],
+    "merged_from": {
+      "title": "Genangan Jl. Kemanggisan Ilir"
+    }
+  }
+}

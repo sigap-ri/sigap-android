@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Warna ikon aplikasi dari design/assets/app-icon.svg: tile #13294B (token logo-tile), gelombang #F5A623, pin #FFFFFF. -->
+<resources>
+    <color name="ic_launcher_background">#13294B</color>
+    <color name="ic_launcher_amber">#F5A623</color>
+    <color name="ic_launcher_pin">#FFFFFF</color>
+</resources>

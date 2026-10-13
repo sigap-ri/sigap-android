@@ -1,0 +1,12 @@
+Baca CLAUDE.md. Jangan menambah fitur. Lakukan audit dan perbaiki yang gagal.
+
+1. Grep seluruh repo untuk verified/verify/terverifikasi (kode, string, nama ikon). Harus kosong; CI lint harus aktif.
+2. Tidak ada warna atau ukuran hardcode di luar modul tema / design/styles.css.
+3. Semua teks ≥ 12 sp, semua judul ≤ 22 sp, semua target sentuh ≥ 48 dp. Tulis uji semantics yang memeriksa ukuran target.
+4. Uji fontScale 1.3 dan 2.0 untuk sepuluh layar terpadat (daftar di docs/frontend-plan.md): tidak ada teks terpotong atau tombol meluber.
+5. Mode gelap: setiap layar punya screenshot test gelap; kontras teks ≥ 4.5:1.
+6. Offline: jalankan ulang uji outbox, uji duplikat, uji foto gagal.
+7. Bandingkan daftar layar di FLOWS (prototype.jsx) dengan navigasi aplikasi; tulis layar yang belum ada.
+8. Perbarui docs/api-gaps.md dan docs/visual-diff.md.
+
+Keluaran: docs/audit-akhir.md berisi hasil setiap poin (lulus/gagal + bukti), daftar perbaikan yang sudah dilakukan di sesi ini, dan sisa pekerjaan.

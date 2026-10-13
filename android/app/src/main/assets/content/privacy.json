@@ -1,0 +1,90 @@
+{
+  "updated": "Diperbarui 1 September 2026",
+  "summary": [
+    {
+      "icon": "my_location",
+      "title": "Lokasi dipakai saat aplikasi dibuka",
+      "body": "Untuk menandai titik kejadian dan mengurutkan daftar menurut jarak. Tidak dilacak di latar belakang."
+    },
+    {
+      "icon": "visibility_off",
+      "title": "Namamu bisa disembunyikan",
+      "body": "Mode Anonim aktif secara default. Nomor HP tidak pernah ditampilkan ke warga lain."
+    },
+    {
+      "icon": "radar",
+      "title": "Notifikasi dari area pilihanmu",
+      "body": "Dikirim berdasarkan lingkaran Area Pantau, bukan dari pemantauan posisimu terus-menerus."
+    },
+    {
+      "icon": "sell",
+      "title": "Data tidak dijual",
+      "body": "Tidak ada iklan berbasis data pribadi di aplikasi ini."
+    }
+  ],
+  "collected": [
+    {
+      "title": "Nomor HP",
+      "why": "Untuk masuk dan mencegah akun palsu.",
+      "shown": "Tidak pernah ditampilkan ke warga lain."
+    },
+    {
+      "title": "Lokasi titik kejadian",
+      "why": "Untuk menempatkan pin dan mencocokkan laporan.",
+      "shown": "Ditampilkan sebagai lokasi kejadian, bukan posisi kamu."
+    },
+    {
+      "title": "Isi laporan dan foto",
+      "why": "Untuk memberi gambaran kepada warga lain dan instansi.",
+      "shown": "Ditampilkan publik di halaman kejadian."
+    },
+    {
+      "title": "Waktu lapor dan waktu terkirim",
+      "why": "Untuk menilai kesegaran informasi.",
+      "shown": "Ditampilkan sebagai “Dilaporkan 14.05 · terkirim 16.40”."
+    },
+    {
+      "title": "Area Pantau",
+      "why": "Untuk menentukan notifikasi mana yang dikirim.",
+      "shown": "Hanya kamu yang bisa melihatnya."
+    },
+    {
+      "title": "Jenis perangkat dan versi aplikasi",
+      "why": "Untuk memperbaiki masalah teknis.",
+      "shown": "Tidak ditampilkan."
+    }
+  ],
+  "retention": [
+    {
+      "label": "Laporan & kejadian selesai",
+      "value": "90 hari di Riwayat"
+    },
+    {
+      "label": "Foto",
+      "value": "Ikut masa simpan kejadian"
+    },
+    {
+      "label": "Akun dihapus",
+      "value": "Data pribadi dihapus dalam 30 hari"
+    }
+  ],
+  "rights": [
+    {
+      "icon": "download",
+      "label": "Minta salinan datamu"
+    },
+    {
+      "icon": "edit",
+      "label": "Perbaiki data yang salah"
+    },
+    {
+      "icon": "delete",
+      "label": "Hapus akun dan data pribadi"
+    },
+    {
+      "icon": "mail",
+      "label": "Hubungi: privasi@sigap.id"
+    }
+  ],
+  "note": "Naskah ini adalah rancangan desain, bukan dokumen hukum final. Perlu ditinjau tim hukum dan disesuaikan dengan UU Pelindungan Data Pribadi."
+}

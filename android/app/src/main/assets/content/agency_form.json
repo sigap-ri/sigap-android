@@ -1,0 +1,16 @@
+{
+  "agencies": [
+    "BPBD DKI Jakarta",
+    "Damkar Jakarta Timur",
+    "Dishub DKI Jakarta",
+    "Dinas SDA DKI Jakarta",
+    "Instansi lain"
+  ],
+  "scopes": [
+    "flood",
+    "landslide",
+    "fire",
+    "road",
+    "other"
+  ]
+}

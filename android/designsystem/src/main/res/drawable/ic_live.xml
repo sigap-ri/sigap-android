@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Glyph status "Berlangsung" — digambar ulang dari design/assets/icon-live.png (24×24, Icons8).
+     Geometri dicocokkan dengan PNG (IoU 0,962): titik r=3, busur r=6 ±40°, busur r=10 ±45°, stroke 2.
+     Warna diganti tint (mengikuti warna teks chip), seperti CSS mask di StatusChip.jsx. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M12,9a3,3 0,1 1,0 6a3,3 0,1 1,0 -6z" />
+    <path
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M7.404,8.143A6,6 0,0 0,7.404 15.857M16.596,8.143A6,6 0,0 1,16.596 15.857M4.929,4.929A10,10 0,0 0,4.929 19.071M19.071,4.929A10,10 0,0 1,19.071 19.071" />
+</vector>

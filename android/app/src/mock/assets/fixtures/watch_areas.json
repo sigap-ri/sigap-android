@@ -1,0 +1,44 @@
+[
+  {
+    "id": "86a34fcc-5507-4b19-9ec2-f6676e185557",
+    "kind": "current",
+    "name": "Lokasi saat ini",
+    "address": "Kampung Melayu, Jatinegara",
+    "center": {
+      "lat": -6.2249,
+      "lng": 106.8667
+    },
+    "radius_m": 1000,
+    "enabled": true,
+    "active_incident_count": 3,
+    "updated_at": "2026-09-26T09:52:00.000Z"
+  },
+  {
+    "id": "0fd87510-4170-48fb-82e3-1657996cf9b5",
+    "kind": "home",
+    "name": "Rumah",
+    "address": "Jl. Bidara Raya No. 12, Bidara Cina",
+    "center": {
+      "lat": -6.222041,
+      "lng": 106.868896
+    },
+    "radius_m": 1000,
+    "enabled": true,
+    "active_incident_count": 2,
+    "updated_at": null
+  },
+  {
+    "id": "eaf60e21-33b3-4d67-9c68-26fb17ce63ab",
+    "kind": "work",
+    "name": "Kantor",
+    "address": "Jl. H.R. Rasuna Said, Kuningan",
+    "center": {
+      "lat": -6.245813,
+      "lng": 106.808891
+    },
+    "radius_m": 500,
+    "enabled": false,
+    "active_incident_count": 0,
+    "updated_at": null
+  }
+]

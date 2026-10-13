@@ -1,0 +1,21 @@
+Baca CLAUDE.md. Bangun alur "Beranda, peta & feed" dan "Detail kejadian" dari konstanta FLOWS di design/ui_kits/android/prototype.jsx.
+
+Sumber per layar:
+- Beranda peta: home-screen.jsx, map-view.jsx (peta di design hanya placeholder SVG — ganti dengan MapLibre + OpenFreeMap, warna basemap menyesuaikan token map-*), feed.jsx untuk pengalih Peta/Feed.
+- Feed: feed.jsx.
+- Pencarian: search.jsx.
+- Detail: detail-screen.jsx (termasuk komentar, SystemNote inkonsistensi/penyesuaian kategori, riwayat perubahan, sheet koreksi penggabungan & lapor penyalahgunaan, komentar ditutup sementara).
+- Penampil foto: capture.jsx (PhotoViewer).
+- "Masih terjadi?": still-happening.jsx. "Saya aman": safety.jsx.
+- State loading/kosong/error: states.jsx.
+
+Aturan:
+- Bottom sheet Beranda tiga tinggi (peek/setengah/penuh). Cluster pin jika jarak antar-pin < 48 dp.
+- Status ditampilkan dari data, bukan dihitung di klien.
+- Tombol "Saya melihat ini" hanya aktif dalam radius 500 m; di luar radius berganti "Ikuti".
+- Atribusi © OpenStreetMap selalu terlihat di peta.
+- Copy diambil dari file sumber, bukan ditulis ulang.
+
+Untuk setiap layar, buat screenshot test (Paparazzi atau Roborazzi) terang dan gelap, lalu bandingkan secara visual dengan layar yang sama di design/ui_kits/android/index.html. Tulis perbedaan yang disengaja di docs/visual-diff.md.
+
+Selesai jika: semua layar alur ini bisa dinavigasi di variant mock, termasuk mode offline, dan screenshot test lulus.

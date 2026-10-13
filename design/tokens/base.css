@@ -1,0 +1,3 @@
+html,body{font-family:var(--font-sans);color:var(--text-primary);-webkit-font-smoothing:antialiased}
+.material-symbols-rounded{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-feature-settings:'liga';font-feature-settings:'liga'}
+a{color:var(--navy-800);text-decoration:underline;text-underline-offset:2px}a:hover{color:var(--navy-600)}

@@ -1,0 +1,562 @@
+{
+  "accounts": [
+    {
+      "id": "u-sari",
+      "email": "sari.wulandari@sigap.id",
+      "role": "moderator",
+      "name": "Sari Wulandari",
+      "initials": "SW",
+      "title": "Moderator konten",
+      "org": "Tim SIGAP RI",
+      "sections": [
+        "content",
+        "appeals",
+        "controls",
+        "audit"
+      ],
+      "scopeText": "Semua kategori · DKI Jakarta"
+    },
+    {
+      "id": "u-yoga",
+      "email": "yoga.pratama@sigap.id",
+      "role": "moderator",
+      "name": "Yoga Pratama",
+      "initials": "YP",
+      "title": "Moderator konten",
+      "org": "Tim SIGAP RI",
+      "sections": [
+        "content",
+        "appeals",
+        "controls",
+        "audit"
+      ],
+      "scopeText": "Semua kategori · DKI Jakarta"
+    },
+    {
+      "id": "u-andi",
+      "email": "andi.pratama@bpbd.jakarta.go.id",
+      "role": "agency",
+      "name": "Andi Pratama",
+      "initials": "AP",
+      "title": "Petugas instansi",
+      "org": "BPBD DKI Jakarta",
+      "sections": [
+        "related",
+        "disputes",
+        "audit"
+      ],
+      "scopeText": "Banjir, Longsor, Lainnya · Jakarta Timur & Jakarta Pusat",
+      "scope": [
+        "flood",
+        "landslide",
+        "other"
+      ],
+      "regions": [
+        "Jakarta Timur",
+        "Jakarta Pusat"
+      ]
+    },
+    {
+      "id": "u-dewi",
+      "email": "dewi.lestari@sigap.id",
+      "role": "admin",
+      "name": "Dewi Lestari",
+      "initials": "DL",
+      "title": "Admin akun",
+      "org": "Tim SIGAP RI",
+      "sections": [
+        "accounts",
+        "audit"
+      ],
+      "scopeText": "Pengajuan akun instansi"
+    },
+    {
+      "id": "u-budi",
+      "email": "budi.santika@sigap.id",
+      "role": "admin",
+      "name": "Budi Santika",
+      "initials": "BS",
+      "title": "Admin akun",
+      "org": "Tim SIGAP RI",
+      "sections": [
+        "accounts",
+        "audit"
+      ],
+      "scopeText": "Pengajuan akun instansi"
+    }
+  ],
+  "content": [
+    {
+      "id": "q1",
+      "type": "comment",
+      "category": "flood",
+      "priority": "high",
+      "incident": "Banjir di Jl. Jatinegara Barat",
+      "area": "Kampung Melayu, Jakarta Timur",
+      "author": "Warga (anonim)",
+      "authorMeta": "Akun 2 hari · nomor HP terdaftar · 0 pelanggaran",
+      "postedAt": "Hari ini, 15.31",
+      "text": "Pintu air Manggarai jebol!! Semua warga Bukit Duri harus keluar sekarang, jangan tunggu BPBD.",
+      "flags": 5,
+      "reasons": [
+        [
+          "Tidak benar atau menyesatkan",
+          4
+        ],
+        [
+          "Lainnya",
+          1
+        ]
+      ],
+      "diversity": "ok",
+      "diversityText": "5 akun berbeda · umur akun 3 bulan–2 tahun · lokasi tersebar",
+      "hiddenAt": "Hari ini, 15.48",
+      "due": "Senin, 15.48",
+      "dueLeft": "38 jam kerja lagi",
+      "context": "Update resmi BPBD pukul 15.20: Pos Manggarai berstatus Siaga 2, bukan jebol."
+    },
+    {
+      "id": "q2",
+      "type": "report",
+      "category": "fire",
+      "priority": "high",
+      "incident": "Kebakaran rumah tinggal di Jl. Tegalan",
+      "area": "Palmeriam, Jakarta Timur",
+      "author": "Bayu P.",
+      "authorMeta": "Akun 11 bulan · nomor HP terdaftar · 0 pelanggaran",
+      "postedAt": "Hari ini, 16.45",
+      "text": "Damkar sudah masuk gang. Satu warga dibawa keluar dalam keadaan luka bakar.",
+      "media": [
+        {
+          "kind": "photo",
+          "sensitive": true,
+          "caption": "Foto 1 · ditandai sensitif oleh pelapor"
+        },
+        {
+          "kind": "photo",
+          "caption": "Foto 2"
+        }
+      ],
+      "flags": 3,
+      "reasons": [
+        [
+          "Menampilkan wajah korban atau anak",
+          3
+        ]
+      ],
+      "diversity": "ok",
+      "diversityText": "3 akun berbeda · semua dalam radius 500 m",
+      "hiddenAt": "Hari ini, 16.58",
+      "due": "Senin, 16.58",
+      "dueLeft": "39 jam kerja lagi",
+      "context": "Teks laporan tidak bermasalah. Yang dipersoalkan hanya Foto 1."
+    },
+    {
+      "id": "q3",
+      "type": "comment",
+      "category": "flood",
+      "priority": "normal",
+      "incident": "Banjir di Jl. Kemanggisan Raya",
+      "area": "Kemanggisan, Jakarta Barat",
+      "author": "Mas Pompa Jaya",
+      "authorMeta": "Akun 1 hari · nomor HP terdaftar · 0 pelanggaran",
+      "postedAt": "Hari ini, 14.02",
+      "text": "Sewa pompa air murah 24 jam, langsung datang. WA nol delapan satu tiga, dua dua satu, empat lima enam.",
+      "flags": 3,
+      "reasons": [
+        [
+          "Spam atau iklan",
+          3
+        ]
+      ],
+      "diversity": "ok",
+      "diversityText": "3 akun berbeda",
+      "hiddenAt": "Hari ini, 14.20",
+      "due": "Senin, 14.20",
+      "dueLeft": "36 jam kerja lagi",
+      "context": "Nomor HP ditulis dengan kata untuk menghindari filter otomatis di aplikasi."
+    },
+    {
+      "id": "q4",
+      "type": "report",
+      "category": "road",
+      "priority": "review",
+      "incident": "Jalan tertutup di Jl. Matraman Raya",
+      "area": "Palmeriam, Jakarta Timur",
+      "author": "Rizky H.",
+      "authorMeta": "Akun 1 tahun · nomor HP terdaftar · 0 pelanggaran",
+      "postedAt": "Hari ini, 10.12",
+      "text": "Satu lajur arah Salemba ditutup karena ada massa berkumpul di depan kantor kelurahan.",
+      "flags": 3,
+      "reasons": [
+        [
+          "Tidak benar atau menyesatkan",
+          3
+        ]
+      ],
+      "diversity": "suspect",
+      "diversityText": "3 akun dibuat dalam 10 menit yang sama, dari perangkat yang mirip",
+      "hiddenAt": "Hari ini, 10.40",
+      "due": "Senin, 10.40",
+      "dueLeft": "32 jam kerja lagi",
+      "context": "4 warga lain di sekitar lokasi mengonfirmasi laporan ini."
+    },
+    {
+      "id": "q5",
+      "type": "comment",
+      "category": "landslide",
+      "priority": "low",
+      "incident": "Longsor di tebing Kali Ciliwung",
+      "area": "Bali Mester, Jakarta Timur",
+      "author": "Hendra T.",
+      "authorMeta": "Akun 6 bulan · nomor HP terdaftar · 1 peringatan sebelumnya",
+      "postedAt": "Kemarin, 20.15",
+      "text": "Petugas di sini cuma foto-foto doang, warga yang kerja angkat karung.",
+      "flags": 3,
+      "reasons": [
+        [
+          "Kasar atau menyinggung",
+          3
+        ]
+      ],
+      "diversity": "ok",
+      "diversityText": "3 akun berbeda",
+      "hiddenAt": "Kemarin, 20.40",
+      "due": "Senin, 20.40",
+      "dueLeft": "42 jam kerja lagi",
+      "context": "Keluhan terhadap petugas tidak otomatis melanggar aturan. Periksa apakah ada serangan pribadi."
+    }
+  ],
+  "related": [
+    {
+      "id": "r2",
+      "category": "flood",
+      "text": "Genangan di depan Pasar Kemanggisan, motor masih bisa lewat pelan.",
+      "place": "Jl. Kemanggisan Utama",
+      "reporter": "Dimas A.",
+      "reportedAt": "15.10",
+      "incident": "Banjir di Jl. Kemanggisan Raya",
+      "incidentReports": 14,
+      "incidentStatus": "active",
+      "incidentPlace": "Kemanggisan",
+      "distance": 280,
+      "gap": 70,
+      "sameCategory": true,
+      "answer": "different",
+      "note": "Pelapor mengirim \"Bukan kejadian yang sama?\" dari halaman kejadian.",
+      "region": "Jakarta Barat"
+    },
+    {
+      "id": "r3",
+      "category": "other",
+      "subtype": "Pohon tumbang",
+      "text": "Dahan besar patah menutup trotoar dan sebagian jalan.",
+      "place": "Jl. Matraman Raya",
+      "reporter": "Sari W.",
+      "reportedAt": "13.05",
+      "incident": "Pohon tumbang di Jl. Matraman Raya",
+      "incidentReports": 3,
+      "incidentStatus": "active",
+      "incidentPlace": "Palmeriam",
+      "distance": 120,
+      "gap": 15,
+      "sameCategory": true,
+      "answer": "none",
+      "note": "Kategori Lainnya tidak pernah digabung otomatis.",
+      "region": "Jakarta Timur"
+    },
+    {
+      "id": "r4",
+      "category": "flood",
+      "text": "Air dari Kali Ciliwung naik ke jalan depan Terminal Kampung Melayu.",
+      "place": "Jl. Jatinegara Timur",
+      "reporter": "Hendra T.",
+      "reportedAt": "16.50",
+      "incident": "Banjir di Jl. Jatinegara Barat",
+      "incidentReports": 23,
+      "incidentStatus": "active",
+      "incidentPlace": "Kampung Melayu",
+      "distance": 410,
+      "gap": 20,
+      "sameCategory": true,
+      "answer": "none",
+      "note": "Di luar ambang 300 m, disarankan karena isi laporan menyebut patokan yang sama.",
+      "region": "Jakarta Timur"
+    }
+  ],
+  "disputes": [
+    {
+      "id": "d1",
+      "subject": "Laporan Rina S. · Jl. Kemanggisan Ilir",
+      "citizenCategory": "other",
+      "citizenSubtype": "Saluran air mampet",
+      "canonical": "flood",
+      "suggested": "other",
+      "by": "Rina S. (pelapor)",
+      "reason": "Ini saluran air mampet di depan rumah, bukan banjir. Airnya cuma di satu titik.",
+      "at": "Hari ini, 17.20",
+      "systemReason": "Lokasi 90 m dari kejadian Banjir Jalan Kemanggisan Raya dan isi laporan menyebut genangan.",
+      "region": "Jakarta Barat"
+    },
+    {
+      "id": "d2",
+      "subject": "Kejadian: Jalan tertutup di Jl. Otista Raya",
+      "citizenCategory": "road",
+      "canonical": "road",
+      "suggested": "flood",
+      "by": "Sari W. (warga, 300 m dari lokasi)",
+      "reason": "Jalannya ditutup petugas karena genangan, jadi penyebabnya banjir.",
+      "at": "Hari ini, 16.05",
+      "systemReason": "Kategori dari laporan pertama. Belum ada laporan lain yang menyebut genangan.",
+      "region": "Jakarta Timur"
+    },
+    {
+      "id": "d-fire-1",
+      "subject": "Kejadian: Kebakaran rumah tinggal di Jl. Tegalan",
+      "citizenCategory": "fire",
+      "canonical": "fire",
+      "suggested": "other",
+      "by": "Warga (anonim)",
+      "reason": "Api berasal dari tumpukan sampah di samping rumah.",
+      "at": "Hari ini, 16.30",
+      "systemReason": "Kategori dari laporan pertama.",
+      "region": "Jakarta Timur",
+      "handledBy": "Damkar Jakarta Timur"
+    }
+  ],
+  "appeals": [
+    {
+      "id": "p1",
+      "type": "comment",
+      "category": "flood",
+      "incident": "Banjir di Jl. Kemanggisan Raya",
+      "author": "Mas Pompa Jaya",
+      "removedBy": "Sari Wulandari",
+      "removedAt": "Kemarin, 14.40",
+      "removedReason": "Spam atau iklan — menawarkan jasa sewa pompa berbayar.",
+      "text": "Sewa pompa air murah 24 jam, langsung datang. WA nol delapan satu tiga…",
+      "appeal": "Saya warga sini dan punya pompa. Saya tawarkan ke tetangga yang kebanjiran, bukan cari untung.",
+      "appealAt": "Hari ini, 09.12",
+      "due": "Selasa, 09.12"
+    },
+    {
+      "id": "p2",
+      "type": "report",
+      "category": "road",
+      "incident": "Jalan tertutup di Jl. Palmerah Utara",
+      "author": "Rina S.",
+      "removedBy": "Yoga Pratama",
+      "removedAt": "Kemarin, 19.50",
+      "removedReason": "Tidak benar atau menyesatkan — tidak ada konfirmasi warga sekitar.",
+      "text": "Ada galian kabel, satu lajur ditutup. Kendaraan antre sampai depan pasar.",
+      "appeal": "Galiannya memang ada, saya lewat situ tiap pagi. Fotonya saya lampirkan lagi.",
+      "appealAt": "Hari ini, 07.30",
+      "due": "Selasa, 07.30",
+      "newEvidence": true
+    }
+  ],
+  "incidents": [
+    {
+      "id": "i1",
+      "category": "flood",
+      "title": "Banjir di Jl. Jatinegara Barat",
+      "area": "Kampung Melayu",
+      "commentsPerHour": 142,
+      "normal": 18,
+      "flaggedRate": 9,
+      "open": true,
+      "surge": true
+    },
+    {
+      "id": "i2",
+      "category": "fire",
+      "title": "Kebakaran rumah tinggal di Jl. Tegalan",
+      "area": "Palmeriam",
+      "commentsPerHour": 26,
+      "normal": 8,
+      "flaggedRate": 4,
+      "open": true
+    },
+    {
+      "id": "i3",
+      "category": "flood",
+      "title": "Banjir di Jl. Kemanggisan Raya",
+      "area": "Kemanggisan",
+      "commentsPerHour": 11,
+      "normal": 10,
+      "flaggedRate": 0,
+      "open": true
+    },
+    {
+      "id": "i4",
+      "category": "landslide",
+      "title": "Longsor di tebing Kali Ciliwung",
+      "area": "Bali Mester",
+      "commentsPerHour": 0,
+      "normal": 3,
+      "flaggedRate": 0,
+      "open": false,
+      "closedBy": "Sari Wulandari",
+      "closedAt": "Kemarin, 21.05",
+      "closedReason": "Komentar berulang soal kesalahan petugas, bukan info kejadian."
+    }
+  ],
+  "applications": [
+    {
+      "id": "a1",
+      "agency": "BPBD DKI Jakarta",
+      "applicant": "Andi Pratama",
+      "email": "andi.pratama@bpbd.jakarta.go.id",
+      "emailOk": true,
+      "nip": "1987 0314 2010 01 1 007",
+      "scope": [
+        "flood",
+        "landslide",
+        "other"
+      ],
+      "areas": "Jakarta Timur, Jakarta Pusat",
+      "submitted": "26 Sep, 10.14",
+      "doc": "surat-tugas-andi.pdf",
+      "phoneCheck": null,
+      "approvals": [],
+      "applicantPhone": "+62 813 2244 5566"
+    },
+    {
+      "id": "a2",
+      "agency": "Damkar Jakarta Timur",
+      "applicant": "Rizal Hakim",
+      "email": "rizal.hakim@damkar.jakarta.go.id",
+      "emailOk": true,
+      "nip": "1990 0721 2014 02 1 003",
+      "scope": [
+        "fire"
+      ],
+      "areas": "Jakarta Timur",
+      "submitted": "27 Sep, 08.40",
+      "doc": "kartu-pegawai-rizal.jpg",
+      "phoneCheck": null,
+      "approvals": [],
+      "applicantPhone": "+62 857 1100 2233"
+    },
+    {
+      "id": "a3",
+      "agency": "Dishub DKI Jakarta",
+      "applicant": "Wahyu Santoso",
+      "email": "wahyu.santoso@dishub.jakarta.go.id",
+      "emailOk": true,
+      "nip": "1985 1102 2009 01 1 012",
+      "scope": [
+        "road"
+      ],
+      "areas": "Jakarta Pusat",
+      "submitted": "24 Sep, 13.30",
+      "doc": "surat-tugas-wahyu.pdf",
+      "phoneCheck": {
+        "number": "(021) 3844 2777",
+        "source": "Situs resmi Dishub DKI",
+        "by": "Budi Santika",
+        "at": "25 Sep, 09.12",
+        "result": "Dikonfirmasi oleh bagian kepegawaian"
+      },
+      "approvals": [
+        {
+          "by": "Budi Santika",
+          "at": "25 Sep, 09.20"
+        }
+      ],
+      "applicantPhone": "+62 812 9988 7766"
+    }
+  ],
+  "audit": [
+    {
+      "id": "l1",
+      "time": "17.24",
+      "actorType": "warga",
+      "actor": "Warga (anonim)",
+      "action": "Melaporkan komentar",
+      "target": "Banjir di Jl. Jatinegara Barat",
+      "reason": "Tidak benar atau menyesatkan"
+    },
+    {
+      "id": "l2",
+      "time": "17.20",
+      "actorType": "warga",
+      "actor": "Rina S.",
+      "action": "Membantah kategori Banjir",
+      "target": "Laporan · Jl. Kemanggisan Ilir",
+      "reason": "Saluran air mampet, bukan banjir"
+    },
+    {
+      "id": "l3",
+      "time": "17.10",
+      "actorType": "instansi",
+      "actor": "BPBD DKI Jakarta · Andi P.",
+      "action": "Status Berlangsung → Mereda",
+      "target": "Banjir di Jl. Jatinegara Barat",
+      "reason": "Air mulai surut"
+    },
+    {
+      "id": "l4",
+      "time": "16.58",
+      "actorType": "sistem",
+      "actor": "Sistem SIGAP · aturan otomatis",
+      "action": "Konten disembunyikan sementara",
+      "target": "Laporan Bayu P. · Jl. Tegalan",
+      "reason": "3 laporan warga dari akun beragam"
+    },
+    {
+      "id": "l5",
+      "time": "16.40",
+      "actorType": "instansi",
+      "actor": "Damkar Jakarta Timur · Rizal H.",
+      "action": "Update resmi diterbitkan",
+      "target": "Kebakaran rumah tinggal di Jl. Tegalan",
+      "reason": ""
+    },
+    {
+      "id": "l6",
+      "time": "16.12",
+      "actorType": "warga",
+      "actor": "Warga (anonim)",
+      "action": "Menggeser pin 132 m",
+      "target": "Laporan · Jl. Tegalan",
+      "reason": "GPS 6,2001, 106,8609 → titik final 6,1990, 106,8601"
+    },
+    {
+      "id": "l7",
+      "time": "15.48",
+      "actorType": "sistem",
+      "actor": "Sistem SIGAP · aturan otomatis",
+      "action": "Konten disembunyikan sementara",
+      "target": "Komentar · Banjir di Jl. Jatinegara Barat",
+      "reason": "5 laporan warga dari akun beragam"
+    },
+    {
+      "id": "l8",
+      "time": "14.48",
+      "actorType": "sistem",
+      "actor": "Sistem SIGAP · aturan otomatis",
+      "action": "3 laporan digabung",
+      "target": "Banjir di Jl. Jatinegara Barat",
+      "reason": "Kategori sama · ≤ 300 m dari titik pusat · ≤ 90 menit dari aktivitas terakhir"
+    },
+    {
+      "id": "l9",
+      "time": "13.58",
+      "actorType": "sistem",
+      "actor": "Sistem SIGAP · aturan otomatis",
+      "action": "Status Belum terkonfirmasi → Berlangsung",
+      "target": "Banjir di Jl. Jatinegara Barat",
+      "reason": "3 akun berbeda dalam radius 500 m"
+    },
+    {
+      "id": "l10",
+      "time": "09.20",
+      "actorType": "admin",
+      "actor": "Budi Santika · Admin akun",
+      "action": "Persetujuan 1 dari 2",
+      "target": "Pengajuan Dishub DKI Jakarta · Wahyu S.",
+      "reason": "Nomor resmi dikonfirmasi"
+    }
+  ]
+}

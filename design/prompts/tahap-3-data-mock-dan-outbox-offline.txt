@@ -1,0 +1,14 @@
+Baca CLAUDE.md, bagian "Offline-first". Bangun lapisan data, belum ada layar.
+
+1. Model domain sesuai api/openapi.yaml (atau docs/frontend-plan.md kalau belum ada): User, Report, Incident, OfficialUpdate, AiSummary, Comment, WatchArea, Notification, AuditEntry. IncidentStatus = SINGLE_REPORT, ACTIVE, MONITORING, RESOLVED. ReportSyncState = QUEUED, SENT, MATCHING, MERGED, NEW_INCIDENT.
+2. Interface repository per domain. Implementasi Fake di variant mock dengan fixture yang diturunkan dari design/ui_kits/android/data*.js (pindahkan ke JSON di assets, jangan menyalin kode JS).
+3. Room: tabel outbox laporan (id UUID klien, reported_at UTC, payload, sync state, attempt count), tabel foto per laporan (state per file), cache Incident terdekat untuk offline.
+4. WorkManager: SendReportWorker (teks dulu, idempoten dengan id klien), UploadPhotoWorker per file (hapus EXIF sebelum upload), backoff eksponensial, constraint jaringan.
+5. Simulator jaringan di variant mock: online, offline, putus-sambung, lambat — bisa diubah dari menu debug.
+
+Uji wajib:
+- Submit saat offline → tersimpan, status QUEUED, terkirim otomatis saat online, tidak ada duplikat walau worker diulang tiga kali.
+- Foto gagal tidak membatalkan pengiriman teks.
+- reported_at tidak berubah setelah terkirim; received_at diisi dari respons.
+
+Selesai jika: semua uji lulus di variant mock dan tidak ada layar yang dibangun di tahap ini.

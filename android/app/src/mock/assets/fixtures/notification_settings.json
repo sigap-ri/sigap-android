@@ -1,0 +1,15 @@
+{
+  "types": {
+    "area": true,
+    "official": true,
+    "following": true,
+    "mine": true,
+    "ask": false
+  },
+  "quiet_enabled": true,
+  "quiet_from": "22:00",
+  "quiet_to": "05:00",
+  "notify_radius_m": 2000,
+  "sensitive_media": "hide",
+  "wifi_only_media": true
+}

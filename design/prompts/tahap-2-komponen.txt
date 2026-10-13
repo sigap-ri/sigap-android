@@ -1,0 +1,16 @@
+Baca CLAUDE.md. Bangun komponen di modul :designsystem dengan urutan dari docs/frontend-plan.md.
+
+Untuk setiap komponen: baca <Nama>.jsx, <Nama>.d.ts, dan <Nama>.prompt.md di design/components/. Pertahankan nama, props, varian, ukuran, padding, radius, dan copy default persis seperti sumbernya. Terjemahkan inline style ke Modifier dan token tema — jangan ada angka warna di komponen.
+
+Prioritas pertama (dipakai hampir di semua layar): Button, IconButton, CategoryGlyph, CategoryChip, StatusChip, MapPin, ClusterPin, IncidentCard, OfficialBadge, AILabel, OfflineBanner, TopAppBar, BottomNav, Fab, BottomSheet, Snackbar.
+Prioritas kedua: AISummaryCard, OfficialNotice, GuidanceBar, ReportItem, CommentItem, MediaTile, IncidentFeedCard, SystemNote, EmptyState, Skeleton, TextField, TextArea, Switch, Slider, RadioOption, PhoneField, OtpInput, PageDots.
+Prioritas ketiga: AccuracyChip, EmergencyCallout, MediaAddTile, UploadProgress, ReportStatusTrack, MyReportCard, NotificationItem, WatchAreaItem, OfficerModeBar, AuditItem, Logo.
+
+Perhatikan khusus:
+- MapPin: ujung pin di koordinat; gaya per status (penuh, outline + label "Belum terkonfirmasi", pudar 50%, abu); badge jumlah laporan saat > 1; contentDescription lengkap.
+- Button: tinggi 48/56 dp, padding 18 dp kalau berikon dan 24 dp kalau tidak, label tidak pernah di-ellipsis.
+- Semua state pressed memakai state layer 12% currentColor.
+
+Setiap komponen punya @Preview terang, gelap, fontScale 1.3, dan semua varian. Buat layar katalog komponen.
+
+Selesai jika: setiap komponen di design/components ada padanannya, preview tidak meluber pada fontScale 1.3, semua target sentuh ≥ 48 dp, dan grep untuk "verified" di modul ini kosong.

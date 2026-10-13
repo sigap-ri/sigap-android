@@ -1,0 +1,10 @@
+Baca CLAUDE.md. Bangun panel moderasi di folder admin/ (React 18 + TypeScript + Vite) dari design/ui_kits/admin/.
+
+- Impor design/styles.css apa adanya. Port komponen yang dipakai panel dari design/components/**/*.jsx ke TSX dengan props dari .d.ts — jangan membuat ulang tampilannya.
+- Halaman (sumber di design/ui_kits/admin/): masuk + 2FA (controls.jsx), antrean konten (content-queue.jsx), banding dan kontrol komentar (controls.jsx), mungkin terkait dan sengketa kategori (agency-queues.jsx), akun instansi (accounts.jsx), log audit (audit-log.jsx). Rangka: shell.jsx. State dan alur keputusan: app.jsx.
+- Peran menentukan menu dan data: moderator, petugas instansi (dibatasi kategori + wilayah), admin akun. Hapus pengalih "Lihat sebagai" — peran berasal dari sesi.
+- Setiap keputusan wajib alasan dan menulis entri log audit. Log tidak bisa diubah dari panel.
+- Banding harus ditinjau moderator yang berbeda dari yang menghapus. Akun instansi aktif setelah dua admin berbeda menyetujui, dan nomor konfirmasi harus berasal dari sumber publik, bukan dari pemohon.
+- Mock dengan MSW dari design/ui_kits/admin/data.js. Tata letak cair: menumpuk di bawah 1180 px.
+
+Selesai jika: tiga peran bisa masuk dengan akun mock berbeda dan hanya melihat bagiannya, semua aturan di atas punya uji, dan grep "verified" di admin/ kosong.

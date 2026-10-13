@@ -1,0 +1,326 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "ff4cf6ad69282dcc839fbfaf1492b323",
+    "entities": [
+      {
+        "tableName": "outbox_report",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `reporterCategory` TEXT NOT NULL, `reporterSubtype` TEXT, `text` TEXT NOT NULL, `lat` REAL NOT NULL, `lng` REAL NOT NULL, `accuracyM` INTEGER, `pinShiftM` INTEGER NOT NULL, `anonymous` INTEGER NOT NULL, `wifiOnlyMedia` INTEGER NOT NULL, `reportedAt` INTEGER NOT NULL, `receivedAt` INTEGER, `syncState` TEXT NOT NULL, `attemptCount` INTEGER NOT NULL, `lastError` TEXT, `similarAnswer` TEXT NOT NULL, `similarIncidentId` TEXT, `similarAnswerSent` INTEGER NOT NULL, `incidentId` TEXT, `incidentTitle` TEXT, `canonicalCategory` TEXT, `outcomeDetail` TEXT, `placeStreet` TEXT, `placeArea` TEXT, `moderationJson` TEXT, `adjustmentJson` TEXT, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reporterCategory",
+            "columnName": "reporterCategory",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reporterSubtype",
+            "columnName": "reporterSubtype",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "text",
+            "columnName": "text",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lat",
+            "columnName": "lat",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lng",
+            "columnName": "lng",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "accuracyM",
+            "columnName": "accuracyM",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "pinShiftM",
+            "columnName": "pinShiftM",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "anonymous",
+            "columnName": "anonymous",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "wifiOnlyMedia",
+            "columnName": "wifiOnlyMedia",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reportedAt",
+            "columnName": "reportedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "receivedAt",
+            "columnName": "receivedAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "syncState",
+            "columnName": "syncState",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "attemptCount",
+            "columnName": "attemptCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastError",
+            "columnName": "lastError",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "similarAnswer",
+            "columnName": "similarAnswer",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "similarIncidentId",
+            "columnName": "similarIncidentId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "similarAnswerSent",
+            "columnName": "similarAnswerSent",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "incidentId",
+            "columnName": "incidentId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "incidentTitle",
+            "columnName": "incidentTitle",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "canonicalCategory",
+            "columnName": "canonicalCategory",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "outcomeDetail",
+            "columnName": "outcomeDetail",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "placeStreet",
+            "columnName": "placeStreet",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "placeArea",
+            "columnName": "placeArea",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "moderationJson",
+            "columnName": "moderationJson",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "adjustmentJson",
+            "columnName": "adjustmentJson",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "outbox_photo",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `reportId` TEXT NOT NULL, `position` INTEGER NOT NULL, `localPath` TEXT NOT NULL, `bytesTotal` INTEGER, `bytesUploaded` INTEGER NOT NULL, `state` TEXT NOT NULL, `progress` REAL NOT NULL, `attemptCount` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`reportId`) REFERENCES `outbox_report`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reportId",
+            "columnName": "reportId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "localPath",
+            "columnName": "localPath",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bytesTotal",
+            "columnName": "bytesTotal",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "bytesUploaded",
+            "columnName": "bytesUploaded",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "state",
+            "columnName": "state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "progress",
+            "columnName": "progress",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "attemptCount",
+            "columnName": "attemptCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_outbox_photo_reportId",
+            "unique": false,
+            "columnNames": [
+              "reportId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_outbox_photo_reportId` ON `${TABLE_NAME}` (`reportId`)"
+          },
+          {
+            "name": "index_outbox_photo_reportId_position",
+            "unique": true,
+            "columnNames": [
+              "reportId",
+              "position"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_outbox_photo_reportId_position` ON `${TABLE_NAME}` (`reportId`, `position`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "outbox_report",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "reportId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "cached_incident",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `json` TEXT NOT NULL, `detailJson` TEXT, `updatedAt` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "json",
+            "columnName": "json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "detailJson",
+            "columnName": "detailJson",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "sync_meta",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`key` TEXT NOT NULL, `value` TEXT NOT NULL, PRIMARY KEY(`key`))",
+        "fields": [
+          {
+            "fieldPath": "key",
+            "columnName": "key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "value",
+            "columnName": "value",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "key"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'ff4cf6ad69282dcc839fbfaf1492b323')"
+    ]
+  }
+}

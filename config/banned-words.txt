@@ -1,0 +1,8 @@
+# Pola kata terlarang (regex, satu per baris, tanpa membedakan huruf besar).
+# Dibaca oleh task Gradle `checkDesignRules` (android/) dan `npm run check:words` (admin/).
+# Ditulis dengan kelas karakter supaya file ini sendiri tidak cocok dengan polanya.
+# Sumber aturan: design/daftar-kesepakatan.md #14, CLAUDE.md » Aturan produk.
+ver[i]fied
+ver[i]fy
+ver[i]fies
+ter[v]erifikasi

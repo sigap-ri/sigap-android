@@ -1,0 +1,499 @@
+[
+  {
+    "flow": "Onboarding & masuk",
+    "items": [
+      {
+        "id": "onboard-1",
+        "label": "Onboarding 1",
+        "note": "Lapor walau sinyal lemah",
+        "screen": "OnboardingScreen",
+        "file": "onboarding.jsx"
+      },
+      {
+        "id": "onboard-2",
+        "label": "Onboarding 2",
+        "note": "Banyak laporan jadi satu kejadian",
+        "screen": "OnboardingScreen",
+        "file": "onboarding.jsx"
+      },
+      {
+        "id": "onboard-3",
+        "label": "Onboarding 3",
+        "note": "Jelas sumbernya",
+        "screen": "OnboardingScreen",
+        "file": "onboarding.jsx"
+      },
+      {
+        "id": "login",
+        "label": "Masuk — nomor HP",
+        "note": "Prefiks +62 tetap",
+        "screen": "LoginPhone",
+        "file": "onboarding.jsx"
+      },
+      {
+        "id": "otp",
+        "label": "Kode OTP",
+        "note": "Isi 000000 untuk melihat kode salah",
+        "screen": "LoginOtp",
+        "file": "onboarding.jsx"
+      },
+      {
+        "id": "perm-location",
+        "label": "Izin lokasi",
+        "note": "Penjelasan sebelum dialog sistem",
+        "screen": "PermissionScreen",
+        "file": "permissions.jsx"
+      },
+      {
+        "id": "perm-camera",
+        "label": "Izin kamera",
+        "note": "Penjelasan sebelum dialog sistem",
+        "screen": "PermissionScreen",
+        "file": "permissions.jsx"
+      },
+      {
+        "id": "denied-location",
+        "label": "Izin lokasi ditolak",
+        "note": "Apa yang tetap bisa dipakai",
+        "screen": "PermissionDeniedScreen",
+        "file": "permissions.jsx"
+      },
+      {
+        "id": "denied-camera",
+        "label": "Izin kamera ditolak",
+        "note": "Alternatif galeri atau teks",
+        "screen": "PermissionDeniedScreen",
+        "file": "permissions.jsx"
+      }
+    ]
+  },
+  {
+    "flow": "Beranda, peta & feed",
+    "items": [
+      {
+        "id": "home",
+        "label": "Beranda Map",
+        "note": "Satu pin per kejadian · pengalih Peta/Feed di atas",
+        "screen": "HomeScreen",
+        "file": "home-screen.jsx"
+      },
+      {
+        "id": "feed",
+        "label": "Beranda Feed",
+        "note": "Satu kartu per kejadian · ringkasan AI + aksi",
+        "screen": "FeedScreen",
+        "file": "feed.jsx"
+      },
+      {
+        "id": "home-offline",
+        "label": "Beranda — offline",
+        "note": "Data cache diurutkan menurut jarak",
+        "screen": "HomeScreen",
+        "file": "home-screen.jsx"
+      },
+      {
+        "id": "home-dense",
+        "label": "Peta padat + cluster",
+        "note": "Ketuk cluster untuk memisah pin",
+        "screen": "HomeScreen",
+        "file": "home-screen.jsx"
+      },
+      {
+        "id": "home-full",
+        "label": "Daftar penuh",
+        "note": "Sheet tiga tinggi · ketuk panah di atas sheet",
+        "screen": "HomeScreen",
+        "file": "home-screen.jsx"
+      },
+      {
+        "id": "search",
+        "label": "Pencarian",
+        "note": "Pencarian terakhir",
+        "screen": "SearchScreen",
+        "file": "search.jsx"
+      },
+      {
+        "id": "search-results",
+        "label": "Hasil pencarian",
+        "note": "Menandai kejadian berlangsung",
+        "screen": "SearchScreen",
+        "file": "search.jsx"
+      },
+      {
+        "id": "search-empty",
+        "label": "Pencarian tanpa hasil",
+        "note": "Arahkan memilih titik di peta",
+        "screen": "SearchScreen",
+        "file": "search.jsx"
+      },
+      {
+        "id": "home-loading",
+        "label": "Beranda — loading",
+        "note": "Skeleton · FAB tetap aktif",
+        "screen": "HomeStateScreen",
+        "file": "states.jsx"
+      },
+      {
+        "id": "home-empty",
+        "label": "Beranda — kosong",
+        "note": "Tidak menyebut “aman”",
+        "screen": "HomeStateScreen",
+        "file": "states.jsx"
+      },
+      {
+        "id": "home-error",
+        "label": "Beranda — error",
+        "note": "Lapor tetap bisa",
+        "screen": "HomeStateScreen",
+        "file": "states.jsx"
+      }
+    ]
+  },
+  {
+    "flow": "Membuat laporan",
+    "items": [
+      {
+        "id": "form",
+        "label": "Form Lapor",
+        "note": "Geser pin dalam lingkaran 150 m",
+        "screen": "ReportForm",
+        "file": "report-form.jsx"
+      },
+      {
+        "id": "form-similar",
+        "label": "Ada laporan serupa",
+        "note": "Opsional, hanya saat online · boleh dilewati",
+        "screen": "ReportForm",
+        "file": "report-form.jsx"
+      },
+      {
+        "id": "form-offline",
+        "label": "Form Lapor — offline",
+        "note": "Pin terkunci ke GPS · tanpa pertanyaan kemiripan",
+        "screen": "ReportForm",
+        "file": "report-form.jsx"
+      },
+      {
+        "id": "form-other",
+        "label": "Form — kategori Lainnya",
+        "note": "Subtipe wajib dipilih",
+        "screen": "ReportForm",
+        "file": "report-form.jsx"
+      },
+      {
+        "id": "camera",
+        "label": "Kamera",
+        "note": "Foto saja, maks 3 per laporan",
+        "screen": "CameraScreen",
+        "file": "capture.jsx"
+      },
+      {
+        "id": "saved",
+        "label": "Laporan tersimpan",
+        "note": "Kirim tidak pernah gagal karena jaringan",
+        "screen": "ReportSaved",
+        "file": "report-saved.jsx"
+      },
+      {
+        "id": "reports",
+        "label": "Laporan Saya",
+        "note": "Status teks & foto terpisah · satu laporan dihapus, bisa banding",
+        "screen": "MyReports",
+        "file": "my-reports.jsx"
+      },
+      {
+        "id": "reports-empty",
+        "label": "Laporan Saya — kosong",
+        "note": "Menyebut laporan tetap bisa offline",
+        "screen": "MyReportsEmpty",
+        "file": "empty-states.jsx"
+      }
+    ]
+  },
+  {
+    "flow": "Detail kejadian",
+    "items": [
+      {
+        "id": "detail",
+        "label": "Detail kejadian",
+        "note": "Imbauan instansi di atas · gulir di dalam frame",
+        "screen": "DetailScreen",
+        "file": "detail-screen.jsx"
+      },
+      {
+        "id": "detail-tip",
+        "label": "Detail + petunjuk",
+        "note": "Cara membaca halaman, sekali tampil",
+        "screen": "DetailScreen",
+        "file": "detail-screen.jsx"
+      },
+      {
+        "id": "detail-outside",
+        "label": "Detail — di luar radius",
+        "note": "Tombol berganti menjadi Ikuti",
+        "screen": "DetailScreen",
+        "file": "detail-screen.jsx"
+      },
+      {
+        "id": "detail-merged",
+        "label": "Kejadian tujuan gabungan",
+        "note": "Dibuka dari notifikasi gabungan",
+        "screen": "DetailScreen",
+        "file": "detail-screen.jsx"
+      },
+      {
+        "id": "detail-merge-sheet",
+        "label": "Koreksi penggabungan",
+        "note": "Bukan kejadian yang sama?",
+        "screen": "DetailScreen",
+        "file": "detail-screen.jsx"
+      },
+      {
+        "id": "detail-abuse",
+        "label": "Lapor penyalahgunaan",
+        "note": "Per laporan atau komentar",
+        "screen": "DetailScreen",
+        "file": "detail-screen.jsx"
+      },
+      {
+        "id": "detail-comments",
+        "label": "Komentar kejadian",
+        "note": "Tanya-jawab · tidak menambah jumlah laporan",
+        "screen": "DetailScreen",
+        "file": "detail-screen.jsx"
+      },
+      {
+        "id": "detail-comments-closed",
+        "label": "Komentar ditutup sementara",
+        "note": "Ditutup moderator saat lonjakan · laporan tetap jalan",
+        "screen": "DetailScreen",
+        "file": "detail-screen.jsx"
+      },
+      {
+        "id": "detail-inconsistent",
+        "label": "Laporan belum sejalan",
+        "note": "Penanda AI di level kejadian",
+        "screen": "DetailScreen",
+        "file": "detail-screen.jsx"
+      },
+      {
+        "id": "detail-adjusted",
+        "label": "Kategori disesuaikan sistem",
+        "note": "Tag bukan sumber kebenaran",
+        "screen": "DetailScreen",
+        "file": "detail-screen.jsx"
+      },
+      {
+        "id": "viewer",
+        "label": "Penampil foto",
+        "note": "Konten sensitif tetap tertutup",
+        "screen": "PhotoViewer",
+        "file": "capture.jsx"
+      },
+      {
+        "id": "still-happening",
+        "label": "Prompt “Masih terjadi?”",
+        "note": "Untuk kejadian berstatus mereda",
+        "screen": "StillHappeningScreen",
+        "file": "still-happening.jsx"
+      },
+      {
+        "id": "safety",
+        "label": "Kabari orang terdekat",
+        "note": "“Saya aman” lewat aplikasi pesan sendiri",
+        "screen": "SafetyFlow",
+        "file": "safety.jsx"
+      },
+      {
+        "id": "detail-loading",
+        "label": "Detail — loading",
+        "note": "Skeleton mengikuti tata letak asli",
+        "screen": "DetailStateScreen",
+        "file": "states.jsx"
+      },
+      {
+        "id": "detail-sparse",
+        "label": "Detail — data minim",
+        "note": "Belum ada info resmi, AI, atau media",
+        "screen": "DetailStateScreen",
+        "file": "states.jsx"
+      },
+      {
+        "id": "detail-error",
+        "label": "Detail — error",
+        "note": "Ringkasan tersimpan tetap tampil",
+        "screen": "DetailStateScreen",
+        "file": "states.jsx"
+      }
+    ]
+  },
+  {
+    "flow": "Area Pantau & notifikasi",
+    "items": [
+      {
+        "id": "areas",
+        "label": "Area Pantau",
+        "note": "Lingkaran di peta · tanpa pelacakan latar belakang",
+        "screen": "WatchAreasScreen",
+        "file": "watch-areas.jsx"
+      },
+      {
+        "id": "areas-edit",
+        "label": "Ubah area",
+        "note": "Radius langsung terlihat di peta",
+        "screen": "WatchAreasScreen",
+        "file": "watch-areas.jsx"
+      },
+      {
+        "id": "areas-empty",
+        "label": "Area Pantau — kosong",
+        "note": "Lingkaran contoh",
+        "screen": "WatchAreasEmpty",
+        "file": "empty-states.jsx"
+      },
+      {
+        "id": "push",
+        "label": "Push notification",
+        "note": "Ilustrasi notifikasi sistem · bisa diketuk",
+        "screen": "PushShade",
+        "file": "notifications.jsx"
+      },
+      {
+        "id": "notifs",
+        "label": "Daftar notifikasi",
+        "note": "Ketuk “telah digabung” → kejadian tujuan",
+        "screen": "NotificationsScreen",
+        "file": "notifications.jsx"
+      },
+      {
+        "id": "notifs-empty",
+        "label": "Notifikasi — kosong",
+        "note": "Menjelaskan sumber notifikasi",
+        "screen": "NotificationsEmpty",
+        "file": "empty-states.jsx"
+      },
+      {
+        "id": "notif-settings",
+        "label": "Pengaturan notifikasi",
+        "note": "Per jenis · jam senyap · jarak",
+        "screen": "NotifSettingsScreen",
+        "file": "settings.jsx"
+      }
+    ]
+  },
+  {
+    "flow": "Mode petugas resmi",
+    "items": [
+      {
+        "id": "officer",
+        "label": "Detail — mode petugas",
+        "note": "Hanya akun instansi resmi",
+        "screen": "OfficerFlow",
+        "file": "officer.jsx"
+      },
+      {
+        "id": "officer-form",
+        "label": "Tulis Update Resmi",
+        "note": "Pratinjau sebelum terbit",
+        "screen": "OfficerFlow",
+        "file": "officer.jsx"
+      },
+      {
+        "id": "officer-status",
+        "label": "Ubah status",
+        "note": "Berlangsung / Mereda / Selesai + alasan",
+        "screen": "OfficerFlow",
+        "file": "officer.jsx"
+      },
+      {
+        "id": "officer-split",
+        "label": "Pisahkan laporan",
+        "note": "Masuk ke Riwayat perubahan",
+        "screen": "OfficerFlow",
+        "file": "officer.jsx"
+      },
+      {
+        "id": "officer-scope",
+        "label": "Di luar kewenangan",
+        "note": "BPBD tidak bisa ubah status kebakaran",
+        "screen": "OfficerFlow",
+        "file": "officer.jsx"
+      }
+    ]
+  },
+  {
+    "flow": "Profil & dokumen",
+    "items": [
+      {
+        "id": "profile",
+        "label": "Profil",
+        "note": "Semua baris punya layar",
+        "screen": "ProfileScreen",
+        "file": "profile.jsx"
+      },
+      {
+        "id": "history",
+        "label": "Riwayat kejadian",
+        "note": "Filter kategori & laporan saya",
+        "screen": "HistoryScreen",
+        "file": "history.jsx"
+      },
+      {
+        "id": "privacy-settings",
+        "label": "Privasi & konten",
+        "note": "Konten sensitif · anonim · Wi-Fi",
+        "screen": "PrivacySettingsScreen",
+        "file": "settings.jsx"
+      },
+      {
+        "id": "help",
+        "label": "Cara SIGAP RI bekerja",
+        "note": "Alur, status, tiga sumber, FAQ",
+        "screen": "HelpScreen",
+        "file": "docs.jsx"
+      },
+      {
+        "id": "rules",
+        "label": "Aturan komunitas",
+        "note": "Yang berguna dan yang dilarang",
+        "screen": "RulesScreen",
+        "file": "rules.jsx"
+      },
+      {
+        "id": "privacy-policy",
+        "label": "Kebijakan privasi",
+        "note": "Data, masa simpan, hak kamu",
+        "screen": "PrivacyScreen",
+        "file": "rules.jsx"
+      },
+      {
+        "id": "agency-1",
+        "label": "Akun instansi — langkah 1",
+        "note": "Instansi & kewenangan",
+        "screen": "AgencyApplyScreen",
+        "file": "agency-apply.jsx"
+      },
+      {
+        "id": "agency-2",
+        "label": "Akun instansi — langkah 2",
+        "note": "Email dinas, NIP, surat tugas",
+        "screen": "AgencyApplyScreen",
+        "file": "agency-apply.jsx"
+      },
+      {
+        "id": "agency-3",
+        "label": "Akun instansi — langkah 3",
+        "note": "Periksa & kirim",
+        "screen": "AgencyApplyScreen",
+        "file": "agency-apply.jsx"
+      },
+      {
+        "id": "agency-pending",
+        "label": "Pengajuan diperiksa",
+        "note": "Tetap bisa dipakai sebagai warga",
+        "screen": "AgencyPendingScreen",
+        "file": "agency-apply.jsx"
+      }
+    ]
+  }
+]

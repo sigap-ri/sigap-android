@@ -1,0 +1,64 @@
+{
+  "intro": "SIGAP RI dipakai orang untuk mengambil keputusan cepat saat keadaan darurat. Empat aturan ini menjaga informasi tetap bisa dipercaya.",
+  "dos": [
+    {
+      "icon": "visibility",
+      "title": "Laporkan yang kamu lihat sendiri",
+      "body": "Bukan kabar dari grup pesan atau media sosial. Kalau kamu tidak di lokasi, gunakan “Ikuti” daripada membuat laporan baru."
+    },
+    {
+      "icon": "straighten",
+      "title": "Sebutkan ukuran yang bisa dibayangkan",
+      "body": "Tulis “air setinggi lutut di depan pasar”, bukan “banjir besar”. Patokan tempat membantu warga lain menilai."
+    },
+    {
+      "icon": "update",
+      "title": "Perbarui kalau keadaan berubah",
+      "body": "Jawab “Masih terjadi?” saat ditanya. Kejadian yang sudah selesai tapi dibiarkan aktif membuat orang salah ambil jalan."
+    },
+    {
+      "icon": "privacy_tip",
+      "title": "Lindungi orang di dalam foto",
+      "body": "Hindari menampilkan wajah korban, anak, atau kondisi tubuh yang parah. Tandai sebagai konten sensitif kalau perlu."
+    }
+  ],
+  "donts": [
+    {
+      "title": "Melaporkan kejadian yang tidak ada",
+      "body": "Laporan palsu bisa membuat orang lain mengambil jalan yang salah atau mengabaikan peringatan yang benar."
+    },
+    {
+      "title": "Menyalin kabar yang belum jelas sumbernya",
+      "body": "Kabar berantai tanpa lokasi dan waktu yang pasti tidak bisa diverifikasi warga lain."
+    },
+    {
+      "title": "Foto korban yang bisa dikenali",
+      "body": "Termasuk wajah, plat nomor, atau tanda pengenal."
+    },
+    {
+      "title": "Promosi, jualan, atau ajakan politik",
+      "body": "SIGAP RI bukan media sosial dan bukan ruang kampanye."
+    },
+    {
+      "title": "Menyerang orang atau kelompok",
+      "body": "Termasuk menyalahkan kelompok tertentu atas suatu kejadian."
+    }
+  ],
+  "enforcement": [
+    {
+      "icon": "flag",
+      "title": "Warga melaporkan",
+      "body": "Setiap laporan punya tombol bendera. Konten yang dilaporkan disembunyikan sementara selama pemeriksaan."
+    },
+    {
+      "icon": "schedule",
+      "title": "Diperiksa moderator",
+      "body": "Target pemeriksaan 2×24 jam kerja."
+    },
+    {
+      "icon": "block",
+      "title": "Akibatnya bertahap",
+      "body": "Peringatan, lalu pembatasan melapor sementara, lalu penutupan akun untuk pelanggaran berulang atau berbahaya."
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copy default komponen design system, disalin dari design/components/**/*.jsx. Jangan ditulis ulang. -->
+<resources>
+    <!-- Kategori (components/incident/categories.js) -->
+    <string name="sigap_cat_fire">Kebakaran</string>
+    <string name="sigap_cat_flood">Banjir</string>
+    <string name="sigap_cat_road">Jalan tertutup</string>
+    <string name="sigap_cat_landslide">Longsor</string>
+    <string name="sigap_cat_other">Lainnya</string>
+    <string name="sigap_subtype_fallen_tree">Pohon tumbang</string>
+    <string name="sigap_subtype_power_outage">Listrik padam</string>
+    <string name="sigap_subtype_earthquake">Gempa</string>
+    <string name="sigap_subtype_strong_wind">Angin kencang</string>
+    <string name="sigap_subtype_accident">Kecelakaan</string>
+    <string name="sigap_subtype_other">Lain-lain</string>
+
+    <!-- Status (categories.js STATUSES, StatusChip.jsx) -->
+    <string name="sigap_status_single_report">Belum terkonfirmasi</string>
+    <string name="sigap_status_active">Berlangsung</string>
+    <string name="sigap_status_monitoring">Mereda</string>
+    <string name="sigap_status_resolved">Selesai</string>
+
+    <!-- Umum -->
+    <string name="sigap_meta_separator">" · "</string>
+    <string name="sigap_back">Kembali</string>
+    <string name="sigap_retry">Coba lagi</string>
+
+    <!-- IncidentCard / IncidentFeedCard -->
+    <string name="sigap_reports_count">%1$d laporan</string>
+    <string name="sigap_confirmations_near_location">%1$d orang di sekitar lokasi mengonfirmasi</string>
+    <string name="sigap_confirmations_near">%1$d orang di sekitar mengonfirmasi</string>
+    <string name="sigap_official_info_from">Ada info resmi dari %1$s</string>
+
+    <!-- OfficialBadge, AILabel, OfflineBanner, Fab, MapPin, ClusterPin -->
+    <string name="sigap_official_badge">Resmi · %1$s</string>
+    <string name="sigap_ai_label">Ringkasan SIGAP AI</string>
+    <string name="sigap_offline_last_sync">Offline · data terakhir %1$s</string>
+    <string name="sigap_fab_report">Lapor</string>
+    <string name="sigap_cluster_caption">%1$d kejadian</string>
+    <string name="sigap_cluster_description">%1$d kejadian berdekatan, ketuk untuk memperbesar</string>
+
+    <!-- BottomNav (navigation/BottomNav.jsx DEFAULT_NAV) -->
+    <string name="sigap_nav_home">Beranda</string>
+    <string name="sigap_nav_reports">Laporan Saya</string>
+    <string name="sigap_nav_watch">Area Pantau</string>
+    <string name="sigap_nav_profile">Profil</string>
+
+    <!-- Snackbar / BottomSheet -->
+    <string name="sigap_close">Tutup</string>
+    <!-- AISummaryCard, OfficialNotice, GuidanceBar -->
+    <string name="sigap_ai_updated">Ringkasan diperbarui %1$s</string>
+    <string name="sigap_ai_disclaimer">Dibuat otomatis. Bisa keliru — utamakan Informasi Resmi.</string>
+    <string name="sigap_ai_disclaimer_basis">Dibuat otomatis dari %1$s. Bisa keliru — utamakan Informasi Resmi.</string>
+    <string name="sigap_see_source">Lihat sumber</string>
+
+    <!-- ReportItem, CommentItem -->
+    <string name="sigap_reported_at">Dilaporkan %1$s</string>
+    <string name="sigap_reported_sent">Dilaporkan %1$s · terkirim %2$s</string>
+    <string name="sigap_report_abuse_on_report">Laporkan penyalahgunaan pada laporan %1$s</string>
+    <string name="sigap_report_abuse_on_comment">Laporkan penyalahgunaan pada komentar %1$s</string>
+    <string name="sigap_helpful">Membantu</string>
+    <string name="sigap_helpful_count">Membantu · %1$d</string>
+
+    <!-- MediaTile -->
+    <string name="sigap_media_sensitive">Konten sensitif — ketuk untuk melihat</string>
+    <string name="sigap_media_sensitive_cd">Konten sensitif, ketuk untuk melihat</string>
+    <string name="sigap_media_photo">Foto</string>
+    <string name="sigap_media_video">Video</string>
+
+    <!-- SystemNote -->
+    <string name="sigap_system_note_header">Sistem SIGAP · %1$s</string>
+    <string name="sigap_system_adjustment">Disesuaikan sistem</string>
+    <string name="sigap_system_inconsistency">Laporan belum sejalan</string>
+    <string name="sigap_system_merge">Digabung sistem</string>
+    <string name="sigap_system_moderation">Sedang ditinjau</string>
+    <!-- IncidentFeedCard -->
+    <string name="sigap_feed_inconsistent">Belum sejalan</string>
+    <string name="sigap_feed_confirm">Saya melihat ini</string>
+    <string name="sigap_feed_confirmed">Dikonfirmasi</string>
+    <string name="sigap_feed_comment">Komentar</string>
+    <string name="sigap_feed_comment_count">Komentar · %1$d</string>
+    <string name="sigap_feed_more_media">+%1$d</string>
+
+    <!-- TextArea -->
+    <string name="sigap_counter">%1$d/%2$d</string>
+    <!-- PhoneField, OtpInput, PageDots -->
+    <string name="sigap_phone_label">Nomor HP</string>
+    <string name="sigap_phone_prefix">+62</string>
+    <string name="sigap_phone_placeholder">812 3456 7890</string>
+    <string name="sigap_otp_description">Kode %1$d digit</string>
+    <string name="sigap_page_dots">Halaman %1$d dari %2$d</string>
+    <!-- AccuracyChip, EmergencyCallout, MediaAddTile (copy foto saja dari report-form.jsx) -->
+    <string name="sigap_accuracy">Akurasi ±%1$d m</string>
+    <string name="sigap_emergency_question">Darurat jiwa?</string>
+    <string name="sigap_emergency_call">Hubungi %1$s</string>
+    <string name="sigap_media_add_label">Tambah foto</string>
+    <string name="sigap_media_add_hint">Maks 3 foto</string>
+
+    <!-- UploadProgress, ReportStatusTrack -->
+    <string name="sigap_upload_waiting">Menunggu jaringan</string>
+    <string name="sigap_upload_uploading">Mengunggah %1$d%%</string>
+    <string name="sigap_upload_retrying">Terputus · dicoba lagi otomatis</string>
+    <string name="sigap_upload_done">Terunggah</string>
+    <string name="sigap_track_waiting">Menunggu jaringan</string>
+    <string name="sigap_track_sent">Terkirim</string>
+    <string name="sigap_track_matching">Sedang dicocokkan</string>
+    <string name="sigap_track_merged">Tergabung</string>
+    <string name="sigap_track_new">Kejadian baru</string>
+    <string name="sigap_track_description">Status laporan: %1$s</string>
+
+    <!-- MyReportCard -->
+    <string name="sigap_mod_removed">Dihapus moderator</string>
+    <string name="sigap_mod_removed_appealed">Dihapus moderator · banding sedang ditinjau</string>
+    <string name="sigap_mod_reason">Alasan: %1$s. </string>
+    <string name="sigap_mod_appeal_review">Ditinjau moderator lain paling lambat 3×24 jam kerja.</string>
+    <string name="sigap_mod_appeal_hint">Kalau menurutmu keliru, ajukan banding satu kali.</string>
+    <string name="sigap_mod_appeal_action">Ajukan banding</string>
+    <string name="sigap_mod_hidden_title">Disembunyikan sementara dari warga lain</string>
+    <string name="sigap_mod_hidden_body">Beberapa warga melaporkan konten ini. Kamu masih bisa melihatnya. Hasil tinjauan paling lambat %1$s.</string>
+    <string name="sigap_mod_default_due">2×24 jam kerja</string>
+    <string name="sigap_mod_why">Kenapa ini terjadi?</string>
+    <string name="sigap_adjust_dispute">Kategori ini keliru</string>
+    <string name="sigap_outcome_new">Membentuk kejadian baru</string>
+    <string name="sigap_outcome_merged">Tergabung ke</string>
+    <string name="sigap_open_incident">Lihat kejadian</string>
+    <string name="sigap_media_section">Media</string>
+
+    <!-- NotificationItem, WatchAreaItem -->
+    <string name="sigap_unread">Belum dibaca</string>
+    <string name="sigap_area_active">%1$d kejadian aktif</string>
+    <string name="sigap_area_none">Tidak ada kejadian aktif</string>
+
+    <!-- OfficerModeBar, AuditItem (penggantian copy: CLAUDE.md » Penggantian copy) -->
+    <string name="sigap_officer_mode">Mode petugas · %1$s</string>
+    <string name="sigap_officer_signed_in">Masuk sebagai %1$s · akun instansi resmi</string>
+    <string name="sigap_audit_reason">Alasan: %1$s</string>
+
+    <!-- Helper layar (ui_kits/android: home-screen.jsx SearchBar/SheetGrip, feed.jsx HomeToggle, map-view.jsx,
+         detail-screen.jsx ReasonSheet) -->
+    <string name="sigap_search_placeholder">Cari jalan atau kelurahan</string>
+    <string name="sigap_notifications">Notifikasi</string>
+    <string name="sigap_notifications_unread">Notifikasi, %1$d belum dibaca</string>
+    <string name="sigap_sheet_expand">Perbesar daftar</string>
+    <string name="sigap_sheet_collapse">Perkecil daftar</string>
+    <string name="sigap_home_toggle">Tampilan beranda</string>
+    <string name="sigap_home_toggle_map">Peta</string>
+    <string name="sigap_home_toggle_feed">Feed</string>
+    <string name="sigap_osm_attribution">© OpenStreetMap</string>
+    <string name="sigap_user_location">Lokasimu</string>
+    <string name="sigap_cancel">Batal</string>
+    <string name="sigap_reason_helper">Opsional. Membantu petugas memeriksa lebih cepat.</string>
+
+    <!-- Logo -->
+    <string name="sigap_brand">SIGAP RI</string>
+    <string name="sigap_brand_main">SIGAP</string>
+    <string name="sigap_brand_ri">RI</string>
+    <string name="sigap_tagline">Banyak laporan, satu gambaran.</string>
+
+    <!-- Pemilih lokasi form Lapor (ui_kits/android/location-picker.jsx) -->
+    <string name="sigap_picker_hint_drag">Geser pin · batas 150 m</string>
+    <string name="sigap_picker_hint_locked">Pin terkunci saat offline</string>
+    <string name="sigap_picker_recenter">Kembali ke lokasiku</string>
+
+    <!-- Kamera mode foto (ui_kits/android/capture.jsx CameraScreen; foto saja, Keputusan tambahan #2) -->
+    <string name="sigap_camera_close">Tutup kamera</string>
+    <string name="sigap_camera_location_saved">Lokasi &amp; waktu ikut tersimpan</string>
+    <string name="sigap_camera_flash">Lampu kilat</string>
+    <string name="sigap_camera_privacy">Hindari menampilkan wajah korban atau anak. Jangan mendekat ke lokasi berbahaya hanya untuk mengambil gambar.</string>
+    <string name="sigap_camera_count">Foto %1$d dari %2$d</string>
+    <string name="sigap_camera_gallery">Pilih dari galeri</string>
+    <string name="sigap_camera_shutter">Ambil foto</string>
+    <string name="sigap_camera_switch">Ganti kamera</string>
+    <string name="sigap_camera_preview">Pratinjau kamera</string>
+</resources>

@@ -1,0 +1,54 @@
+# ---- Rahasia & kredensial (JANGAN pernah di-commit) ----
+# Kredensial Supabase Android (sigap.supabase.url / anonKey) dan SDK lokal
+local.properties
+# Variabel lingkungan panel & alat (kecuali contoh tanpa nilai)
+.env
+.env.*
+!.env.example
+# Kunci penandatanganan rilis & konfigurasi Firebase
+*.jks
+*.keystore
+keystore.properties
+secrets.properties
+google-services.json
+*.p12
+*.pem
+# Supabase CLI (bila dipakai): state lokal & token
+supabase/.temp/
+supabase/.branches/
+
+# ---- Alat AI & editor lokal ----
+.claude/
+/.idea/
+# Pengaturan IDE pribadi tidak di-commit, KECUALI profil inspeksi bersama tim.
+android/.idea/*
+!android/.idea/inspectionProfiles/
+.vscode/
+*.iml
+
+# ---- Android / Gradle ----
+android/.gradle/
+android/build/
+android/**/build/
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+*.hprof
+# Roborazzi: baseline di src/test/screenshots di-commit; keluaran sementara tidak
+android/**/build/outputs/roborazzi/
+
+# ---- Node / admin ----
+node_modules/
+admin/dist/
+admin/coverage/
+tools/fixtures/raw/
+tools/inventory/out/
+
+# Font sumber (unduhan; hasil instansiasi/subset ada di android/designsystem/src/main/res/font)
+tools/fonts/source/*.ttf
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- Ikon adaptif di mipmap-anydpi-v26: memindahkannya ke mipmap-anydpi (saran lint, minSdk 26) membuat AAPT AGP 9.2.1
+         gagal menautkan ic_launcher. Dibiarkan di folder -v26 dengan sengaja. -->
+    <issue id="ObsoleteSdkInt">
+        <ignore path="src/main/res/mipmap-anydpi-v26" />
+    </issue>
+</lint>

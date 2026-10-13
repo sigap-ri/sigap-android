@@ -1,0 +1,53 @@
+# CI SIGAP RI — aktif setelah pemilik proyek mendorong repo ke GitHub (Claude tidak menjalankan git).
+# Gagal bila: kata terlarang muncul (checkDesignRules + check:words), lint/typecheck/uji gagal, atau build gagal.
+# Screenshot Roborazzi direkam di Windows; di Linux uji layar tetap berjalan (audit semantics) tanpa verifikasi piksel —
+# perbandingan piksel dijalankan lokal (perintah di docs/menjalankan-di-android-studio.md).
+name: ci
+
+on:
+  # Semua branch (termasuk fe-dev) dan setiap pull request.
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  admin:
+    name: Panel moderasi (admin/)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: admin
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: admin/package-lock.json
+      - run: npm ci
+      - run: npm run check
+
+  android:
+    name: Aplikasi Android (android/)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      # Runner ubuntu-latest sudah membawa Android SDK ($ANDROID_HOME). Cukup terima lisensinya; platform/build-tools yang
+      # dibutuhkan (compileSdk 37) diunduh otomatis oleh Gradle. android-actions/setup-android@v3 tidak dipakai karena
+      # selalu memasang paket "tools" yang sudah dihapus dari SDK terbaru.
+      # (yes || true): `yes` berhenti karena SIGPIPE saat sdkmanager selesai; tanpa ini pipefail menandai langkah gagal.
+      - name: Terima lisensi Android SDK
+        run: (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+      # check = lint + uji unit (termasuk audit semantics layar, token, kontras, manifest, outbox) + checkDesignRules.
+      - run: ./gradlew check :app:assembleMockDebug :app:assembleProdDebug --stacktrace

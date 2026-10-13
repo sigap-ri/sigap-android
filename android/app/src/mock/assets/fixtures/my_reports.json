@@ -1,0 +1,211 @@
+[
+  {
+    "id": "6db2d185-c0d4-45be-9152-ecad8f5af320",
+    "reporter_category": "flood",
+    "reporter_subtype": null,
+    "canonical_category": null,
+    "text": "Genangan setinggi lutut di depan pertigaan Kemanggisan Ilir. Motor mulai mogok.",
+    "place_street": "Jl. Kemanggisan Raya",
+    "place_area": "Kemanggisan, Palmerah, Jakarta Barat",
+    "location": {
+      "lat": -6.192135,
+      "lng": 106.787357
+    },
+    "reported_at": "2026-09-26T10:12:00.000Z",
+    "received_at": null,
+    "sync_state": "queued",
+    "incident_id": null,
+    "incident_title": null,
+    "outcome_detail": null,
+    "photos": [
+      {
+        "id": "ea089814-dc05-4839-b8d6-166c0873c853",
+        "position": 0,
+        "name": "Foto 1",
+        "state": "waiting",
+        "progress": 0,
+        "bytes_total": null,
+        "bytes_uploaded": 0
+      },
+      {
+        "id": "dbd1029a-fd93-4bf8-9ff4-241c0ed6d48e",
+        "position": 1,
+        "name": "Foto 2",
+        "state": "waiting",
+        "progress": 0,
+        "bytes_total": 655360,
+        "bytes_uploaded": 0
+      }
+    ],
+    "moderation": null,
+    "adjustment": null
+  },
+  {
+    "id": "990adbdf-aec1-4fd4-b122-05a98c34ef6c",
+    "reporter_category": "road",
+    "reporter_subtype": null,
+    "canonical_category": null,
+    "text": "Pohon tumbang menutup separuh jalan dekat Stasiun Palmerah.",
+    "place_street": "Jl. Palmerah Barat",
+    "place_area": "Kemanggisan, Palmerah, Jakarta Barat",
+    "location": {
+      "lat": -6.190265,
+      "lng": 106.787357
+    },
+    "reported_at": "2026-09-26T09:58:00.000Z",
+    "received_at": "2026-09-26T09:59:00.000Z",
+    "sync_state": "sent",
+    "incident_id": null,
+    "incident_title": null,
+    "outcome_detail": null,
+    "photos": [
+      {
+        "id": "471818e9-bfd8-467c-b26e-7a1ac0dcf5f8",
+        "position": 0,
+        "name": "Foto 1",
+        "state": "uploading",
+        "progress": 0.64,
+        "bytes_total": 655360,
+        "bytes_uploaded": 419840
+      }
+    ],
+    "moderation": null,
+    "adjustment": null
+  },
+  {
+    "id": "5790dc7c-82df-4de0-a3a4-adeeef679c7f",
+    "reporter_category": "flood",
+    "reporter_subtype": null,
+    "canonical_category": "flood",
+    "text": "Air masuk halaman rumah warga RT 07, sekitar 30 cm.",
+    "place_street": "Jl. Kemanggisan Utama",
+    "place_area": "Kemanggisan, Palmerah, Jakarta Barat",
+    "location": {
+      "lat": -6.1912,
+      "lng": 106.788986
+    },
+    "reported_at": "2026-09-26T08:40:00.000Z",
+    "received_at": "2026-09-26T08:41:00.000Z",
+    "sync_state": "matching",
+    "incident_id": null,
+    "incident_title": null,
+    "outcome_detail": null,
+    "photos": [
+      {
+        "id": "6c5f3913-c8ee-4dd6-a52a-f15aab0220a9",
+        "position": 0,
+        "name": "Foto 1",
+        "state": "done",
+        "progress": 1,
+        "bytes_total": null,
+        "bytes_uploaded": null
+      },
+      {
+        "id": "f1f196ca-b744-47f9-9ac8-8d3e06fd426c",
+        "position": 1,
+        "name": "Foto 2",
+        "state": "retrying",
+        "progress": 0.3,
+        "bytes_total": null,
+        "bytes_uploaded": 0
+      }
+    ],
+    "moderation": null,
+    "adjustment": null
+  },
+  {
+    "id": "b6175401-15c6-417a-99ae-618054d52ee2",
+    "reporter_category": "other",
+    "reporter_subtype": "lain_lain",
+    "canonical_category": "flood",
+    "text": "Air sudah sepaha di depan musala, arus deras dari arah Kali Grogol.",
+    "place_street": "Jl. Kemanggisan Ilir",
+    "place_area": "Kemanggisan, Palmerah, Jakarta Barat",
+    "location": {
+      "lat": -6.192135,
+      "lng": 106.787357
+    },
+    "reported_at": "2026-09-26T07:05:00.000Z",
+    "received_at": "2026-09-26T07:20:00.000Z",
+    "sync_state": "merged",
+    "incident_id": "db26097e-2f85-4c70-8ab0-534e30de9a59",
+    "incident_title": "Banjir Jalan Kemanggisan Raya",
+    "outcome_detail": "Bersama 14 laporan warga lain",
+    "photos": [
+      {
+        "id": "b331d187-7f78-4cd8-9617-05bf1b1bd331",
+        "position": 0,
+        "name": "Foto 1",
+        "state": "done",
+        "progress": 1,
+        "bytes_total": null,
+        "bytes_uploaded": null
+      },
+      {
+        "id": "da57d5be-14b8-4b07-835f-8fac33775556",
+        "position": 1,
+        "name": "Foto 2",
+        "state": "done",
+        "progress": 1,
+        "bytes_total": null,
+        "bytes_uploaded": null
+      }
+    ],
+    "moderation": null,
+    "adjustment": {
+      "title": "Kategori disesuaikan menjadi Banjir",
+      "body": "Kamu memilih Lainnya. Lokasi, waktu, dan isi laporanmu lebih cocok dengan kejadian banjir di sekitarnya. Kategori bisa dikoreksi kalau ini keliru.",
+      "at": "2026-09-26T10:14:00.000Z"
+    }
+  },
+  {
+    "id": "93cddaf7-5b4c-40de-acbf-fd08936bdee9",
+    "reporter_category": "road",
+    "reporter_subtype": null,
+    "canonical_category": "road",
+    "text": "Ada galian kabel, satu lajur ditutup. Kendaraan antre sampai depan pasar.",
+    "place_street": "Jl. Palmerah Utara",
+    "place_area": "Kemanggisan, Palmerah, Jakarta Barat",
+    "location": {
+      "lat": -6.190265,
+      "lng": 106.788443
+    },
+    "reported_at": "2026-09-25T01:10:00.000Z",
+    "received_at": "2026-09-25T01:10:00.000Z",
+    "sync_state": "new_incident",
+    "incident_id": "fddb228c-dbc2-4460-8e34-6af3e79f4e38",
+    "incident_title": "Jalan tertutup Jl. Palmerah Utara",
+    "outcome_detail": "Laporan pertama untuk kejadian ini.",
+    "photos": [],
+    "moderation": {
+      "state": "removed",
+      "at": "2026-09-25T12:50:00.000Z",
+      "due_at": null,
+      "reason": "tidak ada konfirmasi warga sekitar",
+      "appealed": false
+    },
+    "adjustment": null
+  },
+  {
+    "id": "35f6814c-c038-4b9a-b4f8-8e3517359831",
+    "reporter_category": "fire",
+    "reporter_subtype": null,
+    "canonical_category": "fire",
+    "text": "Asap tebal dari deretan kios dekat pasar bunga.",
+    "place_street": "Jl. Rawa Belong",
+    "place_area": "Kemanggisan, Palmerah, Jakarta Barat",
+    "location": {
+      "lat": -6.190265,
+      "lng": 106.787357
+    },
+    "reported_at": "2026-09-25T14:30:00.000Z",
+    "received_at": "2026-09-25T14:30:00.000Z",
+    "sync_state": "new_incident",
+    "incident_id": "305ad142-8610-451b-9c71-d95a605e454f",
+    "incident_title": "Kebakaran Jl. Rawa Belong",
+    "outcome_detail": "Laporan pertama. Menunggu konfirmasi warga sekitar.",
+    "photos": [],
+    "moderation": null,
+    "adjustment": null
+  }
+]

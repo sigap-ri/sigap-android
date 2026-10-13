@@ -1,0 +1,20 @@
+<!-- @dsCard group="Components" viewport="700x600" name="Report · status, upload, accuracy, 112" subtitle="Text status stepper separate from media upload progress" -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css"><script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script><script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script><script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script><script src="../../_ds_bundle.js"></script><style>body{margin:0;padding:20px;background:#F5F3EE;font-family:var(--font-sans)}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.col{display:flex;flex-direction:column;gap:14px}.lbl{font:600 11px/14px var(--font-sans);color:var(--ink-3)}</style></head><body><div id="root"></div><script type="text/babel">
+const NS = window.SIGAPRIDesignSystem_796cd8;
+
+const { ReportStatusTrack, UploadProgress, AccuracyChip, EmergencyCallout, MediaAddTile, MyReportCard } = NS;
+ReactDOM.createRoot(document.getElementById('root')).render(<div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:16}}>
+ <div className="col">
+  <div className="row"><AccuracyChip meters={15}/><AccuracyChip meters={40}/><MediaAddTile size={88}/></div>
+  {[0,1,2,3].map(s=><div key={s} style={{background:'#fff',borderRadius:12,padding:'12px 8px'}}><ReportStatusTrack step={s} outcome={s===3?'merged':undefined}/></div>)}
+  <div style={{background:'#fff',borderRadius:12,padding:12}} className="col">
+   <UploadProgress name="Foto 1" state="waiting"/>
+   <UploadProgress kind="video" name="Video 0:18" state="uploading" progress={0.64} sizeText="2,1 dari 3,3 MB"/>
+   <UploadProgress name="Foto 2" state="retrying" progress={0.3}/>
+   <UploadProgress name="Foto 3" state="done"/>
+  </div>
+  <div style={{background:'#fff',borderRadius:12}}><EmergencyCallout/></div>
+ </div>
+ <MyReportCard category="flood" place="Jl. Kemanggisan Ilir" text="Air sudah sepaha di depan musala, arus deras dari arah Kali Grogol." reportedAt="14.05" sentAt="14.20" step={3} incidentTitle="Banjir Jalan Kemanggisan Raya" outcomeDetail="Bersama 14 laporan warga lain" media={[{name:'Foto 1',state:'done'},{name:'Foto 2',state:'done'}]}/>
+</div>);
+</script></body></html>

@@ -1,0 +1,30 @@
+/* Tata letak panel — disalin dari design/ui_kits/admin/index.html (<style>). Token warna/tipografi dari design/styles.css. */
+html, body { margin: 0; background: var(--paper); min-height: 100%; }
+a { color: var(--navy-800); }
+a:hover { color: var(--navy-600); }
+.adm-root { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; }
+.adm-side { position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.adm-split { grid-template-columns: minmax(0, 1fr) minmax(380px, 480px); }
+.adm-detail { position: sticky; top: 16px; }
+.adm-panel { max-height: calc(100vh - 32px); }
+/* Menumpuk di bawah 1180 px (prompt Tahap 7, README panel). */
+@media (max-width: 1180px) {
+  .adm-split { grid-template-columns: minmax(0, 1fr); }
+  .adm-detail { position: static; }
+  .adm-panel { max-height: none; }
+}
+@media (max-width: 860px) {
+  .adm-root { grid-template-columns: minmax(0, 1fr); }
+  .adm-side { position: static; height: auto; }
+}
+/* Tambahan panel: tiga kotak kategori sengketa menumpuk di layar sempit agar label tidak terjepit. */
+@media (max-width: 520px) {
+  .adm-cats { grid-template-columns: minmax(0, 1fr) !important; }
+}
+/* Teks khusus pembaca layar. */
+.adm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Fokus keyboard terlihat (navy, bukan amber). */
+button:focus-visible, input:focus-visible, textarea:focus-visible, [role="radio"]:focus-visible, [role="switch"]:focus-visible {
+  outline: 2px solid var(--navy-800);
+  outline-offset: 2px;
+}

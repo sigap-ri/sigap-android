@@ -1,0 +1,27 @@
+# Ikon tambahan yang dipakai kode Android tetapi tidak muncul sebagai literal di design/.
+# Satu nama ligatur Material Symbols per baris.
+arrow_back
+close
+check
+chevron_right
+expand_more
+expand_less
+more_vert
+share
+refresh
+my_location
+call
+cloud_off
+schedule_send
+bug_report
+wifi_off
+signal_cellular_alt
+speed
+flash_on
+tune
+north
+north_east
+east
+south_east
+west
+north_west

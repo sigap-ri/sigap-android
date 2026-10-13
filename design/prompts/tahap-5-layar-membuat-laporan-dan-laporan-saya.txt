@@ -1,0 +1,13 @@
+Baca CLAUDE.md. Bangun alur "Membuat laporan" dari FLOWS di prototype.jsx.
+
+Sumber: report-form.jsx, location-picker.jsx, capture.jsx (CameraScreen, mode foto saja), report-saved.jsx, my-reports.jsx, empty-states.jsx.
+
+Aturan kritis (ada uji untuk setiap poin):
+- Urutan saat tekan Kirim: tulis ke outbox Room → baru tampilkan sheet "Ada laporan serupa" (hanya kalau online). Menutup aplikasi saat sheet terbuka tidak boleh menghilangkan laporan.
+- Saat offline: pin terkunci ke GPS, tanpa sheet kemiripan, tombol tetap "Kirim Laporan".
+- Pin bisa digeser maksimal 150 m dari lokasi pengguna; tampilkan lingkaran batas dan "Akurasi ±N m".
+- Kategori "Lainnya" mewajibkan subtipe.
+- Maksimal 3 foto; pengingat "Hindari menampilkan wajah korban atau anak"; "Darurat jiwa? Hubungi 112" selalu terlihat (intent dial).
+- Laporan Saya: ReportStatusTrack untuk teks, UploadProgress per foto, SystemNote untuk penyesuaian kategori, disembunyikan sementara, dan dihapus + banding (satu kali).
+
+Selesai jika: alur lengkap berjalan di mock dalam tiga kondisi jaringan, dan uji urutan outbox → sheet lulus.

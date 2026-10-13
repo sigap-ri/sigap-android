@@ -1,0 +1,12 @@
+Baca CLAUDE.md. Bangun alur yang tersisa dari FLOWS di prototype.jsx: "Onboarding & masuk", "Area Pantau & notifikasi", "Mode petugas resmi", "Profil & dokumen".
+
+Sumber: onboarding.jsx, permissions.jsx, watch-areas.jsx, notifications.jsx, settings.jsx, officer.jsx, profile.jsx, history.jsx, docs.jsx, rules.jsx, agency-apply.jsx.
+
+Aturan:
+- Izin lokasi diminta dengan layar penjelasan lebih dulu, hanya "saat aplikasi digunakan". Tangani "jangan izinkan" dan ditolak permanen (layar PermissionDeniedScreen).
+- Tidak ada izin lokasi latar belakang di manifest. Tambahkan uji yang gagal kalau ACCESS_BACKGROUND_LOCATION muncul.
+- Push notification: isi hanya fakta mekanis atau kutipan resmi, tidak pernah ringkasan AI.
+- Mode petugas hanya tampil untuk akun instansi; tombol ubah status nonaktif di luar kategori dan wilayah kewenangan, dengan penjelasan.
+- Setiap perubahan status oleh petugas wajib alasan dan muncul di Riwayat perubahan.
+
+Selesai jika: semua layar di FLOWS ada dan bisa dicapai dari navigasi nyata (bukan hanya dari debug menu), dan pemeriksaan aksesibilitas (Accessibility Scanner atau compose-ui-test semantics) bersih.

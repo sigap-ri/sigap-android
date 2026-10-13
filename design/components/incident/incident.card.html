@@ -1,0 +1,29 @@
+<!-- @dsCard group="Components" viewport="700x720" name="Incident · chips, pins, cards, official, AI" subtitle="Category chip, status chip, map pin, incident row/card, Resmi badge, AI label" -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css"><script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script><script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script><script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script><script src="../../_ds_bundle.js"></script><style>body{margin:0;padding:20px;background:#F5F3EE;font-family:var(--font-sans)}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.col{display:flex;flex-direction:column;gap:14px}.lbl{font:600 11px/14px var(--font-sans);color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em}</style></head><body><div id="root"></div><script type="text/babel">
+const NS = window.SIGAPRIDesignSystem_796cd8;
+
+const { CategoryChip, StatusChip, MapPin, ClusterPin, GuidanceBar, CategoryGlyph, IncidentCard, OfficialBadge, AILabel, ReportItem, MediaTile } = NS;
+function Demo(){
+ const [sel,setSel]=React.useState(['flood']);
+ const t=k=>setSel(s=>s.includes(k)?s.filter(x=>x!==k):[...s,k]);
+ return <div className="col">
+  <div className="row" style={{gap:8}}>{['fire','flood','road','landslide','other'].map(k=><CategoryChip key={k} category={k} selected={sel.includes(k)} onClick={()=>t(k)}/>)}<CategoryChip label="Riwayat" icon="history"/></div>
+  <div className="row" style={{gap:8}}><StatusChip status="single_report"/><StatusChip status="active"/><StatusChip status="monitoring" meta="diperbarui 3 jam lalu"/><StatusChip status="resolved"/><OfficialBadge agency="BPBD DKI Jakarta"/><AILabel/></div>
+  <div className="row" style={{gap:26,alignItems:'flex-start',paddingBottom:18}}>
+   <MapPin category="flood" status="active" count={23}/><MapPin category="fire" status="active" count={9}/><MapPin category="road" status="single_report"/><MapPin category="landslide" status="monitoring" label="Mereda · 3 jam lalu"/><span style={{width:40}}></span><MapPin category="fire" status="resolved" label="Selesai"/><MapPin category="other" status="active" count={3}/><span style={{width:12}}></span><ClusterPin count={4} categories={['flood','road','other']}/>
+  </div>
+  <GuidanceBar text="Hindari Jl. Jatinegara Barat · genangan 50–70 cm" source="Imbauan BPBD DKI Jakarta · 15.20"/>
+  <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12}}>
+   <div style={{background:'var(--white)',borderRadius:16,border:'1px solid var(--line)'}}>
+    <IncidentCard category="flood" status="active" title="Banjir · Jl. Jatinegara Barat" subtitle="Kampung Melayu · 350 m" reports={23} official="BPBD DKI Jakarta"/>
+    <div style={{height:1,background:'var(--line)',margin:'0 16px'}}></div>
+    <IncidentCard category="road" status="single_report" title="Jalan tertutup · Jl. Otista Raya" subtitle="Bidara Cina · 600 m" reports={1}/>
+   </div>
+   <IncidentCard variant="card" category="fire" status="active" title="Kebakaran rumah tinggal" subtitle="Jl. Tegalan, Palmeriam, Matraman" confirmations={8} reports={9} official="Damkar Jakarta Timur"/>
+  </div>
+  <div className="row" style={{alignItems:'flex-start',gap:12}}><MediaTile caption="Foto · 16.10"/><MediaTile kind="video" duration="0:24"/><MediaTile sensitive/>
+   <div style={{flex:1,minWidth:200}}><ReportItem name="Dimas A." distance="120 m dari lokasi" text="Air mulai naik dari arah kali." reportedAt="14.05" sentAt="16.40"/></div></div>
+ </div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script></body></html>
