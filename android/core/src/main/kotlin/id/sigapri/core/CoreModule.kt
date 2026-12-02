@@ -31,7 +31,7 @@ import javax.inject.Singleton
 /**
  * DI lapisan data. Backend ([IncidentBackend], [ReportBackend], UserBackend), [ConnectivityStatus], dan
  * `LocationProvider` diikat oleh modul flavor di :app (mock = FakeBackend + simulator + lokasi fixture;
- * prod = Supabase + ConnectivityManager + LocationManager).
+ * prod = klien REST backend NestJS + ConnectivityManager + LocationManager).
  */
 @Module
 @InstallIn(SingletonComponent::class)

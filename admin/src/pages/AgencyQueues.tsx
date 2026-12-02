@@ -8,7 +8,7 @@ import { DecisionForm, EmptyQueue, Field, LockNote, PageHeader, Panel, Pill, Que
 import type { PageProps } from './ContentQueue';
 
 /** design/ui_kits/admin/agency-queues.jsx — antrean petugas instansi, disaring kategori + wilayah oleh server. */
-export function Criterion({ ok, label, value }: { ok: boolean; label: string; value: string }) {
+function Criterion({ ok, label, value }: { ok: boolean; label: string; value: string }) {
   return (
     <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
       <Icon name={ok ? 'check_circle' : 'cancel'} size={18} fill={ok} color={ok ? 'var(--success)' : 'var(--ink-3)'} />
@@ -20,7 +20,7 @@ export function Criterion({ ok, label, value }: { ok: boolean; label: string; va
   );
 }
 
-export function DistanceBar({ meters, limit = 300, max = 500 }: { meters: number; limit?: number; max?: number }) {
+function DistanceBar({ meters, limit = 300, max = 500 }: { meters: number; limit?: number; max?: number }) {
   const pct = (v: number) => Math.min(100, v / max * 100) + '%';
   return (
     <div aria-label={'Jarak ' + meters + ' m dari titik pusat, batas ' + limit + ' m'} role="img" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>

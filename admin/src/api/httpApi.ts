@@ -1,73 +1,56 @@
 import { ApiError, type AdminApi } from './AdminApi';
 import type { Me } from './types';
 
-const TOKEN_KEY = 'sigap-panel-token';
-
-/** Token sesi panel disimpan per tab (sessionStorage) — kenyamanan muat ulang; bila diblokir browser, tetap di memori. */
-function storedToken(): string | null {
-  try {
-    return window.sessionStorage.getItem(TOKEN_KEY);
-  } catch {
-    return null;
-  }
-}
-function storeToken(token: string | null) {
-  try {
-    if (token) window.sessionStorage.setItem(TOKEN_KEY, token);
-    else window.sessionStorage.removeItem(TOKEN_KEY);
-  } catch {
-    // diblokir (mode privat) — token hanya di memori
-  }
+export interface HttpApiOptions {
+  /**
+   * `fetch` kustom. Bawaan: fetch browser — cookie sesi httpOnly diatur browser dan TIDAK PERNAH terlihat JavaScript.
+   * Uji memberi fetch dengan cookie jar per klien (src/test/helpers.tsx) agar beberapa akun bisa masuk bersamaan.
+   */
+  fetch?: typeof fetch;
+  /** Server menyediakan foto antrean & dokumen pengajuan (backend NestJS). Mode mock: false (fixture tanpa file). */
+  files?: boolean;
 }
 
 /**
- * Klien HTTP panel untuk mode mock: endpoint `/api/*` dijawab MSW (src/mocks/handlers.ts) yang menegakkan aturan yang
- * sama dengan RPC usulan Supabase. Prod memakai `supabaseApi.ts`.
+ * Klien panel untuk backend NestJS (`/api`, docs/api.md §4) — dipakai juga mode mock, karena MSW (src/mocks/handlers.ts)
+ * meniru server yang sama. Sesi: cookie httpOnly `sigap_panel` (credentials: 'include'); setiap request membawa header
+ * anti-CSRF `X-Sigap-Panel: 1`.
  */
-export function createHttpApi(base = ''): AdminApi {
-  let token: string | null = storedToken();
+export function createHttpApi(base = '', options: HttpApiOptions = {}): AdminApi {
+  const send = options.fetch ?? ((input: RequestInfo | URL, init?: RequestInit) => fetch(input, init));
+  const root = () => (base || window.location.origin) + '/api';
 
   async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
-    const origin = base || window.location.origin;
-    const res = await fetch(origin + '/api' + path, {
+    const res = await send(root() + path, {
       method,
-      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json', 'X-Sigap-Panel': '1' },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
     const text = await res.text();
-    const data = text ? JSON.parse(text) : null;
-    if (!res.ok) throw new ApiError(res.status, data?.code ?? 'http_' + res.status, data?.message ?? res.statusText, data ?? undefined);
+    const data = text ? (JSON.parse(text) as Record<string, unknown> | null) : null;
+    if (!res.ok) {
+      throw new ApiError(res.status, typeof data?.code === 'string' ? data.code : 'http_' + res.status, typeof data?.message === 'string' ? data.message : res.statusText, data ?? undefined);
+    }
     return data as T;
   }
 
   return {
     signIn: (email, password) => call('POST', '/auth/sign-in', { email, password }),
-    async confirmCode(challengeId, code) {
-      const r = await call<{ token: string; me: Me }>('POST', '/auth/code', { challengeId, code });
-      token = r.token;
-      storeToken(token);
-      return r.me;
-    },
+    confirmCode: (challengeId, code) => call<Me>('POST', '/auth/code', { challengeId, code }),
     async restore() {
-      if (!token) return null;
       try {
         return await call<Me>('GET', '/me');
       } catch {
-        token = null;
-        storeToken(null);
         return null;
       }
     },
     async signOut() {
-      try {
-        await call('POST', '/auth/sign-out');
-      } finally {
-        token = null;
-        storeToken(null);
-      }
+      await call('POST', '/auth/sign-out');
     },
     content: () => call('GET', '/content'),
     decideContent: (id, decision, reason) => call('POST', `/content/${id}/decision`, { decision, reason }),
+    contentMediaUrl: (id, n) => (options.files ? `${root()}/content/${id}/media/${n}` : undefined),
     appeals: () => call('GET', '/appeals'),
     decideAppeal: (id, decision, reason) => call('POST', `/appeals/${id}/decision`, { decision, reason }),
     commentControls: () => call('GET', '/comment-controls'),
@@ -77,6 +60,7 @@ export function createHttpApi(base = ''): AdminApi {
     disputes: () => call('GET', '/disputes'),
     decideDispute: (id, decision, reason) => call('POST', `/disputes/${id}/decision`, { decision, reason }),
     applications: () => call('GET', '/applications'),
+    applicationDocumentUrl: (id) => (options.files ? `${root()}/applications/${id}/document` : undefined),
     recordDocumentCheck: (id) => call('POST', `/applications/${id}/document-check`, {}),
     recordPhoneCheck: (id, check) => call('POST', `/applications/${id}/phone-check`, check),
     async approveApplication(id, reason) {

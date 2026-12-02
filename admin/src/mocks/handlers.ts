@@ -7,9 +7,10 @@ import { MAX_CODE_ATTEMPTS, MOCK_PASSWORD, WRONG_CODE } from './accounts';
 import { db } from './db';
 
 /**
- * Server panel tiruan (MSW). Menegakkan aturan yang sama dengan RPC usulan (supabase/migrations/0001_proposal.sql §8):
- * peran per bagian (403), alasan wajib (422), log audit append-only (405), peninjau banding ≠ penghapus (403), dua admin
- * berbeda (409), nomor konfirmasi bukan nomor pemohon (422), kewenangan kategori + wilayah petugas (403/disaring).
+ * Server panel tiruan (MSW) yang meniru backend NestJS (`/api`, docs/api.md §4): sesi cookie `sigap_panel`, header
+ * anti-CSRF `X-Sigap-Panel: 1` untuk request yang mengubah data, peran per bagian (403), alasan wajib (422), log audit
+ * append-only (405), peninjau banding ≠ penghapus (403), dua admin berbeda (409), nomor konfirmasi bukan nomor pemohon
+ * (422), kewenangan kategori + wilayah petugas (403/disaring).
  */
 const api = (path: string) => `*/api${path}`;
 type Req = StrictRequest<DefaultBodyType>;
@@ -22,15 +23,30 @@ const clock = () => {
   return String(d.getHours()).padStart(2, '0') + '.' + String(d.getMinutes()).padStart(2, '0');
 };
 
-function account(req: Req): Me | null {
-  const token = req.headers.get('Authorization')?.replace(/^Bearer /, '');
+const SESSION_COOKIE = 'sigap_panel';
+
+type Cookies = Record<string, string>;
+
+/**
+ * Sesi dari cookie `sigap_panel`. `cookies` dihitung MSW: header Cookie eksplisit (uji: cookie jar per klien) lebih
+ * diutamakan daripada cookie browser/penyimpanan MSW (mode mock di browser, seperti cookie httpOnly sungguhan).
+ */
+function account(cookies: Cookies): Me | null {
+  const token = cookies[SESSION_COOKIE];
   const id = token ? db.sessions.get(token) : undefined;
   return db.accounts.find((a) => a.id === id) ?? null;
 }
 
+/** Anti-CSRF seperti backend: request yang mengubah data wajib header X-Sigap-Panel: 1. */
+function csrfRejected(req: Req): Response | null {
+  return req.method !== 'GET' && req.headers.get('x-sigap-panel') !== '1' ? fail(403, 'csrf_rejected', 'Permintaan ditolak. Muat ulang halaman lalu coba lagi.') : null;
+}
+
 /** Sesi + peran wajib; mengembalikan akun atau Response penolakan. */
-function guard(req: Req, roles: Role[]): Me | Response {
-  const me = account(req);
+function guard(req: Req, cookies: Cookies, roles: Role[]): Me | Response {
+  const csrf = csrfRejected(req);
+  if (csrf) return csrf;
+  const me = account(cookies);
   if (!me) return fail(401, 'unauthenticated', 'Sesi berakhir. Masuk lagi.');
   if (!roles.includes(me.role)) return fail(403, 'forbidden_role', 'Bagian ini tidak tersedia untuk peranmu.');
   return me;
@@ -75,6 +91,8 @@ function scoped<T>(me: Me, all: T[], inScope: (me: Me, t: T) => boolean, categor
 export const handlers = [
   // ---------------- Masuk + 2FA (autentikator, tanpa SMS) ----------------
   http.post(api('/auth/sign-in'), async ({ request }) => {
+    const csrf = csrfRejected(request);
+    if (csrf) return csrf;
     const { email, password } = await body<{ email?: string; password?: string }>(request);
     const acc = db.accounts.find((a) => a.email.toLowerCase() === (email ?? '').trim().toLowerCase());
     if (!acc || password !== MOCK_PASSWORD) return fail(401, 'credentials_invalid', 'Email atau kata sandi salah.');
@@ -83,6 +101,8 @@ export const handlers = [
     return HttpResponse.json({ challengeId });
   }),
   http.post(api('/auth/code'), async ({ request }) => {
+    const csrf = csrfRejected(request);
+    if (csrf) return csrf;
     const { challengeId, code } = await body<{ challengeId?: string; code?: string }>(request);
     const ch = challengeId ? db.challenges.get(challengeId) : undefined;
     if (!ch) return fail(401, 'challenge_expired', 'Sesi masuk kedaluwarsa. Masuk lagi.');
@@ -94,25 +114,26 @@ export const handlers = [
     db.challenges.delete(challengeId!);
     const token = crypto.randomUUID();
     db.sessions.set(token, ch.accountId);
-    return HttpResponse.json({ token, me: db.accounts.find((a) => a.id === ch.accountId) });
+    // Backend memakai cookie httpOnly; di mock (browser) MSW menulis cookie ke document.cookie, jadi tanpa HttpOnly.
+    return HttpResponse.json(db.accounts.find((a) => a.id === ch.accountId), { headers: { 'Set-Cookie': `${SESSION_COOKIE}=${token}; Path=/api; SameSite=Strict` } });
   }),
-  http.get(api('/me'), ({ request }) => {
-    const me = account(request);
+  http.get(api('/me'), ({ cookies }) => {
+    const me = account(cookies);
     return me ? HttpResponse.json(me) : fail(401, 'unauthenticated', 'Sesi berakhir.');
   }),
-  http.post(api('/auth/sign-out'), ({ request }) => {
-    const token = request.headers.get('Authorization')?.replace(/^Bearer /, '');
+  http.post(api('/auth/sign-out'), ({ cookies }) => {
+    const token = cookies[SESSION_COOKIE];
     if (token) db.sessions.delete(token);
-    return new HttpResponse(null, { status: 204 });
+    return new HttpResponse(null, { status: 204, headers: { 'Set-Cookie': `${SESSION_COOKIE}=; Path=/api; Max-Age=0` } });
   }),
 
   // ---------------- Moderator: antrean konten, banding, kontrol komentar ----------------
-  http.get(api('/content'), ({ request }) => {
-    const me = guard(request, ['moderator']);
+  http.get(api('/content'), ({ request, cookies }) => {
+    const me = guard(request, cookies, ['moderator']);
     return me instanceof Response ? me : HttpResponse.json(db.content);
   }),
-  http.post<PathParams<'id'>>(api('/content/:id/decision'), async ({ request, params }) => {
-    const me = guard(request, ['moderator']);
+  http.post<PathParams<'id'>>(api('/content/:id/decision'), async ({ request, params, cookies }) => {
+    const me = guard(request, cookies, ['moderator']);
     if (me instanceof Response) return me;
     const { decision, reason } = await body<{ decision?: string; reason?: string }>(request);
     if (!reasonOk(reason)) return needReason();
@@ -124,12 +145,12 @@ export const handlers = [
     log(me, label, (item.type === 'comment' ? 'Komentar · ' : 'Laporan · ') + item.incident, reason!.trim());
     return new HttpResponse(null, { status: 204 });
   }),
-  http.get(api('/appeals'), ({ request }) => {
-    const me = guard(request, ['moderator']);
+  http.get(api('/appeals'), ({ request, cookies }) => {
+    const me = guard(request, cookies, ['moderator']);
     return me instanceof Response ? me : HttpResponse.json(db.appeals);
   }),
-  http.post<PathParams<'id'>>(api('/appeals/:id/decision'), async ({ request, params }) => {
-    const me = guard(request, ['moderator']);
+  http.post<PathParams<'id'>>(api('/appeals/:id/decision'), async ({ request, params, cookies }) => {
+    const me = guard(request, cookies, ['moderator']);
     if (me instanceof Response) return me;
     const { decision, reason } = await body<{ decision?: string; reason?: string }>(request);
     if (!reasonOk(reason)) return needReason();
@@ -143,12 +164,12 @@ export const handlers = [
     log(me, decision === 'accept' ? 'Banding diterima · konten ditampilkan lagi' : 'Banding ditolak', (item.type === 'comment' ? 'Komentar · ' : 'Laporan · ') + item.incident, reason!.trim());
     return new HttpResponse(null, { status: 204 });
   }),
-  http.get(api('/comment-controls'), ({ request }) => {
-    const me = guard(request, ['moderator']);
+  http.get(api('/comment-controls'), ({ request, cookies }) => {
+    const me = guard(request, cookies, ['moderator']);
     return me instanceof Response ? me : HttpResponse.json(db.incidents);
   }),
-  http.post<PathParams<'id'>>(api('/comment-controls/:id'), async ({ request, params }) => {
-    const me = guard(request, ['moderator']);
+  http.post<PathParams<'id'>>(api('/comment-controls/:id'), async ({ request, params, cookies }) => {
+    const me = guard(request, cookies, ['moderator']);
     if (me instanceof Response) return me;
     const { open, reason } = await body<{ open?: boolean; reason?: string }>(request);
     if (!reasonOk(reason)) return needReason();
@@ -162,12 +183,12 @@ export const handlers = [
   }),
 
   // ---------------- Petugas instansi: mungkin terkait, sengketa kategori (kategori + wilayah) ----------------
-  http.get(api('/related'), ({ request }) => {
-    const me = guard(request, ['agency']);
+  http.get(api('/related'), ({ request, cookies }) => {
+    const me = guard(request, cookies, ['agency']);
     return me instanceof Response ? me : HttpResponse.json(scoped(me, db.related, relatedInScope, relatedCategoryOk, (r) => r.category, () => undefined));
   }),
-  http.post<PathParams<'id'>>(api('/related/:id/decision'), async ({ request, params }) => {
-    const me = guard(request, ['agency']);
+  http.post<PathParams<'id'>>(api('/related/:id/decision'), async ({ request, params, cookies }) => {
+    const me = guard(request, cookies, ['agency']);
     if (me instanceof Response) return me;
     const { decision, reason } = await body<{ decision?: string; reason?: string }>(request);
     if (!reasonOk(reason)) return needReason();
@@ -179,14 +200,14 @@ export const handlers = [
     log(me, decision === 'merge' ? 'Laporan digabung manual' : 'Laporan dibiarkan terpisah', item.place + ' → ' + item.incident, reason!.trim());
     return new HttpResponse(null, { status: 204 });
   }),
-  http.get(api('/disputes'), ({ request }) => {
-    const me = guard(request, ['agency']);
+  http.get(api('/disputes'), ({ request, cookies }) => {
+    const me = guard(request, cookies, ['agency']);
     if (me instanceof Response) return me;
     const res = scoped(me, db.disputes, disputeInScope, disputeCategoryOk, (d) => d.canonical, (d) => d.handledBy);
     return HttpResponse.json({ ...res, items: res.items.map(({ handledBy: _h, ...d }) => d) });
   }),
-  http.post<PathParams<'id'>>(api('/disputes/:id/decision'), async ({ request, params }) => {
-    const me = guard(request, ['agency']);
+  http.post<PathParams<'id'>>(api('/disputes/:id/decision'), async ({ request, params, cookies }) => {
+    const me = guard(request, cookies, ['agency']);
     if (me instanceof Response) return me;
     const { decision, reason } = await body<{ decision?: string; reason?: string }>(request);
     if (!reasonOk(reason)) return needReason();
@@ -200,20 +221,20 @@ export const handlers = [
   }),
 
   // ---------------- Admin akun: pengajuan akun instansi ----------------
-  http.get(api('/applications'), ({ request }) => {
-    const me = guard(request, ['admin']);
+  http.get(api('/applications'), ({ request, cookies }) => {
+    const me = guard(request, cookies, ['admin']);
     return me instanceof Response ? me : HttpResponse.json(db.applications.map(({ applicantPhone: _p, ...a }) => a));
   }),
-  http.post<PathParams<'id'>>(api('/applications/:id/document-check'), ({ request, params }) => {
-    const me = guard(request, ['admin']);
+  http.post<PathParams<'id'>>(api('/applications/:id/document-check'), ({ request, params, cookies }) => {
+    const me = guard(request, cookies, ['admin']);
     if (me instanceof Response) return me;
     const app = db.applications.find((a) => a.id === params.id);
     if (!app) return notFound();
     app.documentCheckedBy = me.name;
     return new HttpResponse(null, { status: 204 });
   }),
-  http.post<PathParams<'id'>>(api('/applications/:id/phone-check'), async ({ request, params }) => {
-    const me = guard(request, ['admin']);
+  http.post<PathParams<'id'>>(api('/applications/:id/phone-check'), async ({ request, params, cookies }) => {
+    const me = guard(request, cookies, ['admin']);
     if (me instanceof Response) return me;
     const app = db.applications.find((a) => a.id === params.id);
     if (!app) return notFound();
@@ -229,8 +250,8 @@ export const handlers = [
     app.phoneCheck = { number, source, result, by: me.name, at: 'Hari ini, ' + clock() };
     return new HttpResponse(null, { status: 204 });
   }),
-  http.post<PathParams<'id'>>(api('/applications/:id/approve'), async ({ request, params }) => {
-    const me = guard(request, ['admin']);
+  http.post<PathParams<'id'>>(api('/applications/:id/approve'), async ({ request, params, cookies }) => {
+    const me = guard(request, cookies, ['admin']);
     if (me instanceof Response) return me;
     const { reason } = await body<{ reason?: string }>(request);
     if (!reasonOk(reason)) return needReason();
@@ -248,8 +269,8 @@ export const handlers = [
     log(me, second ? 'Persetujuan 2 dari 2 · akun aktif' : 'Persetujuan 1 dari 2', target, reason!.trim());
     return HttpResponse.json({ status: second ? 'approved' : 'pending_second_approval' });
   }),
-  http.post<PathParams<'id'>>(api('/applications/:id/reject'), async ({ request, params }) => {
-    const me = guard(request, ['admin']);
+  http.post<PathParams<'id'>>(api('/applications/:id/reject'), async ({ request, params, cookies }) => {
+    const me = guard(request, cookies, ['admin']);
     if (me instanceof Response) return me;
     const { reason } = await body<{ reason?: string }>(request);
     if (!reasonOk(reason)) return needReason();
@@ -261,8 +282,8 @@ export const handlers = [
   }),
 
   // ---------------- Log audit: baca saja ----------------
-  http.get(api('/audit'), ({ request }) => {
-    const me = guard(request, ['moderator', 'agency', 'admin']);
+  http.get(api('/audit'), ({ request, cookies }) => {
+    const me = guard(request, cookies, ['moderator', 'agency', 'admin']);
     if (me instanceof Response) return me;
     // audit-log.jsx: aksi admin akun tidak terlihat dari peran petugas instansi.
     return HttpResponse.json(me.role === 'agency' ? db.audit.filter((e) => e.actorType !== 'admin') : db.audit);

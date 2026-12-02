@@ -42,6 +42,7 @@ export function AccountsQueue({ items, me, onDecided, onToast, onChanged }: { it
 
   const phoneDone = !!sel?.phoneCheck;
   const docDone = !!sel && (!!sel.phoneCheck || !!sel.documentCheckedBy || !!docChecked[sel.id]);
+  const docUrl = sel ? api.applicationDocumentUrl(sel.id) : undefined;
   const iApproved = !!sel && sel.approvals.some(a => a.by === me.name);
   const needs: string[] = [];
   if (sel && !docDone) needs.push('periksa dokumen');
@@ -130,10 +131,14 @@ export function AccountsQueue({ items, me, onDecided, onToast, onChanged }: { it
           <span style={{ display: 'flex', gap: 6, alignItems: 'center', font: 'var(--type-body-m)', color: 'var(--ink-1)' }}>
             <Icon name={sel.emailOk ? 'check_circle' : 'help'} size={18} fill={sel.emailOk} color={sel.emailOk ? 'var(--success)' : 'var(--ink-2)'} />{sel.email}
           </span>
-          {sel.emailOk ? <span style={{ font: 'var(--type-body-s)', color: 'var(--ink-3)' }}>Domain .go.id cocok dengan instansi. Kode verifikasi sudah dikonfirmasi.</span> : null}
+          {sel.emailOk ? <span style={{ font: 'var(--type-body-s)', color: 'var(--ink-3)' }}>Domain .go.id cocok dengan instansi.</span> : null}
         </CheckStep>
         <CheckStep n={2} done={docDone} title="Dokumen kepegawaian">
-          <span style={{ display: 'flex', gap: 8, alignItems: 'center', font: 'var(--type-body-m)', color: 'var(--ink-1)' }}><Icon name="description" size={18} color="var(--navy-800)" />{sel.doc}</span>
+          <span style={{ display: 'flex', gap: 8, alignItems: 'center', font: 'var(--type-body-m)', color: 'var(--ink-1)' }}>
+            <Icon name="description" size={18} color="var(--navy-800)" />
+            {/* Buka dokumen (P22) — setiap pembukaan tercatat di log audit. Tidak ada di mode mock (fixture tanpa file). */}
+            {docUrl ? <a href={docUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--navy-800)', fontWeight: 600 }}>{sel.doc}</a> : sel.doc}
+          </span>
           {sel.phoneCheck || sel.documentCheckedBy ? <span style={{ font: 'var(--type-body-s)', color: 'var(--ink-3)' }}>Diperiksa oleh {sel.documentCheckedBy || sel.phoneCheck?.by}.</span> : (
             <div style={{ border: '1px solid var(--line)', borderRadius: 12, padding: '0 12px' }}>
               <Switch label="Nama, NIP, dan jabatan cocok" description="Cocokkan dengan data pengajuan. Jangan hanya mengandalkan dokumen." checked={!!docChecked[sel.id]} onChange={v => setDocChecked(s => ({ ...s, [sel.id]: v }))} />

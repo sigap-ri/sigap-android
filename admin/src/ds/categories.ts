@@ -21,9 +21,3 @@ export const CATEGORIES: Record<CategoryKey, CategoryDef> = {
   other: { key: 'other', label: 'Lainnya', icon: 'report', color: 'var(--cat-other)', ink: 'var(--cat-other-ink)', soft: 'var(--cat-other-soft)', on: 'var(--cat-other-on)', subtypes: ['Pohon tumbang', 'Listrik padam', 'Gempa', 'Angin kencang', 'Kecelakaan', 'Lain-lain'] },
 };
 
-export const STATUSES: Record<StatusKey, { key: StatusKey; label: string }> = {
-  single_report: { key: 'single_report', label: 'Belum terkonfirmasi' },
-  active: { key: 'active', label: 'Berlangsung' },
-  monitoring: { key: 'monitoring', label: 'Mereda' },
-  resolved: { key: 'resolved', label: 'Selesai' },
-};

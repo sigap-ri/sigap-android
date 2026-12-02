@@ -1,6 +1,10 @@
-# Kontrak data SIGAP RI — usulan frontend untuk Supabase
+# Kontrak data SIGAP RI — usulan frontend untuk Supabase (ARSIP)
 
-> **Status: USULAN.** Ditulis tim frontend dari kebutuhan layar di `design/` karena `api/openapi.yaml` dan proyek Supabase belum ada. Backend memiliki skema final; bila berbeda, skema backend menang dan fixture/klien disesuaikan (CLAUDE.md » Sumber kebenaran). SQL rujukan: `supabase/migrations/0001_proposal.sql`.
+> **Status: ARSIP sejak 2026-10-16.** Digantikan backend NestJS: kontrak yang berlaku ada di
+> repo backend `SIGAPRI_BE` (`openapi.yaml` + `docs/api.md`), skema database di `migrations/` repo itu. Folder `supabase/` (SQL usulan) sudah dihapus. Dokumen ini disimpan karena rujukan nama tabel,
+> enum, dan aturan di komentar kode lama masih menunjuk ke sini; enum dan aturannya tetap sama dengan backend.
+>
+> Status lama: usulan tim frontend dari kebutuhan layar di `design/` sebelum ada backend.
 
 Prinsip yang dikunci keputusan produk (`design/daftar-kesepakatan.md` A, `keputusan-produk.md` §2–§9):
 1. Report dan Incident entitas terpisah, masing-masing punya status.

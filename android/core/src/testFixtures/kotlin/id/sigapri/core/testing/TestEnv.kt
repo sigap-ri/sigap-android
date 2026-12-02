@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import androidx.core.graphics.createBitmap
+import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.work.ListenableWorker
 import androidx.work.testing.TestListenableWorkerBuilder
@@ -56,7 +57,7 @@ class OutboxEnv(backendConfig: FakeBackend.Config = FakeBackend.Config(uploadSte
     val clock = FakeClock()
     val network = NetworkSimulator()
     val backend = FakeBackend(RepoFixtureSource(), clock, network, backendConfig)
-    val db = SigapDatabase.inMemory(context)
+    val db: SigapDatabase = Room.inMemoryDatabaseBuilder(context, SigapDatabase::class.java).allowMainThreadQueries().build()
     val dao = db.outbox()
     val enqueued = mutableListOf<String>()
     val scheduler = RecordingScheduler(enqueued)

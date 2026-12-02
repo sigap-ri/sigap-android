@@ -1,5 +1,6 @@
 package id.sigapri.core.format
 
+import id.sigapri.core.model.GeoPoint
 import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
@@ -8,7 +9,7 @@ import java.util.Locale
 import kotlin.math.roundToInt
 
 /**
- * Format waktu, jarak, dan arah untuk copy warga (design/readme.md » Konten): waktu 24 jam dengan titik ("10.32"),
+ * Format waktu, jarak, koordinat, dan arah untuk copy warga (design/readme.md » Konten): waktu 24 jam dengan titik ("10.32"),
  * relatif untuk kesegaran ("25 mnt lalu", "3 jam lalu", "kemarin"), desimal koma ("1,4 km"), zona WIB.
  * Kosakata hanya yang dipakai design (data*.js); tidak ada bentuk baru.
  */
@@ -64,6 +65,13 @@ object SigapFormat {
         meters < 9_950 -> String.format(ID, "%.1f", meters / 1000.0).removeSuffix(",0").removeSuffix(".0") + " km"
         else -> "${(meters / 1000.0).roundToInt()} km"
     }
+
+    /** Radius Area Pantau / jarak notifikasi (watch-areas.jsx `fmtRadius`): "500 m", "1 km", "1,5 km". */
+    fun radius(meters: Int): String =
+        if (meters >= 1000) (meters / 1000.0).toString().removeSuffix(".0").replace('.', ',') + " km" else "$meters m"
+
+    /** Koordinat titik (data-2.js `coords`): "-6,1912, 106,7879" — 4 desimal, desimal koma. */
+    fun coords(p: GeoPoint): String = String.format(ID, "%.4f, %.4f", p.lat, p.lng)
 
     /** Nama tampilan ringkas (detail-screen.jsx: komentar sendiri "Rina S."): "Rina Saraswati" → "Rina S.". */
     fun shortName(full: String): String {

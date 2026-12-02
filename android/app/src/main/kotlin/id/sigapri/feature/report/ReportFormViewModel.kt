@@ -24,7 +24,6 @@ import id.sigapri.core.platform.SigapClock
 import id.sigapri.core.settings.ReportDefaults
 import id.sigapri.designsystem.component.screen.LOCATION_PICKER_MAX_SHIFT_M
 import id.sigapri.designsystem.component.screen.LocationPickerMode
-import id.sigapri.feature.home.HomeViewModel
 import java.time.Instant
 import javax.inject.Inject
 import kotlin.math.roundToInt
@@ -75,7 +74,7 @@ data class ReportFormUiState(
     /** Alamat titik laporan (geocode, hanya saat online). */
     val place: PlaceName? = null,
     /** Titik tengah peta pada mode tanpa lokasi. */
-    val manualCenter: GeoPoint = HomeViewModel.DEFAULT_CENTER,
+    val manualCenter: GeoPoint = LocationProvider.DEFAULT_CENTER,
     val anonymous: Boolean = true,
     val wifiOnly: Boolean = true,
     val submitting: Boolean = false,
@@ -89,18 +88,24 @@ data class ReportFormUiState(
 
     /** Titik yang dikirim: offline → GPS HP; tanpa lokasi → tengah peta; selain itu pin (≤ 150 m) atau lokasi pengguna. */
     val reportPoint: GeoPoint
-        get() = when (mode) {
-            LocationPickerMode.Offline -> user!!.point
-            LocationPickerMode.Manual -> manualCenter
-            LocationPickerMode.Gps -> draft.pin?.let { Geo.clamp(user!!.point, it, MAX_SHIFT_M) } ?: user!!.point
+        get() {
+            val here = user?.point ?: return manualCenter // tanpa lokasi = mode Manual
+            return when (mode) {
+                LocationPickerMode.Offline -> here
+                LocationPickerMode.Manual -> manualCenter
+                LocationPickerMode.Gps -> draft.pin?.let { Geo.clamp(here, it, MAX_SHIFT_M) } ?: here
+            }
         }
 
     /** Jarak pin dari lokasi pengguna (0 saat offline / tanpa lokasi). */
     val pinShiftM: Int
-        get() = if (mode == LocationPickerMode.Gps && draft.pin != null) {
-            Geo.distanceM(user!!.point, reportPoint).roundToInt().coerceIn(0, LOCATION_PICKER_MAX_SHIFT_M)
-        } else {
-            0
+        get() {
+            val here = user?.point
+            return if (here != null && mode == LocationPickerMode.Gps && draft.pin != null) {
+                Geo.distanceM(here, reportPoint).roundToInt().coerceIn(0, LOCATION_PICKER_MAX_SHIFT_M)
+            } else {
+                0
+            }
         }
 
     /** "Kirim Laporan" nonaktif hanya bila Lainnya tanpa subtipe (report-form.jsx). */
@@ -138,7 +143,7 @@ class ReportFormViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val draft = MutableStateFlow(savedState.get<String>(KEY_DRAFT)?.let { decodeOrNull(it, FormDraft.serializer()) } ?: FormDraft())
-    private val manualCenter = MutableStateFlow(savedState.get<DoubleArray>(KEY_MANUAL)?.let { GeoPoint(it[0], it[1]) } ?: HomeViewModel.DEFAULT_CENTER)
+    private val manualCenter = MutableStateFlow(savedState.get<DoubleArray>(KEY_MANUAL)?.let { GeoPoint(it[0], it[1]) } ?: LocationProvider.DEFAULT_CENTER)
     private val submitting = MutableStateFlow(false)
     private val place = MutableStateFlow<PlaceName?>(null)
     private val lastSync = incidents.observeLastSync().stateIn(viewModelScope, SharingStarted.Eagerly, null)
@@ -205,8 +210,9 @@ class ReportFormViewModel @Inject constructor(
     /** Geser pin — dibatasi 150 m dari lokasi pengguna (haversine). Diabaikan saat offline / tanpa lokasi. */
     fun movePin(target: GeoPoint) {
         val s = snapshot()
-        if (s.mode != LocationPickerMode.Gps) return
-        update { it.copy(pin = Geo.clamp(s.user!!.point, target, ReportFormUiState.MAX_SHIFT_M)) }
+        val here = s.user?.point
+        if (s.mode != LocationPickerMode.Gps || here == null) return
+        update { it.copy(pin = Geo.clamp(here, target, ReportFormUiState.MAX_SHIFT_M)) }
     }
 
     fun recenter() = update { it.copy(pin = null) }

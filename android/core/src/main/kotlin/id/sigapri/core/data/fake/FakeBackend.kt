@@ -372,8 +372,7 @@ class FakeBackend(
 
     private fun statusOf(r: ServerReport): ReportStatusResult {
         val elapsed = Duration.between(r.receivedAt, clock.now()).toMillis()
-        val state = when {
-            r.outcome != null -> r.outcome!!
+        val state = r.outcome ?: when {
             elapsed < config.matchingAfterMs -> ProcessingState.RECEIVED
             elapsed < config.finalAfterMs -> ProcessingState.MATCHING
             else -> resolveMatch(r)
@@ -401,11 +400,11 @@ class FakeBackend(
         val p = r.payload
         // Penggabungan otomatis (Keputusan tambahan #22): kandidat terdekat; Lainnya tidak pernah digabung otomatis.
         val chosen = if (p.reporterCategory == Category.OTHER) null else candidates(p.location, p.reporterCategory, p.reportedAt).firstOrNull()
-        if (chosen != null) {
+        val outcome = if (chosen != null) {
             val updated = chosen.copy(reportCount = chosen.reportCount + 1, lastReportAt = r.receivedAt, lastActivityAt = r.receivedAt)
             incidents[incidents.indexOf(chosen)] = updated
             r.incidentId = updated.id
-            r.outcome = ProcessingState.MERGED
+            ProcessingState.MERGED
         } else {
             val now = r.receivedAt
             val place = placeOf(p.location)
@@ -430,9 +429,10 @@ class FakeBackend(
             )
             incidents += created
             r.incidentId = created.id
-            r.outcome = ProcessingState.NEW_INCIDENT
+            ProcessingState.NEW_INCIDENT
         }
-        return r.outcome!!
+        r.outcome = outcome
+        return outcome
     }
 
     override suspend fun myReports(): List<OwnReport> {

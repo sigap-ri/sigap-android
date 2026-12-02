@@ -88,11 +88,12 @@ class ProfileActions(
     val onRules: () -> Unit = {},
     val onPrivacyPolicy: () -> Unit = {},
     val onSignOut: () -> Unit = {},
+    val onDeleteAccount: () -> Unit = {},
     val onSignIn: () -> Unit = {},
 )
 
 /** Lembar terbuka di Profil. */
-enum class ProfileSheet { Name, Agency, Logout }
+enum class ProfileSheet { Name, Agency, Logout, DeleteAccount }
 
 /** "RS" dari "Rina Saraswati". */
 fun initials(name: String): String = name.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }.let { p ->
@@ -205,6 +206,8 @@ fun ProfileScreen(
                     if (state.signedIn) {
                         SettingsDivider()
                         ProfileRow("logout", stringResource(R.string.profile_logout), onClick = { sheet = ProfileSheet.Logout }, danger = true, trailing = null)
+                        SettingsDivider()
+                        ProfileRow("delete", stringResource(R.string.profile_delete), onClick = { sheet = ProfileSheet.DeleteAccount }, danger = true, trailing = null)
                     }
                 }
                 Column(Modifier.fillMaxWidth().padding(top = SigapDimens.space1), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(SigapLayout.gap6)) {
@@ -226,6 +229,7 @@ fun ProfileScreen(
             ProfileSheet.Name -> NameSheet(p?.displayName.orEmpty(), onDismiss = { sheet = null }, onSave = { sheet = null; actions.onSaveName(it) })
             ProfileSheet.Agency -> AgencySheet(onDismiss = { sheet = null }, onStart = { sheet = null; actions.onStartApplication() })
             ProfileSheet.Logout -> LogoutSheet(onDismiss = { sheet = null }, onConfirm = { sheet = null; actions.onSignOut() })
+            ProfileSheet.DeleteAccount -> DeleteAccountSheet(onDismiss = { sheet = null }, onConfirm = { sheet = null; actions.onDeleteAccount() })
             null -> Unit
         }
     }
@@ -315,6 +319,25 @@ private fun BoxScope.LogoutSheet(onDismiss: () -> Unit, onConfirm: () -> Unit) {
             ButtonRow(
                 secondary = { Button(stringResource(DsR.string.sigap_cancel), onClick = onDismiss, variant = ButtonVariant.Secondary) },
                 primary = { Button(stringResource(R.string.profile_logout), onClick = onConfirm, fullWidth = true) },
+            )
+        }
+    }
+}
+
+/**
+ * "Hapus akun?" — bukan dari design: pola lembar konfirmasi [LogoutSheet] dengan copy baku (kebijakan Google Play,
+ * docs/visual-diff.md). Tanpa OTP ulang (keputusan default docs/api.md §9).
+ */
+@Composable
+private fun BoxScope.DeleteAccountSheet(onDismiss: () -> Unit, onConfirm: () -> Unit) {
+    val title = stringResource(R.string.profile_delete_title)
+    ModalBottomSheetHost(title, onDismiss) {
+        SheetBody {
+            Text(title, Modifier.semantics { heading() }, style = SigapTheme.typography.titleL, color = SigapTheme.colors.ink1)
+            Text(stringResource(R.string.profile_delete_body), style = SigapTheme.typography.bodyM, color = SigapTheme.colors.ink2)
+            ButtonRow(
+                secondary = { Button(stringResource(DsR.string.sigap_cancel), onClick = onDismiss, variant = ButtonVariant.Secondary) },
+                primary = { Button(stringResource(R.string.profile_delete), onClick = onConfirm, fullWidth = true) },
             )
         }
     }

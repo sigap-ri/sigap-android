@@ -2,7 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { ApiError } from './api/AdminApi';
 import { db } from './mocks/db';
-import { ACCOUNTS, apiAs, lastToken, rawFetch, renderSignedIn, visibleText } from './test/helpers';
+import { ACCOUNTS, apiAs, rawFetch, renderSignedIn, visibleText } from './test/helpers';
 
 async function rejected(p: Promise<unknown>): Promise<ApiError> {
   const e = await p.then(() => null, (x: unknown) => x);
@@ -66,11 +66,10 @@ describe('Setiap keputusan wajib alasan dan menulis log audit', () => {
 
 describe('Log audit tidak bisa diubah dari panel', () => {
   it('server menolak ubah/hapus/tambah langsung (405); panel tidak punya kontrol ubah', async () => {
-    await apiAs(ACCOUNTS.dewi);
-    const token = lastToken();
+    const dewi = await apiAs(ACCOUNTS.dewi);
     const before = db.audit.length;
     for (const [m, p] of [['PUT', '/audit/l1'], ['PATCH', '/audit/l1'], ['DELETE', '/audit/l1'], ['DELETE', '/audit'], ['POST', '/audit']] as const) {
-      const res = await rawFetch(m, p, token, { action: 'diubah' });
+      const res = await rawFetch(m, p, dewi.cookie(), { action: 'diubah' });
       expect(res.status).toBe(405);
     }
     expect(db.audit.length).toBe(before);

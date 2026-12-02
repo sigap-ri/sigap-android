@@ -15,7 +15,6 @@ import id.sigapri.designsystem.component.report.ReportModeration
 import id.sigapri.designsystem.component.report.ReportOutcome
 import id.sigapri.designsystem.component.report.UploadItem
 import id.sigapri.designsystem.component.report.UploadState
-import id.sigapri.feature.report.coordsText
 import id.sigapri.ui.key
 import java.time.Instant
 import java.time.ZoneId
@@ -94,7 +93,7 @@ fun OwnReportCard(
     val incidentId = report.incidentId
     MyReportCard(
         category = report.reporterCategory.key,
-        place = report.placeStreet ?: coordsText(report.location),
+        place = report.placeStreet ?: SigapFormat.coords(report.location),
         reportedAt = reportedAt,
         modifier = modifier,
         text = report.text.ifBlank { null },

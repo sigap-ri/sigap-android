@@ -87,6 +87,7 @@ import id.sigapri.designsystem.theme.SigapShapes
 import id.sigapri.designsystem.theme.SigapTheme
 import id.sigapri.feature.officer.SplitSheet
 import id.sigapri.feature.officer.StatusSheet
+import id.sigapri.platform.remotePhoto
 import id.sigapri.ui.categoryLabel
 import id.sigapri.ui.incidentCategoryLabel
 import id.sigapri.ui.key
@@ -161,8 +162,13 @@ fun DetailScreen(
                 DetailPhase.Loading -> DetailLoading()
                 DetailPhase.Error -> DetailError(state, actions)
                 DetailPhase.Ready -> {
-                    DetailContent(state, state.incident!!, state.detail!!, actions, scroll, focusComments, onSheet = { sheet = it }, Modifier.weight(1f))
-                    DetailActionBar(state, actions) { sheet = it }
+                    // Ready selalu membawa kejadian + detail; null di sini = keadaan yang tidak mungkin, tidak ada yang digambar.
+                    val incident = state.incident
+                    val detail = state.detail
+                    if (incident != null && detail != null) {
+                        DetailContent(state, incident, detail, actions, scroll, focusComments, onSheet = { sheet = it }, Modifier.weight(1f))
+                        DetailActionBar(state, actions) { sheet = it }
+                    }
                 }
             }
         }
@@ -411,7 +417,13 @@ private fun DetailContent(
                     horizontalArrangement = Arrangement.spacedBy(SigapDimens.space2),
                 ) {
                     detail.media.forEachIndexed { i, m ->
-                        MediaTile(kind = m.kind.key, sensitive = m.sensitive, caption = m.capturedAt?.let(SigapFormat::clock), onOpen = { actions.onOpenMedia(i) })
+                        MediaTile(
+                            kind = m.kind.key,
+                            sensitive = m.sensitive,
+                            caption = m.capturedAt?.let(SigapFormat::clock),
+                            image = remotePhoto(m.id),
+                            onOpen = { actions.onOpenMedia(i) },
+                        )
                     }
                 }
             }

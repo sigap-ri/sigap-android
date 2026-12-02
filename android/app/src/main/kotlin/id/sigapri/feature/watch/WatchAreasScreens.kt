@@ -43,6 +43,7 @@ import id.sigapri.R
 import id.sigapri.core.data.geo.Geo
 import id.sigapri.core.data.remote.WatchAreaRules
 import id.sigapri.core.format.SigapFormat
+import id.sigapri.core.location.LocationProvider
 import id.sigapri.core.model.GeoPoint
 import id.sigapri.core.model.WatchArea
 import id.sigapri.core.model.WatchAreaKind
@@ -80,9 +81,6 @@ import id.sigapri.designsystem.component.alerts.WatchAreaKind as DsAreaKind
 
 /** Skala peta Area Pantau: 15 m per dp (watch-areas.jsx `AREA_M_PER_PX`). */
 const val AREA_METERS_PER_DP = 15.0
-
-/** "1 km", "1,5 km", "500 m" (watch-areas.jsx `fmtRadius`). */
-fun formatRadius(m: Int): String = if (m >= 1000) (m / 1000.0).toString().removeSuffix(".0").replace('.', ',') + " km" else "$m m"
 
 val WatchAreaKind.ds: DsAreaKind
     get() = when (this) {
@@ -175,7 +173,7 @@ data class WatchAreasUiState(
     val failed: Boolean = false,
 ) {
     val canAdd: Boolean get() = areas.size < WatchAreaRules.MAX_AREAS
-    val focus: GeoPoint get() = areas.firstOrNull { it.kind == WatchAreaKind.CURRENT }?.center ?: user ?: areas.firstOrNull()?.center ?: id.sigapri.feature.home.HomeViewModel.DEFAULT_CENTER
+    val focus: GeoPoint get() = areas.firstOrNull { it.kind == WatchAreaKind.CURRENT }?.center ?: user ?: areas.firstOrNull()?.center ?: LocationProvider.DEFAULT_CENTER
 }
 
 /** Area Pantau (watch-areas.jsx `WatchAreasScreen`) atau keadaan kosong (empty-states.jsx `WatchAreasEmpty`). */
@@ -252,7 +250,7 @@ private fun AreaList(state: WatchAreasUiState, actions: WatchAreasActions) {
                         onToggle = { on -> actions.onToggle(a, on) },
                         kind = a.kind.ds,
                         address = a.address,
-                        radiusText = formatRadius(a.radiusM),
+                        radiusText = SigapFormat.radius(a.radiusM),
                         activeCount = if (a.enabled) a.activeIncidentCount else null,
                         note = when {
                             !a.enabled -> stringResource(R.string.areas_notif_off)
@@ -399,8 +397,8 @@ fun WatchAreaEditScreen(draft: AreaDraft, others: List<WatchArea>, actions: Area
                         min = WatchAreaRules.MIN_RADIUS_M.toFloat(),
                         max = WatchAreaRules.MAX_RADIUS_M.toFloat(),
                         step = WatchAreaRules.STEP_M.toFloat(),
-                        marks = listOf(500f, 1000f, 2000f, 3000f).map { SliderMark(it, formatRadius(it.toInt())) },
-                        format = { formatRadius(it.toInt()) },
+                        marks = listOf(500f, 1000f, 2000f, 3000f).map { SliderMark(it, SigapFormat.radius(it.toInt())) },
+                        format = { SigapFormat.radius(it.toInt()) },
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(SigapDimens.space2)) {
                         Icon("notifications", size = SigapLayout.icon16, tint = c.navy800)

@@ -6,7 +6,7 @@ import { App } from './App';
 import { ApiError } from './api/AdminApi';
 import { createHttpApi } from './api/httpApi';
 import { MOCK_PASSWORD } from './mocks/accounts';
-import { ACCOUNTS, apiAs, renderSignedIn, visibleText } from './test/helpers';
+import { ACCOUNTS, apiAs, cookieJarFetch, renderSignedIn, visibleText } from './test/helpers';
 
 const sections = () => within(screen.getByRole('navigation', { name: 'Bagian' })).getAllByRole('button').map(b => visibleText(b).replace(/\d+$/, ''));
 
@@ -57,7 +57,7 @@ describe('Peran dari sesi: tiap akun hanya melihat bagiannya', () => {
 describe('Masuk + 2FA', () => {
   it('kata sandi salah ditolak; kode 000000 = kode salah dengan sisa percobaan', async () => {
     const user = userEvent.setup();
-    render(<App api={createHttpApi('http://localhost')} />);
+    render(<App api={createHttpApi('http://localhost', { fetch: cookieJarFetch().fetch })} />);
     await user.type(await screen.findByRole('textbox', { name: 'Email' }), ACCOUNTS.sari);
     await user.type(screen.getByLabelText(/^Kata sandi/), 'salah-sekali');
     await user.click(screen.getByRole('button', { name: 'Lanjut' }));
@@ -73,7 +73,7 @@ describe('Masuk + 2FA', () => {
   });
 
   it('tanpa sesi semua data ditolak (401)', async () => {
-    const e = await createHttpApi('http://localhost').content().then(() => null, (x: unknown) => x);
+    const e = await createHttpApi('http://localhost', { fetch: cookieJarFetch().fetch }).content().then(() => null, (x: unknown) => x);
     expect((e as ApiError).status).toBe(401);
   });
 });

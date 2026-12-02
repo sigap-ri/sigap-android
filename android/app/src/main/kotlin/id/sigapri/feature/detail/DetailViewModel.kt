@@ -7,9 +7,9 @@ import androidx.navigation.toRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.sigapri.R
 import id.sigapri.core.data.CommentRules
+import id.sigapri.core.data.geo.Geo
 import id.sigapri.core.data.remote.AuthBackend
 import id.sigapri.core.data.remote.OfficerBackend
-import id.sigapri.core.data.geo.Geo
 import id.sigapri.core.data.remote.UserBackend
 import id.sigapri.core.data.repository.IncidentRepository
 import id.sigapri.core.data.repository.ReportRepository
@@ -27,8 +27,11 @@ import id.sigapri.core.platform.ConnectivityStatus
 import id.sigapri.core.platform.SigapClock
 import id.sigapri.core.settings.AppPreferences
 import id.sigapri.core.settings.FeatureFlags
-import id.sigapri.feature.home.UiMessage
 import id.sigapri.navigation.DetailRoute
+import id.sigapri.ui.UiMessage
+import java.time.Duration
+import java.time.Instant
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -38,9 +41,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.time.Duration
-import java.time.Instant
-import javax.inject.Inject
 
 /** Keadaan sementara aksi yang sedang dikirim (tombol berubah seketika, dikoreksi data server setelahnya). */
 data class PendingActions(val corroborated: Boolean? = null, val following: Boolean? = null, val helpful: Map<String, Boolean> = emptyMap())

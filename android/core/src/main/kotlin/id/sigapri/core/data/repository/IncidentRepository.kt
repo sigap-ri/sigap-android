@@ -1,5 +1,6 @@
 package id.sigapri.core.data.repository
 
+import id.sigapri.core.data.geo.Geo
 import id.sigapri.core.data.local.CachedIncidentEntity
 import id.sigapri.core.data.local.IncidentCacheDao
 import id.sigapri.core.data.local.SyncKeys
@@ -14,6 +15,7 @@ import id.sigapri.core.model.ContentTarget
 import id.sigapri.core.model.GeoPoint
 import id.sigapri.core.model.Incident
 import id.sigapri.core.model.IncidentDetail
+import id.sigapri.core.model.IncidentStatus
 import id.sigapri.core.model.MergeFeedbackReason
 import id.sigapri.core.model.SigapJson
 import id.sigapri.core.model.StillHappeningAnswer
@@ -65,15 +67,37 @@ class IncidentRepository(
         }
     }
 
-    /** Memuat kejadian sekitar ke cache. Gagal jaringan → [Result.failure] dan cache lama tetap dipakai. */
+    /**
+     * Memuat kejadian sekitar ke cache, lalu membuang kejadian tersimpan yang tidak dikembalikan server lagi
+     * ([staleIds]). Gagal jaringan → [Result.failure] dan cache lama tetap dipakai.
+     */
     suspend fun refresh(center: GeoPoint, radiusM: Int = DEFAULT_RADIUS_M, includeResolved: Boolean = true): Result<Int> = try {
         val items = backend.nearbyIncidents(center, radiusM, includeResolved)
         val now = clock.now().toEpochMilli()
         cache.upsertAll(items.map { inc -> row(inc, cache.get(inc.id)?.detailJson, now) })
+        val stale = staleIds(center, radiusM, includeResolved, items)
+        if (stale.isNotEmpty()) cache.deleteIds(stale)
         meta.put(SyncMetaEntity(SyncKeys.INCIDENTS_LAST_SYNC, now.toString()))
         Result.success(items.size)
     } catch (e: IOException) {
         Result.failure(e)
+    }
+
+    /**
+     * Kejadian tersimpan di dalam jangkauan permintaan yang tidak ada di jawaban server: sudah digabung ke kejadian lain,
+     * disembunyikan moderator, atau dipisahkan petugas. Tanpa ini pin lama tertinggal di peta selamanya (tinjauan teknis
+     * A1). Kejadian di luar jangkauan (mis. dibuka dari notifikasi) tetap disimpan. Bila server memotong hasil di
+     * [NEARBY_LIMIT], jangkauan = jarak kejadian terjauh yang dikembalikan.
+     */
+    private suspend fun staleIds(center: GeoPoint, radiusM: Int, includeResolved: Boolean, items: List<Incident>): List<String> {
+        val returned = items.mapTo(HashSet()) { it.id }
+        val reachM = if (items.size >= NEARBY_LIMIT) items.maxOf { Geo.distanceM(center, it.center) } else radiusM.toDouble()
+        return cache.all().mapNotNull { row ->
+            if (row.id in returned) return@mapNotNull null
+            val inc = SigapJson.decodeFromString(Incident.serializer(), row.json)
+            val requested = includeResolved || inc.status != IncidentStatus.RESOLVED
+            row.id.takeIf { requested && Geo.distanceM(center, inc.center) <= reachM }
+        }
     }
 
     /**
@@ -140,5 +164,8 @@ class IncidentRepository(
     companion object {
         /** Radius muat kejadian sekitar (m); daftar Beranda menyaring ≤ 2 km ("N kejadian dalam 2 km"). */
         const val DEFAULT_RADIUS_M = 10_000
+
+        /** Batas jumlah kejadian per jawaban `GET /v1/incidents` (openapi.yaml V6 di repo SIGAPRI_BE, urut jarak). */
+        const val NEARBY_LIMIT = 200
     }
 }

@@ -34,20 +34,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.zIndex
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.SavedStateHandle
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewModelScope
-import androidx.navigation.toRoute
-import dagger.hilt.android.lifecycle.HiltViewModel
 import id.sigapri.R
-import id.sigapri.core.data.repository.IncidentRepository
 import id.sigapri.core.format.SigapFormat
 import id.sigapri.core.model.AbuseReason
-import id.sigapri.core.model.ContentTarget
 import id.sigapri.core.model.Incident
 import id.sigapri.core.model.MediaItem
 import id.sigapri.designsystem.R as DsR
@@ -63,34 +57,11 @@ import id.sigapri.designsystem.theme.SigapDimens
 import id.sigapri.designsystem.theme.SigapLayout
 import id.sigapri.designsystem.theme.SigapShapes
 import id.sigapri.designsystem.theme.SigapTheme
-import id.sigapri.navigation.ViewerRoute
-import javax.inject.Inject
+import id.sigapri.platform.remotePhoto
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
 
 data class ViewerUiState(val incident: Incident? = null, val media: List<MediaItem> = emptyList())
-
-@HiltViewModel
-class PhotoViewerViewModel @Inject constructor(
-    savedState: SavedStateHandle,
-    private val incidents: IncidentRepository,
-) : ViewModel() {
-    private val route = savedState.toRoute<ViewerRoute>()
-    val startIndex: Int = route.index
-
-    val state: StateFlow<ViewerUiState> = incidents.observeIncident(route.incidentId)
-        .map { ViewerUiState(it?.incident, it?.detail?.media.orEmpty()) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ViewerUiState())
-
-    fun flag(photoId: String, reason: AbuseReason, note: String?, done: (Boolean) -> Unit) {
-        viewModelScope.launch { done(incidents.flagContent(route.incidentId, ContentTarget.PHOTO, photoId, reason, note).isSuccess) }
-    }
-}
 
 @Composable
 fun PhotoViewerRoute(onClose: () -> Unit, vm: PhotoViewerViewModel = hiltViewModel()) {
@@ -110,8 +81,8 @@ fun PhotoViewerRoute(onClose: () -> Unit, vm: PhotoViewerViewModel = hiltViewMod
 
 /**
  * Penampil foto (capture.jsx `PhotoViewer`): konten sensitif tetap tertutup sampai pengguna memilih menampilkannya.
- * Gambar asli belum tersedia (bucket privat, api-gaps G15) — area foto memakai placeholder bergaris prototipe;
- * "Simpan ke galeri" nonaktif sampai URL foto tersedia.
+ * Prod menampilkan foto dari server (V44, [remotePhoto]); mock memakai placeholder bergaris prototipe. "Simpan ke
+ * galeri" tetap nonaktif (api-gaps G30).
  */
 @Composable
 fun PhotoViewerScreen(
@@ -145,10 +116,11 @@ fun PhotoViewerScreen(
             }
             val item = items.getOrNull(index)
             val hidden = item?.sensitive == true && index !in revealed && !LocalRevealSensitiveMedia.current
+            val photo = item?.let { remotePhoto(it.id, ContentScale.Fit) }
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 Canvas(Modifier.matchParentSize()) {
                     if (hidden) stripes(SigapComponentColors.SensitiveStripeA, SigapComponentColors.SensitiveStripeB, SigapLayout.viewerStripeSensitive)
-                    else stripes(SigapComponentColors.ViewerStripeA, SigapComponentColors.ViewerStripeB, SigapLayout.viewerStripe)
+                    else if (photo == null) stripes(SigapComponentColors.ViewerStripeA, SigapComponentColors.ViewerStripeB, SigapLayout.viewerStripe)
                 }
                 if (hidden) {
                     Column(
@@ -161,6 +133,8 @@ fun PhotoViewerScreen(
                         Text(stringResource(R.string.viewer_sensitive_body), style = SigapTheme.typography.bodyM, color = fg.copy(alpha = 0.78f), textAlign = TextAlign.Center)
                         Button(stringResource(R.string.viewer_reveal), onClick = { revealed = revealed + index })
                     }
+                } else if (photo != null) {
+                    photo()
                 } else if (item != null) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(SigapDimens.space2)) {
                         Icon("image", size = SigapLayout.viewerPlaceholderIcon, tint = SigapComponentColors.CameraMuted)
@@ -180,7 +154,8 @@ fun PhotoViewerScreen(
             ) {
                 item?.let { m ->
                     val time = m.capturedAt?.let(SigapFormat::clock)
-                    val caption = if (m.reporterName != null && time != null) stringResource(R.string.viewer_caption, m.reporterName!!, time) else listOfNotNull(m.reporterName, time).joinToString(sep)
+                    val name = m.reporterName
+                    val caption = if (name != null && time != null) stringResource(R.string.viewer_caption, name, time) else listOfNotNull(name, time).joinToString(sep)
                     if (caption.isNotEmpty()) Text(caption, style = SigapTheme.typography.bodyM, color = fg)
                 }
                 state.incident?.let { i -> Text(i.title + sep + i.areaShort, style = SigapTheme.typography.bodyS, color = fg.copy(alpha = 0.66f)) }
@@ -196,11 +171,13 @@ fun PhotoViewerScreen(
                                 .semantics { contentDescription = label },
                             contentAlignment = Alignment.Center,
                         ) {
+                            // Gambar kecil foto sensitif tetap tertutup pola garis (tidak pernah dipratinjau).
+                            val thumb = if (m.sensitive) null else remotePhoto(m.id)
                             Canvas(Modifier.matchParentSize()) {
                                 if (m.sensitive) stripes(SigapComponentColors.SensitiveStripeA, SigapComponentColors.SensitiveStripeB, SigapLayout.viewerThumbStripeSensitive)
                                 else stripes(SigapComponentColors.ViewerStripeA, SigapComponentColors.ViewerStripeB, SigapLayout.viewerThumbStripe)
                             }
-                            Icon(if (m.sensitive) "visibility_off" else "image", size = SigapLayout.icon18, tint = fg.copy(alpha = 0.6f))
+                            if (thumb != null) thumb() else Icon(if (m.sensitive) "visibility_off" else "image", size = SigapLayout.icon18, tint = fg.copy(alpha = 0.6f))
                         }
                     }
                 }

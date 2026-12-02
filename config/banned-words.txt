@@ -1,5 +1,6 @@
 # Pola kata terlarang (regex, satu per baris, tanpa membedakan huruf besar).
-# Dibaca oleh task Gradle `checkDesignRules` (android/) dan `npm run check:words` (admin/).
+# Dibaca oleh task Gradle `checkDesignRules` (android/) dan `npm run check:words` (admin/). Repo SIGAPRI_BE menyimpan
+# salinan yang sama (config/banned-words.txt) — ubah di kedua repo sekaligus.
 # Ditulis dengan kelas karakter supaya file ini sendiri tidak cocok dengan polanya.
 # Sumber aturan: design/daftar-kesepakatan.md #14, CLAUDE.md » Aturan produk.
 ver[i]fied

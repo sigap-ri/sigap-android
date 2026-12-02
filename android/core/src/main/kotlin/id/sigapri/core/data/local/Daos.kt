@@ -55,7 +55,10 @@ interface OutboxDao {
     @Query("DELETE FROM outbox_photo")
     suspend fun deleteAllPhotos()
 
-    /** Menu debug (mock): mengosongkan "Laporan Saya". */
+    @Query("SELECT localPath FROM outbox_photo")
+    suspend fun allPhotoPaths(): List<String>
+
+    /** Mengosongkan "Laporan Saya" (menu debug mock, akun dihapus). */
     @Transaction
     suspend fun deleteAll() {
         deleteAllPhotos()
@@ -138,8 +141,11 @@ interface IncidentCacheDao {
     @Query("UPDATE cached_incident SET detailJson = :detailJson, updatedAt = :updatedAt WHERE id = :id")
     suspend fun putDetail(id: String, detailJson: String, updatedAt: Long): Int
 
-    @Query("DELETE FROM cached_incident WHERE id NOT IN (:keep)")
-    suspend fun retainOnly(keep: List<String>)
+    @Query("SELECT * FROM cached_incident")
+    suspend fun all(): List<CachedIncidentEntity>
+
+    @Query("DELETE FROM cached_incident WHERE id IN (:ids)")
+    suspend fun deleteIds(ids: List<String>)
 
     @Query("DELETE FROM cached_incident")
     suspend fun deleteAll()

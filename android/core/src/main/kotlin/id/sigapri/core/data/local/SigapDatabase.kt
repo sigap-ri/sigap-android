@@ -28,9 +28,6 @@ abstract class SigapDatabase : RoomDatabase() {
     companion object {
         fun create(context: Context): SigapDatabase =
             Room.databaseBuilder(context, SigapDatabase::class.java, "sigap.db").build()
-
-        fun inMemory(context: Context): SigapDatabase =
-            Room.inMemoryDatabaseBuilder(context, SigapDatabase::class.java).allowMainThreadQueries().build()
     }
 }
 

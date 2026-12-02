@@ -17,5 +17,7 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.ts'],
     css: false,
     restoreMocks: true,
+    // Alur UI panel (masuk + 2FA + antrean) ±1–2,5 dtk di laptop; batas bawaan 5 dtk terlalu tipis untuk runner CI.
+    testTimeout: 15_000,
   },
 });

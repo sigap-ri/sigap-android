@@ -20,10 +20,10 @@ import id.sigapri.designsystem.component.screen.LocationPickerBoundary
 import id.sigapri.designsystem.component.screen.LocationPickerMode
 import id.sigapri.designsystem.map.MapCamera
 import id.sigapri.designsystem.map.MapProjection
-import id.sigapri.feature.home.dialEmergency
 import id.sigapri.map.LocalMapRenderer
 import id.sigapri.map.SigapMapState
 import id.sigapri.map.rememberSigapMapState
+import id.sigapri.platform.dialEmergency
 import id.sigapri.ui.key
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.FlowPreview

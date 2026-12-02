@@ -88,7 +88,7 @@ fun HistoryScreen(
     val list = state.incidents.filter { i ->
         val day = (i.resolvedAt ?: i.lastActivityAt).atZone(SigapFormat.WIB).toLocalDate()
         (cats.isEmpty() || i.canonicalCategory in cats) && (!mine || i.viewerParticipated) &&
-            (range == null || (!day.isBefore(range!!.from) && !day.isAfter(range!!.to)))
+            (range?.let { r -> !day.isBefore(r.from) && !day.isAfter(r.to) } ?: true)
     }
     Column(modifier.fillMaxSize().background(c.paper).statusBarsPadding().navigationBarsPadding()) {
         TopAppBar(

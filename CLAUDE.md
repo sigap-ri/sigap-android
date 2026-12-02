@@ -10,16 +10,16 @@ Folder `design/` adalah design system (read-only — jangan diubah dari repo kod
 3. `design/components/**/*.jsx` + `*.d.ts` + `*.prompt.md` — perilaku dan props tiap komponen.
 4. `design/ui_kits/android/*.jsx` — susunan layar. `design/ui_kits/android/index.html` adalah prototipe 66 layar; `prototype.jsx` berisi daftar alur (`FLOWS`) dan router semua layar.
 5. `design/ui_kits/admin/` — panel moderasi web.
-6. `design/ui_kits/android/data*.js` dan `design/ui_kits/admin/data.js` — bentuk data contoh. Ini BUKAN kontrak API. Kontrak data ada di `docs/data-contract.md` (usulan) sampai backend menerbitkan skema Supabase resmi. Kalau berbeda, kontrak menang dan data contoh yang disesuaikan.
+6. `design/ui_kits/android/data*.js` dan `design/ui_kits/admin/data.js` — bentuk data contoh. Ini BUKAN kontrak API. Kontrak API dimiliki **repo backend `SIGAPRI_BE`**: `openapi.yaml` + `docs/api.md` (`docs/data-contract.md` di sini = arsip usulan Supabase). Kalau berbeda, kontrak menang dan data contoh yang disesuaikan.
 7. `design/readme.md` — panduan konten, visual, ikon.
 
 Sebelum membuat layar atau komponen apa pun, buka file sumbernya dan salin nilainya. Jangan membulatkan angka ke kelipatan 4/8 dan jangan mengganti dengan default Material.
 
 ## Stack
 - Android (`android/`): Kotlin 2.4, Jetpack Compose (BOM 2026.09), Material 3, minSdk 26, compile/targetSdk 37, AGP 9.2.1 + Gradle 9.6 (AGP tidak boleh melebihi versi yang didukung Android Studio pemilik proyek — 2026.1.1 mendukung s.d. AGP 9.2.1). Navigation Compose, Hilt, Room, WorkManager, kotlinx.serialization, Coil, MapLibre Android (tile OpenFreeMap, atribusi © OpenStreetMap wajib tampil), CameraX (foto saja).
-- Modul: `:designsystem` (tema + komponen, bebas domain), `:core` (domain, data, Room, WorkManager, Supabase, fake), `:app` (navigasi, layar, flavor `mock`/`prod`).
-- Backend prod: **Supabase** lewat supabase-kt (Auth OTP telepon, Postgrest, Storage resumable/TUS, Realtime) di atas Ktor. Retrofit tidak dipakai. Kredensial di `android/local.properties` dan `admin/.env.local`, diisi pemilik proyek — tidak pernah ditulis Claude.
-- Admin web (`admin/`): React 18 + TypeScript + Vite. Impor `design/styles.css` langsung — token CSS dipakai apa adanya, tidak diterjemahkan. supabase-js untuk prod.
+- Modul: `:designsystem` (tema + komponen, bebas domain), `:core` (domain, data, Room, WorkManager, fake), `:app` (navigasi, layar, flavor `mock`/`prod`). Flavor `prod` = klien REST di `app/src/prod/.../prod/` (`net/` transport + aturan status HTTP, `auth/` sesi terenkripsi Keystore, `api/` satu kelas per domain + klien tus, `push/` FCM).
+- Backend: **repo terpisah `SIGAPRI_BE`** (clone berdampingan dengan repo ini; aturan & gerbangnya di `CLAUDE.md` repo itu). **NestJS 11** + TypeScript strict + Kysely (migrasi SQL biasa) di atas PostgreSQL; produksi memakai Supabase **hanya** sebagai PostgreSQL + Storage (S3). Kontrak: `openapi.yaml` + `docs/api.md` di repo itu (67 endpoint). Android prod memakai Ktor (OkHttp) + kotlinx.serialization; Retrofit, supabase-kt, dan supabase-js tidak dipakai. Push lewat FCM (Firebase diinisialisasi manual dari `local.properties`, tanpa google-services.json). Kredensial di `.env` repo backend, `android/local.properties`, dan `admin/.env.local`, diisi pemilik proyek — tidak pernah ditulis Claude. Gerbang backend: `npm run check` di repo backend. Koordinasi FE ↔ BE (alur perubahan kontrak, sinkron data contoh): `docs/koordinasi-fe-be.md`.
+- Admin web (`admin/`): React 18 + TypeScript + Vite. Impor `design/styles.css` langsung — token CSS dipakai apa adanya, tidak diterjemahkan. Satu klien `httpApi` untuk mock (MSW) dan backend; sesi lewat cookie httpOnly + header `X-Sigap-Panel: 1`.
 - Mock: Android memakai Fake di build variant `mock`; admin memakai MSW. Keduanya membaca fixture yang dihasilkan `tools/fixtures/` dari `data*.js`.
 - Semua perintah Gradle lewat `scripts/gw.ps1` (mengeset `JAVA_HOME` ke JBR Android Studio).
 
@@ -67,6 +67,11 @@ Bahasa Indonesia, sapaan "kamu". Sentence case. Waktu 24 jam dengan titik ("10.3
 - Kalau sebuah nilai tidak ada di `design/`, berhenti dan tanyakan (kumpulkan di akhir tahap; pekerjaan yang tidak terblokir jalan terus dengan asumsi bertanda). Jangan mengarang warna, ukuran, atau copy.
 - Kalau kontrak data belum memuat field yang dibutuhkan layar, catat di `docs/api-gaps.md` dan pakai mock; jangan mengubah bentuk data diam-diam.
 - Perbedaan yang disengaja dari design dicatat di `docs/visual-diff.md`.
+- Struktur & kode mati (rincian `docs/tinjauan-teknis.md` §8):
+  - Satu ViewModel per file `XViewModel.kt` (diperiksa `checkDesignRules`).
+  - Repository hanya untuk data ber-cache/outbox; data online-saja dipanggil ViewModel lewat antarmuka `*Backend`.
+  - Helper lintas fitur tinggal di `ui/`, `platform/`, atau `:core`, tidak dipinjam dari fitur lain.
+  - Peringatan Kotlin = error. Resource tak terpakai = error lint. Panel menjalankan `npm run check:unused` (knip).
 
 ## Keputusan tambahan
 Setiap jawaban atas pertanyaan, dengan tanggal. Bagian ini menang atas dokumen di `design/` bila bertentangan.
@@ -96,7 +101,7 @@ Setiap jawaban atas pertanyaan, dengan tanggal. Bagian ini menang atas dokumen d
 15. Pola kata terlarang: `verified|verify|verifies|terverifikasi` (tanpa membedakan huruf besar). Kata benda "verifikasi" dalam penafian ("bukan verifikasi resmi") tidak termasuk pola dan dipertahankan karena merupakan copy design yang jujur.
 
 ### 2026-10-04 — tambahan (oleh Claude, Tahap 6)
-16. Nama API pihak ketiga yang tidak bisa diganti dan memuat pola kata terlarang dikecualikan **persis per identifier** di `config/banned-words-allow.txt` (fungsi konfirmasi OTP telepon supabase-kt dan konfirmasi kode TOTP supabase-js untuk panel). Nama milik proyek tetap dilarang — fungsi aplikasi bernama `confirmOtp`, panel `confirmCode`.
+16. Nama API pihak ketiga yang tidak bisa diganti dan memuat pola kata terlarang dikecualikan **persis per identifier** di `config/banned-words-allow.txt` (sejak #25: `argon2.verify` dan flag CLI kysely-codegen; nama supabase-kt/supabase-js dibuang bersama pustakanya). Nama milik proyek tetap dilarang — fungsi aplikasi bernama `confirmOtp`, panel `confirmCode`, pencocokan kata sandi `passwordMatches`.
 
 ### 2026-10-11 — jawaban pertanyaan terbuka (dari pemilik proyek)
 17. Semua asumsi yang sudah berjalan disetujui (frontend-plan Q1–Q9, Q-T4-1…5, Q-T5-1…3, Q-T6-3, Q-T6-5, Q-T6-7, Q-T7-1…5, V19), termasuk: banding 3×24 jam kerja, angka moderasi di layar/admin, "Lokasi saat ini" dikirim hanya saat aplikasi dibuka, subtipe Lainnya berupa pilihan, tanpa tombol foto sensitif di form, kategori awal Banjir.
@@ -108,6 +113,18 @@ Setiap jawaban atas pertanyaan, dengan tanggal. Bagian ini menang atas dokumen d
     **Pengingat pelapor tiap 3 jam** (notifikasi `my_report_still_happening` → sheet "Masih terjadi?" versi pelapor): dikirim ke semua pelapor kejadian yang belum Selesai, di luar jam tenang. "Masih terjadi" → ditanya lagi 3 jam kemudian; "Sudah selesai" → berhenti untuk orang itu, dan status menjadi Mereda bila 3 pelapor berbeda menjawab selesai atau pelapornya hanya satu. 3 pengingat berturut-turut tidak dijawab → berhenti. Selesai tetap: 24 jam tanpa aktivitas atau ditutup instansi. Pertanyaan "Masih terjadi?" untuk warga sekitar (status Mereda, pengaturan "Pertanyaan Masih terjadi?") tetap seperti design.
 23. Fitur "Saya aman" (Kabari orang terdekat) **dibekukan**: flag `safetyCheck` default OFF menyembunyikan baris "Kabari keluarga" di Beranda; kode, layar, dan uji tetap ada agar bisa dinyalakan lagi.
 24. Antrean "Mungkin terkait": kejadian baru yang nyaris cocok = kategori sama, ≤ 600 m dan ≤ 3 jam dari aktivitas terakhir kejadian lain (disetujui pemilik proyek 2026-10-13).
+
+### 2026-10-15 — backend (dari pemilik proyek); default dipakai 2026-10-16
+25. **Backend dibangun dengan NestJS** (awalnya di `backend/`, sejak #26 repo `SIGAPRI_BE`) (menggantikan "sumber data prod = Supabase" di #1). Supabase hanya PostgreSQL + Storage; semua logika & API di NestJS. OTP dikelola backend dengan driver yang bisa diganti (`dev` gratis tanpa SMS sekarang, `twilio` saat berbayar). Cakupan tahap 1: aplikasi warga + petugas, panel, push FCM, Ringkasan SIGAP AI. Pemilik proyek tidak menjawab pertanyaan `docs/api.md` §9, jadi default dipakai:
+    - **Hapus akun** (V30): baris "Hapus akun" di Profil + lembar konfirmasi pola "Keluar", tanpa OTP ulang; laporan & foto akun itu di HP ikut dibuang.
+    - **Angka:** laporan maks 10/akun/jam, OTP maks 5/nomor/jam & 20/IP/jam, radius maks 10 km, sesi panel idle 30 mnt / maks 8 jam, refresh token 30 hari, log 30 hari, cakupan uji backend ≥ 85%.
+    - **Titik tepat pelapor** tidak publik (hanya petugas/moderator).
+    - **Foto (V44, P21) dan dokumen pengajuan (P22) dibangun** → 67 endpoint; dialirkan backend dari bucket privat.
+    - **Email `.go.id`** opsi B: panel menulis "Domain .go.id cocok dengan instansi." (copy lama tentang kode email dihapus).
+    - Token warga berupa token acak (bukan JWT), sesi panel lewat cookie httpOnly; penyesuaian lain dari rencana tercatat di `docs/api.md` §7 (repo backend) dan `docs/tinjauan-teknis.md` §4.
+
+### 2026-10-18 — struktur repo (dari pemilik proyek)
+26. **Backend dipindah ke repo terpisah `SIGAPRI_BE`** (folder saudara repo ini). Repo backend memiliki kontrak API (`openapi.yaml` + `docs/api.md`), CI, kata terlarang (salinan `config/banned-words.txt`), dan `CLAUDE.md` sendiri; data contoh FE disalin ke sana sebagai snapshot (`fixtures/fe/`, `npm run fixtures:sync`) untuk seed dev dan uji kontrak. Claude juga tidak menjalankan git di repo backend.
 
 ### Penggantian copy (kata terlarang)
 | Sumber | Asli | Pengganti |

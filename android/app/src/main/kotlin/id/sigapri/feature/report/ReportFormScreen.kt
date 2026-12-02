@@ -36,7 +36,6 @@ import coil3.compose.AsyncImage
 import id.sigapri.R
 import id.sigapri.core.format.SigapFormat
 import id.sigapri.core.model.Category
-import id.sigapri.core.model.GeoPoint
 import id.sigapri.core.model.OtherSubtype
 import id.sigapri.designsystem.component.core.Button
 import id.sigapri.designsystem.component.core.ButtonSize
@@ -217,9 +216,6 @@ private fun DefaultPicker(state: ReportFormUiState, actions: ReportFormActions) 
     )
 }
 
-/** "-6,1912, 106,7879" (data-2.js `coords`): 4 desimal, desimal koma. */
-fun coordsText(p: GeoPoint): String = String.format(Locale.forLanguageTag("id-ID"), "%.4f, %.4f", p.lat, p.lng)
-
 @Composable
 private fun LocationText(state: ReportFormUiState) {
     val c = SigapTheme.colors
@@ -229,11 +225,11 @@ private fun LocationText(state: ReportFormUiState) {
         Column(verticalArrangement = Arrangement.spacedBy(SigapLayout.gap2)) {
             when (state.mode) {
                 LocationPickerMode.Offline -> {
-                    Text(stringResource(R.string.form_gps_coords, coordsText(state.reportPoint)), style = t.labelL, color = c.ink1)
+                    Text(stringResource(R.string.form_gps_coords, SigapFormat.coords(state.reportPoint)), style = t.labelL, color = c.ink1)
                     Text(stringResource(R.string.form_offline_location_note), style = t.bodyS, color = c.ink3)
                 }
                 LocationPickerMode.Gps -> {
-                    Text(state.place?.street ?: coordsText(state.reportPoint), style = t.labelL, color = c.ink1)
+                    Text(state.place?.street ?: SigapFormat.coords(state.reportPoint), style = t.labelL, color = c.ink1)
                     state.place?.area?.let { Text(it, style = t.bodyS, color = c.ink3) }
                     Text(
                         if (state.pinShiftM > 0) stringResource(R.string.form_pin_moved, state.pinShiftM) else stringResource(R.string.form_pin_hint),
@@ -242,7 +238,7 @@ private fun LocationText(state: ReportFormUiState) {
                     )
                 }
                 LocationPickerMode.Manual -> {
-                    Text(state.place?.street ?: coordsText(state.reportPoint), style = t.labelL, color = c.ink1)
+                    Text(state.place?.street ?: SigapFormat.coords(state.reportPoint), style = t.labelL, color = c.ink1)
                     state.place?.area?.let { Text(it, style = t.bodyS, color = c.ink3) }
                     Text(stringResource(R.string.form_manual_note), style = t.bodyS, color = c.ink3)
                 }

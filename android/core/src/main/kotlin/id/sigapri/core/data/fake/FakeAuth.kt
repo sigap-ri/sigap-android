@@ -56,6 +56,12 @@ class FakeAuth(private val network: NetworkSimulator, private val store: Session
         store.save(null)
     }
 
+    override suspend fun deleteAccount() {
+        gate()
+        if (state.value == null) throw BackendException("unauthenticated", "Masuk dulu dengan nomor HP")
+        signOut()
+    }
+
     companion object {
         const val WRONG_CODE = "000000"
         const val CODE_LENGTH = 6

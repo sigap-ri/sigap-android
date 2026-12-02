@@ -256,7 +256,6 @@ data class UserProfile(
     val displayName: String,
     val phone: String,
     @Serializable(InstantSerializer::class) val joinedAt: Instant,
-    val homeAreaLabel: String? = null,
     val anonDefault: Boolean = false,
     val stats: ProfileStats = ProfileStats(),
     val roles: List<String> = listOf("citizen"),

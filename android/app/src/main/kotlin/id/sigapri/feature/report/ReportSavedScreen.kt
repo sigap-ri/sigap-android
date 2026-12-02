@@ -24,16 +24,9 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.SavedStateHandle
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewModelScope
-import androidx.navigation.toRoute
-import dagger.hilt.android.lifecycle.HiltViewModel
 import id.sigapri.R
-import id.sigapri.core.data.repository.ReportRepository
 import id.sigapri.core.model.OwnReport
-import id.sigapri.core.platform.SigapClock
 import id.sigapri.designsystem.component.core.Button
 import id.sigapri.designsystem.component.core.ButtonSize
 import id.sigapri.designsystem.component.core.ButtonVariant
@@ -45,28 +38,9 @@ import id.sigapri.designsystem.theme.SigapShapes
 import id.sigapri.designsystem.theme.SigapTheme
 import id.sigapri.feature.reports.OwnReportActions
 import id.sigapri.feature.reports.OwnReportCard
-import id.sigapri.navigation.SavedRoute
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
 import java.time.Instant
-import javax.inject.Inject
 
 data class ReportSavedUiState(val now: Instant, val report: OwnReport? = null)
-
-/** Laporan yang baru tersimpan, diikuti langsung dari outbox (status teks & foto berubah saat worker berjalan). */
-@HiltViewModel
-class ReportSavedViewModel @Inject constructor(
-    savedState: SavedStateHandle,
-    reports: ReportRepository,
-    clock: SigapClock,
-) : ViewModel() {
-    private val reportId = savedState.toRoute<SavedRoute>().reportId
-    val state: StateFlow<ReportSavedUiState> = reports.observeOwnReport(reportId)
-        .map { ReportSavedUiState(clock.now(), it) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ReportSavedUiState(clock.now()))
-}
 
 /**
  * "Laporan tersimpan" (ui_kits/android/report-saved.jsx): tombol kirim tidak pernah gagal karena jaringan — laporan

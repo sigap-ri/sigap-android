@@ -18,7 +18,7 @@ object InstantSerializer : KSerializer<Instant> {
     override fun deserialize(decoder: Decoder): Instant = Instant.parse(decoder.decodeString())
 }
 
-/** JSON kontrak SIGAP: snake_case (docs/data-contract.md), toleran terhadap field tambahan dari server. */
+/** JSON kontrak SIGAP `/v1`: snake_case (docs/api.md), toleran terhadap field tambahan dari server. */
 @OptIn(ExperimentalSerializationApi::class)
 val SigapJson: Json = Json {
     namingStrategy = JsonNamingStrategy.SnakeCase

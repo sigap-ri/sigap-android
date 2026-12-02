@@ -1,6 +1,6 @@
-# Progres pembangunan frontend SIGAP RI
+# Progres pembangunan SIGAP RI — repo frontend
 
-**AKSI BERIKUTNYA:** Semua tahap (Setup, 0–8) selesai — menunggu evaluasi akhir pemilik proyek. Ringkasan & sisa pekerjaan: `docs/audit-akhir.md`. Operasi git/GitHub, proyek Supabase, penyedia SMS, dan Firebase dikerjakan pemilik proyek.
+**AKSI BERIKUTNYA:** Frontend (Tahap 0–8) dan backend NestJS (B0–B11) selesai; backend kini di **repo terpisah `SIGAPRI_BE`** (2026-10-18, log backend di `docs/progress.md` repo itu). Android `prod` dan panel sudah memakai backend. Menunggu tim: uji manual (`docs/panduan-uji-manual.md`), lalu produksi dan operasi git kedua repo. Pembagian kerja & tugas terbuka: `docs/koordinasi-fe-be.md`. Tinjauan & sisa rekomendasi: `docs/tinjauan-teknis.md`.
 
 Aturan: `CLAUDE.md`. Claude tidak menjalankan git; daftar file per tahap di bawah dipakai pemilik proyek untuk commit.
 
@@ -17,14 +17,24 @@ Aturan: `CLAUDE.md`. Claude tidak menjalankan git; daftar file per tahap di bawa
 | 6 — Onboarding … petugas | selesai | sama dengan Tahap 5 (satu gerbang) | Hijau: app mock 447 uji — **66/66 id FLOWS** (65 kasus layar terang + gelap, 13 layar terpadat juga 1,3, audit 1,0/1,3/2,0 + `push` lewat `PushNotifierTest`), `FlowCoverageTest`; app prod 19 (Supabase: Area Pantau, pengaturan, nama, pengajuan + unggah `agency-docs/{uid}/…`, aksi petugas, OTP WhatsApp / kode salah); core 40 (OTP 000000, Area Pantau maks 5 & 500 m–3 km, email `.go.id`, kewenangan kategori + wilayah, alasan wajib, Riwayat perubahan di kedua kejadian saat dipisah); designsystem 133; lint (1 peringatan: folder `mipmap-anydpi-v26`); `checkDesignRules`; APK mock & prod |
 | 7 — Panel moderasi web | selesai | `cd admin; npm run check` + browser (live-server design vs `npm run dev`, 1440 & 1100 px) | Hijau: kata terlarang, ESLint, typecheck, **48 uji Vitest** (peran 7, aturan 16, paritas port TSX = JSX design 18, aturan visual 4, tata letak 3), build (kode mock dimuat dinamis, tidak ikut bundel prod). Browser: tiga peran masuk dengan akun berbeda & hanya melihat bagiannya; tampilan identik dengan prototipe kecuali V58–V67; menumpuk < 1180 px; konsol tanpa galat. SQL usulan diperiksa parser Postgres (libpg_query): 173 pernyataan + 48 fungsi PL/pgSQL tanpa galat sintaks |
 | 8 — Pemeriksaan akhir | selesai | `.\scripts\gw.ps1 check :app:assembleMockDebug :app:assembleProdDebug :app:verifyRoborazziMockDebug :designsystem:verifyRoborazziDebug --rerun-tasks` + `cd admin; npm run check` | Hijau: app mock 451, app prod 19, core 42, designsystem 133 uji (0 gagal); 143 + 60 screenshot cocok; lint 0 galat (3 peringatan + 1 petunjuk, tercatat di audit); panel 48 uji Vitest + build. Delapan poin audit LULUS → `docs/audit-akhir.md` |
+| B0 — Kontrak API | selesai | Redocly lint + uji rute = OpenAPI | 67 endpoint (V1–V44, P1–P22, H1) di `backend/openapi.yaml`, penjelasan `docs/api.md` |
+| B1–B9 — Backend | selesai | `cd backend; npm run check` | Hijau: kata terlarang, OpenAPI, ESLint strict, typecheck, tipe DB, **289 uji** (unit + e2e di PostgreSQL 17 sungguhan, setiap respons divalidasi terhadap OpenAPI), cakupan baris ±95% |
+| B10 — Pindah FE | selesai | `.\scripts\gw.ps1 check :app:assembleMockDebug :app:assembleProdDebug :app:lintProdDebug :app:verifyRoborazziMockDebug` + `cd admin; npm run check` | Hijau: app mock 457 + prod 40 uji (29 di antaranya klien REST prod, termasuk 1 uji asap opsional), core 42, designsystem 133; 143 + 60 screenshot identik (2 baru: hapus akun); lint mock & prod tanpa temuan; panel 48 uji + build |
+| B11 — Verifikasi akhir | selesai | `LiveBackendSmokeTest` (`-Psigap.liveApi=http://localhost:3000`) + browser panel | Klien Android prod → backend lokal: 37 permintaan nyata lulus (OTP, lapor idempoten, foto tus, gabung, foto tampil, konfirmasi, komentar, Area Pantau, refresh token, petugas, hapus akun). Panel → backend lokal: masuk + TOTP, semua antrean, keluar; cookie tidak terlihat JS |
+| Perapian & pengaman kode mati | selesai | `.\scripts\gw.ps1 check :app:assembleMockDebug :app:assembleProdDebug :app:lintProdDebug :app:verifyRoborazziMockDebug :designsystem:verifyRoborazziDebug` + `npm --prefix admin run check` | Hijau (2026-10-18): app mock 457, prod 41, core 43, designsystem 133 uji; 203 screenshot identik; lint mock & prod tanpa temuan dengan `UnusedResources` = error; Kotlin `allWarningsAsErrors`; `checkDesignRules` #4 (uji negatif: ViewModel salah file terdeteksi); panel 48 uji + knip + build |
 
 ## Pertanyaan terbuka untuk pemilik proyek
 Dijawab 2026-10-11 (CLAUDE.md » Keputusan tambahan #17–21): semua asumsi disetujui; nama petugas ringkas "Andi P." di elemen sempit; copy di luar design memakai kalimat baku; atribusi peta "© OpenStreetMap"; ikon live tanpa atribusi.
 
 Dijawab juga (CLAUDE.md #22–23): penggabungan otomatis + pengingat pelapor tiap 3 jam; "Saya aman" dibekukan (flag `safetyCheck` OFF).
 
-Masih terbuka:
-- Tugas pemilik proyek: proyek Supabase + migrasi (termasuk penjadwal `send_reporter_reminders` via pg_cron), penyedia SMS OTP (rotasi token Twilio), proyek Firebase, push ke GitHub.
+Backend (CLAUDE.md #25, 2026-10-16): pertanyaan `docs/api.md` §9 tidak dijawab → default dipakai.
+
+Masih terbuka (tugas pemilik proyek, langkah di `docs/setup-backend.md` §2):
+- Proyek Supabase (Postgres + bucket privat `report-photos`, `agency-docs`) + `npm run db:migrate`; isi `backend/.env`.
+- Twilio berbayar untuk OTP SMS (rotasi token lama), proyek Firebase (service account backend + `sigap.firebase.*` Android), hosting backend.
+- Data operasional: tabel `public_holidays` (libur nasional tiap tahun) dan gazetteer `places` (jalan/kelurahan Jakarta).
+- Git: branch `be-dev`, commit, push; aktifkan Dependabot & branch protection.
 
 ## Log per tahap
 
@@ -269,6 +279,96 @@ Sumber: ekspor **Code › Inspect Code** pemilik proyek (± 115 temuan kode + 12
 - Gaya di kode uji: `createBitmap` (KTX), string multi-dollar, `h[it]`, `roundToLong`, `arrayOf` tanpa argumen tipe, `params()` runner diberi keterangan.
 - `android/lint.xml`: `NewerVersionAvailable`, `AndroidGradlePluginVersion`, `GradleDependency` diabaikan (versi dipatok sengaja).
 - Gerbang hijau: app mock 450, prod 21, core 41, designsystem 133 uji; screenshot identik; lint 0.
+
+### Backend NestJS · B0 Kontrak API — 2026-10-16 (default §9 dipakai, lihat entri B1–B11)
+Rencana backend disetujui pemilik proyek 2026-10-15 (NestJS di `backend/`, Supabase hanya Postgres + Storage, OTP driver `dev` dulu, tahap B0–B11).
+- `backend/openapi.yaml` (OpenAPI 3.1): **64 endpoint** = V1–V43 (`/v1`, Android) + P1–P20 (`/api`, panel) + H1 (`/health`); setiap operasi bernomor `x-no` + fungsi FE `x-fe`. Skema `/v1` = `Models.kt` (snake_case), `/api` = `admin/src/api/types.ts` (camelCase); rute & kode error panel = mock MSW.
+- `docs/api.md`: penjelasan untuk tim — aturan umum, alur masuk, tabel 64 endpoint, contoh, **74 kode error**, penyesuaian dari rencana (V4, V8, V19), celah di luar 64 (foto G15, dokumen pengajuan, email `.go.id`), keputusan terbuka.
+- Pemeriksaan (skrip Python, PyYAML): 64 operasi tanpa nomor hilang/ganda, 75 `$ref` semuanya ditemukan, tanpa komponen tak terpakai, 36/38 fungsi Android + 20/20 fungsi panel terpetakan, tanpa kata terlarang. Lint OpenAPI resmi (Redocly) masuk `npm run check` backend di B1.
+
+### Backend dipindah ke repo SIGAPRI_BE — 2026-10-18 (permintaan pemilik proyek)
+Folder `backend/` (belum pernah di-commit) dipindah ke `C:/Users/Austin Yang/Documents/SIGAPRI_BE` dan dijadikan repo mandiri (CLAUDE.md #26). Rincian & daftar file repo backend: `SIGAPRI_BE/docs/progress.md`.
+- Cara: salin tanpa `node_modules`/`dist`/`coverage`/`.data` → bandingkan (166 file identik) → putuskan ketergantungan ke repo ini (snapshot data contoh `fixtures/fe/` + `npm run fixtures:sync`, salinan `config/banned-words.txt`, CI/gitleaks/.gitignore/CLAUDE.md sendiri, `docs/api.md` + `docs/setup.md` pindah ke sana) → verifikasi → baru `backend/` dihapus dari repo ini (0 file sumber tertinggal; database dev lokal & `node_modules` dibuat ulang otomatis).
+- Verifikasi: repo backend `npm ci` + `npm run check` hijau (289 uji, cakupan baris 95,01%, `npm audit --omit=dev` 0 kerentanan); `npm run dev:reset` dari lokasi baru; `LiveBackendSmokeTest` dari repo ini → backend di lokasi baru: 38 permintaan nyata lulus (log OTP dibaca dari `../SIGAPRI_BE`).
+- File repo ini yang berubah: `backend/` (dihapus), `.github/workflows/ci.yml` (job backend dibuang, semgrep hanya `admin/src`), `.gitleaks.toml`, `.gitignore`, `config/banned-words.txt` (catatan salinan), `config/banned-words-allow.txt` (kosong), `CLAUDE.md` (Stack, sumber kebenaran, #26), `README.md`, `admin/README.md`, `admin/package.json`, `admin/src/api/{rules,types}.ts`, `admin/src/main.tsx`, `android/build.gradle.kts`, `android/app/build.gradle.kts` (`-Psigap.liveOtpLog`), `android/app/src/testProd/.../LiveBackendSmokeTest.kt`, `android/app/src/prod/.../net/ApiRequest.kt`, `android/core/.../remote/Backend.kt`, `android/core/.../repository/IncidentRepository.kt` (komentar), `docs/api.md` (kini penunjuk), `docs/setup-backend.md` (sisi frontend saja), `docs/koordinasi-fe-be.md` (baru), `docs/{panduan-uji-manual,menjalankan-di-android-studio,tinjauan-teknis,api-gaps,data-contract,progress}.md`.
+
+### Serah terima backend — 2026-12-01
+- `docs/koordinasi-fe-be.md`: status diperbarui + rujukan ke `SIGAPRI_BE/docs/serah-terima-be.md`. Temuan untuk FE: layar masuk menampilkan pesan umum untuk semua kegagalan minta OTP (`otp_limit`, `locked`).
+- File: `docs/{koordinasi-fe-be,progress}.md`.
+
+### Verifikasi build rilis + keamanan panel — 2026-11-30 (permintaan pemilik proyek)
+- **Perubahan 2026-11-29 terverifikasi dikompilasi**: `.\scripts\gw.ps1 check :app:assembleMockDebug :app:assembleProdDebug :app:assembleMockRelease :app:assembleProdRelease :app:lintProdDebug :app:verifyRoborazziMockDebug :designsystem:verifyRoborazziDebug` → BUILD SUCCESSFUL; app mock 457 · prod 41 · core 43 · designsystem 133 uji; 203 screenshot identik.
+- **Build rilis R8 di emulator** (`mockRelease`, Pixel 9 Pro XL API 36): terbuka 4,4 dtk; 1.500 aksi acak (`monkey`) tanpa crash; Beranda (peta + pin), Feed, Detail kejadian tampil normal; tidak ada error serialisasi/kelas hilang di logcat. APK rilis 51 MB (debug 67 MB).
+- **S1** panel: mode tiruan hanya saat pengembangan; build produksi tanpa `VITE_API_URL` menampilkan "Panel belum dikonfigurasi" (dist diperiksa: tanpa file mock & kata sandi uji). **S12** `testTimeout` 15 dtk. `npm audit fix` panel → 0 celah.
+- Ringkasan keamanan: `docs/tinjauan-teknis.md` §9. Backend: `SIGAPRI_BE/docs/progress.md` 2026-11-30.
+- File: `admin/src/main.tsx`, `admin/vite.config.ts`, `admin/package-lock.json`, `docs/{tinjauan-teknis,progress}.md`.
+- Verifikasi panel: `npm --prefix admin run check` hijau — 48 uji + knip + build.
+
+### Materi MTS + build rilis — 2026-11-29 (permintaan pemilik proyek)
+Menerapkan materi kelas MTS tanpa mengubah UI. Pemetaan lengkap sesi → kode: `docs/materi-mts.md`.
+- **S13 build rilis:** R8 (`isMinifyEnabled`) + `isShrinkResources` + `proguard-rules.pro`; signing dari `android/keystore.properties` (tidak di-commit; tanpa file itu tetap kunci debug); `versionCode`/`versionName` dari `-Psigap.versionCode` / `-Psigap.versionName`.
+- **§7 anti-pattern:** 10 pemakaian `!!` di kode utama diganti smart cast (perilaku sama): `DetailScreen`, `HistoryScreen`, `SearchScreen`, `PhotoViewerScreen`, `ReportFormViewModel`, `FakeBackend`.
+- Tidak diterapkan (alasan di `docs/materi-mts.md`): layout XML, RecyclerView, Fragment, Retrofit, Maps SDK, FusedLocation, foreground service.
+- File: `android/app/build.gradle.kts`, `android/app/proguard-rules.pro` (baru), `android/app/src/main/kotlin/id/sigapri/feature/{detail/DetailScreen,profile/HistoryScreen,search/SearchScreen,viewer/PhotoViewerScreen,report/ReportFormViewModel}.kt`, `android/core/src/main/kotlin/id/sigapri/core/data/fake/FakeBackend.kt`, `docs/materi-mts.md` (baru), `docs/progress.md`.
+- Verifikasi: dikompilasi & diuji 2026-11-30 (entri di atas).
+
+### Perapian kecil & keamanan dependensi panel — 2026-10-19 s.d. 2026-10-30
+- Panel mode tiruan: petunjuk kode autentikator kini "6 digit apa pun kecuali 000000" (`000000` sengaja ditolak untuk menguji kode salah).
+- `docs/panduan-uji-manual.md`: jumlah uji backend 289 → 293.
+- `docs/SIGAP-RI-Endpoint-Checklist-AI.docx` (baru): cara menjalankan, 67 endpoint + checklist, checklist uji manual, to-do AI. Dokumen kerja; sumber kebenaran tetap di repo.
+- `npm audit fix` di panel (2026-10-30): 3 celah high di alat pengembangan (`vite`, `undici`, `zod`) ditutup dengan versi patch/minor; `npm audit` = 0. Tidak ada yang ikut ke bundel browser.
+- File: `admin/src/pages/MockAccounts.tsx`, `admin/package-lock.json`, `docs/panduan-uji-manual.md`, `docs/SIGAP-RI-Endpoint-Checklist-AI.docx`, `docs/progress.md`.
+- Verifikasi: `npm --prefix admin run check` hijau — 48 uji + knip + build.
+
+### AI, kode mati, dan struktur — 2026-10-18 (permintaan pemilik proyek)
+Permintaan: jelaskan apakah fitur AI butuh model sendiri; pastikan kode FE & BE mudah dirawat, bebas kode mati, dan
+strukturnya mudah dipahami. Ringkasan untuk tim: `docs/koordinasi-fe-be.md` §5–§6; rincian AI `SIGAPRI_BE/docs/ai.md`;
+aturan struktur `docs/tinjauan-teknis.md` §8.
+- **AI:** rilis 1 tanpa model sendiri. Ringkasan SIGAP AI via Claude API, fitur lain aturan. Celah baru **G31**: penanda inkonsistensi belum punya pengisi di backend.
+- **Pengaman kode mati:** Kotlin `allWarningsAsErrors` (menemukan API FCM usang → `register`/`onRegistered`), lint `UnusedResources`/`UnusedIds` = error, knip di panel, CI menjalankan juga `:app:lintProdDebug`.
+- **Kode mati dibuang:** `UserProfile.homeAreaLabel` (+ fixture), `SigapDatabase.inMemory()`, `STATUSES` + 8 export lokal di panel.
+- **Struktur Android:**
+  - 18 ViewModel pindah ke file `XViewModel.kt` masing-masing; aturannya kini `checkDesignRules` #4.
+  - Helper lintas fitur keluar dari fitur Beranda/laporan: `UiMessage` → `ui/`, `DEFAULT_CENTER` → `LocationProvider`, `formatRadius`/`coordsText` → `SigapFormat.radius`/`coords` (+ uji), `dialEmergency` → `platform/EmergencyCall.kt`.
+  - Ketergantungan melingkar `report` ↔ `reports` hilang.
+- **Push:** `PushTokenSync` mengirim token terakhir saat akun lain masuk tanpa mendaftar ulang; uji baru untuk pendaftaran FCM yang gagal.
+
+File (untuk commit):
+- **Android baru** (jalur relatif `android/`):
+  - `app/src/main/kotlin/id/sigapri/feature/` — `notifications/{NotificationsViewModel,NotifSettingsViewModel}.kt`, `officer/OfficialUpdateViewModel.kt`, `onboarding/{LoginViewModel,OtpViewModel}.kt`, `profile/{ProfileViewModel,HistoryViewModel,PrivacySettingsViewModel,AgencyViewModel,AgencyPendingViewModel}.kt`, `report/{CameraViewModel,ReportSavedViewModel}.kt`, `reports/MyReportsViewModel.kt`, `search/SearchViewModel.kt`, `viewer/PhotoViewerViewModel.kt`, `watch/{WatchAreasViewModel,WatchAreaEditViewModel}.kt`;
+  - `app/src/main/kotlin/id/sigapri/ui/UiMessage.kt`, `app/src/main/kotlin/id/sigapri/platform/EmergencyCall.kt`, `app/src/mock/kotlin/id/sigapri/mock/DebugMenuViewModel.kt`.
+- **Android berubah** (jalur relatif `android/`):
+  - `app/src/main/kotlin/id/sigapri/feature/` — `notifications/{NotificationsRoutes,NotificationsScreens}.kt`, `officer/OfficerRoutes.kt`, `onboarding/OnboardingRoutes.kt`, `profile/ProfileRoutes.kt`, `report/{CameraRoute,ReportSavedScreen,ReportFormRoute,ReportFormScreen,ReportFormViewModel}.kt`, `reports/{MyReportsScreen,OwnReportCard}.kt`, `search/SearchScreen.kt`, `viewer/PhotoViewerScreen.kt`, `watch/{WatchAreasRoutes,WatchAreasScreens}.kt`, `home/{HomeViewModel,HomeRoute}.kt`, `detail/DetailViewModel.kt`;
+  - `app/src/mock/.../mock/DebugMenu.kt`;
+  - prod: `app/src/prod/.../prod/push/{FirebasePush,PushTokenSync,SigapMessagingService}.kt`, `app/src/testProd/.../prod/PushAndTokenStoreTest.kt`;
+  - core (`core/src/main/kotlin/id/sigapri/core/`): `location/LocationProvider.kt`, `format/SigapFormat.kt`, `model/Models.kt`, `data/local/SigapDatabase.kt`, `testFixtures/.../testing/TestEnv.kt`, `test/.../FormatAndRulesTest.kt`;
+  - build & data: `build.gradle.kts`, `lint.xml`, `app/src/mock/assets/fixtures/profile.json`; di akar repo: `tools/fixtures/normalize.mjs`.
+- **Panel:** `admin/package.json`, `admin/package-lock.json` (knip), `admin/src/ds/{categories,index}.ts`, `admin/src/api/{rules,types}.ts`, `admin/src/pages/{AgencyQueues,AuditLog}.tsx`, `admin/src/mocks/db.ts`.
+- **Repo:** `.github/workflows/ci.yml`, `CLAUDE.md` (Cara kerja: struktur & kode mati), `README.md`, `docs/{koordinasi-fe-be,tinjauan-teknis,api-gaps,progress}.md`.
+
+Verifikasi: baris "Perapian & pengaman kode mati" di tabel status. Backend: `SIGAPRI_BE/docs/progress.md` 2026-10-18.
+
+### Backend NestJS · B1–B11 + tinjauan teknis — 2026-10-16
+Permintaan pemilik proyek: tinjau kekurangan FE/BE, jalankan rencana B1–B11 dengan kode yang mudah dirawat dan tersegmentasi jelas, lalu evaluasi. Temuan & statusnya: `docs/tinjauan-teknis.md`. Default `docs/api.md` §9 dipakai (CLAUDE.md #25).
+
+**Backend (`backend/`, semua file baru)**
+- Fondasi: NestJS 11 + TypeScript strict, Kysely + migrasi SQL (`migrations/0001_init.sql` 37 tabel, `0002_lockdown.sql` RLS tolak-semua), env tervalidasi (produksi menolak driver dev), katalog 77 error, `Clock`, penjaga akses tolak-semua, helmet/CORS/batas body/pembatas request.
+- Akun: OTP (driver `dev`/`twilio`), token acak + refresh berputar dengan deteksi pemakaian ulang, nomor HP AES-GCM + HMAC. Panel: argon2id + TOTP + cookie httpOnly + anti-CSRF.
+- Domain: kejadian & penggabungan (`IncidentLifecycleService`), laporan idempoten, tus + buang EXIF (sharp), interaksi, komentar, moderasi, koreksi, petugas, Area Pantau, notifikasi, pengajuan instansi, foto & dokumen (V44, P21, P22), hapus akun.
+- 9 pekerjaan terjadwal, push FCM (data-only), Ringkasan SIGAP AI (Claude, penjaga isi).
+- Alat: `npm run dev` (Postgres tertanam + data contoh), `db:migrate`, `db:types`, `panel:create-user`; `README.md`.
+
+**Android (B10)**
+- Baru `app/src/prod/kotlin/id/sigapri/prod/`: `net/{ApiRequest,HttpFailures,HttpTransport,ApiClient}.kt`, `auth/{TokenStore,SessionManager,RestAuth}.kt`, `api/{IncidentApi,ReportApi,TusUploader,UserApi,OfficerApi}.kt`, `push/{FirebasePush,PushTokenSync,SigapMessagingService}.kt`; `ProdModule.kt` ditulis ulang; `app/src/prod/AndroidManifest.xml`.
+- Dihapus: `SupabaseBackend.kt`, `SupabaseAuth.kt`, `testProd/.../SupabaseBackendTest.kt`; supabase-kt dari `libs.versions.toml`/`app/build.gradle.kts`.
+- Baru uji `app/src/testProd/kotlin/id/sigapri/prod/`: `FakeServer`, `SessionAndErrorsTest`, `RestAuthTest`, `ReportApiTest`, `IncidentAndOfficerApiTest`, `UserApiTest`, `PushAndTokenStoreTest`, `LiveBackendSmokeTest`; `app/src/testMock/.../screens/DeleteAccountTest.kt`; screenshot `app/src/test/screenshots/layar_profile-delete_{terang,gelap}.png`.
+- Berubah: `app/build.gradle.kts` (`sigap.api.url`, `sigap.firebase.*`, buildTypes, Firebase/Coil network, `-Psigap.liveApi`), `gradle/libs.versions.toml`, `build.gradle.kts` (root), `app/src/main/AndroidManifest.xml` + `res/xml/network_security_config.xml` + `app/src/debug/res/xml/network_security_config.xml`, `MainActivity.kt`, `platform/PhotoUrls.kt` (baru), `platform/Platform.kt`, `feature/detail/DetailScreen.kt`, `feature/viewer/PhotoViewerScreen.kt`, `feature/profile/{ProfileRoutes,ProfileScreens}.kt`, `res/values/{strings_account,strings_onboarding}.xml`, `mock/MockModule.kt`, `mock/res/values/strings_mock.xml` (baru, string khusus mock); `core`: `data/remote/Backend.kt` (`AuthBackend.deleteAccount`), `data/fake/FakeAuth.kt`, `data/local/Daos.kt`, `data/repository/{IncidentRepository,ReportRepository}.kt`, `CoreModule.kt`, `model/Serialization.kt`, uji `DataLayerTest.kt`.
+
+**Panel (B10)**: `admin/src/api/{httpApi,AdminApi,rules,types}.ts`, `src/api/supabaseApi.ts` (dihapus), `src/main.tsx`, `src/mocks/handlers.ts`, `src/pages/{ContentQueue,AccountsQueue,MockAccounts}.tsx`, `src/test/{helpers.tsx,setup.ts}`, `src/{rules,roles}.test.tsx`, `package.json` + `package-lock.json` (supabase-js dibuang, `dev:backend`), `.env.example`, `README.md`.
+
+**Repo**: `supabase/` dan `tools/fixtures/seed-supabase.mjs` dihapus, `tools/generate.mjs`, `config/banned-words-allow.txt`, `.gitignore`, `.gitleaks.toml` (baru), `.github/workflows/ci.yml` (job backend + security), `.claude/launch.json`, `CLAUDE.md`, `README.md`, `docs/{api,api-gaps,data-contract,menjalankan-di-android-studio,progress,tinjauan-teknis,visual-diff}.md`, `docs/setup-backend.md` (baru, menggantikan `docs/setup-supabase.md` yang dihapus), `docs/panduan-uji-manual.md` (baru).
+
+**Verifikasi**: lihat baris B1–B11 di tabel status.
 
 ### Evaluasi ulang — 2026-10-04 (permintaan pemilik proyek)
 Diperiksa: teknologi UI, setiap tombol/aksi, bug UI (termasuk skala font 2,0), kesiapan Android Studio & Supabase.

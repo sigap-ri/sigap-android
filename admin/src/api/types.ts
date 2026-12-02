@@ -1,5 +1,5 @@
-// Bentuk data panel moderasi. Mengikuti data contoh design/ui_kits/admin/data.js yang disesuaikan ke kontrak
-// (tools/fixtures/admin.mjs); untuk prod dikembalikan RPC panel di supabase/migrations/0001_proposal.sql §8.
+// Bentuk data panel moderasi = skema `/api` di openapi.yaml repo SIGAPRI_BE (camelCase). Data mock dari design/ui_kits/admin/
+// data.js yang disesuaikan ke kontrak (tools/fixtures/admin.mjs); uji fe-contract di repo SIGAPRI_BE memeriksa kesesuaiannya.
 import type { CategoryKey, StatusKey } from '../ds';
 
 export type Role = 'moderator' | 'agency' | 'admin';
@@ -121,7 +121,7 @@ export interface Scoped<T> {
   outOfScope: { category: { category: CategoryKey; handledBy?: string; count: number }[]; region: number };
 }
 
-export interface PhoneCheck {
+interface PhoneCheck {
   number: string;
   source: string;
   result: string;

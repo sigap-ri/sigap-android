@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/** Hook start per flavor (mock: simulator & data contoh; prod: sesi Supabase). Dipanggil sekali dari [id.sigapri.SigapApp]. */
+/** Hook start per flavor (mock: simulator & data contoh; prod: Firebase & token push). Dipanggil sekali dari [id.sigapri.SigapApp]. */
 fun interface AppStartup {
     suspend fun onStart(scope: CoroutineScope)
 }

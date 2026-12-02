@@ -1,5 +1,5 @@
 # ---- Rahasia & kredensial (JANGAN pernah di-commit) ----
-# Kredensial Supabase Android (sigap.supabase.url / anonKey) dan SDK lokal
+# Konfigurasi Android lokal (sigap.api.url, sigap.firebase.*) dan SDK lokal
 local.properties
 # Variabel lingkungan panel & alat (kecuali contoh tanpa nilai)
 .env
@@ -13,9 +13,6 @@ secrets.properties
 google-services.json
 *.p12
 *.pem
-# Supabase CLI (bila dipakai): state lokal & token
-supabase/.temp/
-supabase/.branches/
 
 # ---- Alat AI & editor lokal ----
 .claude/

@@ -52,7 +52,6 @@ import id.sigapri.designsystem.theme.SigapDimens
 import id.sigapri.designsystem.theme.SigapLayout
 import id.sigapri.designsystem.theme.SigapShapes
 import id.sigapri.designsystem.theme.SigapTheme
-import id.sigapri.feature.watch.formatRadius
 import id.sigapri.ui.key
 import java.time.Instant
 import java.time.LocalDate
@@ -285,8 +284,8 @@ fun NotifSettingsScreen(
                         min = WatchAreaRules.MIN_RADIUS_M.toFloat(),
                         max = WatchAreaRules.MAX_RADIUS_M.toFloat(),
                         step = WatchAreaRules.STEP_M.toFloat(),
-                        marks = listOf(500f, 1000f, 2000f, 3000f).map { SliderMark(it, formatRadius(it.toInt())) },
-                        format = { formatRadius(it.toInt()) },
+                        marks = listOf(500f, 1000f, 2000f, 3000f).map { SliderMark(it, SigapFormat.radius(it.toInt())) },
+                        format = { SigapFormat.radius(it.toInt()) },
                     )
                 }
                 // Tombol turun ke bawah catatan bila tidak muat tanpa mematahkan kata (skala font besar).

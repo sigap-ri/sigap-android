@@ -14,7 +14,7 @@ Gradle (9.6.1) diunduh otomatis oleh wrapper — tidak perlu dipasang sendiri.
 
 ## 2. Membuka proyek
 1. Android Studio › **File › Open…**
-2. Pilih folder **`android`** di dalam repo (folder yang berisi `settings.gradle.kts`) — **bukan** folder repo di atasnya. Folder `design/`, `docs/`, `supabase/`, `admin/` bukan bagian proyek Gradle.
+2. Pilih folder **`android`** di dalam repo (folder yang berisi `settings.gradle.kts`) — **bukan** folder repo di atasnya. Folder `design/`, `docs/`, `admin/` bukan bagian proyek Gradle; backend ada di repo terpisah `SIGAPRI_BE`.
 3. Klik **Trust Project**, lalu tunggu **Gradle Sync** selesai (beberapa menit pertama kali).
 4. `android/local.properties` dibuat otomatis berisi `sdk.dir=…`. File ini **tidak di-commit** (sudah di `.gitignore`).
 
@@ -24,9 +24,9 @@ Panel **Build Variants** (View › Tool Windows › Build Variants), baris modul
 | Varian | Isi | Kapan dipakai |
 |---|---|---|
 | **`mockDebug`** (disarankan) | Data contoh dari `android/app/src/mock/assets/fixtures`, lokasi contoh Kampung Melayu, **Menu debug** (simulator jaringan, preset lokasi, skenario) | Mencoba semua layar tanpa server |
-| `prodDebug` | Backend **Supabase** (kredensial dari `local.properties`, lihat `docs/setup-supabase.md`), lokasi perangkat asli | Setelah proyek Supabase siap |
+| `prodDebug` | Backend **NestJS** (repo `SIGAPRI_BE`; emulator otomatis ke `http://10.0.2.2:3000`, lihat `docs/setup-backend.md`), lokasi perangkat asli | Menguji dengan server sungguhan (lokal atau produksi) |
 
-Tanpa kredensial Supabase, `prodDebug` tetap jalan tetapi semua panggilan server gagal secara aman (laporan menunggu di outbox, Beranda menampilkan "Kejadian belum bisa dimuat").
+Bila backend tidak terjangkau, `prodDebug` tetap jalan dan semua panggilan server gagal secara aman (laporan menunggu di outbox, Beranda menampilkan "Kejadian belum bisa dimuat"). Jalankan `npm run dev` di repo backend lebih dulu.
 
 ## 4. Menjalankan di emulator / HP
 1. **Device Manager** (ikon HP di kanan) › pilih/buat perangkat (mis. Pixel 9 Pro XL, API 36). Atau HP asli dengan **Opsi pengembang › USB debugging** aktif.
@@ -62,7 +62,7 @@ Di Windows, path proyek berisi spasi (mis. `C:\Users\Nama Kamu\…`) membuat Rob
 .\scripts\gw.ps1 :app:assembleMockDebug :app:assembleProdDebug
 .\scripts\gw.ps1 :app:verifyRoborazziMockDebug :designsystem:verifyRoborazziDebug
 ```
-- `check` = lint + semua unit test (domain, outbox offline, Supabase dengan HTTP tiruan, screenshot + audit aksesibilitas) + `checkDesignRules` (kata terlarang, warna/ukuran literal).
+- `check` = lint + semua unit test (domain, outbox offline, klien REST prod dengan HTTP tiruan, screenshot + audit aksesibilitas) + `checkDesignRules` (kata terlarang, warna/ukuran literal).
 - Merekam ulang screenshot setelah perubahan tampilan yang disengaja: `.\scripts\gw.ps1 :app:recordRoborazziMockDebug :designsystem:recordRoborazziDebug` (PNG di `android/*/src/test/screenshots`).
 
 ## 7. Masalah yang sering muncul

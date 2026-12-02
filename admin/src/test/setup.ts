@@ -9,10 +9,5 @@ afterEach(() => {
   cleanup();
   server.resetHandlers();
   resetDb();
-  try {
-    window.sessionStorage.clear();
-  } catch {
-    // tidak tersedia
-  }
 });
 afterAll(() => server.close());

@@ -1,5 +1,6 @@
-# CI SIGAP RI — aktif setelah pemilik proyek mendorong repo ke GitHub (Claude tidak menjalankan git).
-# Gagal bila: kata terlarang muncul (checkDesignRules + check:words), lint/typecheck/uji gagal, atau build gagal.
+# CI frontend SIGAP RI (Android + panel) — aktif setelah pemilik proyek mendorong repo ke GitHub (Claude tidak menjalankan git).
+# Gagal bila: kata terlarang muncul (checkDesignRules + check:words), lint/typecheck/uji gagal, build gagal, atau rahasia
+# bocor ke repo. Backend punya CI sendiri di repo SIGAPRI_BE.
 # Screenshot Roborazzi direkam di Windows; di Linux uji layar tetap berjalan (audit semantics) tanpa verifikasi piksel —
 # perbandingan piksel dijalankan lokal (perintah di docs/menjalankan-di-android-studio.md).
 name: ci
@@ -13,6 +14,23 @@ permissions:
   contents: read
 
 jobs:
+  security:
+    name: Pemindaian keamanan (rahasia & pola kode)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      # Rahasia (token, kunci, kata sandi) di seluruh riwayat repo.
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Pola kerentanan umum di kode TypeScript panel (injeksi, kripto lemah, dsb.). Sementara hanya laporan (belum pernah
+      # dijalankan sebelum CI pertama); jadikan wajib dengan menghapus continue-on-error setelah hasil pertama ditinjau.
+      - name: Semgrep
+        continue-on-error: true
+        run: docker run --rm -v "$PWD:/src" semgrep/semgrep:1.100.0 semgrep scan --config p/default --config p/typescript --error --metrics=off /src/admin/src
+
   admin:
     name: Panel moderasi (admin/)
     runs-on: ubuntu-latest
@@ -50,4 +68,5 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
       # check = lint + uji unit (termasuk audit semantics layar, token, kontras, manifest, outbox) + checkDesignRules.
-      - run: ./gradlew check :app:assembleMockDebug :app:assembleProdDebug --stacktrace
+      # Peringatan Kotlin = error dan resource tak terpakai = error lint; lintProdDebug memeriksa juga kode khusus prod.
+      - run: ./gradlew check :app:assembleMockDebug :app:assembleProdDebug :app:lintProdDebug --stacktrace

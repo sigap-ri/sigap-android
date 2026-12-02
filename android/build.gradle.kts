@@ -11,7 +11,7 @@ import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 
 buildscript {
-    // AGP 9 membawa Kotlin bawaan (KGP 2.2.10). Dinaikkan ke 2.4.x karena supabase-kt 3.8 dikompilasi dengan Kotlin 2.4.
+    // AGP 9 membawa Kotlin bawaan (KGP 2.2.10). Dinaikkan ke 2.4.x karena Coil 3.6 dikompilasi dengan Kotlin 2.4.
     dependencies {
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:${libs.versions.kotlin.get()}")
     }
@@ -29,9 +29,11 @@ plugins {
 
 /**
  * Aturan design system yang diperiksa mesin (CLAUDE.md, design/daftar-kesepakatan.md #14):
- * 1. Kata terlarang (config/banned-words.txt) di semua sumber, resource, fixture, usulan SQL (supabase/), skrip tools/, dan CI.
+ * 1. Kata terlarang (config/banned-words.txt) di semua sumber, resource, fixture, skrip tools/, dan CI (repo SIGAPRI_BE punya
+ *    pemeriksa sendiri: `npm run check:words`).
  * 2. Literal warna (`Color(0x…)`, `#RRGGBB`, `Color.White/Black/...`) hanya boleh di paket `theme/` modul designsystem.
  * 3. Modul :app tidak boleh punya ukuran literal (`12.dp`, `14.sp`, `TextStyle(`, `fontSize =`) — pakai token/SigapLayout.
+ * 4. Struktur: setiap `class XViewModel` berada di file `XViewModel.kt` (satu ViewModel per file, mudah dicari).
  */
 abstract class CheckDesignRulesTask : DefaultTask() {
     @get:InputFiles
@@ -64,6 +66,7 @@ abstract class CheckDesignRulesTask : DefaultTask() {
             .filter { it.isNotEmpty() && !it.startsWith("#") }
         val colorLiteral = Regex("""Color\(\s*0x|["']#[0-9A-Fa-f]{6,8}["']|Color\.(White|Black|Red|Green|Blue|Gray|Yellow|Cyan|Magenta|DarkGray|LightGray)\b""")
         val sizeLiteral = Regex("""\b(?!0\.dp\b)\d+(\.\d+)?\.(dp|sp)\b|\bTextStyle\(|\bfontSize\s*=""")
+        val viewModelClass = Regex("""^class (\w+ViewModel)\b""")
         val root = File(rootPath.get())
         val violations = mutableListOf<String>()
         sources.asFileTree.files.sorted().forEach { file ->
@@ -81,6 +84,10 @@ abstract class CheckDesignRulesTask : DefaultTask() {
                 if (isKotlin && inApp && sizeLiteral.containsMatchIn(line)) {
                     violations += "$loc  ukuran literal di :app (pakai SigapDimens/SigapLayout/SigapTypography): ${line.trim()}"
                 }
+                val viewModel = viewModelClass.find(line)?.groupValues?.get(1)
+                if (isKotlin && viewModel != null && file.nameWithoutExtension != viewModel) {
+                    violations += "$loc  $viewModel harus berada di file $viewModel.kt (satu ViewModel per file)"
+                }
             }
         }
         val out = report.get().asFile
@@ -94,12 +101,11 @@ abstract class CheckDesignRulesTask : DefaultTask() {
 
 val checkDesignRules = tasks.register<CheckDesignRulesTask>("checkDesignRules") {
     group = "verification"
-    description = "Kata terlarang, literal warna di luar tema, dan ukuran literal di :app."
+    description = "Kata terlarang, literal warna di luar tema, ukuran literal di :app, dan satu ViewModel per file."
     sources.from(
         fileTree("app/src") { include("**/*.kt", "**/*.xml", "**/*.json") },
         fileTree("core/src") { include("**/*.kt", "**/*.xml", "**/*.json") },
         fileTree("designsystem/src") { include("**/*.kt", "**/*.xml", "**/*.json") },
-        fileTree("../supabase") { include("**/*.sql") },
         // Skrip alat (generator token/fixture/font) dan konfigurasi CI — hanya aturan kata terlarang yang berlaku.
         fileTree("../tools") { include("**/*.mjs", "**/*.py"); exclude("**/node_modules/**") },
         fileTree("../.github") { include("**/*.yml") },
@@ -113,5 +119,10 @@ val checkDesignRules = tasks.register<CheckDesignRulesTask>("checkDesignRules") 
 subprojects {
     tasks.matching { it.name == "preBuild" || it.name == "check" }.configureEach {
         dependsOn(":checkDesignRules")
+    }
+    // Peringatan kompilator Kotlin (variabel tak terpakai, API usang, cast tak aman) menggagalkan build, supaya kode
+    // mati dan utang teknis kecil tidak menumpuk diam-diam.
+    tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>>().configureEach {
+        compilerOptions.allWarningsAsErrors.set(true)
     }
 }

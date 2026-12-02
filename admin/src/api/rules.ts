@@ -1,14 +1,14 @@
-// Aturan panel yang dipakai bersama UI (mencerminkan) dan server mock (menegakkan). Server Supabase menegakkan versi
-// SQL-nya (supabase/migrations/0001_proposal.sql §8).
+// Aturan panel yang dipakai bersama UI (mencerminkan) dan server mock (menegakkan). Backend menegakkan versi yang sama
+// (repo SIGAPRI_BE: src/domain/scope.ts, src/modules/panel/).
 import type { CategoryKey } from '../ds';
 import type { DisputeItem, Me, RelatedItem } from './types';
 
 /** Alasan keputusan minimal 5 karakter (shell.jsx `DecisionForm`). */
-export const REASON_MIN = 5;
+const REASON_MIN = 5;
 export const reasonOk = (reason: string | undefined | null) => (reason ?? '').trim().length >= REASON_MIN;
 
 /** Instansi pemilik kategori di rilis 1 (Keputusan tambahan #5). `road` belum punya instansi. */
-export const CATEGORY_OWNER: Partial<Record<CategoryKey, string>> = {
+const CATEGORY_OWNER: Partial<Record<CategoryKey, string>> = {
   flood: 'BPBD DKI Jakarta',
   landslide: 'BPBD DKI Jakarta',
   other: 'BPBD DKI Jakarta',

@@ -87,7 +87,7 @@ Perbedaan antara aplikasi Android dan design di `design/` yang **disengaja**, de
 | # | Area | Design | Panel | Alasan |
 |---|---|---|---|---|
 | V58 | Sidebar | Pengalih "Lihat sebagai (khusus prototipe)" | Dihapus; diganti tombol teks "Keluar". Peran dari sesi server | Prompt Tahap 7; README kit admin |
-| V59 | Masuk | Email & kata sandi terisi contoh; helper "Isi 000000 …" | Isian kosong (autocomplete browser); helper 000000 dan daftar akun uji hanya di mode mock (tidak pernah di mode Supabase) | Panel prod tidak boleh memuat data contoh; mode mock setara menu debug Android |
+| V59 | Masuk | Email & kata sandi terisi contoh; helper "Isi 000000 …" | Isian kosong (autocomplete browser); helper 000000 dan daftar akun uji hanya di mode mock (tidak pernah di mode backend) | Panel prod tidak boleh memuat data contoh; mode mock setara menu debug Android |
 | V60 | Akun instansi | Lencana "Email bukan domain instansi" + sakelar "Lanjutkan dengan email pribadi" | Dihapus; data contoh Damkar memakai email dinas | Keputusan tambahan #9 (email wajib .go.id, ditolak juga oleh aplikasi & SQL) |
 | V61 | Kontrol komentar | "Buka lagi" langsung tanpa alasan | Membuka dialog "Buka komentar lagi?" dengan alasan wajib (copy ASUMSI mengikuti dialog tutup) | Prompt Tahap 7: setiap keputusan wajib alasan & tercatat |
 | V62 | Log audit | "Ekspor CSV" hanya toast "tersedia di versi produksi" | Mengunduh CSV baris yang tampil (UTF-8 BOM) | Fungsi sederhana tanpa server; tidak mengubah log |
@@ -104,3 +104,12 @@ Perbedaan antara aplikasi Android dan design di `design/` yang **disengaja**, de
 | V69 | "Masih terjadi?" | Hanya warga sekitar, status Mereda | Juga pengingat pelapor tiap 3 jam dengan kalimat pelapor ("Kamu melaporkan kejadian ini…", "…dikirim setiap 3 jam…") | CLAUDE.md #22 |
 | V70 | Beranda | Baris "Kabari keluarga" saat ada kejadian berlangsung | Disembunyikan (flag `safetyCheck` OFF) | CLAUDE.md #23: fitur dibekukan |
 | V71 | Panel · Mungkin terkait | Lencana jawaban pelapor (melewati / kejadian lain / tidak ditanyakan); contoh r1 "melewati pertanyaan" | Lencana hanya "Pelapor: kejadian lain"; contoh r1 dibuang dari fixture | CLAUDE.md #22: pertanyaan "Ada laporan serupa" tidak ada lagi |
+
+## Backend NestJS (B10, 2026-10-16)
+| # | Area | Design | Aplikasi / panel | Alasan |
+|---|---|---|---|---|
+| V72 | Profil — "Hapus akun" | Tidak ada | Baris "Hapus akun" (ikon `delete`, gaya bahaya) di bawah "Keluar", hanya saat masuk; lembar "Hapus akun?" memakai pola lembar "Keluar" (Batal / Hapus akun) dengan copy baku bertanda "Bukan dari design". Screenshot `layar_profile-delete_*` | Kebijakan Google Play mewajibkan hapus akun di aplikasi; CLAUDE.md #25 (tanpa OTP ulang) |
+| V73 | Detail (Media) & penampil foto | Placeholder bergaris | Varian prod menampilkan foto asli dari server (`GET /v1/photos/{id}`); di penampil, pola garis disembunyikan di balik foto. Foto sensitif tetap tertutup lapisan "konten sensitif" dan gambar kecilnya tidak pernah dipratinjau. Varian mock tetap placeholder | Prototipe tidak punya file foto; api-gaps G15 ditutup |
+| V74 | Panel · Akun instansi | Nama dokumen teks biasa; "Kode verifikasi … sudah dikonfirmasi" | Mode backend: nama dokumen menjadi tautan yang membuka dokumen (P22, tercatat di log audit). Keterangan email: "Domain .go.id cocok dengan instansi." | Pemeriksaan dokumen harus benar-benar bisa dilakukan; tidak ada langkah kode email (CLAUDE.md #25, opsi B) |
+| V75 | Panel · Antrean konten | Ubin foto placeholder | Mode backend: foto asli (P21), termasuk yang sedang disembunyikan (khusus moderator) | Moderator menilai isi foto sebelum memutuskan |
+| V76 | Profil · Riwayat | Kejadian selesai dalam 20 km | Varian prod memuat paling jauh 10 km (batas `radius_m` server) | Angka usulan "radius maks 10 km" (CLAUDE.md #25) |

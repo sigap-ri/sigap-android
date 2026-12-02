@@ -2,6 +2,7 @@ package id.sigapri.core
 
 import id.sigapri.core.data.CommentRules
 import id.sigapri.core.format.SigapFormat
+import id.sigapri.core.model.GeoPoint
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -49,6 +50,14 @@ class FormatAndRulesTest {
         assertEquals("1,4 km", SigapFormat.distance(1_400.0))
         assertEquals("2 km", SigapFormat.distance(2_000.0))
         assertEquals("12 km", SigapFormat.distance(12_300.0))
+    }
+
+    @Test
+    fun radiusDanKoordinatDesimalKoma() {
+        assertEquals("500 m", SigapFormat.radius(500))
+        assertEquals("1 km", SigapFormat.radius(1_000))
+        assertEquals("1,5 km", SigapFormat.radius(1_500))
+        assertEquals("-6,1912, 106,7879", SigapFormat.coords(GeoPoint(-6.19123, 106.78791)))
     }
 
     @Test

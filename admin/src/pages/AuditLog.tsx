@@ -7,7 +7,7 @@ import { EmptyQueue, PageHeader } from '../shell/Shell';
  * design/ui_kits/admin/audit-log.jsx — semua aktor termasuk Sistem; tidak ada aksi ubah/hapus (server menolak 405).
  * Penyimpangan tercatat: "Ekspor CSV" benar-benar mengunduh baris yang tampil (prototipe hanya toast).
  */
-export const ACTOR_TYPES: Record<'semua' | ActorType, string> = { semua: 'Semua', sistem: 'Sistem', instansi: 'Petugas instansi', moderator: 'Moderator', admin: 'Admin akun', warga: 'Warga' };
+const ACTOR_TYPES: Record<'semua' | ActorType, string> = { semua: 'Semua', sistem: 'Sistem', instansi: 'Petugas instansi', moderator: 'Moderator', admin: 'Admin akun', warga: 'Warga' };
 const ACTOR_ICON: Record<ActorType, string> = { sistem: 'settings_suggest', instansi: 'account_balance', moderator: 'gavel', admin: 'admin_panel_settings', warga: 'person' };
 
 function toCsv(rows: AuditEntry[]): string {

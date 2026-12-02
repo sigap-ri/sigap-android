@@ -27,13 +27,17 @@ autentikator: 6 digit apa pun, `000000` = kode salah.
 | dewi.lestari@sigap.id | Admin akun | Akun instansi, Log audit |
 | budi.santika@sigap.id | Admin akun (sudah menyetujui pengajuan Dishub) | sama |
 
-### Mode Supabase (prod)
-Salin `.env.example` ke `.env.local` (tidak di-commit) dan isi URL proyek + anon/publishable key — **jangan pernah**
-service_role. Masuk: email + kata sandi, lalu TOTP (AAL2). Data & keputusan lewat RPC panel di
-`supabase/migrations/0001_proposal.sql` §8 (`panel_*`, `moderation_decide`, `appeal_decide`, `comments_toggle`,
-`related_decide`, `dispute_decide`, `application_*`). Akun panel dibuat admin (tabel `panel_members`), bukan daftar sendiri.
+### Mode backend (NestJS)
+- **Lokal:** jalankan `npm run dev` di repo backend `SIGAPRI_BE`, lalu `npm run dev:backend` di sini (panel tersambung ke
+  `http://localhost:3000`). Email, kata sandi, dan tautan TOTP akun contoh tertulis sekali di log backend.
+- **Produksi/staging:** salin `.env.example` ke `.env.local` (tidak di-commit) dan isi `VITE_API_URL` dengan alamat
+  backend (https). Panel tidak memegang kunci rahasia apa pun.
 
-## Aturan yang ditegakkan (server mock = RPC usulan) dan diuji
+Masuk: email + kata sandi, lalu kode autentikator (TOTP). Sesi lewat cookie httpOnly `sigap_panel` yang tidak terlihat
+JavaScript; setiap request membawa header anti-CSRF `X-Sigap-Panel: 1`. Endpoint `/api` (P1–P22) dijelaskan di
+`docs/api.md` §4 repo backend. Akun panel dibuat lewat `npm run panel:create-user` di repo backend (belum ada layar pengelolaan akun).
+
+## Aturan yang ditegakkan (MSW meniru backend; backend menegakkan hal yang sama) dan diuji
 | Aturan | Uji |
 |---|---|
 | Peran dari sesi; tiap peran hanya melihat & memanggil bagiannya (403) | `src/roles.test.tsx` |

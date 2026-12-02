@@ -87,7 +87,7 @@ export function ContentQueue({ items, onDecided, onToast }: { items: ContentItem
       </div>
       {sel.media ? (
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          {sel.media.map((m, n) => <MediaTile key={sel.id + n} kind={m.kind} sensitive={m.sensitive} caption={m.caption} width={132} height={104} />)}
+          {sel.media.map((m, n) => <MediaTile key={sel.id + n} kind={m.kind} sensitive={m.sensitive} caption={m.caption} src={api.contentMediaUrl(sel.id, n)} width={132} height={104} />)}
         </div>
       ) : null}
       {sel.context ? <SystemNote kind="inconsistency" title="Konteks untuk moderator" body={sel.context} /> : null}

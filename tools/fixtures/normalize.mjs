@@ -351,7 +351,7 @@ const watchAreas = T3.areas.map((a) => ({
 }));
 const profile = {
   display_name: T5.profile.name, phone: T5.profile.phone.replace(/\s/g, ''), joined_at: '2026-03-01T00:00:00Z',
-  home_area_label: T5.profile.area, anon_default: T5.profile.anonDefault,
+  anon_default: T5.profile.anonDefault,
   stats: Object.fromEntries(T5.profile.stats.map((s) => [{ reports: 'reports_sent', merged: 'reports_merged', confirm: 'confirmations_given' }[s.key], +s.value])),
   roles: ['citizen'],
 };

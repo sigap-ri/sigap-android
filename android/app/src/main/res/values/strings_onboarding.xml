@@ -44,8 +44,6 @@
     <string name="otp_resend_sms">Kirim ulang lewat SMS</string>
     <string name="otp_resend_whatsapp">Kirim lewat WhatsApp</string>
     <string name="otp_submit">Masuk</string>
-    <!-- Hanya varian mock (prototype.jsx FLOWS "Isi 000000 untuk melihat kode salah"). -->
-    <string name="otp_mock_hint">Ketik 000000 untuk melihat kondisi kode salah.</string>
 
     <!-- Izin (permissions.jsx PERMISSION_COPY) -->
     <string name="perm_step">Langkah %1$d dari %2$d</string>

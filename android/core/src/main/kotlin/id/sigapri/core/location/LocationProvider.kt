@@ -22,6 +22,11 @@ interface LocationProvider {
      */
     @Suppress("EmptyMethod")
     suspend fun refresh() {}
+
+    companion object {
+        /** Pusat cadangan bila lokasi belum diketahui (izin belum diberikan): Monas, Jakarta Pusat. */
+        val DEFAULT_CENTER = GeoPoint(-6.1754, 106.8272)
+    }
 }
 
 /** Lokasi tetap yang bisa diganti — varian mock (preset debug) dan uji. */

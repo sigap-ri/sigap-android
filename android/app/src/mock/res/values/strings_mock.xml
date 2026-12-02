@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- String khusus varian mock (tidak ikut APK prod). -->
+<resources>
+    <!-- prototype.jsx FLOWS "Isi 000000 untuk melihat kode salah". -->
+    <string name="otp_mock_hint">Ketik 000000 untuk melihat kondisi kode salah.</string>
+</resources>

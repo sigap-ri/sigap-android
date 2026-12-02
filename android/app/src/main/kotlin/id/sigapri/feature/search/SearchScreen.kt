@@ -41,17 +41,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import id.sigapri.R
-import id.sigapri.core.data.remote.UserBackend
 import id.sigapri.core.format.SigapFormat
-import id.sigapri.core.location.LocationProvider
 import id.sigapri.core.model.SearchResult
 import id.sigapri.core.model.SearchResultKind
-import id.sigapri.core.settings.AppPreferences
 import id.sigapri.designsystem.R as DsR
 import id.sigapri.designsystem.component.core.IconButton
 import id.sigapri.designsystem.component.feedback.EmptyState
@@ -61,19 +55,7 @@ import id.sigapri.designsystem.theme.SigapDimens
 import id.sigapri.designsystem.theme.SigapLayout
 import id.sigapri.designsystem.theme.SigapShapes
 import id.sigapri.designsystem.theme.SigapTheme
-import id.sigapri.feature.home.HomeViewModel
 import id.sigapri.ui.categoryLabel
-import javax.inject.Inject
-import kotlin.time.Duration.Companion.milliseconds
-import kotlinx.coroutines.FlowPreview
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.debounce
-import kotlinx.coroutines.flow.mapLatest
-import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
 
 data class SearchUiState(
     val query: String = "",
@@ -81,36 +63,6 @@ data class SearchUiState(
     /** null = belum ada hasil untuk kueri saat ini (sedang mencari). */
     val results: List<SearchResult>? = null,
 )
-
-@HiltViewModel
-class SearchViewModel @Inject constructor(
-    private val users: UserBackend,
-    private val prefs: AppPreferences,
-    private val location: LocationProvider,
-) : ViewModel() {
-    private val query = MutableStateFlow("")
-
-    @OptIn(FlowPreview::class, kotlinx.coroutines.ExperimentalCoroutinesApi::class)
-    private val results = query.debounce(DEBOUNCE).mapLatest { q ->
-        q to if (q.isBlank()) emptyList() else runCatching { users.searchPlaces(q, location.current.value?.point ?: HomeViewModel.DEFAULT_CENTER) }.getOrDefault(emptyList())
-    }
-
-    // Hasil hanya dipakai bila milik kueri saat ini — tidak ada kilasan "Tidak ada hasil" selama jeda ketik.
-    val state: StateFlow<SearchUiState> = combine(query, prefs.recentSearches, results) { q, recent, (forQuery, list) ->
-        SearchUiState(q, recent, list.takeIf { forQuery == q })
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SearchUiState())
-
-    init {
-        // Riwayat contoh dari fixture diisi sekali (mock); prod mulai kosong dan tersimpan di perangkat.
-        viewModelScope.launch { runCatching { users.recentSearches() }.onSuccess { prefs.seedRecentSearches(it) } }
-    }
-
-    fun setQuery(q: String) { query.value = q }
-    fun remember(q: String) = viewModelScope.launch { prefs.addRecentSearch(q) }
-    fun forget(q: String) = viewModelScope.launch { prefs.removeRecentSearch(q) }
-
-    private companion object { val DEBOUNCE = 250.milliseconds }
-}
 
 private val SearchResultKind.icon: String
     get() = when (this) {
@@ -291,8 +243,9 @@ private fun ResultRow(r: SearchResult, onPick: (SearchResult) -> Unit) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(SigapDimens.space1 / 2)) {
                 Text(r.name, style = SigapTheme.typography.titleS, color = c.ink1)
                 Text(listOfNotNull(r.adminHierarchy, r.distanceM?.let { SigapFormat.distance(it.toDouble()) }).joinToString(sep), style = SigapTheme.typography.bodyS, color = c.ink3)
+                val activeCategory = r.activeCategory
                 val active = when {
-                    r.activeIncidentCount == 1 && r.activeCategory != null -> stringResource(R.string.search_active_one, categoryLabel(r.activeCategory!!))
+                    r.activeIncidentCount == 1 && activeCategory != null -> stringResource(R.string.search_active_one, categoryLabel(activeCategory))
                     r.activeIncidentCount > 0 -> stringResource(R.string.search_active_many, r.activeIncidentCount)
                     else -> null
                 }

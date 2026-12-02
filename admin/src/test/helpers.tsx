@@ -13,11 +13,34 @@ export const ACCOUNTS = {
   budi: 'budi.santika@sigap.id', // admin akun (persetujuan 1 pengajuan Dishub)
 } as const;
 
+/**
+ * `fetch` dengan cookie jar sendiri — meniru satu browser. Beberapa akun bisa masuk bersamaan dalam satu uji (di
+ * browser sungguhan cookie httpOnly diatur browser dan tidak terbaca skrip).
+ */
+export function cookieJarFetch(): { fetch: typeof fetch; cookie: () => string } {
+  let cookie = '';
+  return {
+    cookie: () => cookie,
+    fetch: async (input, init = {}) => {
+      const headers = new Headers(init.headers);
+      // Selalu dikirim (kosong bila belum masuk) supaya cookie penyimpanan MSW tidak dipakai klien ini.
+      headers.set('Cookie', cookie || 'sigap_panel=');
+      // credentials 'omit': cookie store bawaan MSW tidak ikut menempel — hanya cookie milik jar ini yang dikirim.
+      const res = await fetch(input, { ...init, headers, credentials: 'omit' });
+      const set = res.headers.get('set-cookie');
+      if (set) {
+        const pair = set.split(';')[0] ?? '';
+        cookie = pair.endsWith('=') ? '' : pair;
+      }
+      return res;
+    },
+  };
+}
+
 /** Render panel dengan klien HTTP ke MSW Node, lalu masuk lewat layar Masuk + 2FA. */
 export async function renderSignedIn(email: string) {
   const user = userEvent.setup();
-  window.sessionStorage.removeItem('sigap-panel-token');
-  const api = createHttpApi('http://localhost');
+  const api = createHttpApi('http://localhost', { fetch: cookieJarFetch().fetch });
   render(<App api={api} />);
   await user.type(await screen.findByRole('textbox', { name: 'Email' }), email);
   await user.type(screen.getByLabelText(/^Kata sandi/), MOCK_PASSWORD);
@@ -28,24 +51,23 @@ export async function renderSignedIn(email: string) {
   return { user, api };
 }
 
-/** Akses langsung API tiruan sebagai akun tertentu (uji aturan server tanpa UI). */
+/** Akses langsung API tiruan sebagai akun tertentu (uji aturan server tanpa UI). `cookie()` = cookie sesinya. */
 export async function apiAs(email: string) {
-  const api = createHttpApi('http://localhost');
+  const jar = cookieJarFetch();
+  const api = createHttpApi('http://localhost', { fetch: jar.fetch });
   const { challengeId } = await api.signIn(email, MOCK_PASSWORD);
   await api.confirmCode(challengeId, '123456');
-  return api;
+  return Object.assign(api, { cookie: jar.cookie });
 }
 
-export async function rawFetch(method: string, path: string, token?: string, body?: unknown) {
+/** Request mentah ke API tiruan dengan cookie sesi tertentu (uji 405 log audit). */
+export async function rawFetch(method: string, path: string, cookie: string, body?: unknown) {
   return fetch('http://localhost/api' + path, {
     method,
-    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
+    headers: { 'Content-Type': 'application/json', 'X-Sigap-Panel': '1', Cookie: cookie },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
 }
-
-/** Token sesi terakhir yang disimpan klien (sessionStorage). */
-export const lastToken = () => window.sessionStorage.getItem('sigap-panel-token') ?? undefined;
 
 /** Teks yang terlihat/terbaca (tanpa ligatur ikon aria-hidden). */
 export function visibleText(el: Element): string {

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Menjalankan semua generator berbasis design/ dengan urutan yang benar. Jalankan setelah design/ berubah.
 //   node tools/generate.mjs
-// Urutan: token → inventaris (flows.json) → ekstraksi data contoh → fixture Android → fixture panel → seed Supabase →
-// gaya peta. Font (tools/fonts/build_fonts.py) dibangun terpisah karena butuh Python + fonttools dan font sumber.
+// Urutan: token → inventaris (flows.json) → ekstraksi data contoh → fixture Android → fixture panel → gaya peta.
+// Font (tools/fonts/build_fonts.py) dibangun terpisah karena butuh Python + fonttools dan font sumber.
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 
@@ -13,7 +13,6 @@ const steps = [
   'tools/fixtures/extract.mjs',
   'tools/fixtures/normalize.mjs',
   'tools/fixtures/admin.mjs',
-  'tools/fixtures/seed-supabase.mjs',
   'tools/map-style/gen-styles.mjs',
 ];
 for (const step of steps) {

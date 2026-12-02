@@ -9,14 +9,24 @@ plugins {
     alias(libs.plugins.roborazzi)
 }
 
-// Kredensial Supabase diisi pemilik proyek di android/local.properties (tidak di-commit, tidak pernah ditulis Claude):
-//   sigap.supabase.url=https://<proyek>.supabase.co
-//   sigap.supabase.anonKey=<anon key>
+// Konfigurasi varian prod diisi pemilik proyek di android/local.properties (tidak di-commit, tidak pernah ditulis Claude)
+// atau lewat `-P<kunci>=<nilai>` (CI). Semuanya opsional; tanpa nilai aplikasi tetap jalan (lihat docs/setup-backend.md):
+//   sigap.api.url=https://api.<domain>          # kosong: debug → http://10.0.2.2:3000 (backend lokal), rilis → offline
+//   sigap.firebase.appId / apiKey / projectId / senderId   # push FCM; disalin dari google-services.json proyek Firebase
 val localProps = Properties().apply {
     val f = rootProject.file("local.properties")
     if (f.exists()) f.inputStream().use { load(it) }
 }
-fun localProp(key: String): String = localProps.getProperty(key, "")
+fun setting(key: String): String = (findProperty(key) as String?) ?: localProps.getProperty(key, "")
+fun quoted(value: String): String = "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
+
+// Kunci tanda tangan rilis (Play Store) di android/keystore.properties — dibuat & disimpan pemilik proyek, tidak di-commit
+// (.gitignore: keystore.properties, *.jks). Isi: storeFile=<path .jks>, storePassword, keyAlias, keyPassword.
+// Tanpa file ini build rilis tetap jadi, tetapi ditandatangani kunci debug (tidak bisa diunggah ke Play Store).
+val releaseKeys = Properties().apply {
+    val f = rootProject.file("keystore.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
 
 android {
     namespace = "id.sigapri"
@@ -26,8 +36,9 @@ android {
         applicationId = "id.sigapri"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1.0"
+        // Naikkan setiap unggah ke Play Store: -Psigap.versionCode=… / -Psigap.versionName=… (atau local.properties).
+        versionCode = setting("sigap.versionCode").ifBlank { "1" }.toInt()
+        versionName = setting("sigap.versionName").ifBlank { "0.1.0" }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -40,8 +51,36 @@ android {
         }
         create("prod") {
             dimension = "env"
-            buildConfigField("String", "SUPABASE_URL", "\"${localProp("sigap.supabase.url")}\"")
-            buildConfigField("String", "SUPABASE_ANON_KEY", "\"${localProp("sigap.supabase.anonKey")}\"")
+            buildConfigField("String", "FIREBASE_APP_ID", quoted(setting("sigap.firebase.appId")))
+            buildConfigField("String", "FIREBASE_API_KEY", quoted(setting("sigap.firebase.apiKey")))
+            buildConfigField("String", "FIREBASE_PROJECT_ID", quoted(setting("sigap.firebase.projectId")))
+            buildConfigField("String", "FIREBASE_SENDER_ID", quoted(setting("sigap.firebase.senderId")))
+        }
+    }
+
+    signingConfigs {
+        if (releaseKeys.getProperty("storeFile") != null) {
+            create("release") {
+                storeFile = rootProject.file(releaseKeys.getProperty("storeFile"))
+                storePassword = releaseKeys.getProperty("storePassword")
+                keyAlias = releaseKeys.getProperty("keyAlias")
+                keyPassword = releaseKeys.getProperty("keyPassword")
+            }
+        }
+    }
+
+    // Alamat backend NestJS (dibaca varian prod). Build debug boleh HTTP ke emulator host (res/xml debug), rilis wajib HTTPS.
+    buildTypes {
+        debug {
+            buildConfigField("String", "SIGAP_API_URL", quoted(setting("sigap.api.url").ifBlank { "http://10.0.2.2:3000" }))
+        }
+        release {
+            buildConfigField("String", "SIGAP_API_URL", quoted(setting("sigap.api.url")))
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            // R8: buang kode & resource yang tidak terpakai, perkecil APK (materi MTS S13). Aturan tambahan: proguard-rules.pro.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
 
@@ -56,7 +95,13 @@ android {
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
-            all { it.systemProperty("sigap.repoRoot", rootProject.projectDir.parentFile.absolutePath) }
+            all { test ->
+                test.systemProperty("sigap.repoRoot", rootProject.projectDir.parentFile.absolutePath)
+                // Uji asap ke backend lokal (LiveBackendSmokeTest): -Psigap.liveApi=http://localhost:3000; kosong → dilewati.
+                // Log OTP backend: bawaan ../SIGAPRI_BE/.data/dev-local.log, atau -Psigap.liveOtpLog=<path>.
+                (findProperty("sigap.liveApi") as String?)?.let { test.systemProperty("sigap.liveApi", it) }
+                (findProperty("sigap.liveOtpLog") as String?)?.let { test.systemProperty("sigap.liveOtpLog", it) }
+            }
         }
     }
     lint {
@@ -98,13 +143,11 @@ dependencies {
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
 
-    // Varian prod: Supabase (Auth OTP, Postgrest RPC, Storage resumable/TUS, Realtime) di atas Ktor.
-    "prodImplementation"(platform(libs.supabase.bom))
-    "prodImplementation"(libs.supabase.auth)
-    "prodImplementation"(libs.supabase.postgrest)
-    "prodImplementation"(libs.supabase.storage)
-    "prodImplementation"(libs.supabase.realtime)
+    // Varian prod: backend NestJS lewat REST (Ktor + OkHttp), push FCM, foto kejadian dari server (Coil + OkHttp).
     "prodImplementation"(libs.ktor.client.okhttp)
+    "prodImplementation"(platform(libs.firebase.bom))
+    "prodImplementation"(libs.firebase.messaging)
+    "prodImplementation"(libs.coil.network.okhttp)
     "testProdImplementation"(libs.ktor.client.mock)
 
     // Helper uji bersama: screenshot + audit semantics (:designsystem), lingkungan outbox (:core).

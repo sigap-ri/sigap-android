@@ -2,10 +2,10 @@ import fixture from './fixtures/admin.json';
 import type { AppealItem, Application, AuditEntry, CommentControl, ContentItem, DisputeItem, Me, RelatedItem } from '../api/types';
 
 /** Pengajuan di server: nomor HP akun pemohon hanya untuk aturan "nomor dari sumber publik", tidak dikirim ke klien. */
-export interface StoredApplication extends Application {
+interface StoredApplication extends Application {
   applicantPhone: string;
 }
-export interface StoredDispute extends DisputeItem {
+interface StoredDispute extends DisputeItem {
   handledBy?: string;
 }
 

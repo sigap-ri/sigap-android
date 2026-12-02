@@ -1,0 +1,4 @@
+# Pemindai rahasia (job CI "security") dengan aturan bawaan gitleaks. Backend (dan pengecualian data ujinya) ada di repo
+# SIGAPRI_BE dengan .gitleaks.toml sendiri.
+[extend]
+useDefault = true

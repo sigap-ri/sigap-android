@@ -8,11 +8,15 @@ import androidx.work.NetworkType
 import androidx.work.WorkManager
 import androidx.work.testing.SynchronousExecutor
 import androidx.work.testing.WorkManagerTestInitHelper
+import id.sigapri.core.data.geo.Geo
+import id.sigapri.core.data.local.CachedIncidentEntity
 import id.sigapri.core.data.local.OutboxReportEntity
 import id.sigapri.core.data.repository.IncidentRepository
 import id.sigapri.core.media.PhotoProcessor
 import id.sigapri.core.model.Category
+import id.sigapri.core.model.Incident
 import id.sigapri.core.model.IncidentStatus
+import id.sigapri.core.model.SigapJson
 import id.sigapri.core.platform.NetworkCondition
 import id.sigapri.core.testing.OutboxEnv
 import id.sigapri.core.work.OutboxScheduler
@@ -94,6 +98,26 @@ class DataLayerTest {
         assertTrue(repo.refresh(env.backend.userLocation).isFailure)
         assertEquals("data cache tetap ada", cached.size, repo.observeIncidents().first().size)
         assertEquals("waktu sinkron terakhir tidak berubah", synced, repo.observeLastSync().first())
+    }
+
+    @Test
+    fun cacheKejadian_yangTidakDikembalikanServerLagi_dibuang_kecualiDiLuarJangkauan() = runTest {
+        val dao = env.db.incidentCache()
+        val repo = IncidentRepository(env.backend, dao, env.db.syncMeta(), env.clock)
+        val here = env.backend.userLocation
+        assertTrue(repo.refresh(here, radiusM = 5_000).isSuccess)
+        val template = repo.observeIncidents().first().first()
+        // Pin yang sudah digabung server (di dalam radius) dan kejadian dari notifikasi yang jauh (di luar radius).
+        val merged = template.copy(id = "sudah-digabung", center = Geo.offset(here, 90.0, 800.0))
+        val far = template.copy(id = "dari-notifikasi", center = Geo.offset(here, 90.0, 20_000.0))
+        dao.upsertAll(listOf(merged, far).map { CachedIncidentEntity(it.id, SigapJson.encodeToString(Incident.serializer(), it), null, 0) })
+
+        assertTrue(repo.refresh(here, radiusM = 5_000).isSuccess)
+
+        val ids = repo.observeIncidents().first().map { it.id }
+        assertFalse("pin ganda dibuang (tinjauan teknis A1)", "sudah-digabung" in ids)
+        assertTrue("kejadian di luar jangkauan tetap disimpan", "dari-notifikasi" in ids)
+        assertTrue(template.id in ids)
     }
 
     @Test

@@ -119,6 +119,12 @@
     <string name="profile_logout">Keluar</string>
     <string name="profile_logout_title">Keluar dari SIGAP RI?</string>
     <string name="profile_logout_body">Laporan yang belum terkirim tetap tersimpan di HP ini dan akan dikirim setelah kamu masuk lagi.</string>
+    <!-- Bukan dari design; hapus akun wajib menurut kebijakan Google Play (docs/api.md V30, docs/visual-diff.md). -->
+    <string name="profile_delete">Hapus akun</string>
+    <string name="profile_delete_title">Hapus akun?</string>
+    <string name="profile_delete_body">Nomor HP, nama, Area Pantau, dan notifikasi kamu dihapus permanen. Laporan dan komentar yang sudah tampil tetap ada tanpa nama, sebagai \"Warga\", agar gambaran kejadian tetap utuh. Laporan yang belum terkirim di HP ini ikut dihapus.</string>
+    <string name="profile_delete_failed">Gagal menghapus akun. Periksa koneksi internet, lalu coba lagi.</string>
+    <string name="profile_delete_officer">Akun instansi aktif tidak bisa dihapus dari aplikasi. Minta admin SIGAP menonaktifkannya lebih dulu.</string>
     <string name="profile_version">SIGAP RI versi %1$s</string>
 
     <!-- Privasi & konten (settings.jsx PrivacySettingsScreen; foto saja, tinjauan 2×24 jam kerja) -->

@@ -17,11 +17,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.zIndex
-import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.sigapri.R
 import id.sigapri.core.data.geo.Geo
+import id.sigapri.core.location.LocationProvider
 import id.sigapri.core.model.GeoPoint
 import id.sigapri.core.model.StillHappeningAnswer
 import id.sigapri.designsystem.component.feedback.Snackbar
@@ -30,6 +30,7 @@ import id.sigapri.designsystem.map.MapCamera
 import id.sigapri.designsystem.theme.SigapDimens
 import id.sigapri.designsystem.theme.SigapLayout
 import id.sigapri.map.rememberSigapMapState
+import id.sigapri.platform.dialEmergency
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
 
@@ -71,7 +72,7 @@ fun HomeRoute(
     val resources = LocalResources.current
     var mode by rememberSaveable { mutableStateOf(HomeMode.Map) }
     val mapState = rememberSigapMapState {
-        val p = state.user?.point ?: HomeViewModel.DEFAULT_CENTER
+        val p = state.user?.point ?: LocationProvider.DEFAULT_CENTER
         MapCamera(p.lat, p.lng, MapCamera.DEFAULT_ZOOM)
     }
     // Pusatkan ke pengguna sekali saat lokasi pertama kali diketahui.
@@ -202,9 +203,4 @@ private val STILL_TOAST = 4_000.milliseconds
 fun shareSafeMessage(context: Context, text: String) {
     val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
     runCatching { context.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-}
-
-/** 112 lewat dialer (tanpa izin CALL_PHONE). */
-fun dialEmergency(context: Context) {
-    runCatching { context.startActivity(Intent(Intent.ACTION_DIAL, "tel:112".toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
 }

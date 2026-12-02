@@ -129,6 +129,16 @@ class ReportRepository(
     /** Menu debug (mock): kosongkan "Laporan Saya". */
     suspend fun clearAll() = dao.deleteAll()
 
+    /**
+     * Akun dihapus (V30): "Laporan Saya" di HP ini dikosongkan, termasuk yang belum terkirim, agar tidak terkirim atas
+     * nama akun lain yang masuk kemudian. Mengembalikan path foto outbox untuk dibuang dari penyimpanan.
+     */
+    suspend fun clearForDeletedAccount(): List<String> {
+        val photos = dao.allPhotoPaths()
+        dao.deleteAll()
+        return photos
+    }
+
     /** Jumlah laporan yang belum diterima server (banner offline Beranda: "1 laporan menunggu dikirim"). */
     fun observePendingCount(): Flow<Int> = dao.observePendingCount()
 

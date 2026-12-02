@@ -1,6 +1,5 @@
 package id.sigapri.feature.home
 
-import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -11,13 +10,13 @@ import id.sigapri.core.data.repository.IncidentRepository
 import id.sigapri.core.data.repository.ReportRepository
 import id.sigapri.core.location.LocationProvider
 import id.sigapri.core.location.UserLocation
-import id.sigapri.core.model.GeoPoint
 import id.sigapri.core.model.Incident
 import id.sigapri.core.model.SafetyContact
 import id.sigapri.core.model.StillHappeningAnswer
 import id.sigapri.core.platform.ConnectivityStatus
 import id.sigapri.core.platform.SigapClock
 import id.sigapri.core.settings.FeatureFlags
+import id.sigapri.ui.UiMessage
 import java.time.Instant
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
@@ -78,14 +77,6 @@ data class HomeUiState(
 }
 
 enum class HomePhase { Loading, Error, Ready }
-
-/** Pesan singkat (Snackbar) dari ViewModel. */
-data class UiMessage(@StringRes val res: Int, val arg: Any? = null, val arg2: Any? = null) {
-    fun format(resources: android.content.res.Resources): String {
-        val args = listOfNotNull(arg, arg2).toTypedArray()
-        return if (args.isEmpty()) resources.getString(res) else resources.getString(res, *args)
-    }
-}
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
@@ -162,7 +153,7 @@ class HomeViewModel @Inject constructor(
         if (refresh.value.running) return
         viewModelScope.launch {
             refresh.value = refresh.value.copy(running = true)
-            val center = location.current.value?.point ?: DEFAULT_CENTER
+            val center = location.current.value?.point ?: LocationProvider.DEFAULT_CENTER
             val result = incidents.refresh(center)
             refresh.value = Refresh(running = false, failed = result.isFailure)
         }
@@ -210,10 +201,8 @@ class HomeViewModel @Inject constructor(
         viewModelScope.launch { runCatching { users.safetyContacts() }.onSuccess { _contacts.value = it } }
     }
 
-    companion object {
-        /** Pusat cadangan bila lokasi belum diketahui (izin belum diberikan): Monas, Jakarta Pusat. */
-        val DEFAULT_CENTER = GeoPoint(-6.1754, 106.8272)
-        private val TICK = 60_000.milliseconds
-        private val STOP = 5_000.milliseconds
+    private companion object {
+        val TICK = 60_000.milliseconds
+        val STOP = 5_000.milliseconds
     }
 }

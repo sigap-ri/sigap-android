@@ -4,7 +4,7 @@ import type {
 } from './types';
 
 /**
- * Semua aksi panel. Server (mock MSW atau RPC Supabase) menegakkan aturan: peran per bagian, alasan wajib, log audit
+ * Semua aksi panel (docs/api.md §4). Server (backend NestJS, atau mock MSW yang menirunya) menegakkan aturan: peran per bagian, alasan wajib, log audit
  * append-only, peninjau banding ≠ penghapus, dua admin berbeda, nomor konfirmasi dari sumber publik, kewenangan
  * kategori + wilayah petugas. UI hanya mencerminkan.
  */
@@ -19,6 +19,8 @@ export interface AdminApi {
 
   content(): Promise<ContentItem[]>;
   decideContent(id: string, decision: ContentDecision, reason: string): Promise<void>;
+  /** URL foto ke-[n] konten dalam antrean (P21); undefined bila server tidak menyediakan file (mode mock). */
+  contentMediaUrl(id: string, n: number): string | undefined;
   appeals(): Promise<AppealItem[]>;
   decideAppeal(id: string, decision: AppealDecision, reason: string): Promise<void>;
   commentControls(): Promise<CommentControl[]>;
@@ -30,6 +32,8 @@ export interface AdminApi {
   decideDispute(id: string, decision: DisputeDecision, reason: string): Promise<void>;
 
   applications(): Promise<Application[]>;
+  /** URL dokumen pengajuan (P22, dibuka di tab baru; setiap pembukaan tercatat di log audit). */
+  applicationDocumentUrl(id: string): string | undefined;
   recordDocumentCheck(id: string): Promise<void>;
   recordPhoneCheck(id: string, check: { number: string; source: string; result: string }): Promise<void>;
   approveApplication(id: string, reason: string): Promise<'approved' | 'pending_second_approval'>;

@@ -37,6 +37,7 @@ import id.sigapri.core.work.OutboxScheduler
 import id.sigapri.navigation.FlavorNavigation
 import id.sigapri.platform.AppStartup
 import id.sigapri.platform.DeviceConnectivity
+import id.sigapri.platform.PhotoUrls
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -87,6 +88,10 @@ object MockModule {
 
     @Provides @Singleton
     fun flavorNavigation(): FlavorNavigation = MockFlavorNavigation
+
+    /** Fixture tanpa file foto: Detail & penampil memakai placeholder bergaris prototipe. */
+    @Provides @Singleton
+    fun photoUrls(): PhotoUrls = PhotoUrls { null }
 
     @Provides @Singleton
     fun conditionStore(@ApplicationContext context: Context): NetworkConditionStore = NetworkConditionStore(context)

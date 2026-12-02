@@ -15,4 +15,4 @@ export { MediaTile } from './MediaTile';
 export { EmptyState } from './EmptyState';
 export { Snackbar } from './Snackbar';
 export { Logo } from './Logo';
-export { CATEGORIES, STATUSES, type CategoryKey, type StatusKey } from './categories';
+export { type CategoryKey, type StatusKey } from './categories';

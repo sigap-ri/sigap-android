@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application>
+        <!-- Push FCM dari backend (data saja → PushContentBuilder → PushNotifier). -->
+        <service
+            android:name=".prod.push.SigapMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <!-- Firebase diinisialisasi manual dari local.properties (ProdModule.pushTokenSync), tanpa google-services.json:
+             inisialisasi otomatis bawaan dimatikan agar tidak ada percobaan dengan konfigurasi kosong. -->
+        <provider
+            android:name="com.google.firebase.provider.FirebaseInitProvider"
+            android:authorities="${applicationId}.firebaseinitprovider"
+            tools:node="remove" />
+    </application>
+</manifest>
