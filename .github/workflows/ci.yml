@@ -21,10 +21,10 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      # Rahasia (token, kunci, kata sandi) di seluruh riwayat repo.
-      - uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Rahasia (token, kunci, kata sandi) di seluruh riwayat repo. Program gitleaks dijalankan langsung: action resminya
+      # (gitleaks/gitleaks-action) mewajibkan lisensi untuk repo milik organisasi. Aturan pengecualian: .gitleaks.toml.
+      - name: Gitleaks
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.28.0 git /repo --redact --no-banner --verbose
       # Pola kerentanan umum di kode TypeScript panel (injeksi, kripto lemah, dsb.). Sementara hanya laporan (belum pernah
       # dijalankan sebelum CI pertama); jadikan wajib dengan menghapus continue-on-error setelah hasil pertama ditinjau.
       - name: Semgrep
