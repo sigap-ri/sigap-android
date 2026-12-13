@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Atribusi peta wajib "© OpenStreetMap" (map-view.jsx): chip 24 di tengah area sentuh 48. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:minWidth="@dimen/sigap_touch_min"
+    android:minHeight="@dimen/sigap_touch_min">
+
+    <TextView
+        android:id="@+id/sigap_osm_chip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/sigap_bg_attribution"
+        android:gravity="center"
+        android:maxLines="1"
+        android:minHeight="@dimen/sigap_layout_attribution_height"
+        android:paddingStart="@dimen/sigap_layout_attribution_padding"
+        android:paddingEnd="@dimen/sigap_layout_attribution_padding"
+        android:text="@string/sigap_osm_attribution"
+        android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+        android:textColor="@color/sigap_ink_2" />
+</FrameLayout>

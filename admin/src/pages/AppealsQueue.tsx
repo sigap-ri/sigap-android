@@ -50,7 +50,7 @@ export function AppealsQueue({ items, me, onDecided, onToast }: { items: AppealI
       <SystemNote kind="moderation" title={'Dihapus ' + sel.removedBy + ' · ' + sel.removedAt} body={sel.removedReason} />
       <Field label={'Alasan banding · ' + sel.author + ' · ' + sel.appealAt}>{'“' + sel.appeal + '”'}</Field>
       {sel.newEvidence ? (
-        <span style={{ display: 'flex', gap: 6, alignItems: 'center', font: 'var(--type-body-m)', color: 'var(--ink-1)' }}><Icon name="image" size={18} color="var(--navy-800)" />1 foto baru dilampirkan</span>
+        <span style={{ display: 'flex', gap: 6, alignItems: 'center', font: 'var(--type-body-m)', color: 'var(--ink-1)' }}><Icon name="image" size={18} color="var(--brand-800)" />1 foto baru dilampirkan</span>
       ) : null}
       <span style={{ font: 'var(--type-body-s)', color: 'var(--ink-3)', textWrap: 'pretty' }}>Satu banding per konten. Tenggat 3×24 jam kerja.</span>
     </Panel>

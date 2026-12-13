@@ -136,6 +136,9 @@ enum class SensitiveMediaMode {
     @SerialName("show") SHOW,
 }
 
+/** Tampilan aplikasi (Profil » Tampilan): ikuti pengaturan HP, atau paksa terang/gelap. Disimpan di perangkat. */
+enum class ThemeMode { SYSTEM, LIGHT, DARK }
+
 @Serializable
 enum class AuthorType {
     @SerialName("citizen") CITIZEN,

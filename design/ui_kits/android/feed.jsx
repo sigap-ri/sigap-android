@@ -4,7 +4,7 @@ function HomeToggle({ mode, onChange }) {
     const on = mode === k;
     return (
       <button key={k} type="button" aria-pressed={on} onClick={() => onChange(k)}
-        style={{ flex: 1, minHeight: 40, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, border: 0, borderRadius: 999, background: on ? 'var(--navy-800)' : 'transparent', color: on ? 'var(--on-action)' : 'var(--ink-2)', font: on ? 'var(--type-label-l)' : 'var(--type-body-m)', cursor: 'pointer', transition: 'background var(--dur-short) var(--ease-standard)' }}>
+        style={{ flex: 1, minHeight: 40, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, border: 0, borderRadius: 999, background: on ? 'var(--brand-800)' : 'transparent', color: on ? 'var(--on-action)' : 'var(--ink-2)', font: on ? 'var(--type-label-l)' : 'var(--type-body-m)', cursor: 'pointer', transition: 'background var(--dur-short) var(--ease-standard)' }}>
         <Icon name={icon} size={18} fill={on} />{label}
       </button>
     );
@@ -48,7 +48,7 @@ function FeedScreen({ onOpenIncident, onTab, onSearch, onBell, onComment, onMode
             onComment={() => onComment && onComment(i.id)} />
         ))}
         <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 12, background: 'var(--paper-2)', font: 'var(--type-body-s)', color: 'var(--ink-2)' }}>
-          <Icon name="view_agenda" size={18} color="var(--navy-800)" />
+          <Icon name="view_agenda" size={18} color="var(--brand-800)" />
           <span>Satu kartu berarti satu kejadian, bukan satu laporan. Laporan tentang kejadian yang sama digabung sistem.</span>
         </div>
       </div>

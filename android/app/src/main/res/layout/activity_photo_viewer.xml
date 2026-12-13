@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Penampil foto (capture.jsx PhotoViewer, padanan feature/viewer/PhotoViewerScreen.kt): latar gelap kamera, bilah atas
+  (kembali, posisi, bendera, simpan), area foto bergaris (placeholder; konten sensitif tertutup sampai dipilih),
+  keterangan + strip thumbnail (RecyclerView horizontal, S5).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/viewer_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sigap_camera_background"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/sigap_space_1"
+        android:paddingTop="@dimen/sigap_space_2"
+        android:paddingEnd="@dimen/sigap_space_1"
+        android:paddingBottom="@dimen/sigap_space_2">
+
+        <id.sigapri.designsystem.view.SigapButton
+            android:id="@+id/viewer_back"
+            style="@style/Widget.Sigap.IconButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/sigap_back"
+            app:iconTint="@color/sigap_camera_foreground"
+            app:symbol="arrow_back" />
+
+        <TextView
+            android:id="@+id/viewer_position"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/sigap_space_1"
+            android:layout_weight="1"
+            android:textAppearance="@style/TextAppearance.Sigap.TitleS"
+            android:textColor="@color/sigap_camera_foreground" />
+
+        <id.sigapri.designsystem.view.SigapButton
+            android:id="@+id/viewer_flag"
+            style="@style/Widget.Sigap.IconButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/viewer_flag"
+            app:iconTint="@color/sigap_camera_foreground"
+            app:symbol="flag" />
+
+        <id.sigapri.designsystem.view.SigapButton
+            android:id="@+id/viewer_save"
+            style="@style/Widget.Sigap.IconButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:alpha="0.38"
+            android:contentDescription="@string/viewer_save"
+            android:enabled="false"
+            app:iconTint="@color/sigap_camera_foreground"
+            app:symbol="download" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/viewer_stage"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:id="@+id/viewer_placeholder"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <id.sigapri.designsystem.view.SigapIconView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/sigap_camera_muted"
+                app:symbol="image"
+                app:symbolSize="@dimen/sigap_layout_viewer_placeholder_icon" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sigap_space_2"
+                android:text="@string/viewer_photo"
+                android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                android:textColor="@color/sigap_camera_muted" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/viewer_sensitive"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="@dimen/sigap_space_8">
+
+            <id.sigapri.designsystem.view.SigapIconView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/sigap_camera_foreground"
+                app:symbol="visibility_off"
+                app:symbolSize="@dimen/sigap_layout_viewer_sensitive_icon" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sigap_space_3"
+                android:text="@string/viewer_sensitive_title"
+                android:textAppearance="@style/TextAppearance.Sigap.TitleM"
+                android:textColor="@color/sigap_camera_foreground" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sigap_space_3"
+                android:alpha="0.78"
+                android:gravity="center"
+                android:text="@string/viewer_sensitive_body"
+                android:textAppearance="@style/TextAppearance.Sigap.BodyM"
+                android:textColor="@color/sigap_camera_foreground" />
+
+            <id.sigapri.designsystem.view.SigapButton
+                android:id="@+id/viewer_reveal"
+                style="@style/Widget.Sigap.Button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sigap_space_3"
+                android:text="@string/viewer_reveal" />
+        </LinearLayout>
+
+        <id.sigapri.designsystem.view.SigapButton
+            android:id="@+id/viewer_prev"
+            style="@style/Widget.Sigap.IconButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical|start"
+            android:layout_marginStart="@dimen/sigap_space_1"
+            android:contentDescription="@string/viewer_prev"
+            app:iconTint="@color/sigap_camera_foreground"
+            app:symbol="chevron_left" />
+
+        <id.sigapri.designsystem.view.SigapButton
+            android:id="@+id/viewer_next"
+            style="@style/Widget.Sigap.IconButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical|end"
+            android:layout_marginEnd="@dimen/sigap_space_1"
+            android:contentDescription="@string/viewer_next"
+            app:iconTint="@color/sigap_camera_foreground"
+            app:symbol="chevron_right" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:divider="@drawable/space_v10"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/sigap_space_4"
+        android:paddingTop="@dimen/sigap_layout_note_padding"
+        android:paddingEnd="@dimen/sigap_space_4"
+        android:paddingBottom="@dimen/sigap_space_4"
+        android:showDividers="middle">
+
+        <TextView
+            android:id="@+id/viewer_caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Sigap.BodyM"
+            android:textColor="@color/sigap_camera_foreground" />
+
+        <TextView
+            android:id="@+id/viewer_incident"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:alpha="0.66"
+            android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+            android:textColor="@color/sigap_camera_foreground" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/viewer_thumbs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:orientation="horizontal" />
+    </LinearLayout>
+</LinearLayout>

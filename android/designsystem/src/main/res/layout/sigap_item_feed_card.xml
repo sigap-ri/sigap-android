@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Kartu kejadian Feed (IncidentFeedCard.jsx) — satu kartu per KEJADIAN: glyph 36 + judul title-m + meta, status/resmi/
+  "Belum sejalan", cuplikan ringkasan AI (maks 3 baris), thumbnail bukti (maks 3 + "+N"), angka laporan/konfirmasi,
+  dua aksi warga (Saya lihat · Komentar). Kartu di atas kertas: border 1dp, radius-lg, tanpa bayangan.
+  [T1 S5] item layout RecyclerView; [T2] ConstraintLayout Flow untuk baris yang membungkus.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/sigap_bg_card"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/feed_open"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:orientation="vertical"
+        android:paddingStart="14dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="@dimen/sigap_space_3">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <id.sigapri.designsystem.view.CategoryGlyphView
+                android:id="@+id/feed_glyph"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="10dp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/feed_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Sigap.TitleM"
+                    android:textColor="@color/sigap_ink_1" />
+
+                <TextView
+                    android:id="@+id/feed_meta"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                    android:textColor="@color/sigap_ink_3" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp">
+
+            <id.sigapri.designsystem.view.StatusChipView
+                android:id="@+id/feed_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <id.sigapri.designsystem.view.OfficialBadgeView
+                android:id="@+id/feed_official"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:badgeSmall="true" />
+
+            <LinearLayout
+                android:id="@+id/feed_inconsistent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:minHeight="22dp"
+                android:orientation="horizontal"
+                android:paddingStart="6dp"
+                android:paddingTop="2dp"
+                android:paddingEnd="@dimen/sigap_space_2"
+                android:paddingBottom="2dp">
+
+                <id.sigapri.designsystem.view.SigapIconView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/sigap_space_1"
+                    android:textColor="@color/sigap_ink_2"
+                    app:symbol="help"
+                    app:symbolSize="14dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sigap_feed_inconsistent"
+                    android:textAppearance="@style/TextAppearance.Sigap.LabelM"
+                    android:textColor="@color/sigap_ink_2" />
+            </LinearLayout>
+
+            <androidx.constraintlayout.helper.widget.Flow
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:constraint_referenced_ids="feed_status,feed_official,feed_inconsistent"
+                app:flow_horizontalBias="0"
+                app:flow_horizontalGap="@dimen/sigap_space_2"
+                app:flow_horizontalStyle="packed"
+                app:flow_verticalAlign="center"
+                app:flow_verticalGap="6dp"
+                app:flow_wrapMode="chain"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <LinearLayout
+            android:id="@+id/feed_summary_box"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/sigap_bg_note_paper"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/sigap_space_3"
+            android:paddingTop="10dp"
+            android:paddingEnd="@dimen/sigap_space_3"
+            android:paddingBottom="10dp">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <id.sigapri.designsystem.view.AILabelView
+                    android:id="@+id/feed_ai_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:id="@+id/feed_summary_updated"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                    android:textColor="@color/sigap_ink_3" />
+
+                <androidx.constraintlayout.helper.widget.Flow
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:constraint_referenced_ids="feed_ai_label,feed_summary_updated"
+                    app:flow_horizontalBias="0"
+                    app:flow_horizontalGap="@dimen/sigap_space_2"
+                    app:flow_horizontalStyle="packed"
+                    app:flow_verticalAlign="center"
+                    app:flow_verticalGap="@dimen/sigap_space_1"
+                    app:flow_wrapMode="chain"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Klip 3 baris disengaja (sumber: line-clamp 3); ringkasan lengkap ada di Detail. -->
+            <TextView
+                android:id="@+id/feed_summary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:ellipsize="end"
+                android:maxLines="3"
+                android:textAppearance="@style/TextAppearance.Sigap.BodyM"
+                android:textColor="@color/sigap_ink_1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/feed_media"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal" />
+
+        <LinearLayout
+            android:id="@+id/feed_counts"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:importantForAccessibility="yes"
+            android:orientation="horizontal">
+
+            <id.sigapri.designsystem.view.SigapIconView
+                android:id="@+id/feed_reports_icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="5dp"
+                android:textColor="@color/sigap_brand_800"
+                app:symbol="description"
+                app:symbolSize="16dp" />
+
+            <TextView
+                android:id="@+id/feed_reports"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:textAppearance="@style/TextAppearance.Sigap.LabelL"
+                android:textColor="@color/sigap_ink_1" />
+
+            <id.sigapri.designsystem.view.SigapIconView
+                android:id="@+id/feed_confirm_icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_marginEnd="5dp"
+                android:textColor="@color/sigap_brand_800"
+                app:symbol="groups"
+                app:symbolSize="16dp" />
+
+            <TextView
+                android:id="@+id/feed_confirmations"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:textAppearance="@style/TextAppearance.Sigap.LabelL"
+                android:textColor="@color/sigap_ink_1" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/sigap_layout_hairline"
+        android:background="@color/sigap_line" />
+
+    <!-- Dua aksi berdampingan sama lebar; menumpuk bila label tidak muat (FeedActionsLayout). -->
+    <id.sigapri.designsystem.view.FeedActionsLayout
+        android:id="@+id/feed_actions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:id="@+id/feed_confirm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:minHeight="@dimen/sigap_touch_min"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/sigap_space_2"
+            android:paddingTop="@dimen/sigap_space_1"
+            android:paddingEnd="@dimen/sigap_space_2"
+            android:paddingBottom="@dimen/sigap_space_1">
+
+            <id.sigapri.designsystem.view.SigapIconView
+                android:id="@+id/feed_confirm_action_icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                app:symbolSize="18dp" />
+
+            <TextView
+                android:id="@+id/feed_confirm_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.Sigap.TitleS" />
+        </LinearLayout>
+
+        <View
+            android:id="@+id/feed_actions_rule"
+            android:layout_width="@dimen/sigap_layout_hairline"
+            android:layout_height="match_parent"
+            android:background="@color/sigap_line" />
+
+        <LinearLayout
+            android:id="@+id/feed_comment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:minHeight="@dimen/sigap_touch_min"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/sigap_space_2"
+            android:paddingTop="@dimen/sigap_space_1"
+            android:paddingEnd="@dimen/sigap_space_2"
+            android:paddingBottom="@dimen/sigap_space_1">
+
+            <id.sigapri.designsystem.view.SigapIconView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/sigap_ink_2"
+                app:symbol="chat_bubble"
+                app:symbolSize="20dp" />
+
+            <TextView
+                android:id="@+id/feed_comment_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:importantForAccessibility="no"
+                android:textAppearance="@style/TextAppearance.Sigap.TitleS"
+                android:textColor="@color/sigap_ink_2" />
+        </LinearLayout>
+    </id.sigapri.designsystem.view.FeedActionsLayout>
+</LinearLayout>

@@ -6,8 +6,8 @@ function ReportSaved({ onMyReports, onClose }) {
       <TopAppBar title="" navIcon="close" navLabel="Tutup" onBack={onClose || (() => {})} />
       <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', scrollbarWidth: 'none', padding: '8px 16px 24px', display: 'flex', flexDirection: 'column', gap: 24 }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 12, padding: '8px 8px 0' }}>
-          <span style={{ width: 72, height: 72, borderRadius: '50%', background: 'var(--navy-100)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Icon name="download_done" size={36} color="var(--navy-800)" weight={500} />
+          <span style={{ width: 72, height: 72, borderRadius: '50%', background: 'var(--brand-100)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Icon name="download_done" size={36} color="var(--brand-800)" weight={500} />
           </span>
           <h2 style={{ margin: 0, font: 'var(--type-headline-l)', color: 'var(--ink-1)' }}>Laporan tersimpan</h2>
           <p style={{ margin: 0, font: 'var(--type-body-l)', color: 'var(--ink-1)', textWrap: 'pretty' }}>Akan dikirim otomatis saat ada sinyal.</p>

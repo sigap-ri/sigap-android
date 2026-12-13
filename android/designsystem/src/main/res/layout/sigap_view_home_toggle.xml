@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pengalih Peta/Feed (feed.jsx HomeToggle): kapsul kaca, lensa transparan meluncur di belakang opsi aktif. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <View
+        android:id="@+id/sigap_toggle_lens"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/sigap_space_1"
+        android:layout_marginBottom="@dimen/sigap_space_1"
+        android:background="@drawable/sigap_bg_lens" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/sigap_toggle_map"
+            style="@style/Widget.Sigap.ToggleOption">
+
+            <id.sigapri.designsystem.view.SigapIconView
+                android:id="@+id/sigap_toggle_map_icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                app:symbol="map"
+                app:symbolSize="18dp" />
+
+            <TextView
+                android:id="@+id/sigap_toggle_map_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/sigap_home_toggle_map" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/sigap_toggle_feed"
+            style="@style/Widget.Sigap.ToggleOption">
+
+            <id.sigapri.designsystem.view.SigapIconView
+                android:id="@+id/sigap_toggle_feed_icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                app:symbol="view_agenda"
+                app:symbolSize="18dp" />
+
+            <TextView
+                android:id="@+id/sigap_toggle_feed_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/sigap_home_toggle_feed" />
+        </LinearLayout>
+    </LinearLayout>
+</merge>

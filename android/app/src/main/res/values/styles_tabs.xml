@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Tab penyaring (FilterTabs, visual-diff V86): bisa digeser, label-l, aktif brand-800 + garis bawah 3dp, lainnya ink-2.
+  Latar transparan (di dalam bilah kaca). [T2] mirip: Tabs Material 3 (MATERI_MTS.md §3.2).
+-->
+<resources>
+    <style name="Widget.Sigap.FilterTabs" parent="Widget.Material3.TabLayout">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="tabMode">scrollable</item>
+        <item name="tabGravity">start</item>
+        <item name="tabContentStart">8dp</item>
+        <item name="tabMinWidth">48dp</item>
+        <item name="tabPaddingStart">8dp</item>
+        <item name="tabPaddingEnd">8dp</item>
+        <item name="tabIndicatorColor">@color/sigap_brand_800</item>
+        <item name="tabIndicatorHeight">3dp</item>
+        <item name="tabIndicatorFullWidth">false</item>
+        <item name="tabTextColor">@color/sigap_ink_2</item>
+        <item name="tabSelectedTextColor">@color/sigap_brand_800</item>
+        <item name="tabTextAppearance">@style/TextAppearance.Sigap.LabelL</item>
+        <item name="tabRippleColor">@color/sigap_ripple_ink</item>
+        <item name="tabInlineLabel">true</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+</resources>

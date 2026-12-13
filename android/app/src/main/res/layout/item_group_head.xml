@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kepala kelompok Laporan Saya: title-s + "N laporan" body-s ink-3 rata baseline (my-reports.jsx head). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="true"
+    android:orientation="horizontal"
+    android:paddingTop="@dimen/sigap_space_4"
+    android:paddingBottom="@dimen/sigap_space_1">
+
+    <TextView
+        android:id="@+id/group_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:accessibilityHeading="true"
+        android:textAppearance="@style/TextAppearance.Sigap.TitleS"
+        android:textColor="@color/sigap_ink_1" />
+
+    <TextView
+        android:id="@+id/group_count"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+        android:textColor="@color/sigap_ink_3" />
+</LinearLayout>

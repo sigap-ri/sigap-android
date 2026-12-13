@@ -11,7 +11,7 @@ Ringkasan angka: **152 token unik + 72 override mode gelap** (= 224 entri manife
 Sumber: `design/tokens/colors.css`, `typography.css`, `spacing.css`, `fonts.css`. Nilai disalin persis oleh generator `tools/tokens/gen-tokens.mjs` ke `android/designsystem/src/main/kotlin/id/sigapri/designsystem/theme/generated/SigapTokens.kt`; `TokenParityTest` (parser Kotlin terpisah) memeriksa **semua** token di kedua tema.
 
 ### 1.1 Warna
-- **`SigapColors`** (data class, `@Immutable`): satu properti per token warna CSS, nama camelCase dari nama CSS (`--navy-800` → `navy800`, `--cat-fire-ink` → `catFireInk`, `--surface-app` → `surfaceApp`, `--on-action` → `onAction`). Dua instans: `LightSigapColors` (blok `:root`) dan `DarkSigapColors` (blok `[data-theme="dark"]`, token yang tidak didefinisikan ulang mewarisi `:root`).
+- **`SigapColors`** (data class, `@Immutable`): satu properti per token warna CSS, nama camelCase dari nama CSS (`--brand-800` → `blue800`, `--cat-fire-ink` → `catFireInk`, `--surface-app` → `surfaceApp`, `--on-action` → `onAction`). Dua instans: `LightSigapColors` (blok `:root`) dan `DarkSigapColors` (blok `[data-theme="dark"]`, token yang tidak didefinisikan ulang mewarisi `:root`).
 - **Alias semantik** dihitung di blok tempat dideklarasikan (catatan di `colors.css`): alias di gelap memakai nilai dasar gelap. `--text-on-primary` dan `--on-action` berbalik ke `#0B1220` di gelap.
 - **rgba** → `Color(r, g, b, alpha)` dengan alpha float persis (`--scrim` .42 / gelap .58; `--overlay-strong` .78 / gelap .72). Uji paritas mentoleransi ±1/255 setelah kuantisasi.
 - **Amber** (`--amber-on-light #D98200`, `--amber-on-dark #F5A623`) **tidak** masuk `SigapColors` publik: hanya di `internal object LogoColors` di paket `component/brand`. Uji `AmberNotInScheme` memastikan tidak ada slot ColorScheme/SigapColors bernilai amber. `--logo-*` juga ada di `LogoColors`.
@@ -230,14 +230,14 @@ Konflik yang sudah diputuskan: `CLAUDE.md` » Keputusan tambahan (2026-10-03). Y
 
 | Token | File | Terang | Gelap |
 |---|---|---|---|
-| `--navy-950` | colors.css | `#0A1629` | `#050A12` |
-| `--navy-900` | colors.css | `#0E1F3A` | `#1E2A3D` |
-| `--navy-800` | colors.css | `#13294B` | `#7FA7E8` |
-| `--navy-700` | colors.css | `#1E3A66` | `#93B6F0` |
-| `--navy-600` | colors.css | `#2D4F84` | `#A7C4F4` |
-| `--navy-200` | colors.css | `#C5CFDF` | `#2B3B55` |
-| `--navy-100` | colors.css | `#E1E6EF` | `#1E2A3D` |
-| `--navy-50` | colors.css | `#EEF1F6` | `#18222F` |
+| `--brand-950` | colors.css | `#0A1629` | `#050A12` |
+| `--brand-900` | colors.css | `#0E1F3A` | `#1E2A3D` |
+| `--brand-800` | colors.css | `#13294B` | `#7FA7E8` |
+| `--brand-700` | colors.css | `#1E3A66` | `#93B6F0` |
+| `--brand-600` | colors.css | `#2D4F84` | `#A7C4F4` |
+| `--brand-200` | colors.css | `#C5CFDF` | `#2B3B55` |
+| `--brand-100` | colors.css | `#E1E6EF` | `#1E2A3D` |
+| `--brand-50` | colors.css | `#EEF1F6` | `#18222F` |
 | `--amber-on-dark` | colors.css | `#F5A623` | – |
 | `--amber-on-light` | colors.css | `#D98200` | – |
 | `--paper` | colors.css | `#F5F3EE` | `#0F151E` |
@@ -286,32 +286,32 @@ Konflik yang sudah diputuskan: `CLAUDE.md` » Keputusan tambahan (2026-10-03). Y
 | `--surface-app` | colors.css | `var(--paper)` | `var(--paper)` |
 | `--surface-card` | colors.css | `var(--white)` | `var(--white)` |
 | `--surface-sunken` | colors.css | `var(--paper-2)` | `var(--paper-2)` |
-| `--surface-inverse` | colors.css | `var(--navy-900)` | `var(--navy-900)` |
-| `--surface-official` | colors.css | `var(--navy-50)` | `var(--navy-50)` |
-| `--border-official` | colors.css | `var(--navy-100)` | `var(--navy-100)` |
+| `--surface-inverse` | colors.css | `var(--brand-900)` | `var(--brand-900)` |
+| `--surface-official` | colors.css | `var(--brand-50)` | `var(--brand-50)` |
+| `--border-official` | colors.css | `var(--brand-100)` | `var(--brand-100)` |
 | `--surface-ai` | colors.css | `var(--white)` | `var(--white)` |
 | `--border-ai` | colors.css | `var(--line-strong)` | `var(--line-strong)` |
 | `--text-primary` | colors.css | `var(--ink-1)` | `var(--ink-1)` |
 | `--text-secondary` | colors.css | `var(--ink-2)` | `var(--ink-2)` |
 | `--text-tertiary` | colors.css | `var(--ink-3)` | `var(--ink-3)` |
 | `--text-on-primary` | colors.css | `#FFFFFF` | `#0B1220` |
-| `--text-brand` | colors.css | `var(--navy-800)` | `var(--navy-800)` |
+| `--text-brand` | colors.css | `var(--brand-800)` | `var(--brand-800)` |
 | `--text-on-inverse` | colors.css | `#FFFFFF` | `#FFFFFF` |
-| `--text-on-inverse-muted` | colors.css | `var(--navy-200)` | `var(--navy-200)` |
-| `--action-primary` | colors.css | `var(--navy-800)` | `var(--navy-800)` |
-| `--action-primary-pressed` | colors.css | `var(--navy-900)` | `var(--navy-900)` |
-| `--action-tonal` | colors.css | `var(--navy-100)` | `var(--navy-100)` |
+| `--text-on-inverse-muted` | colors.css | `var(--brand-200)` | `var(--brand-200)` |
+| `--action-primary` | colors.css | `var(--brand-800)` | `var(--brand-800)` |
+| `--action-primary-pressed` | colors.css | `var(--brand-900)` | `var(--brand-900)` |
+| `--action-tonal` | colors.css | `var(--brand-100)` | `var(--brand-100)` |
 | `--border-default` | colors.css | `var(--line)` | `var(--line)` |
 | `--border-strong` | colors.css | `var(--line-strong)` | `var(--line-strong)` |
 | `--on-action` | colors.css | `#FFFFFF` | `#0B1220` |
 | `--pin-ring` | colors.css | `#FFFFFF` | `#151D28` |
 | `--overlay-strong` | colors.css | `rgba(10,22,41,.78)` | `rgba(0,0,0,.72)` |
-| `--snackbar-bg` | colors.css | `var(--navy-950)` | `#26303D` |
+| `--snackbar-bg` | colors.css | `var(--brand-950)` | `#26303D` |
 | `--snackbar-fg` | colors.css | `#FFFFFF` | `#F1F4F8` |
-| `--snackbar-action` | colors.css | `var(--navy-200)` | `#A7C4F4` |
-| `--logo-pin` | colors.css | `var(--navy-800)` | `#FFFFFF` |
+| `--snackbar-action` | colors.css | `var(--brand-200)` | `#A7C4F4` |
+| `--logo-pin` | colors.css | `var(--brand-800)` | `#FFFFFF` |
 | `--logo-amber` | colors.css | `var(--amber-on-light)` | `var(--amber-on-dark)` |
-| `--logo-tile` | colors.css | `var(--navy-800)` | `#1E2A3D` |
+| `--logo-tile` | colors.css | `var(--brand-800)` | `#1E2A3D` |
 | `--logo-tile-ink` | colors.css | `#FFFFFF` | `#FFFFFF` |
 | `--scrim` | colors.css | `rgba(10,22,41,0.42)` | `rgba(0,0,0,.58)` |
 | `--state-pressed` | colors.css | `0.12` | – |

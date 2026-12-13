@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kepala langkah (agency-apply.jsx StepHeader): bilah ruas 4dp jarak 6, "Langkah N dari M", judul headline-m, isi. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:divider="@drawable/space_v8"
+    android:orientation="vertical"
+    android:showDividers="middle">
+
+    <LinearLayout
+        android:id="@+id/step_bar"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:divider="@drawable/space_h6"
+        android:importantForAccessibility="no"
+        android:orientation="horizontal"
+        android:showDividers="middle" />
+
+    <TextView
+        android:id="@+id/step_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/TextAppearance.Sigap.LabelM"
+        android:textColor="@color/sigap_ink_3" />
+
+    <TextView
+        android:id="@+id/step_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:textAppearance="@style/TextAppearance.Sigap.HeadlineM"
+        android:textColor="@color/sigap_ink_1" />
+
+    <TextView
+        android:id="@+id/step_body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/TextAppearance.Sigap.BodyM"
+        android:textColor="@color/sigap_ink_2" />
+</LinearLayout>

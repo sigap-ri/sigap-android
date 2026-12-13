@@ -30,8 +30,8 @@ function PushShade({ onOpen }) {
           actions={[{ label: 'Lihat di peta', onClick: () => go('area') }, { label: 'Atur area', onClick: () => go('areas') }]} />
         <PushCard header="SIGAP RI · Update resmi · 15.20" title="Resmi · BPBD DKI Jakarta" body="Banjir Jl. Jatinegara Barat: Pos Manggarai Siaga 2. Warga bantaran Ciliwung diimbau bersiap mengungsi." onOpen={() => go('official')} />
         <PushCard header="SIGAP RI · Kejadian yang kamu ikuti · 14.48" title="Incident ini telah digabung dengan kejadian lain" body="“Genangan Jl. Kemanggisan Ilir” kini bagian dari “Banjir Jalan Kemanggisan Raya”. Ketuk untuk membuka."
-          glyph={<span style={{ width: 40, height: 40, borderRadius: '50%', background: 'var(--navy-100)', color: 'var(--navy-800)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Icon name="call_merge" size={22} /></span>} onOpen={() => go('merged')} />
-        <span style={{ marginTop: 'auto', font: 'var(--type-body-s)', color: 'var(--navy-200)', textAlign: 'center' }}>Ilustrasi notifikasi sistem Android · ketuk untuk membuka</span>
+          glyph={<span style={{ width: 40, height: 40, borderRadius: '50%', background: 'var(--brand-100)', color: 'var(--brand-800)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Icon name="call_merge" size={22} /></span>} onOpen={() => go('merged')} />
+        <span style={{ marginTop: 'auto', font: 'var(--type-body-s)', color: 'var(--brand-200)', textAlign: 'center' }}>Ilustrasi notifikasi sistem Android · ketuk untuk membuka</span>
       </div>
     </div>
   );
@@ -67,7 +67,7 @@ function NotificationsScreen({ onBack, onOpen, onAreas }) {
       <TopAppBar title="Notifikasi" onBack={onBack || (() => {})} actions={[{ icon: 'done_all', label: 'Tandai semua dibaca', onClick: () => setRead(Object.fromEntries(all.map(n => [n.id, true]))) }, { icon: 'settings', label: 'Pengaturan notifikasi', onClick: onAreas }]} />
       <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', scrollbarWidth: 'none', paddingBottom: 24 }}>
         <div style={{ margin: '0 16px', display: 'flex', gap: 10, alignItems: 'center', padding: '2px 2px 2px 12px', borderRadius: 12, background: 'var(--paper-2)' }}>
-          <Icon name="radar" size={18} color="var(--navy-800)" />
+          <Icon name="radar" size={18} color="var(--brand-800)" />
           <span style={{ flex: 1, font: 'var(--type-body-s)', color: 'var(--ink-2)' }}>Dari Area Pantau dan kejadian yang kamu ikuti.</span>
           <Button variant="text" onClick={onAreas}>Atur</Button>
         </div>

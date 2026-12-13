@@ -7,7 +7,7 @@ const LIVE_GLYPH = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAA
 
 const STATUS_STYLES = {
   single_report: { label: 'Belum terkonfirmasi', bg: 'var(--white)', fg: 'var(--ink-2)', bd: '1px dashed var(--line-strong)', glyph: 'outline' },
-  active: { label: 'Berlangsung', bg: 'var(--navy-800)', fg: 'var(--on-action)', bd: '1px solid var(--navy-800)', glyph: 'live' },
+  active: { label: 'Berlangsung', bg: 'var(--brand-800)', fg: 'var(--on-action)', bd: '1px solid var(--brand-800)', glyph: 'live' },
   monitoring: { label: 'Mereda', bg: 'var(--paper-2)', fg: 'var(--ink-2)', bd: '1px solid var(--paper-3)', glyph: 'faded' },
   resolved: { label: 'Selesai', bg: 'var(--success-soft)', fg: 'var(--success)', bd: '1px solid var(--success-soft)', glyph: 'check' },
 };

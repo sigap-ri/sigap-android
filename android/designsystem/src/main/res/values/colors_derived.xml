@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Warna turunan (bukan token CSS), padanan perhitungan di theme/SigapGlass.kt. Mode gelap: values-night/colors_derived.xml. -->
+<resources>
+    <!-- glassSelection: ink-1 7% (terang) — lensa pilihan BottomNav/HomeToggle. -->
+    <color name="sigap_glass_selection">#12231C17</color>
+</resources>

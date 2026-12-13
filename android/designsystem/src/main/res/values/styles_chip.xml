@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  CategoryChip (components/incident/CategoryChip.jsx, padanan component/incident/CategoryChip.kt): pill 36dp di area
+  sentuh 48dp, garis 1dp, label label-l. Selalu ikon + label. [T2] mirip: Chip Material 3 (MATERI_MTS.md §3.2).
+-->
+<resources>
+    <style name="Widget.Sigap.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipMinHeight">36dp</item>
+        <item name="chipMinTouchTargetSize">48dp</item>
+        <item name="ensureMinTouchTargetSize">true</item>
+        <item name="chipBackgroundColor">@color/sigap_chip_bg</item>
+        <item name="chipStrokeColor">@color/sigap_chip_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Sigap.Full</item>
+        <item name="android:textAppearance">@style/TextAppearance.Sigap.LabelL</item>
+        <item name="android:textColor">@color/sigap_chip_fg</item>
+        <item name="chipIconTint">@color/sigap_chip_fg</item>
+        <item name="chipIconSize">18dp</item>
+        <item name="chipIconVisible">true</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipStartPadding">10dp</item>
+        <item name="iconStartPadding">0dp</item>
+        <item name="iconEndPadding">0dp</item>
+        <item name="textStartPadding">6dp</item>
+        <item name="textEndPadding">14dp</item>
+        <item name="chipEndPadding">0dp</item>
+        <item name="rippleColor">@color/sigap_ripple_ink</item>
+        <item name="android:checkable">true</item>
+    </style>
+    <!-- Chip di atas peta: bayangan E1. -->
+    <style name="Widget.Sigap.Chip.OnMap">
+        <item name="chipStartPadding">6dp</item>
+        <item name="android:elevation">1dp</item>
+    </style>
+</resources>

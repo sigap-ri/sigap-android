@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Teks kosong di tengah (penyaring tanpa hasil). -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/empty_text"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:paddingTop="@dimen/sigap_space_10"
+    android:paddingBottom="@dimen/sigap_space_10"
+    android:textAppearance="@style/TextAppearance.Sigap.BodyM"
+    android:textColor="@color/sigap_ink_3" />

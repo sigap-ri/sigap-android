@@ -25,7 +25,7 @@ export function TextField({ label, value, defaultValue = '', placeholder, helper
   const [focus, setFocus] = useState(false);
   const id = useId();
   const val = value !== undefined ? value : inner;
-  const bd = error ? 'var(--error)' : (focus ? 'var(--navy-800)' : 'var(--line-strong)');
+  const bd = error ? 'var(--error)' : (focus ? 'var(--brand-800)' : 'var(--line-strong)');
   return (
     <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontFamily: 'var(--font-sans)' }}>
       {label ? <span id={id + 'l'} style={{ fontSize: 14, lineHeight: '20px', fontWeight: 700, color: 'var(--ink-1)' }}>{label}</span> : null}

@@ -7,16 +7,13 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
-import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
-import id.sigapri.MainActivity
+import id.sigapri.ui.main.MainActivity
 import id.sigapri.R
 import id.sigapri.core.notifications.PushContent
 import id.sigapri.core.notifications.PushTarget
@@ -83,20 +80,5 @@ class PushNotifier(private val context: Context) {
 
     companion object {
         const val CHANNEL = "sigap_kejadian"
-    }
-}
-
-/**
- * Meminta izin notifikasi (Android 13+) sebelum [then]; di Android lama langsung jalan. Dipakai saat pengguna menyalakan
- * sesuatu yang berbuah notifikasi (Area Pantau, jenis notifikasi) — tidak pernah saat aplikasi pertama dibuka.
- */
-@Composable
-fun rememberNotificationPermission(then: (Boolean) -> Unit): () -> Unit {
-    val context = LocalContext.current
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { then(it) }
-    return {
-        val needed = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-        if (needed) launcher.launch(Manifest.permission.POST_NOTIFICATIONS) else then(true)
     }
 }

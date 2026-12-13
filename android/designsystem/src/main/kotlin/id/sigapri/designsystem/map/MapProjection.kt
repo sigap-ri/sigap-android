@@ -1,8 +1,5 @@
 package id.sigapri.designsystem.map
 
-import androidx.compose.runtime.Immutable
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import kotlin.math.PI
 import kotlin.math.atan
 import kotlin.math.cos
@@ -11,8 +8,7 @@ import kotlin.math.ln
 import kotlin.math.pow
 import kotlin.math.tan
 
-/** Posisi kamera peta: pusat (derajat WGS84) dan zoom MapLibre. Rotasi & kemiringan selalu 0. */
-@Immutable
+/** Posisi kamera peta: pusat (derajat WGS84) dan zoom MapLibre. Rotasi selalu 0. */
 data class MapCamera(val lat: Double, val lng: Double, val zoom: Double) {
     companion object {
         /**
@@ -26,16 +22,13 @@ data class MapCamera(val lat: Double, val lng: Double, val zoom: Double) {
 }
 
 /** Titik layar dalam dp relatif pojok kiri atas viewport. */
-@Immutable
-data class DpPoint(val x: Dp, val y: Dp)
+data class DpPoint(val x: Double, val y: Double)
 
 /**
- * Proyeksi Web Mercator dengan tile 512 dp — sama dengan MapLibre Android saat rotasi & kemiringan 0. Dengan ini
- * overlay Compose (pin, cluster, titik pengguna) dan peta MapLibre selalu sejajar, dan [StaticMapSurface] di
- * screenshot test memakai rumus yang sama.
+ * Proyeksi Web Mercator dengan tile 512 dp — sama dengan MapLibre Android saat rotasi & kemiringan 0. Ukuran viewport
+ * [width] × [height] dalam dp. Dipakai untuk skala peta (pemilih lokasi, Area Pantau) dan uji matematika peta.
  */
-@Immutable
-class MapProjection(val camera: MapCamera, val width: Dp, val height: Dp) {
+class MapProjection(val camera: MapCamera, val width: Double, val height: Double) {
     private val worldSize = TILE_DP * 2.0.pow(camera.zoom)
     private val centerX = worldX(camera.lng)
     private val centerY = worldY(camera.lat)
@@ -46,15 +39,12 @@ class MapProjection(val camera: MapCamera, val width: Dp, val height: Dp) {
         return (1.0 - ln(tan(rad) + 1.0 / cos(rad)) / PI) / 2.0 * worldSize
     }
 
-    fun toScreen(lat: Double, lng: Double): DpPoint = DpPoint(
-        x = (worldX(lng) - centerX + width.value / 2.0).toFloat().dp,
-        y = (worldY(lat) - centerY + height.value / 2.0).toFloat().dp,
-    )
+    fun toScreen(lat: Double, lng: Double): DpPoint = DpPoint(worldX(lng) - centerX + width / 2.0, worldY(lat) - centerY + height / 2.0)
 
     /** Kebalikan [toScreen]: (lat, lng) untuk titik layar. */
-    fun fromScreen(x: Dp, y: Dp): Pair<Double, Double> {
-        val wx = x.value - width.value / 2.0 + centerX
-        val wy = y.value - height.value / 2.0 + centerY
+    fun fromScreen(x: Double, y: Double): Pair<Double, Double> {
+        val wx = x - width / 2.0 + centerX
+        val wy = y - height / 2.0 + centerY
         val lng = wx / worldSize * 360.0 - 180.0
         val n = PI - 2.0 * PI * wy / worldSize
         val lat = 180.0 / PI * atan(0.5 * (exp(n) - exp(-n)))
@@ -64,7 +54,7 @@ class MapProjection(val camera: MapCamera, val width: Dp, val height: Dp) {
     /** Meter per dp di pusat kamera. */
     val metersPerDp: Double get() = EARTH_CIRCUMFERENCE_M * cos(camera.lat * PI / 180.0) / worldSize
 
-    fun isVisible(p: DpPoint, margin: Dp = 0.dp): Boolean =
+    fun isVisible(p: DpPoint, margin: Double = 0.0): Boolean =
         p.x >= -margin && p.y >= -margin && p.x <= width + margin && p.y <= height + margin
 
     companion object {

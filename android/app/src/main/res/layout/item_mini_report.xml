@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Laporan mini ilustrasi onboarding (MiniReport): inisial 26 paper-2 + teks body-s, kartu putih radius 14. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_card_14"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="8dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        android:id="@+id/mini_initials"
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/sigap_bg_circle_paper_2"
+        android:gravity="center"
+        android:maxLines="1"
+        android:textAppearance="@style/TextAppearance.Sigap.LabelM.Bold"
+        android:textColor="@color/sigap_ink_2"
+        android:textSize="12dp" />
+
+    <TextView
+        android:id="@+id/mini_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+        android:textColor="@color/sigap_ink_1"
+        android:textSize="12dp" />
+</LinearLayout>

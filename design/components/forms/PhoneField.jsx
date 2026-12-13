@@ -10,7 +10,7 @@ export function PhoneField({ label = 'Nomor HP', value, defaultValue = '', prefi
   const [inner, setInner] = React.useState(defaultValue);
   const [focus, setFocus] = React.useState(false);
   const val = value !== undefined ? value : inner;
-  const bd = error ? 'var(--error)' : (focus ? 'var(--navy-800)' : 'var(--line-strong)');
+  const bd = error ? 'var(--error)' : (focus ? 'var(--brand-800)' : 'var(--line-strong)');
   return (
     <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontFamily: 'var(--font-sans)' }}>
       <span style={{ fontSize: 14, lineHeight: '20px', fontWeight: 700, color: 'var(--ink-1)' }}>{label}</span>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DIHASILKAN oleh tools/tokens/gen-tokens.mjs dari design/tokens/*.css — jangan diedit manual. -->
+<resources>
+    <!-- Spacing, margin layar, target sentuh, frame, radius (dp). -->
+    <dimen name="sigap_space_1">4dp</dimen>
+    <dimen name="sigap_space_2">8dp</dimen>
+    <dimen name="sigap_space_3">12dp</dimen>
+    <dimen name="sigap_space_4">16dp</dimen>
+    <dimen name="sigap_space_5">20dp</dimen>
+    <dimen name="sigap_space_6">24dp</dimen>
+    <dimen name="sigap_space_8">32dp</dimen>
+    <dimen name="sigap_space_10">40dp</dimen>
+    <dimen name="sigap_screen_margin">16dp</dimen>
+    <dimen name="sigap_touch_min">48dp</dimen>
+    <dimen name="sigap_frame_w">360dp</dimen>
+    <dimen name="sigap_frame_h">800dp</dimen>
+    <dimen name="sigap_radius_xs">5dp</dimen>
+    <dimen name="sigap_radius_sm">8dp</dimen>
+    <dimen name="sigap_radius_md">12dp</dimen>
+    <dimen name="sigap_radius_lg">18dp</dimen>
+    <dimen name="sigap_radius_xl">28dp</dimen>
+    <dimen name="sigap_radius_full">999dp</dimen>
+    <!-- Ukuran font & tinggi baris (sp). -->
+    <dimen name="sigap_fs_display">28sp</dimen>
+    <dimen name="sigap_lh_display">34sp</dimen>
+    <dimen name="sigap_fs_headline_l">24sp</dimen>
+    <dimen name="sigap_lh_headline_l">30sp</dimen>
+    <dimen name="sigap_fs_headline_m">22sp</dimen>
+    <dimen name="sigap_lh_headline_m">28sp</dimen>
+    <dimen name="sigap_fs_title_l">20sp</dimen>
+    <dimen name="sigap_lh_title_l">25sp</dimen>
+    <dimen name="sigap_fs_title_m">17sp</dimen>
+    <dimen name="sigap_lh_title_m">22sp</dimen>
+    <dimen name="sigap_fs_title_s">15sp</dimen>
+    <dimen name="sigap_lh_title_s">20sp</dimen>
+    <dimen name="sigap_fs_body_l">17sp</dimen>
+    <dimen name="sigap_lh_body_l">24sp</dimen>
+    <dimen name="sigap_fs_body_m">15sp</dimen>
+    <dimen name="sigap_lh_body_m">21sp</dimen>
+    <dimen name="sigap_fs_body_s">13sp</dimen>
+    <dimen name="sigap_lh_body_s">18sp</dimen>
+    <dimen name="sigap_fs_label_l">14sp</dimen>
+    <dimen name="sigap_lh_label_l">19sp</dimen>
+    <dimen name="sigap_fs_label_m">12sp</dimen>
+    <dimen name="sigap_lh_label_m">16sp</dimen>
+</resources>

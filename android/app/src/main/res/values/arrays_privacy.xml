@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pilihan foto sensitif (settings.jsx): Selalu sembunyikan / Tanya setiap kali / Selalu tampilkan. -->
+    <string-array name="privacy_sensitive_labels">
+        <item>@string/privacy_sensitive_hide</item>
+        <item>@string/privacy_sensitive_ask</item>
+        <item>@string/privacy_sensitive_show</item>
+    </string-array>
+    <string-array name="privacy_sensitive_values" translatable="false">
+        <item>HIDE</item>
+        <item>ASK</item>
+        <item>SHOW</item>
+    </string-array>
+</resources>

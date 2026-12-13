@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Kartu riwayat (history.jsx): glyph 36 abu (Selesai), kategori · jalan, area · periode, chip Selesai + jumlah laporan +
+  "Laporan saya", durasi / subtipe, "Ditutup oleh", chevron. Putih, garis 1dp, radius-lg.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="@dimen/sigap_space_3">
+
+    <LinearLayout
+        android:id="@+id/hist_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/sigap_bg_card_lg"
+        android:foreground="@drawable/sigap_ripple_md"
+        android:orientation="horizontal"
+        android:padding="@dimen/sigap_layout_note_padding">
+
+        <id.sigapri.designsystem.view.CategoryGlyphView
+            android:id="@+id/hist_glyph"
+            android:layout_width="@dimen/sigap_layout_glyph_36"
+            android:layout_height="@dimen/sigap_layout_glyph_36"
+            android:layout_marginEnd="@dimen/sigap_space_3" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/hist_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.Sigap.TitleS"
+                android:textColor="@color/sigap_ink_1" />
+
+            <TextView
+                android:id="@+id/hist_sub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sigap_space_1"
+                android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                android:textColor="@color/sigap_ink_3" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <id.sigapri.designsystem.view.StatusChipView
+                    android:id="@+id/hist_status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/sigap_space_2"
+                    app:status="resolved" />
+
+                <TextView
+                    android:id="@+id/hist_reports"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/sigap_space_2"
+                    android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                    android:textColor="@color/sigap_ink_3" />
+
+                <TextView
+                    android:id="@+id/hist_mine"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:drawablePadding="@dimen/sigap_layout_gap_2"
+                    android:text="@string/history_mine"
+                    android:textAppearance="@style/TextAppearance.Sigap.LabelM"
+                    android:textColor="@color/sigap_brand_800" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/hist_duration"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                android:textColor="@color/sigap_ink_2" />
+
+            <TextView
+                android:id="@+id/hist_closed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sigap_space_1"
+                android:drawablePadding="@dimen/sigap_space_1"
+                android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                android:textColor="@color/sigap_ink_3" />
+        </LinearLayout>
+
+        <id.sigapri.designsystem.view.SigapIconView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/sigap_ink_3"
+            app:symbol="chevron_right"
+            app:symbolSize="20dp" />
+    </LinearLayout>
+</FrameLayout>

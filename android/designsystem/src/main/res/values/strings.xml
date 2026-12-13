@@ -27,7 +27,7 @@
 
     <!-- IncidentCard / IncidentFeedCard -->
     <string name="sigap_reports_count">%1$d laporan</string>
-    <string name="sigap_confirmations_near_location">%1$d orang di sekitar lokasi mengonfirmasi</string>
+    <string name="sigap_confirmations_near_location">%1$d orang di sekitar mengonfirmasi</string>
     <string name="sigap_confirmations_near">%1$d orang di sekitar mengonfirmasi</string>
     <string name="sigap_official_info_from">Ada info resmi dari %1$s</string>
 
@@ -49,8 +49,8 @@
     <string name="sigap_close">Tutup</string>
     <!-- AISummaryCard, OfficialNotice, GuidanceBar -->
     <string name="sigap_ai_updated">Ringkasan diperbarui %1$s</string>
-    <string name="sigap_ai_disclaimer">Dibuat otomatis. Bisa keliru — utamakan Informasi Resmi.</string>
-    <string name="sigap_ai_disclaimer_basis">Dibuat otomatis dari %1$s. Bisa keliru — utamakan Informasi Resmi.</string>
+    <string name="sigap_ai_disclaimer">Otomatis · bisa keliru. Utamakan Informasi Resmi.</string>
+    <string name="sigap_ai_disclaimer_basis">Otomatis dari %1$s · bisa keliru. Utamakan Informasi Resmi.</string>
     <string name="sigap_see_source">Lihat sumber</string>
 
     <!-- ReportItem, CommentItem -->
@@ -75,7 +75,7 @@
     <string name="sigap_system_moderation">Sedang ditinjau</string>
     <!-- IncidentFeedCard -->
     <string name="sigap_feed_inconsistent">Belum sejalan</string>
-    <string name="sigap_feed_confirm">Saya melihat ini</string>
+    <string name="sigap_feed_confirm">Saya lihat</string>
     <string name="sigap_feed_confirmed">Dikonfirmasi</string>
     <string name="sigap_feed_comment">Komentar</string>
     <string name="sigap_feed_comment_count">Komentar · %1$d</string>
@@ -91,8 +91,8 @@
     <string name="sigap_page_dots">Halaman %1$d dari %2$d</string>
     <!-- AccuracyChip, EmergencyCallout, MediaAddTile (copy foto saja dari report-form.jsx) -->
     <string name="sigap_accuracy">Akurasi ±%1$d m</string>
-    <string name="sigap_emergency_question">Darurat jiwa?</string>
-    <string name="sigap_emergency_call">Hubungi %1$s</string>
+    <string name="sigap_emergency_question">Darurat?</string>
+    <string name="sigap_emergency_call">%1$s</string>
     <string name="sigap_media_add_label">Tambah foto</string>
     <string name="sigap_media_add_hint">Maks 3 foto</string>
 
@@ -106,6 +106,8 @@
     <string name="sigap_track_matching">Sedang dicocokkan</string>
     <string name="sigap_track_merged">Tergabung</string>
     <string name="sigap_track_new">Kejadian baru</string>
+    <!-- Bukan dari design (V84). -->
+    <string name="sigap_track_step">langkah %1$d dari %2$d</string>
     <string name="sigap_track_description">Status laporan: %1$s</string>
 
     <!-- MyReportCard -->
@@ -113,10 +115,10 @@
     <string name="sigap_mod_removed_appealed">Dihapus moderator · banding sedang ditinjau</string>
     <string name="sigap_mod_reason">Alasan: %1$s. </string>
     <string name="sigap_mod_appeal_review">Ditinjau moderator lain paling lambat 3×24 jam kerja.</string>
-    <string name="sigap_mod_appeal_hint">Kalau menurutmu keliru, ajukan banding satu kali.</string>
+    <string name="sigap_mod_appeal_hint">Keliru? Ajukan banding sekali.</string>
     <string name="sigap_mod_appeal_action">Ajukan banding</string>
     <string name="sigap_mod_hidden_title">Disembunyikan sementara dari warga lain</string>
-    <string name="sigap_mod_hidden_body">Beberapa warga melaporkan konten ini. Kamu masih bisa melihatnya. Hasil tinjauan paling lambat %1$s.</string>
+    <string name="sigap_mod_hidden_body">Disembunyikan sementara karena dilaporkan warga. Hasil tinjauan maks %1$s.</string>
     <string name="sigap_mod_default_due">2×24 jam kerja</string>
     <string name="sigap_mod_why">Kenapa ini terjadi?</string>
     <string name="sigap_adjust_dispute">Kategori ini keliru</string>
@@ -148,12 +150,10 @@
     <string name="sigap_osm_attribution">© OpenStreetMap</string>
     <string name="sigap_user_location">Lokasimu</string>
     <string name="sigap_cancel">Batal</string>
-    <string name="sigap_reason_helper">Opsional. Membantu petugas memeriksa lebih cepat.</string>
+    <string name="sigap_reason_helper">Opsional.</string>
 
     <!-- Logo -->
     <string name="sigap_brand">SIGAP RI</string>
-    <string name="sigap_brand_main">SIGAP</string>
-    <string name="sigap_brand_ri">RI</string>
     <string name="sigap_tagline">Banyak laporan, satu gambaran.</string>
 
     <!-- Pemilih lokasi form Lapor (ui_kits/android/location-picker.jsx) -->
@@ -165,7 +165,7 @@
     <string name="sigap_camera_close">Tutup kamera</string>
     <string name="sigap_camera_location_saved">Lokasi &amp; waktu ikut tersimpan</string>
     <string name="sigap_camera_flash">Lampu kilat</string>
-    <string name="sigap_camera_privacy">Hindari menampilkan wajah korban atau anak. Jangan mendekat ke lokasi berbahaya hanya untuk mengambil gambar.</string>
+    <string name="sigap_camera_privacy">Hindari wajah korban atau anak. Jangan mendekat ke lokasi berbahaya.</string>
     <string name="sigap_camera_count">Foto %1$d dari %2$d</string>
     <string name="sigap_camera_gallery">Pilih dari galeri</string>
     <string name="sigap_camera_shutter">Ambil foto</string>

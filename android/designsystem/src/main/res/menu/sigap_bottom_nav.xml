@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Empat tujuan (BottomNav.jsx DEFAULT_NAV). Feed adalah pengalih di dalam Beranda, bukan tab kelima.
+     Ikon Material Symbols dipasang SigapBottomNav.install() (outline / filled saat aktif). -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/sigap_nav_home" android:title="@string/sigap_nav_home" />
+    <item android:id="@+id/sigap_nav_reports" android:title="@string/sigap_nav_reports" />
+    <item android:id="@+id/sigap_nav_watch" android:title="@string/sigap_nav_watch" />
+    <item android:id="@+id/sigap_nav_profile" android:title="@string/sigap_nav_profile" />
+</menu>

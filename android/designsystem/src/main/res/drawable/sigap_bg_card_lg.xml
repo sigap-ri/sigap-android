@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kartu isi di atas kertas: putih (gading), radius-lg, garis 1dp line (tanpa bayangan). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/sigap_white" />
+    <stroke android:width="@dimen/sigap_layout_hairline" android:color="@color/sigap_line" />
+    <corners android:radius="@dimen/sigap_radius_lg" />
+</shape>

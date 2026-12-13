@@ -28,7 +28,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Sigap">
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.main.MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -43,6 +43,71 @@
                 <data android:scheme="sigapri" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".feature.search.SearchActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateVisible" />
+
+        <activity
+            android:name=".feature.detail.DetailActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".feature.viewer.PhotoViewerActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Sigap.Dark" />
+
+        <activity
+            android:name=".feature.report.ReportFormActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".feature.report.CameraActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Sigap.Dark" />
+        <activity
+            android:name=".feature.report.ReportSavedActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".feature.watch.WatchAreaEditActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".feature.notifications.NotificationsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.notifications.NotifSettingsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity android:name=".feature.profile.DocActivity" android:exported="false" />
+        <activity android:name=".feature.profile.PrivacySettingsActivity" android:exported="false" />
+        <activity android:name=".feature.profile.HistoryActivity" android:exported="false" />
+        <activity
+            android:name=".feature.profile.AgencyApplyActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".feature.profile.AgencyPendingActivity" android:exported="false" />
+
+        <activity android:name=".feature.onboarding.OnboardingActivity" android:exported="false" />
+        <activity
+            android:name=".feature.onboarding.LoginActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".feature.onboarding.OtpActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateVisible" />
+        <activity android:name=".feature.onboarding.PermissionActivity" android:exported="false" />
+
+        <activity
+            android:name=".feature.officer.OfficialUpdateActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <!-- WorkManager diinisialisasi oleh SigapApp (Configuration.Provider) dengan SigapWorkerFactory. -->
         <provider

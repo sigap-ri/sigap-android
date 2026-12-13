@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ubah nama tampilan (bukan bagian prototipe — visual-diff). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:divider="@drawable/space_v12"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/sigap_space_5"
+    android:paddingTop="@dimen/sigap_space_1"
+    android:paddingEnd="@dimen/sigap_space_5"
+    android:paddingBottom="@dimen/sigap_space_4"
+    android:showDividers="middle">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:text="@string/profile_name"
+        android:textAppearance="@style/TextAppearance.Sigap.TitleL"
+        android:textColor="@color/sigap_ink_1" />
+
+    <id.sigapri.designsystem.view.SigapTextField
+        android:id="@+id/name_field"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="textPersonName|textCapWords"
+        app:fieldLabel="@string/profile_name" />
+
+    <id.sigapri.designsystem.view.ButtonRowLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <id.sigapri.designsystem.view.SigapButton
+            android:id="@+id/sheet_cancel"
+            style="@style/Widget.Sigap.Button.Secondary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/sigap_cancel" />
+
+        <id.sigapri.designsystem.view.SigapButton
+            android:id="@+id/sheet_confirm"
+            style="@style/Widget.Sigap.Button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/profile_name_save" />
+    </id.sigapri.designsystem.view.ButtonRowLayout>
+</LinearLayout>

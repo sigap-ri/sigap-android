@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Kerangka tab (MATERI_MTS.md S8 Fragment + bottom navigation): satu FragmentContainerView untuk 4 tab, kapsul
+  navigasi bawah melayang di atas konten (BottomNav.kt: kapsul 64dp, jarak 16 samping, 4 atas, 12 bawah;
+  tinggi total 80dp). Konten bergulir di belakang kapsul.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sigap_surface_app">
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/tab_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/bottom_nav_capsule"
+        style="@style/Widget.Sigap.BottomNavCapsule"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="@dimen/sigap_space_4"
+        android:layout_marginTop="@dimen/sigap_space_1"
+        android:layout_marginEnd="@dimen/sigap_space_4"
+        android:layout_marginBottom="@dimen/sigap_space_3">
+
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/bottom_nav"
+            style="@style/Widget.Sigap.BottomNav"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:menu="@menu/sigap_bottom_nav" />
+    </com.google.android.material.card.MaterialCardView>
+</FrameLayout>

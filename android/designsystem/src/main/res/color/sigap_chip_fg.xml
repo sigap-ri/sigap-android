@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Teks/ikon di atas aksi = on-action (Keputusan #7), lain = ink-1. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/sigap_on_action" android:state_checked="true" />
+    <item android:color="@color/sigap_ink_1" />
+</selector>

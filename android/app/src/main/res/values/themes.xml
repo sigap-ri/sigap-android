@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Tema jendela minimal; seluruh tampilan digambar Compose lewat SigapTheme. -->
-    <style name="Theme.Sigap" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Tema aplikasi (MATERI_MTS.md S6 / §3.4): Material3 DayNight dari :designsystem (values/themes.xml). -->
+    <style name="Theme.Sigap" parent="Theme.Sigap.Base">
+        <item name="preferenceTheme">@style/ThemeOverlay.Sigap.Preference</item>
+    </style>
+
+    <!-- Layar gelap kamera & penampil foto: ikon bilah sistem terang di atas latar camera-background. -->
+    <style name="Theme.Sigap.Dark" parent="Theme.Sigap">
+        <item name="android:windowBackground">@color/sigap_camera_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
 </resources>

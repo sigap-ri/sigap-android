@@ -16,7 +16,7 @@ import type { PageProps } from './ContentQueue';
 function CheckStep({ n, done, title, children }: { n: number; done: boolean; title: string; children: ReactNode }) {
   return (
     <div style={{ display: 'flex', gap: 12 }}>
-      <span aria-hidden="true" style={{ width: 28, height: 28, flexShrink: 0, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: done ? 'var(--navy-800)' : 'var(--white)', border: done ? 'none' : '1.5px solid var(--line-strong)', color: done ? 'var(--on-action)' : 'var(--ink-2)', font: '700 12px var(--font-sans)' }}>
+      <span aria-hidden="true" style={{ width: 28, height: 28, flexShrink: 0, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: done ? 'var(--brand-800)' : 'var(--white)', border: done ? 'none' : '1.5px solid var(--line-strong)', color: done ? 'var(--on-action)' : 'var(--ink-2)', font: '700 12px var(--font-sans)' }}>
         {done ? <Icon name="check" size={16} weight={600} /> : n}
       </span>
       <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 6, paddingTop: 4 }}>
@@ -88,7 +88,7 @@ export function AccountsQueue({ items, me, onDecided, onToast, onChanged }: { it
 
   const list = items.length ? items.map(i => (
     <QueueRow key={i.id} selected={sel?.id === i.id} onClick={() => setSelId(i.id)}
-      glyph={<span style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--navy-100)', color: 'var(--navy-800)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Icon name="account_balance" size={20} /></span>}
+      glyph={<span style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--brand-100)', color: 'var(--brand-800)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Icon name="account_balance" size={20} /></span>}
       title={i.agency + ' · ' + i.applicant}
       sub={i.email}
       meta={'Diajukan ' + i.submitted}
@@ -133,7 +133,7 @@ export function AccountsQueue({ items, me, onDecided, onToast, onChanged }: { it
           {sel.emailOk ? <span style={{ font: 'var(--type-body-s)', color: 'var(--ink-3)' }}>Domain .go.id cocok dengan instansi. Kode verifikasi sudah dikonfirmasi.</span> : null}
         </CheckStep>
         <CheckStep n={2} done={docDone} title="Dokumen kepegawaian">
-          <span style={{ display: 'flex', gap: 8, alignItems: 'center', font: 'var(--type-body-m)', color: 'var(--ink-1)' }}><Icon name="description" size={18} color="var(--navy-800)" />{sel.doc}</span>
+          <span style={{ display: 'flex', gap: 8, alignItems: 'center', font: 'var(--type-body-m)', color: 'var(--ink-1)' }}><Icon name="description" size={18} color="var(--brand-800)" />{sel.doc}</span>
           {sel.phoneCheck || sel.documentCheckedBy ? <span style={{ font: 'var(--type-body-s)', color: 'var(--ink-3)' }}>Diperiksa oleh {sel.documentCheckedBy || sel.phoneCheck?.by}.</span> : (
             <div style={{ border: '1px solid var(--line)', borderRadius: 12, padding: '0 12px' }}>
               <Switch label="Nama, NIP, dan jabatan cocok" description="Cocokkan dengan data pengajuan. Jangan hanya mengandalkan dokumen." checked={!!docChecked[sel.id]} onChange={v => setDocChecked(s => ({ ...s, [sel.id]: v }))} />

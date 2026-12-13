@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Imbauan instansi (GuidanceBar.jsx): dark tile, ikon 20, teks title-s + sumber body-s. Tidak pernah dari AI. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/sigap_bg_guidance"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="12dp">
+
+    <id.sigapri.designsystem.view.SigapIconView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp"
+        android:textColor="@color/sigap_text_on_inverse"
+        app:symbol="priority_high"
+        app:symbolSize="20dp" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/sigap_guidance_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Sigap.TitleS"
+            android:textColor="@color/sigap_text_on_inverse" />
+
+        <TextView
+            android:id="@+id/sigap_guidance_source"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+            android:textColor="@color/sigap_text_on_inverse_muted" />
+    </LinearLayout>
+</LinearLayout>

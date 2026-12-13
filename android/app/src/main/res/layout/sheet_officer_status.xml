@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  "Ubah status kejadian" (officer.jsx StatusSheet, padanan OfficerScreens.kt): Berlangsung / Mereda / Selesai, alasan
+  WAJIB (chip contoh atau teks minimal 5 karakter), catatan Selesai, Batal + Simpan.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/sigap_space_5"
+    android:paddingTop="@dimen/sigap_space_1"
+    android:paddingEnd="@dimen/sigap_space_5"
+    android:paddingBottom="@dimen/sigap_space_4">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:text="@string/officer_status_title"
+        android:textAppearance="@style/TextAppearance.Sigap.TitleL"
+        android:textColor="@color/sigap_ink_1" />
+
+    <TextView
+        android:id="@+id/status_incident"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/sigap_layout_gap_2"
+        android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+        android:textColor="@color/sigap_ink_3" />
+
+    <LinearLayout
+        android:id="@+id/status_options"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/sigap_space_3"
+        android:text="@string/officer_reason"
+        android:textAppearance="@style/TextAppearance.Sigap.TitleS"
+        android:textColor="@color/sigap_ink_1" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/status_reasons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/sigap_space_1"
+        app:chipSpacingHorizontal="@dimen/sigap_space_2"
+        app:chipSpacingVertical="0dp"
+        app:singleSelection="true" />
+
+    <id.sigapri.designsystem.view.SigapTextArea
+        android:id="@+id/status_reason"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/sigap_space_1"
+        android:hint="@string/officer_reason_placeholder"
+        android:maxLength="200"
+        android:minLines="2"
+        app:fieldHelper="@string/officer_reason_helper" />
+
+    <id.sigapri.designsystem.view.InfoNoteView
+        android:id="@+id/status_resolved_note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/sigap_space_3"
+        android:visibility="gone" />
+
+    <id.sigapri.designsystem.view.ButtonRowLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/sigap_space_3">
+
+        <id.sigapri.designsystem.view.SigapButton
+            android:id="@+id/status_cancel"
+            style="@style/Widget.Sigap.Button.Secondary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/sigap_cancel" />
+
+        <id.sigapri.designsystem.view.SigapButton
+            android:id="@+id/status_save"
+            style="@style/Widget.Sigap.Button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:enabled="false"
+            android:text="@string/officer_status_save" />
+    </id.sigapri.designsystem.view.ButtonRowLayout>
+</LinearLayout>

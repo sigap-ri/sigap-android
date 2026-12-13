@@ -1,11 +1,11 @@
 :root{
 --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;
 --screen-margin:16px;--touch-min:48px;--frame-w:360px;--frame-h:800px;
---radius-xs:4px;--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:28px;--radius-full:999px;
---elev-1:0 1px 2px rgba(19,41,75,.14),0 1px 3px rgba(19,41,75,.08);
---elev-2:0 2px 6px rgba(19,41,75,.16),0 1px 2px rgba(19,41,75,.10);
---elev-3:0 6px 16px rgba(19,41,75,.18),0 2px 4px rgba(19,41,75,.10);
---elev-sheet:0 -4px 16px rgba(19,41,75,.12);
+--radius-xs:5px;--radius-sm:8px;--radius-md:12px;--radius-lg:18px;--radius-xl:28px;--radius-full:999px;
+--elev-1:0 1px 2px rgba(0,0,0,.14),0 1px 3px rgba(0,0,0,.08);
+--elev-2:0 2px 6px rgba(0,0,0,.16),0 1px 2px rgba(0,0,0,.10);
+--elev-3:0 6px 16px rgba(0,0,0,.18),0 2px 4px rgba(0,0,0,.10);
+--elev-sheet:0 -4px 16px rgba(0,0,0,.12);
 --ease-standard:cubic-bezier(.2,0,0,1); /* @kind other */
 --ease-decelerate:cubic-bezier(0,0,0,1); /* @kind other */
 --ease-accelerate:cubic-bezier(.3,0,1,1); /* @kind other */

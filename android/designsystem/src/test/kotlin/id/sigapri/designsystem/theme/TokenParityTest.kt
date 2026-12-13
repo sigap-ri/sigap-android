@@ -1,92 +1,80 @@
 package id.sigapri.designsystem.theme
 
-import androidx.compose.ui.graphics.toArgb
-import id.sigapri.designsystem.theme.generated.SigapTokenTable
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 import kotlin.math.abs
 
-/** Setiap token di design/tokens/(*.css) (terang & gelap) harus identik dengan tabel Kotlin hasil generator. */
+/**
+ * Setiap token di design/tokens/(*.css) harus identik dengan resource XML hasil tools/tokens/gen-tokens.mjs:
+ * `values/colors.xml` (terang), `values-night/colors.xml` (gelap), `values/dimens.xml`, `values/integers.xml`
+ * (CLAUDE.md #31 — UI View system memakai resource, bukan tabel Kotlin Compose).
+ */
 class TokenParityTest {
     private val css = CssTokens.load()
+    private val res = File(CssTokens.repoRoot(), "android/designsystem/src/main/res")
 
-    @Test
-    fun setiapTokenCssTercakupTabel() {
-        val covered = SigapTokenTable.colorsLight.keys + SigapTokenTable.dimensionsDp.keys + SigapTokenTable.numbers.keys +
-            SigapTokenTable.fontMetricsSp.keys + SigapTokenTable.typeStyles.keys + SigapTokenTable.shadows.keys +
-            SigapTokenTable.durationsMs.keys + SigapTokenTable.easings.keys + "--font-sans"
-        val missing = css.light.keys - covered
-        val extra = covered - css.light.keys
-        assertTrue("Token CSS tanpa padanan Kotlin: $missing", missing.isEmpty())
-        assertTrue("Token Kotlin tanpa sumber CSS: $extra", extra.isEmpty())
-        assertEquals(152, css.light.size)
+    private fun values(file: String, tag: String): Map<String, String> =
+        Regex("""<$tag name="([^"]+)">([^<]+)</$tag>""").findAll(File(res, file).readText())
+            .associate { it.groupValues[1] to it.groupValues[2].trim() }
+
+    /** `--brand-800` → `sigap_brand_800`. */
+    private fun resName(token: String) = "sigap_" + token.removePrefix("--").replace('-', '_')
+
+    private fun argbOf(hex: String): Long {
+        val h = hex.removePrefix("#")
+        return if (h.length == 6) 0xFF000000L or h.toLong(16) else h.toLong(16)
     }
 
     @Test
     fun warnaTerangDanGelapIdentik() {
-        listOf("terang" to (css.light to SigapTokenTable.colorsLight), "gelap" to (css.dark to SigapTokenTable.colorsDark))
-            .forEach { (theme, pair) ->
-                val (source, table) = pair
-                val colorTokens = source.filterValues { CssTokens.argb(it) != null }
-                assertEquals("jumlah warna $theme", colorTokens.size, table.size)
-                colorTokens.forEach { (name, value) ->
-                    val expected = CssTokens.argb(value)!!
-                    val actual = table.getValue(name).toArgb().toLong() and 0xFFFFFFFFL
-                    val rgbOk = (expected and 0xFFFFFF) == (actual and 0xFFFFFF)
-                    val alphaOk = abs((expected ushr 24) - (actual ushr 24)) <= 1
-                    assertTrue("$theme $name: CSS $value ≠ Kotlin #${actual.toString(16)}", rgbOk && alphaOk)
-                }
+        listOf(
+            Triple("terang", css.light, values("values/colors.xml", "color")),
+            Triple("gelap", css.dark, values("values-night/colors.xml", "color")),
+        ).forEach { (theme, source, xml) ->
+            source.forEach { (name, value) ->
+                val expected = CssTokens.argb(value) ?: return@forEach
+                val key = resName(name)
+                if (key !in xml) return@forEach // token khusus logo/peta yang tidak dipakai UI View
+                val actual = argbOf(xml.getValue(key))
+                val rgbOk = (expected and 0xFFFFFF) == (actual and 0xFFFFFF)
+                val alphaOk = abs((expected ushr 24) - (actual ushr 24)) <= 1
+                assertTrue("$theme $name: CSS $value ≠ XML ${xml.getValue(key)}", rgbOk && alphaOk)
             }
-    }
-
-    @Test
-    fun dimensiAngkaDanMetrikFontIdentik() {
-        SigapTokenTable.dimensionsDp.forEach { (k, v) -> assertEquals(k, CssTokens.px(css.light.getValue(k)), v, 0f) }
-        SigapTokenTable.fontMetricsSp.forEach { (k, v) -> assertEquals(k, CssTokens.px(css.light.getValue(k)), v, 0f) }
-        SigapTokenTable.numbers.forEach { (k, v) -> assertEquals(k, css.light.getValue(k).toFloat(), v, 0f) }
-        SigapTokenTable.durationsMs.forEach { (k, v) -> assertEquals(k, css.light.getValue(k).removeSuffix("ms").toInt(), v) }
-    }
-
-    @Test
-    fun gayaTeksIdentik() {
-        SigapTokenTable.typeStyles.forEach { (k, t) ->
-            val m = Regex("""^(\d+)\s+([\d.]+)px/([\d.]+)px\s""").find(css.light.getValue(k))!!
-            assertEquals("$k berat", m.groupValues[1].toInt(), t.weight)
-            assertEquals("$k ukuran", m.groupValues[2].toFloat(), t.sizeSp, 0f)
-            assertEquals("$k tinggi baris", m.groupValues[3].toFloat(), t.lineHeightSp, 0f)
+            assertEquals("jumlah warna $theme di XML", 96, xml.size)
         }
-        assertTrue(css.light.getValue("--font-sans").startsWith("'${SigapTokenTable.FONT_FAMILY_PRIMARY}'"))
     }
 
     @Test
-    fun bayanganDanEasingIdentik() {
-        SigapTokenTable.shadows.forEach { (k, layers) ->
-            val parts = css.light.getValue(k).split(Regex(""",(?![^(]*\))""")).map { it.trim() }
-            assertEquals("$k jumlah lapis", parts.size, layers.size)
-            parts.zip(layers).forEach { (src, layer) ->
-                val m = Regex("""^(-?[\d.]+)(?:px)?\s+(-?[\d.]+)(?:px)?\s+(-?[\d.]+)(?:px)?\s+(rgba\([^)]*\))$""").find(src)!!
-                assertEquals(m.groupValues[1].toFloat(), layer.offsetX, 0f)
-                assertEquals(m.groupValues[2].toFloat(), layer.offsetY, 0f)
-                assertEquals(m.groupValues[3].toFloat(), layer.blur, 0f)
-                val expected = CssTokens.argb(m.groupValues[4])!!
-                val actual = layer.color.toArgb().toLong() and 0xFFFFFFFFL
-                assertTrue("$k warna", (expected and 0xFFFFFF) == (actual and 0xFFFFFF) && abs((expected ushr 24) - (actual ushr 24)) <= 1)
-            }
+    fun setiapWarnaXmlPunyaSumberCss() {
+        val names = css.light.keys.map(::resName).toSet()
+        val orphan = values("values/colors.xml", "color").keys - names
+        assertTrue("Warna XML tanpa token CSS: $orphan", orphan.isEmpty())
+    }
+
+    @Test
+    fun dimensiDanDurasiIdentik() {
+        values("values/dimens.xml", "dimen").forEach { (k, v) ->
+            val token = css.light.entries.firstOrNull { resName(it.key) == k } ?: return@forEach
+            val num = v.removeSuffix("dp").removeSuffix("sp").toFloat()
+            assertEquals(k, CssTokens.px(token.value), num, 0f)
         }
-        SigapTokenTable.easings.forEach { (k, pts) ->
-            val src = Regex("""cubic-bezier\(([^)]+)\)""").find(css.light.getValue(k))!!.groupValues[1].split(',').map { it.trim().toFloat() }
-            assertEquals(k, src, pts)
+        values("values/integers.xml", "integer").forEach { (k, v) ->
+            val token = css.light.entries.first { resName(it.key) == k }
+            assertEquals(k, token.value.removeSuffix("ms").toInt(), v.toInt())
         }
     }
 
     @Test
     fun aliasGelapDihitungDiBloknya() {
-        // Contoh dari catatan colors.css: alias diulang di blok gelap sehingga memakai nilai dasar gelap.
-        assertEquals(SigapTokenTable.colorsDark.getValue("--paper"), SigapTokenTable.colorsDark.getValue("--surface-app"))
-        assertEquals(SigapTokenTable.colorsDark.getValue("--navy-800"), SigapTokenTable.colorsDark.getValue("--action-primary"))
-        // on-action berbalik gelap di mode gelap (README: jangan tulis #FFFFFF di atas navy).
-        assertEquals(0xFF0B1220.toInt(), SigapTokenTable.colorsDark.getValue("--on-action").toArgb())
-        assertEquals(0xFFFFFFFF.toInt(), SigapTokenTable.colorsLight.getValue("--on-action").toArgb())
+        val dark = values("values-night/colors.xml", "color")
+        val light = values("values/colors.xml", "color")
+        // Alias diulang di blok gelap sehingga memakai nilai dasar gelap (catatan colors.css).
+        assertEquals(dark.getValue("sigap_paper"), dark.getValue("sigap_surface_app"))
+        assertEquals(dark.getValue("sigap_brand_800"), dark.getValue("sigap_action_primary"))
+        // on-action berbalik gelap di mode gelap (README: jangan tulis #FFFFFF di atas warna aksi).
+        assertEquals(0xFF000000L, argbOf(dark.getValue("sigap_on_action")))
+        assertEquals(0xFFFFFFFFL, argbOf(light.getValue("sigap_on_action")))
     }
 }

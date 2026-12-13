@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikon thumb sakelar: check hanya saat aktif (Switch.jsx). Warna lewat thumbIconTint. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/sigap_ic_check_600" android:state_checked="true" />
+    <item android:drawable="@android:color/transparent" />
+</selector>

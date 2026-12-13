@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Catatan berikon sebagai baris daftar (jarak atas 12dp). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="@dimen/sigap_space_3">
+
+    <id.sigapri.designsystem.view.InfoNoteView
+        android:id="@+id/note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+</FrameLayout>

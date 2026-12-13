@@ -25,9 +25,9 @@ export function DistanceBar({ meters, limit = 300, max = 500 }: { meters: number
   return (
     <div aria-label={'Jarak ' + meters + ' m dari titik pusat, batas ' + limit + ' m'} role="img" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
       <div style={{ position: 'relative', height: 10, borderRadius: 5, background: 'var(--paper-2)' }}>
-        <span style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: pct(limit), borderRadius: 5, background: 'var(--navy-100)' }}></span>
-        <span style={{ position: 'absolute', top: -4, width: 2, height: 18, left: pct(limit), background: 'var(--navy-800)' }}></span>
-        <span style={{ position: 'absolute', top: -3, width: 16, height: 16, marginLeft: -8, left: pct(meters), borderRadius: '50%', background: meters <= limit ? 'var(--navy-800)' : 'var(--white)', border: '2.5px solid var(--navy-800)', boxSizing: 'border-box' }}></span>
+        <span style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: pct(limit), borderRadius: 5, background: 'var(--brand-100)' }}></span>
+        <span style={{ position: 'absolute', top: -4, width: 2, height: 18, left: pct(limit), background: 'var(--brand-800)' }}></span>
+        <span style={{ position: 'absolute', top: -3, width: 16, height: 16, marginLeft: -8, left: pct(meters), borderRadius: '50%', background: meters <= limit ? 'var(--brand-800)' : 'var(--white)', border: '2.5px solid var(--brand-800)', boxSizing: 'border-box' }}></span>
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', font: 'var(--type-body-s)', color: 'var(--ink-3)' }}>
         <span>Titik pusat kejadian</span><span>{'Batas ' + limit + ' m'}</span><span>{max + ' m'}</span>

@@ -36,7 +36,7 @@ const C = (c: unknown) => c as ComponentType<AnyProps>;
 const render = (C: ComponentType<AnyProps>, props: AnyProps) => normalize(renderToStaticMarkup(<C {...props} />));
 
 const CASES: [string, ComponentType<AnyProps>, ComponentType<AnyProps>, AnyProps[]][] = [
-  ['Icon', C(Tsx.Icon), C(IconJ), [{ name: 'flood' }, { name: 'check', size: 16, fill: true, weight: 600, color: 'var(--navy-800)', label: 'Selesai' }]],
+  ['Icon', C(Tsx.Icon), C(IconJ), [{ name: 'flood' }, { name: 'check', size: 16, fill: true, weight: 600, color: 'var(--brand-800)', label: 'Selesai' }]],
   ['Button', C(Tsx.Button), C(ButtonJ), [
     { children: 'Simpan keputusan' }, { variant: 'secondary', icon: 'download', children: 'Ekspor CSV' },
     { variant: 'text', size: 'lg', trailingIcon: 'chevron_right', children: 'Kembali' }, { disabled: true, fullWidth: true, children: 'Masuk' },

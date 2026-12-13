@@ -47,7 +47,7 @@ function SearchScreen({ query = '', onBack, onPick }) {
                 <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
                   <span style={{ font: 'var(--type-title-s)', color: 'var(--ink-1)' }}>{r.name}</span>
                   <span style={{ font: 'var(--type-body-s)', color: 'var(--ink-3)' }}>{r.detail}</span>
-                  {r.active ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, font: 'var(--type-label-m)', color: 'var(--navy-800)', marginTop: 2 }}><Icon name="warning" size={14} />{r.active}</span> : null}
+                  {r.active ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, font: 'var(--type-label-m)', color: 'var(--brand-800)', marginTop: 2 }}><Icon name="warning" size={14} />{r.active}</span> : null}
                 </span>
                 <Icon name="chevron_right" size={22} color="var(--ink-3)" />
               </button>

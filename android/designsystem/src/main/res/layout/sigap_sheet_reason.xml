@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Sheet alasan (detail-screen.jsx ReasonSheet, padanan component/screen/ReasonSheet.kt): judul title-l, penjelasan,
+  pilihan radio, catatan opsional maks 200, Batal + konfirmasi (aktif setelah memilih).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/sigap_space_5"
+    android:paddingTop="@dimen/sigap_space_1"
+    android:paddingEnd="@dimen/sigap_space_5"
+    android:paddingBottom="@dimen/sigap_space_4">
+
+    <TextView
+        android:id="@+id/sigap_reason_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:textAppearance="@style/TextAppearance.Sigap.TitleL"
+        android:textColor="@color/sigap_ink_1" />
+
+    <TextView
+        android:id="@+id/sigap_reason_body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/sigap_space_1"
+        android:textAppearance="@style/TextAppearance.Sigap.BodyM"
+        android:textColor="@color/sigap_ink_2" />
+
+    <LinearLayout
+        android:id="@+id/sigap_reason_options"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+    <id.sigapri.designsystem.view.SigapTextArea
+        android:id="@+id/sigap_reason_note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/sigap_space_3"
+        android:maxLength="200"
+        android:minLines="2"
+        app:fieldHelper="@string/sigap_reason_helper" />
+
+    <id.sigapri.designsystem.view.ButtonRowLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/sigap_space_3">
+
+        <id.sigapri.designsystem.view.SigapButton
+            android:id="@+id/sigap_reason_cancel"
+            style="@style/Widget.Sigap.Button.Secondary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/sigap_cancel" />
+
+        <id.sigapri.designsystem.view.SigapButton
+            android:id="@+id/sigap_reason_confirm"
+            style="@style/Widget.Sigap.Button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:enabled="false" />
+    </id.sigapri.designsystem.view.ButtonRowLayout>
+</LinearLayout>

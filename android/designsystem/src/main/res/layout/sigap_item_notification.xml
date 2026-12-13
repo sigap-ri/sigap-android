@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Satu notifikasi (NotificationItem.jsx): glyph kategori 40 atau ikon dalam lingkaran brand-100, konteks label-m,
+  badge Resmi, judul (belum dibaca 700), isi 3 baris, waktu; titik 10 brand-800 bila belum dibaca (latar putih).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/sigap_notif"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:foreground="?attr/selectableItemBackground"
+    android:minHeight="72dp"
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingTop="14dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="14dp">
+
+    <FrameLayout
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="12dp">
+
+        <id.sigapri.designsystem.view.CategoryGlyphView
+            android:id="@+id/sigap_notif_glyph"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <id.sigapri.designsystem.view.SigapIconView
+            android:id="@+id/sigap_notif_icon"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/sigap_bg_circle_brand_100"
+            android:textColor="@color/sigap_brand_800"
+            app:symbolSize="22dp" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/sigap_notif_context"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="3dp"
+            android:textAppearance="@style/TextAppearance.Sigap.LabelM"
+            android:textColor="@color/sigap_ink_3" />
+
+        <id.sigapri.designsystem.view.OfficialBadgeView
+            android:id="@+id/sigap_notif_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="5dp" />
+
+        <TextView
+            android:id="@+id/sigap_notif_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Sigap.TitleS"
+            android:textColor="@color/sigap_ink_1" />
+
+        <TextView
+            android:id="@+id/sigap_notif_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:ellipsize="end"
+            android:maxLines="3"
+            android:textAppearance="@style/TextAppearance.Sigap.BodyM"
+            android:textColor="@color/sigap_ink_2" />
+
+        <TextView
+            android:id="@+id/sigap_notif_time"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+            android:textColor="@color/sigap_ink_3" />
+    </LinearLayout>
+
+    <View
+        android:id="@+id/sigap_notif_dot"
+        android:layout_width="10dp"
+        android:layout_height="10dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/sigap_bg_circle_brand"
+        android:contentDescription="@string/sigap_unread" />
+</LinearLayout>

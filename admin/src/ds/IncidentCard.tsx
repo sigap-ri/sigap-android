@@ -54,7 +54,7 @@ export function IncidentCard({ category, status = 'active', statusMeta, title, s
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginTop: 2 }}>
             {showStatus ? <StatusChip status={status} meta={statusMeta} /> : null}
             {reportsText ? <span style={{ fontSize: 12, lineHeight: '16px', color: 'var(--ink-3)' }}>{reportsText}</span> : null}
-            {official ? <Icon name="account_balance" size={16} fill color="var(--navy-800)" label={'Ada info resmi dari ' + official} /> : null}
+            {official ? <Icon name="account_balance" size={16} fill color="var(--brand-800)" label={'Ada info resmi dari ' + official} /> : null}
           </div>
         ) : null}
       </div>

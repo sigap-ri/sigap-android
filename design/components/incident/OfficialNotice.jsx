@@ -11,7 +11,7 @@ export function OfficialNotice({ agency, time, title, body, sourceLabel = 'Lihat
       </div>
       {title ? <h4 style={{ margin: 0, fontSize: 14, lineHeight: '20px', fontWeight: 700, color: 'var(--ink-1)' }}>{title}</h4> : null}
       <p style={{ margin: 0, fontSize: 14, lineHeight: '20px', color: 'var(--ink-1)', textWrap: 'pretty' }}>{body}</p>
-      <button type="button" onClick={onSource} style={{ alignSelf: 'flex-start', minHeight: 48, padding: 0, marginLeft: 0, border: 0, background: 'none', display: 'inline-flex', alignItems: 'center', gap: 4, color: 'var(--navy-800)', fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>
+      <button type="button" onClick={onSource} style={{ alignSelf: 'flex-start', minHeight: 48, padding: 0, marginLeft: 0, border: 0, background: 'none', display: 'inline-flex', alignItems: 'center', gap: 4, color: 'var(--brand-800)', fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>
         {sourceLabel}<Icon name="open_in_new" size={16} />
       </button>
     </article>

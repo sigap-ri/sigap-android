@@ -163,7 +163,7 @@ Kodenya di `core/.../work/` dan `core/.../data/repository/`.
 
 ## 8. Aturan singkat
 - Ambil warna, ukuran, dan teks dari `design/`. Jangan mengarang sendiri.
-- Navy satu-satunya warna aksi. Amber hanya untuk logo.
+- Merah bata logo sigapRI (`--brand-800` #C43C1E) satu-satunya warna aksi; latar krem #F9F7DC.
 - Teks minimal 12 sp, target sentuh minimal 48 dp.
 - Kata "verified / verify / terverifikasi" dilarang; build gagal otomatis kalau muncul.
 - Kredensial (`android/local.properties`, `admin/.env.local`) tidak pernah di-commit.

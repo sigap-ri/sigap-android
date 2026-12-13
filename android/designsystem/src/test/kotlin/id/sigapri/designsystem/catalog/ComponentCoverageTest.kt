@@ -7,8 +7,8 @@ import org.junit.Test
 import java.io.File
 
 /**
- * Gerbang Tahap 2: setiap komponen di design/components punya padanan Compose bernama SAMA
- * (CLAUDE.md » Cara kerja), dan setiap padanan muncul di katalog komponen.
+ * Setiap komponen di design/components punya padanan View system di :designsystem (CLAUDE.md #31): kelas View, fungsi
+ * `bind…` untuk layout `sigap_*.xml`, atau style/resource. Peta di bawah = nama design → identifier padanannya.
  */
 class ComponentCoverageTest {
     private val repo = CssTokens.repoRoot()
@@ -16,23 +16,69 @@ class ComponentCoverageTest {
         .filter { it.name.endsWith(".d.ts") }
         .map { it.name.removeSuffix(".d.ts") }
         .toSortedSet()
-    private val kotlinSources = File(repo, "android/designsystem/src/main/kotlin").walkTopDown()
-        .filter { it.extension == "kt" }
-        .toList()
-    private val allKotlin = kotlinSources.joinToString("\n") { it.readText() }
+    private val sources = File(repo, "android/designsystem/src/main").walkTopDown()
+        .filter { it.extension == "kt" || it.extension == "xml" }
+        .joinToString("\n") { it.readText() }
+
+    private val padanan = mapOf(
+        "AccuracyChip" to "class AccuracyChipView",
+        "AILabel" to "class AILabelView",
+        "AISummaryCard" to "fun View.bindAiSummary",
+        "AuditItem" to "fun View.bindAudit",
+        "BottomNav" to "name=\"Widget.Sigap.BottomNav\"",
+        "BottomSheet" to "abstract class SigapSheetFragment",
+        "Button" to "class SigapButton",
+        "CategoryChip" to "class CategoryChipView",
+        "CategoryGlyph" to "class CategoryGlyphView",
+        "ClusterPin" to "class ClusterPinView",
+        "CommentItem" to "fun View.bindComment",
+        "EmergencyCallout" to "class EmergencyCalloutView",
+        "EmptyState" to "class EmptyStateView",
+        "Fab" to "name=\"Widget.Sigap.Fab\"",
+        "GuidanceBar" to "fun View.bindGuidance",
+        "Icon" to "class SigapIconView",
+        "IconButton" to "name=\"Widget.Sigap.IconButton\"",
+        "IncidentCard" to "fun View.bindIncidentRow",
+        "IncidentFeedCard" to "fun View.bindFeedCard",
+        "Logo" to "name=\"sigap_logo_tile\"",
+        "MapPin" to "class MapPinView",
+        "MediaAddTile" to "class MediaAddTileView",
+        "MediaTile" to "class MediaTileView",
+        "MyReportCard" to "fun View.bindMyReportCard",
+        "NotificationItem" to "fun View.bindNotification",
+        "OfficerModeBar" to "fun View.bindOfficerBar",
+        "OfficialBadge" to "class OfficialBadgeView",
+        "OfficialNotice" to "fun View.bindOfficialNotice",
+        "OfflineBanner" to "class OfflineBannerView",
+        "OtpInput" to "class OtpInputView",
+        "PageDots" to "class PageDotsView",
+        "PhoneField" to "class PhoneFieldView",
+        "RadioOption" to "class RadioOptionView",
+        "ReportItem" to "fun View.bindReportItem",
+        "ReportStatusTrack" to "sigap_my_status_bar",
+        "Skeleton" to "fun View.startSkeletonPulse",
+        "Slider" to "class SigapSliderView",
+        "Snackbar" to "fun View.sigapSnackbar",
+        "StatusChip" to "class StatusChipView",
+        "Switch" to "class SwitchRowView",
+        "SystemNote" to "fun View.bindSystemNote",
+        "TextArea" to "class SigapTextArea",
+        "TextField" to "class SigapTextField",
+        "TopAppBar" to "name=\"Widget.Sigap.Toolbar\"",
+        "UploadProgress" to "fun View.bindUpload",
+        "WatchAreaItem" to "class WatchAreaItemView",
+    )
 
     @Test
-    fun setiapKomponenDesignAdaPadananCompose() {
+    fun setiapKomponenDesignAdaPadananView() {
         assertEquals("jumlah komponen di design/components", 46, designNames.size)
-        val missing = designNames.filterNot { Regex("""@Composable\s+(?:internal\s+)?fun\s+$it\s*\(""").containsMatchIn(allKotlin) }
-        assertTrue("Komponen tanpa padanan Compose: $missing", missing.isEmpty())
+        assertEquals("komponen tanpa entri peta", emptyList<String>(), designNames.filterNot { it in padanan })
+        val missing = padanan.filterValues { it !in sources }.keys
+        assertTrue("Padanan View tidak ditemukan: $missing", missing.isEmpty())
     }
 
     @Test
-    fun setiapKomponenMunculDiKatalog() {
-        val catalog = File(repo, "android/designsystem/src/main/kotlin/id/sigapri/designsystem/catalog").walkTopDown()
-            .filter { it.extension == "kt" }.joinToString("\n") { it.readText() }
-        val absent = designNames.filterNot { Regex("""\b$it\s*[({]""").containsMatchIn(catalog) }
-        assertTrue("Komponen tidak ditampilkan di katalog: $absent", absent.isEmpty())
+    fun tidakAdaComposeTersisa() {
+        assertTrue("Masih ada impor androidx.compose di :designsystem", "import androidx.compose" !in sources)
     }
 }

@@ -126,7 +126,7 @@ function Logo({
       fontWeight: 400,
       fontSize: Math.max(11, height * 0.3),
       lineHeight: 1.2,
-      color: onDark ? 'var(--navy-200)' : 'var(--ink-2)',
+      color: onDark ? 'var(--brand-200)' : 'var(--ink-2)',
       whiteSpace: 'nowrap'
     }
   }, "Banyak laporan, satu gambaran.") : null));
@@ -182,17 +182,17 @@ const BTN_VARIANTS = {
   },
   secondary: {
     bg: 'var(--white)',
-    fg: 'var(--navy-800)',
-    bd: 'var(--navy-800)'
+    fg: 'var(--brand-800)',
+    bd: 'var(--brand-800)'
   },
   tonal: {
-    bg: 'var(--navy-100)',
-    fg: 'var(--navy-800)',
-    bd: 'var(--navy-100)'
+    bg: 'var(--brand-100)',
+    fg: 'var(--brand-800)',
+    bd: 'var(--brand-100)'
   },
   text: {
     bg: 'transparent',
-    fg: 'var(--navy-800)',
+    fg: 'var(--brand-800)',
     bd: 'transparent'
   }
 };
@@ -281,20 +281,20 @@ const ICONBTN_VARIANTS = {
     sh: 'none'
   },
   filled: {
-    bg: 'var(--navy-800)',
+    bg: 'var(--brand-800)',
     fg: 'var(--on-action)',
-    bd: 'var(--navy-800)',
+    bd: 'var(--brand-800)',
     sh: 'none'
   },
   tonal: {
-    bg: 'var(--navy-100)',
-    fg: 'var(--navy-800)',
-    bd: 'var(--navy-100)',
+    bg: 'var(--brand-100)',
+    fg: 'var(--brand-800)',
+    bd: 'var(--brand-100)',
     sh: 'none'
   },
   outlined: {
     bg: 'var(--white)',
-    fg: 'var(--navy-800)',
+    fg: 'var(--brand-800)',
     bd: 'var(--line-strong)',
     sh: 'none'
   },
@@ -370,7 +370,7 @@ function IconButton({
       padding: '0 4px',
       boxSizing: 'border-box',
       borderRadius: 8,
-      background: 'var(--navy-800)',
+      background: 'var(--brand-800)',
       color: 'var(--on-action)',
       border: '1.5px solid var(--white)',
       fontFamily: 'var(--font-sans)',
@@ -750,7 +750,7 @@ function SystemNote({
       display: 'inline-flex',
       alignItems: 'center',
       gap: 2,
-      color: 'var(--navy-800)',
+      color: 'var(--brand-800)',
       fontFamily: 'var(--font-sans)',
       fontSize: 14,
       fontWeight: 700,
@@ -783,7 +783,7 @@ function OtpInput({
   const boxes = [];
   for (let i = 0; i < length; i++) {
     const active = focus && i === cur;
-    const bd = error ? 'var(--error)' : active ? 'var(--navy-800)' : val[i] ? 'var(--navy-200)' : 'var(--line-strong)';
+    const bd = error ? 'var(--error)' : active ? 'var(--brand-800)' : val[i] ? 'var(--brand-200)' : 'var(--line-strong)';
     boxes.push(/*#__PURE__*/React.createElement("span", {
       key: i,
       style: {
@@ -805,7 +805,7 @@ function OtpInput({
       style: {
         width: 2,
         height: 24,
-        background: 'var(--navy-800)'
+        background: 'var(--brand-800)'
       }
     }) : '')));
   }
@@ -865,7 +865,7 @@ function PhoneField({
   const [inner, setInner] = React.useState(defaultValue);
   const [focus, setFocus] = React.useState(false);
   const val = value !== undefined ? value : inner;
-  const bd = error ? 'var(--error)' : focus ? 'var(--navy-800)' : 'var(--line-strong)';
+  const bd = error ? 'var(--error)' : focus ? 'var(--brand-800)' : 'var(--line-strong)';
   return /*#__PURE__*/React.createElement("label", {
     style: {
       display: 'flex',
@@ -978,8 +978,8 @@ function RadioOption({
       boxSizing: 'border-box',
       textAlign: 'left',
       borderRadius: 'var(--radius-md)',
-      border: (selected ? 1.5 : 1) + 'px solid ' + (selected ? 'var(--navy-800)' : 'var(--line)'),
-      background: selected ? 'var(--navy-50)' : 'var(--white)',
+      border: (selected ? 1.5 : 1) + 'px solid ' + (selected ? 'var(--brand-800)' : 'var(--line)'),
+      background: selected ? 'var(--brand-50)' : 'var(--white)',
       cursor: disabled ? 'default' : 'pointer',
       opacity: disabled ? 0.55 : 1,
       fontFamily: 'var(--font-sans)'
@@ -992,7 +992,7 @@ function RadioOption({
       flexShrink: 0,
       borderRadius: '50%',
       boxSizing: 'border-box',
-      border: '2px solid ' + (selected ? 'var(--navy-800)' : 'var(--ink-3)'),
+      border: '2px solid ' + (selected ? 'var(--brand-800)' : 'var(--ink-3)'),
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center'
@@ -1002,7 +1002,7 @@ function RadioOption({
       width: 10,
       height: 10,
       borderRadius: '50%',
-      background: 'var(--navy-800)'
+      background: 'var(--brand-800)'
     }
   }) : null), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -1083,7 +1083,7 @@ function Slider({
       fontSize: 14,
       lineHeight: '20px',
       fontWeight: 800,
-      color: 'var(--navy-800)'
+      color: 'var(--brand-800)'
     }
   }, shown)) : null, /*#__PURE__*/React.createElement("div", {
     ref: track,
@@ -1125,7 +1125,7 @@ function Slider({
       top: 22,
       height: 4,
       borderRadius: 2,
-      background: 'var(--navy-100)'
+      background: 'var(--brand-100)'
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -1135,7 +1135,7 @@ function Slider({
       top: 22,
       height: 4,
       borderRadius: 2,
-      background: 'var(--navy-800)'
+      background: 'var(--brand-800)'
     }
   }), marks.map(function (m) {
     const p = (m.value - min) / (max - min) * 100;
@@ -1149,7 +1149,7 @@ function Slider({
         height: 4,
         marginLeft: -2,
         borderRadius: 2,
-        background: m.value <= val ? 'rgba(255,255,255,.7)' : 'var(--navy-600)'
+        background: m.value <= val ? 'rgba(255,255,255,.7)' : 'var(--brand-600)'
       }
     });
   }), /*#__PURE__*/React.createElement("span", {
@@ -1161,7 +1161,7 @@ function Slider({
       height: 20,
       marginLeft: -10,
       borderRadius: '50%',
-      background: 'var(--navy-800)',
+      background: 'var(--brand-800)',
       boxShadow: '0 0 0 4px var(--white), var(--elev-1)'
     }
   })), marks.length ? /*#__PURE__*/React.createElement("div", {
@@ -1216,8 +1216,8 @@ function Switch({
       flexShrink: 0,
       borderRadius: 16,
       boxSizing: 'border-box',
-      background: on ? 'var(--navy-800)' : 'var(--paper-2)',
-      border: on ? '2px solid var(--navy-800)' : '2px solid var(--line-strong)',
+      background: on ? 'var(--brand-800)' : 'var(--paper-2)',
+      border: on ? '2px solid var(--brand-800)' : '2px solid var(--line-strong)',
       transition: 'background var(--dur-medium) var(--ease-standard)',
       opacity: disabled ? 0.5 : 1
     }
@@ -1231,7 +1231,7 @@ function Switch({
       marginTop: on ? -12 : -8,
       borderRadius: '50%',
       background: on ? 'var(--on-action)' : 'var(--ink-3)',
-      color: 'var(--navy-800)',
+      color: 'var(--brand-800)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -1353,8 +1353,8 @@ function WatchAreaItem({
       height: 40,
       flexShrink: 0,
       borderRadius: '50%',
-      background: enabled ? 'var(--navy-100)' : 'var(--paper-2)',
-      color: enabled ? 'var(--navy-800)' : 'var(--ink-3)',
+      background: enabled ? 'var(--brand-100)' : 'var(--paper-2)',
+      color: enabled ? 'var(--brand-800)' : 'var(--ink-3)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center'
@@ -1461,8 +1461,8 @@ function TextArea({
       resize: 'none',
       padding: '12px 14px',
       borderRadius: 'var(--radius-md)',
-      border: '1px solid ' + (focus ? 'var(--navy-800)' : 'var(--line-strong)'),
-      boxShadow: focus ? 'inset 0 0 0 1px var(--navy-800)' : 'none',
+      border: '1px solid ' + (focus ? 'var(--brand-800)' : 'var(--line-strong)'),
+      boxShadow: focus ? 'inset 0 0 0 1px var(--brand-800)' : 'none',
       background: disabled ? 'var(--paper-2)' : 'var(--white)',
       fontFamily: 'var(--font-sans)',
       fontSize: 16,
@@ -1505,7 +1505,7 @@ function TextField({
   const [inner, setInner] = React.useState(defaultValue);
   const [focus, setFocus] = React.useState(false);
   const val = value !== undefined ? value : inner;
-  const bd = error ? 'var(--error)' : focus ? 'var(--navy-800)' : 'var(--line-strong)';
+  const bd = error ? 'var(--error)' : focus ? 'var(--brand-800)' : 'var(--line-strong)';
   return /*#__PURE__*/React.createElement("label", {
     style: {
       display: 'flex',
@@ -1610,7 +1610,7 @@ function AILabel({
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
     name: "auto_awesome",
     size: 16,
-    color: "var(--navy-700)"
+    color: "var(--brand-700)"
   }), label);
 }
 Object.assign(__ds_scope, { AILabel });
@@ -1690,7 +1690,7 @@ function GuidanceBar({
       alignItems: 'flex-start',
       padding: '12px 14px',
       borderRadius: 'var(--radius-md)',
-      background: official ? 'var(--navy-800)' : 'var(--paper-2)',
+      background: official ? 'var(--brand-800)' : 'var(--paper-2)',
       color: official ? 'var(--on-action)' : 'var(--ink-1)',
       fontFamily: 'var(--font-sans)'
     }
@@ -1715,7 +1715,7 @@ function GuidanceBar({
     style: {
       fontSize: 12,
       lineHeight: '16px',
-      color: official ? 'var(--navy-200)' : 'var(--ink-3)'
+      color: official ? 'var(--brand-200)' : 'var(--ink-3)'
     }
   }, source) : null));
 }
@@ -1842,7 +1842,7 @@ function OfficialBadge({
       padding: sm ? '0 8px 0 6px' : '0 10px 0 7px',
       boxSizing: 'border-box',
       borderRadius: 'var(--radius-full)',
-      background: 'var(--navy-800)',
+      background: 'var(--brand-800)',
       color: 'var(--on-action)',
       fontFamily: 'var(--font-sans)',
       fontSize: 12,
@@ -1890,7 +1890,7 @@ function CommentItem({
       height: 32,
       flexShrink: 0,
       borderRadius: '50%',
-      background: agency ? 'var(--navy-800)' : 'var(--paper-2)',
+      background: agency ? 'var(--brand-800)' : 'var(--paper-2)',
       color: agency ? 'var(--on-action)' : 'var(--ink-2)',
       display: 'inline-flex',
       alignItems: 'center',
@@ -1955,7 +1955,7 @@ function CommentItem({
       display: 'inline-flex',
       alignItems: 'center',
       gap: 5,
-      color: helpful ? 'var(--navy-800)' : 'var(--ink-3)',
+      color: helpful ? 'var(--brand-800)' : 'var(--ink-3)',
       fontFamily: 'var(--font-sans)',
       fontSize: 12,
       fontWeight: helpful ? 700 : 600,
@@ -2066,7 +2066,7 @@ function OfficialNotice({
       display: 'inline-flex',
       alignItems: 'center',
       gap: 4,
-      color: 'var(--navy-800)',
+      color: 'var(--brand-800)',
       fontFamily: 'var(--font-sans)',
       fontSize: 14,
       fontWeight: 700,
@@ -2204,9 +2204,9 @@ const STATUS_STYLES = {
   },
   active: {
     label: 'Berlangsung',
-    bg: 'var(--navy-800)',
+    bg: 'var(--brand-800)',
     fg: 'var(--on-action)',
-    bd: '1px solid var(--navy-800)',
+    bd: '1px solid var(--brand-800)',
     glyph: 'live'
   },
   monitoring: {
@@ -2394,9 +2394,9 @@ function CategoryChip({
       padding: c ? '0 14px 0 6px' : '0 14px 0 10px',
       boxSizing: 'border-box',
       borderRadius: 'var(--radius-full)',
-      background: selected ? 'var(--navy-800)' : 'var(--white)',
+      background: selected ? 'var(--brand-800)' : 'var(--white)',
       color: selected ? '#FFFFFF' : 'var(--ink-1)',
-      border: '1px solid ' + (selected ? 'var(--navy-800)' : 'var(--line)'),
+      border: '1px solid ' + (selected ? 'var(--brand-800)' : 'var(--line)'),
       boxShadow: onMap ? 'var(--elev-1)' : 'none',
       fontFamily: 'var(--font-sans)',
       fontSize: 14,
@@ -2513,8 +2513,8 @@ function NotificationItem({
       height: 40,
       flexShrink: 0,
       borderRadius: '50%',
-      background: 'var(--navy-100)',
-      color: 'var(--navy-800)',
+      background: 'var(--brand-100)',
+      color: 'var(--brand-800)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center'
@@ -2575,7 +2575,7 @@ function NotificationItem({
       width: 10,
       height: 10,
       borderRadius: '50%',
-      background: 'var(--navy-800)',
+      background: 'var(--brand-800)',
       flexShrink: 0,
       marginTop: 6
     }
@@ -2625,7 +2625,7 @@ function ClusterPin({
       inset: 4,
       borderRadius: '50%',
       boxSizing: 'border-box',
-      background: 'var(--navy-800)',
+      background: 'var(--brand-800)',
       border: '2.5px solid var(--pin-ring)',
       boxShadow: 'var(--elev-2)',
       color: 'var(--on-action)',
@@ -2838,7 +2838,7 @@ function IncidentCard({
     name: "account_balance",
     size: 16,
     fill: true,
-    color: "var(--navy-800)",
+    color: "var(--brand-800)",
     label: 'Ada info resmi dari ' + official
   }) : null) : null), /*#__PURE__*/React.createElement(__ds_scope.Icon, {
     name: "chevron_right",
@@ -3067,8 +3067,8 @@ function IncidentFeedCard({
       minHeight: 48,
       border: 0,
       borderRight: '1px solid var(--line)',
-      background: confirmed ? 'var(--navy-50)' : 'none',
-      color: confirmed ? 'var(--navy-800)' : 'var(--ink-2)',
+      background: confirmed ? 'var(--brand-50)' : 'none',
+      color: confirmed ? 'var(--brand-800)' : 'var(--ink-2)',
       display: 'inline-flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -3198,7 +3198,7 @@ function MapPin({
       padding: '0 6px',
       boxSizing: 'border-box',
       borderRadius: 12,
-      background: 'var(--navy-800)',
+      background: 'var(--brand-800)',
       color: 'var(--on-action)',
       border: '2px solid var(--pin-ring)',
       fontFamily: 'var(--font-sans)',
@@ -3291,8 +3291,8 @@ function BottomNav({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: on ? 'var(--navy-100)' : 'transparent',
-        color: on ? 'var(--navy-800)' : 'var(--ink-2)',
+        background: on ? 'var(--brand-100)' : 'transparent',
+        color: on ? 'var(--brand-800)' : 'var(--ink-2)',
         transition: 'background var(--dur-medium) var(--ease-standard)'
       }
     }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
@@ -3400,7 +3400,7 @@ function Fab({
       gap: 10,
       borderRadius: 'var(--radius-lg)',
       border: 0,
-      background: 'var(--navy-800)',
+      background: 'var(--brand-800)',
       color: 'var(--on-action)',
       boxShadow: 'var(--elev-3)',
       fontFamily: 'var(--font-sans)',
@@ -3445,7 +3445,7 @@ function PageDots({
       width: i === index ? 24 : 8,
       height: 8,
       borderRadius: 4,
-      background: i === index ? 'var(--navy-800)' : 'var(--line-strong)',
+      background: i === index ? 'var(--brand-800)' : 'var(--line-strong)',
       transition: 'width var(--dur-medium) var(--ease-standard)'
     }
   }));
@@ -3556,7 +3556,7 @@ function AuditItem({
       width: 28,
       height: 28,
       borderRadius: '50%',
-      background: official ? 'var(--navy-800)' : 'var(--paper-2)',
+      background: official ? 'var(--brand-800)' : 'var(--paper-2)',
       color: official ? 'var(--on-action)' : 'var(--ink-2)',
       display: 'flex',
       alignItems: 'center',
@@ -3621,7 +3621,7 @@ function OfficerModeBar({
       minHeight: 52,
       padding: '8px 16px',
       boxSizing: 'border-box',
-      background: 'var(--navy-800)',
+      background: 'var(--brand-800)',
       color: 'var(--on-action)',
       fontFamily: 'var(--font-sans)',
       flexShrink: 0
@@ -3646,7 +3646,7 @@ function OfficerModeBar({
     style: {
       fontSize: 12,
       lineHeight: '16px',
-      color: 'var(--navy-200)'
+      color: 'var(--brand-200)'
     }
   }, 'Masuk sebagai ' + officer + ' · akun instansi terverifikasi') : null));
 }
@@ -3671,9 +3671,9 @@ function AccuracyChip({
       padding: '0 10px 0 7px',
       boxSizing: 'border-box',
       borderRadius: 'var(--radius-full)',
-      background: good ? 'var(--navy-50)' : 'var(--white)',
-      border: '1px solid ' + (good ? 'var(--navy-100)' : 'var(--line-strong)'),
-      color: good ? 'var(--navy-800)' : 'var(--ink-2)',
+      background: good ? 'var(--brand-50)' : 'var(--white)',
+      border: '1px solid ' + (good ? 'var(--brand-100)' : 'var(--line-strong)'),
+      color: good ? 'var(--brand-800)' : 'var(--ink-2)',
       fontFamily: 'var(--font-sans)',
       fontSize: 12,
       lineHeight: '16px',
@@ -3712,11 +3712,11 @@ function EmergencyCallout({
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
     name: "call",
     size: 16,
-    color: "var(--navy-800)",
+    color: "var(--brand-800)",
     fill: true
   }), /*#__PURE__*/React.createElement("span", null, "Darurat jiwa? ", /*#__PURE__*/React.createElement("b", {
     style: {
-      color: 'var(--navy-800)',
+      color: 'var(--brand-800)',
       fontWeight: 800,
       textDecoration: 'underline',
       textUnderlineOffset: 2
@@ -3754,7 +3754,7 @@ function MediaAddTile({
       padding: 8,
       boxSizing: 'border-box',
       cursor: disabled ? 'default' : 'pointer',
-      color: disabled ? 'var(--ink-disabled)' : 'var(--navy-800)',
+      color: disabled ? 'var(--ink-disabled)' : 'var(--brand-800)',
       fontFamily: 'var(--font-sans)'
     }
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
@@ -3814,7 +3814,7 @@ function ReportStatusTrack({
       left: '12.5%',
       width: fill + '%',
       height: 2,
-      background: 'var(--navy-800)',
+      background: 'var(--brand-800)',
       transition: 'width var(--dur-long) var(--ease-standard)'
     }
   }), labels.map(function (l, i) {
@@ -3841,8 +3841,8 @@ function ReportStatusTrack({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: done ? 'var(--navy-800)' : 'var(--white)',
-        border: done ? 'none' : current ? '2px solid var(--navy-800)' : '1.5px solid var(--line-strong)',
+        background: done ? 'var(--brand-800)' : 'var(--white)',
+        border: done ? 'none' : current ? '2px solid var(--brand-800)' : '1.5px solid var(--line-strong)',
         color: 'var(--on-action)'
       }
     }, done ? /*#__PURE__*/React.createElement(__ds_scope.Icon, {
@@ -3854,7 +3854,7 @@ function ReportStatusTrack({
         width: 8,
         height: 8,
         borderRadius: '50%',
-        background: 'var(--navy-800)'
+        background: 'var(--brand-800)'
       }
     }) : null), /*#__PURE__*/React.createElement("span", {
       style: {
@@ -3881,7 +3881,7 @@ const UPLOAD_STATES = {
   uploading: {
     icon: 'cloud_upload',
     text: 'Mengunggah',
-    color: 'var(--navy-800)'
+    color: 'var(--brand-800)'
   },
   retrying: {
     icon: 'sync_problem',
@@ -3978,7 +3978,7 @@ function UploadProgress({
     style: {
       width: pct + '%',
       height: '100%',
-      background: state === 'retrying' ? 'var(--ink-3)' : 'var(--navy-800)',
+      background: state === 'retrying' ? 'var(--ink-3)' : 'var(--brand-800)',
       borderRadius: 2,
       transition: 'width var(--dur-long) var(--ease-standard)'
     }
@@ -4020,7 +4020,7 @@ function MyReportCard({
   return /*#__PURE__*/React.createElement("article", {
     style: {
       background: 'var(--white)',
-      border: '1px solid ' + (highlight ? 'var(--navy-200)' : 'var(--line)'),
+      border: '1px solid ' + (highlight ? 'var(--brand-200)' : 'var(--line)'),
       borderRadius: 'var(--radius-lg)',
       padding: 16,
       display: 'flex',
@@ -4113,7 +4113,7 @@ function MyReportCard({
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
     name: outcome === 'new' ? 'add_location' : 'call_merge',
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       fontSize: 14,
@@ -4144,7 +4144,7 @@ function MyReportCard({
       display: 'inline-flex',
       alignItems: 'center',
       gap: 2,
-      color: 'var(--navy-800)',
+      color: 'var(--brand-800)',
       fontFamily: 'var(--font-sans)',
       fontSize: 14,
       fontWeight: 700,
@@ -4203,7 +4203,7 @@ function CheckStep({
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      background: done ? 'var(--navy-800)' : 'var(--white)',
+      background: done ? 'var(--brand-800)' : 'var(--white)',
       border: done ? 'none' : '1.5px solid var(--line-strong)',
       color: done ? 'var(--on-action)' : 'var(--ink-2)',
       font: '700 12px var(--font-sans)'
@@ -4287,8 +4287,8 @@ function AccountsQueue({
         width: 36,
         height: 36,
         borderRadius: '50%',
-        background: 'var(--navy-100)',
-        color: 'var(--navy-800)',
+        background: 'var(--brand-100)',
+        color: 'var(--brand-800)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -4468,7 +4468,7 @@ function AccountsQueue({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "description",
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), sel.doc), sel.phoneCheck ? /*#__PURE__*/React.createElement("span", {
     style: {
       font: 'var(--type-body-s)',
@@ -4656,7 +4656,7 @@ function DistanceBar({
       bottom: 0,
       width: pct(limit),
       borderRadius: 5,
-      background: 'var(--navy-100)'
+      background: 'var(--brand-100)'
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -4665,7 +4665,7 @@ function DistanceBar({
       width: 2,
       height: 18,
       left: pct(limit),
-      background: 'var(--navy-800)'
+      background: 'var(--brand-800)'
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -4676,8 +4676,8 @@ function DistanceBar({
       marginLeft: -8,
       left: pct(meters),
       borderRadius: '50%',
-      background: meters <= limit ? 'var(--navy-800)' : 'var(--white)',
-      border: '2.5px solid var(--navy-800)',
+      background: meters <= limit ? 'var(--brand-800)' : 'var(--white)',
+      border: '2.5px solid var(--brand-800)',
       boxSizing: 'border-box'
     }
   })), /*#__PURE__*/React.createElement("div", {
@@ -5293,7 +5293,7 @@ function AuditLog({
   }, h)))), /*#__PURE__*/React.createElement("tbody", null, shown.map(e => /*#__PURE__*/React.createElement("tr", {
     key: e.id,
     style: {
-      background: e.fresh ? 'var(--navy-50)' : 'transparent'
+      background: e.fresh ? 'var(--brand-50)' : 'transparent'
     }
   }, /*#__PURE__*/React.createElement("td", {
     style: {
@@ -5319,7 +5319,7 @@ function AuditLog({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: ACTOR_ICON[e.actorType],
     size: 18,
-    color: e.actorType === 'sistem' ? 'var(--ink-3)' : 'var(--navy-800)'
+    color: e.actorType === 'sistem' ? 'var(--ink-3)' : 'var(--brand-800)'
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       display: 'flex',
@@ -5841,7 +5841,7 @@ function AppealsQueue({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "image",
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), "1 foto baru dilampirkan") : null, /*#__PURE__*/React.createElement("span", {
     style: {
       font: 'var(--type-body-s)',
@@ -6626,8 +6626,8 @@ function AdminSidebar({
         padding: '0 10px 0 12px',
         border: 0,
         borderRadius: 10,
-        background: on ? 'var(--navy-100)' : 'transparent',
-        color: on ? 'var(--navy-800)' : 'var(--ink-1)',
+        background: on ? 'var(--brand-100)' : 'transparent',
+        color: on ? 'var(--brand-800)' : 'var(--ink-1)',
         font: on ? 'var(--type-label-l)' : 'var(--type-body-m)',
         textAlign: 'left',
         cursor: 'pointer'
@@ -6647,7 +6647,7 @@ function AdminSidebar({
         padding: '0 7px',
         boxSizing: 'border-box',
         borderRadius: 11,
-        background: on ? 'var(--navy-800)' : 'var(--paper-2)',
+        background: on ? 'var(--brand-800)' : 'var(--paper-2)',
         color: on ? 'var(--on-action)' : 'var(--ink-2)',
         font: '700 12px/22px var(--font-sans)',
         textAlign: 'center'
@@ -6681,7 +6681,7 @@ function AdminSidebar({
       width: 32,
       height: 32,
       borderRadius: '50%',
-      background: 'var(--navy-800)',
+      background: 'var(--brand-800)',
       color: 'var(--on-action)',
       display: 'flex',
       alignItems: 'center',
@@ -6799,9 +6799,9 @@ function Pill({
   } = window.SIGAPRIDesignSystem_796cd8;
   const t = {
     strong: {
-      bg: 'var(--navy-800)',
+      bg: 'var(--brand-800)',
       fg: 'var(--on-action)',
-      bd: 'var(--navy-800)',
+      bd: 'var(--brand-800)',
       style: 'solid'
     },
     neutral: {
@@ -6877,8 +6877,8 @@ function QueueRow({
       padding: '14px 16px',
       border: 0,
       borderBottom: '1px solid var(--line)',
-      background: selected ? 'var(--navy-50)' : 'var(--white)',
-      boxShadow: selected ? 'inset 0 0 0 1.5px var(--navy-800)' : 'none',
+      background: selected ? 'var(--brand-50)' : 'var(--white)',
+      boxShadow: selected ? 'inset 0 0 0 1.5px var(--brand-800)' : 'none',
       textAlign: 'left',
       cursor: 'pointer',
       fontFamily: 'var(--font-sans)'
@@ -7140,7 +7140,7 @@ function StepHeader({
       flex: 1,
       height: 4,
       borderRadius: 2,
-      background: i <= step ? 'var(--navy-800)' : 'var(--line)'
+      background: i <= step ? 'var(--brand-800)' : 'var(--line)'
     }
   }))), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -7182,9 +7182,9 @@ function UploadRow({
       gap: 12,
       alignItems: 'center',
       padding: 14,
-      border: '1.5px dashed ' + (done ? 'var(--navy-200)' : 'var(--line-strong)'),
+      border: '1.5px dashed ' + (done ? 'var(--brand-200)' : 'var(--line-strong)'),
       borderRadius: 12,
-      background: done ? 'var(--navy-50)' : 'var(--white)',
+      background: done ? 'var(--brand-50)' : 'var(--white)',
       textAlign: 'left',
       cursor: 'pointer',
       fontFamily: 'var(--font-sans)',
@@ -7194,7 +7194,7 @@ function UploadRow({
     name: done ? 'check_circle' : 'upload_file',
     size: 22,
     fill: done,
-    color: done ? 'var(--success)' : 'var(--navy-800)'
+    color: done ? 'var(--success)' : 'var(--brand-800)'
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1,
@@ -7383,7 +7383,7 @@ function AgencyApplyScreen({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "lock",
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       textWrap: 'pretty'
@@ -7554,7 +7554,7 @@ function AgencyPendingScreen({
       width: 64,
       height: 64,
       borderRadius: '50%',
-      background: 'var(--navy-100)',
+      background: 'var(--brand-100)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center'
@@ -7562,7 +7562,7 @@ function AgencyPendingScreen({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "hourglass_top",
     size: 32,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   })), /*#__PURE__*/React.createElement("h2", {
     style: {
       margin: 0,
@@ -10786,7 +10786,7 @@ function SignalRow({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: icon,
     size: 22,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("b", {
     style: {
       fontWeight: 700
@@ -11017,8 +11017,8 @@ function DetailScreen({
       gap: 2,
       padding: '12px 14px 4px',
       borderRadius: 12,
-      background: 'var(--navy-50)',
-      border: '1px solid var(--navy-100)'
+      background: 'var(--brand-50)',
+      border: '1px solid var(--brand-100)'
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -11031,7 +11031,7 @@ function DetailScreen({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "call_merge",
     size: 20,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("b", {
     style: {
       fontWeight: 700
@@ -11145,13 +11145,13 @@ function DetailScreen({
       alignItems: 'flex-start',
       padding: '12px 4px 12px 14px',
       borderRadius: 12,
-      background: 'var(--navy-50)',
-      border: '1px solid var(--navy-100)'
+      background: 'var(--brand-50)',
+      border: '1px solid var(--brand-100)'
     }
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "lightbulb",
     size: 20,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1,
@@ -11298,13 +11298,13 @@ function DetailScreen({
     variant: "text",
     onClick: () => setCommentSort('helpful'),
     style: {
-      color: commentSort === 'helpful' ? 'var(--navy-800)' : 'var(--ink-3)'
+      color: commentSort === 'helpful' ? 'var(--brand-800)' : 'var(--ink-3)'
     }
   }, "Paling membantu"), /*#__PURE__*/React.createElement(Button, {
     variant: "text",
     onClick: () => setCommentSort('newest'),
     style: {
-      color: commentSort === 'newest' ? 'var(--navy-800)' : 'var(--ink-3)'
+      color: commentSort === 'newest' ? 'var(--brand-800)' : 'var(--ink-3)'
     }
   }, "Terbaru")), sortedComments.map((cm, i) => /*#__PURE__*/React.createElement(React.Fragment, {
     key: cm.id
@@ -11387,7 +11387,7 @@ function DetailScreen({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: anonComment ? 'visibility_off' : 'person',
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), anonComment ? 'Sebagai Anonim' : 'Sebagai Rina S.'), /*#__PURE__*/React.createElement(Button, {
     icon: "send",
     disabled: draft.trim().length < 3 || !!commentIssue || rateLimited,
@@ -11665,7 +11665,7 @@ function DocPoint({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: icon,
     size: 22,
-    color: color || 'var(--navy-800)'
+    color: color || 'var(--brand-800)'
   }), /*#__PURE__*/React.createElement("div", {
     style: {
       flex: 1,
@@ -11708,7 +11708,7 @@ function DocNote({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: icon,
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       textWrap: 'pretty'
@@ -11909,7 +11909,7 @@ function HelpScreen({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "groups",
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), "8 orang mengonfirmasi"), /*#__PURE__*/React.createElement("span", {
     style: {
       font: 'var(--type-title-s)',
@@ -12002,7 +12002,7 @@ function MyReportsEmpty({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "schedule_send",
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("span", null, "Laporan tetap bisa dibuat saat offline. Disimpan di HP dan dikirim otomatis saat sinyal kembali."))), /*#__PURE__*/React.createElement(BottomNav, {
     active: "reports",
     onChange: onTab
@@ -12064,12 +12064,12 @@ function WatchAreasEmpty({
       width: 132,
       height: 132,
       borderRadius: '50%',
-      border: '2px dashed var(--navy-600)',
-      background: 'color-mix(in srgb, var(--navy-800) 8%, transparent)',
+      border: '2px dashed var(--brand-600)',
+      background: 'color-mix(in srgb, var(--brand-800) 8%, transparent)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      color: 'var(--navy-800)'
+      color: 'var(--brand-800)'
     }
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "add_circle",
@@ -12104,7 +12104,7 @@ function WatchAreasEmpty({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "visibility_off",
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("span", null, "SIGAP RI tidak melacak lokasimu di latar belakang. Notifikasi dikirim berdasarkan area yang kamu pilih sendiri."))), /*#__PURE__*/React.createElement(BottomNav, {
     active: "watch",
     onChange: onTab
@@ -12166,7 +12166,7 @@ function NotificationsEmpty({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "bedtime",
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("span", null, "Jam senyap aktif 22.00\u201305.00. Update resmi berstatus darurat tetap masuk."))));
 }
 Object.assign(window, {
@@ -12202,7 +12202,7 @@ function HomeToggle({
         gap: 6,
         border: 0,
         borderRadius: 999,
-        background: on ? 'var(--navy-800)' : 'transparent',
+        background: on ? 'var(--brand-800)' : 'transparent',
         color: on ? 'var(--on-action)' : 'var(--ink-2)',
         font: on ? 'var(--type-label-l)' : 'var(--type-body-m)',
         cursor: 'pointer',
@@ -12354,7 +12354,7 @@ function FeedScreen({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "view_agenda",
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("span", null, "Satu kartu berarti satu kejadian, bukan satu laporan. Laporan tentang kejadian yang sama digabung sistem."))), /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'absolute',
@@ -12465,7 +12465,7 @@ function HistoryScreen({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "history",
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("span", null, "Kejadian yang sudah selesai tidak tampil di peta. Disimpan 90 hari.")), list.length ? list.map(h => /*#__PURE__*/React.createElement("button", {
     key: h.id,
     type: "button",
@@ -12526,7 +12526,7 @@ function HistoryScreen({
       alignItems: 'center',
       gap: 3,
       font: 'var(--type-label-m)',
-      color: 'var(--navy-800)'
+      color: 'var(--brand-800)'
     }
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "person",
@@ -12549,7 +12549,7 @@ function HistoryScreen({
     name: "account_balance",
     size: 14,
     fill: true,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), 'Ditutup oleh ' + h.closedBy)), /*#__PURE__*/React.createElement(Icon, {
     name: "chevron_right",
     size: 22,
@@ -12908,7 +12908,7 @@ function HomeScreen({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "schedule_send",
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("span", null, "Kamu tetap bisa melapor. Laporan disimpan di HP dan dikirim otomatis saat sinyal kembali.")) : null, !offline && alertInArea && onSafety ? /*#__PURE__*/React.createElement("div", {
     style: {
       margin: '0 16px 6px',
@@ -12922,7 +12922,7 @@ function HomeScreen({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "volunteer_activism",
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1,
@@ -13130,8 +13130,8 @@ function LocationPicker({
     cx: C.x,
     cy: C.y,
     r: R,
-    fill: "color-mix(in srgb, var(--navy-800) 8%, transparent)",
-    stroke: "var(--navy-600)",
+    fill: "color-mix(in srgb, var(--brand-800) 8%, transparent)",
+    stroke: "var(--brand-600)",
     strokeWidth: "1.5",
     strokeDasharray: "5 4"
   }) : null, /*#__PURE__*/React.createElement("circle", {
@@ -13541,7 +13541,7 @@ function MyReports({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "info",
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("span", null, "Teks laporan dan foto dikirim terpisah. Laporan tetap diproses walau foto belum selesai terunggah.")), head('Sedang diproses', processing.length), processing.map(r => /*#__PURE__*/React.createElement(MyReportCard, _extends({
     key: r.id
   }, r))), head('Selesai diproses', done.length), done.map((r, i) => /*#__PURE__*/React.createElement(MyReportCard, _extends({
@@ -13769,8 +13769,8 @@ function PushShade({
         width: 40,
         height: 40,
         borderRadius: '50%',
-        background: 'var(--navy-100)',
-        color: 'var(--navy-800)',
+        background: 'var(--brand-100)',
+        color: 'var(--brand-800)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -13785,7 +13785,7 @@ function PushShade({
     style: {
       marginTop: 'auto',
       font: 'var(--type-body-s)',
-      color: 'var(--navy-200)',
+      color: 'var(--brand-200)',
       textAlign: 'center'
     }
   }, "Ilustrasi notifikasi sistem Android \xB7 ketuk untuk membuka")));
@@ -13895,7 +13895,7 @@ function NotificationsScreen({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "radar",
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1,
@@ -14210,7 +14210,7 @@ function StatusSheet({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "info",
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("span", null, "Pengikut kejadian dan warga di Area Pantau sekitar akan diberi tahu.")) : null, /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
@@ -14293,7 +14293,7 @@ function SplitSheet({
       padding: 12,
       border: 0,
       borderTop: i ? '1px solid var(--line)' : 'none',
-      background: picked.includes(i) ? 'var(--navy-50)' : 'transparent',
+      background: picked.includes(i) ? 'var(--brand-50)' : 'transparent',
       textAlign: 'left',
       cursor: 'pointer'
     }
@@ -14305,8 +14305,8 @@ function SplitSheet({
       flexShrink: 0,
       borderRadius: 4,
       boxSizing: 'border-box',
-      border: '2px solid ' + (picked.includes(i) ? 'var(--navy-800)' : 'var(--ink-3)'),
-      background: picked.includes(i) ? 'var(--navy-800)' : 'transparent',
+      border: '2px solid ' + (picked.includes(i) ? 'var(--brand-800)' : 'var(--ink-3)'),
+      background: picked.includes(i) ? 'var(--brand-800)' : 'transparent',
       color: 'var(--on-action)',
       display: 'flex',
       alignItems: 'center',
@@ -14553,7 +14553,7 @@ function OnboardVisual({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "schedule_send",
     size: 16,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), "Tersimpan dulu, terkirim saat ada sinyal"));
   if (index === 1) return /*#__PURE__*/React.createElement("div", {
     style: {
@@ -14577,7 +14577,7 @@ function OnboardVisual({
   }), /*#__PURE__*/React.createElement(Icon, {
     name: "south",
     size: 24,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("div", {
     style: {
       width: 296,
@@ -14613,7 +14613,7 @@ function OnboardVisual({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "groups",
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), "8 orang mengonfirmasi"), 'Sinyal dari warga, bukan bukti.']].map((r, i) => /*#__PURE__*/React.createElement("div", {
     key: i,
     style: {
@@ -14787,7 +14787,7 @@ function LoginPhone({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "map",
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("span", null, "Peta dan info kejadian bisa dilihat tanpa masuk. Masuk hanya diperlukan untuk melapor dan mengonfirmasi."))), /*#__PURE__*/React.createElement("div", {
     style: {
       padding: '8px 24px 24px',
@@ -15000,8 +15000,8 @@ function SystemPermissionDialog({
       minHeight: 48,
       border: 0,
       borderRadius: 999,
-      background: 'var(--navy-50)',
-      color: 'var(--navy-800)',
+      background: 'var(--brand-50)',
+      color: 'var(--brand-800)',
       font: 'var(--type-label-l)',
       cursor: 'pointer'
     }
@@ -15033,7 +15033,7 @@ function SystemPermissionDialog({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: icon,
     size: 24,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("p", {
     style: {
       margin: 0,
@@ -15098,7 +15098,7 @@ function PermissionScreen({
       width: 72,
       height: 72,
       borderRadius: '50%',
-      background: 'var(--navy-100)',
+      background: 'var(--brand-100)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center'
@@ -15106,7 +15106,7 @@ function PermissionScreen({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: c.icon,
     size: 36,
-    color: "var(--navy-800)",
+    color: "var(--brand-800)",
     fill: true
   })), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -15143,7 +15143,7 @@ function PermissionScreen({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: p[0],
     size: 22,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
@@ -15338,7 +15338,7 @@ function PermissionDeniedScreen({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "settings",
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
@@ -15415,7 +15415,7 @@ function ProfileRow({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: icon,
     size: 22,
-    color: danger ? 'var(--error)' : 'var(--navy-800)'
+    color: danger ? 'var(--error)' : 'var(--brand-800)'
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1,
@@ -15499,8 +15499,8 @@ function ProfileScreen({
       height: 64,
       flexShrink: 0,
       borderRadius: '50%',
-      background: 'var(--navy-100)',
-      color: 'var(--navy-800)',
+      background: 'var(--brand-100)',
+      color: 'var(--brand-800)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -15541,7 +15541,7 @@ function ProfileScreen({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "visibility_off",
     size: 20,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
@@ -15593,7 +15593,7 @@ function ProfileScreen({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: s.icon,
     size: 20,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       font: 'var(--type-title-l)',
@@ -15778,7 +15778,7 @@ function ProfileScreen({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: p[0],
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), p[1]))), /*#__PURE__*/React.createElement(Button, {
     fullWidth: true,
     size: "lg",
@@ -15832,7 +15832,7 @@ function RailItem({
       padding: '8px 10px',
       border: 0,
       borderRadius: 10,
-      background: active ? 'var(--navy-800)' : 'transparent',
+      background: active ? 'var(--brand-800)' : 'transparent',
       color: active ? 'var(--on-action)' : 'var(--ink-1)',
       textAlign: 'left',
       cursor: 'pointer',
@@ -15843,7 +15843,7 @@ function RailItem({
       width: 22,
       flexShrink: 0,
       font: 'var(--type-label-m)',
-      color: active ? 'var(--navy-200)' : 'var(--ink-3)',
+      color: active ? 'var(--brand-200)' : 'var(--ink-3)',
       paddingTop: 2
     }
   }, String(index + 1).padStart(2, '0')), /*#__PURE__*/React.createElement("span", {
@@ -15861,7 +15861,7 @@ function RailItem({
   }, item.label), /*#__PURE__*/React.createElement("span", {
     style: {
       font: 'var(--type-body-s)',
-      color: active ? 'var(--navy-200)' : 'var(--ink-3)',
+      color: active ? 'var(--brand-200)' : 'var(--ink-3)',
       textWrap: 'pretty'
     }
   }, item.note)));
@@ -16996,7 +16996,7 @@ function ReportForm({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "location_on",
     size: 20,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
@@ -17074,7 +17074,7 @@ function ReportForm({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "privacy_tip",
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("span", null, "Hindari menampilkan wajah korban atau anak.")), media.length ? /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
@@ -17201,7 +17201,7 @@ function ReportSaved({
       width: 72,
       height: 72,
       borderRadius: '50%',
-      background: 'var(--navy-100)',
+      background: 'var(--brand-100)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center'
@@ -17209,7 +17209,7 @@ function ReportSaved({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "download_done",
     size: 36,
-    color: "var(--navy-800)",
+    color: "var(--brand-800)",
     weight: 500
   })), /*#__PURE__*/React.createElement("h2", {
     style: {
@@ -17536,7 +17536,7 @@ function PrivacyScreen({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: r.icon,
     size: 20,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1,
@@ -17689,7 +17689,7 @@ function SafetySheet({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "info",
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("span", null, "Butuh pertolongan? Kabar ini tidak sampai ke petugas.")), /*#__PURE__*/React.createElement(EmergencyCallout, null)));
 }
 function SafetyFlow() {
@@ -17952,7 +17952,7 @@ function SearchScreen({
       alignItems: 'center',
       gap: 4,
       font: 'var(--type-label-m)',
-      color: 'var(--navy-800)',
+      color: 'var(--brand-800)',
       marginTop: 2
     }
   }, /*#__PURE__*/React.createElement(Icon, {
@@ -18145,7 +18145,7 @@ function NotifSettingsScreen({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "radar",
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1,
@@ -18251,7 +18251,7 @@ function PrivacySettingsScreen({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "gavel",
     size: 18,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
@@ -18890,8 +18890,8 @@ function AreaCircle({
       height: r * 2,
       borderRadius: '50%',
       boxSizing: 'border-box',
-      background: off ? 'color-mix(in srgb, var(--ink-3) 8%, transparent)' : 'color-mix(in srgb, var(--navy-800) ' + (selected ? 15 : 8) + '%, transparent)',
-      border: (selected ? 2 : 1.5) + 'px ' + (isCur || off ? 'dashed' : 'solid') + ' ' + (off ? 'var(--ink-3)' : 'var(--navy-600)'),
+      background: off ? 'color-mix(in srgb, var(--ink-3) 8%, transparent)' : 'color-mix(in srgb, var(--brand-800) ' + (selected ? 15 : 8) + '%, transparent)',
+      border: (selected ? 2 : 1.5) + 'px ' + (isCur || off ? 'dashed' : 'solid') + ' ' + (off ? 'var(--ink-3)' : 'var(--brand-600)'),
       transition: 'left' + ease + ', top' + ease + ', width' + ease + ', height' + ease,
       pointerEvents: 'none'
     }
@@ -18911,8 +18911,8 @@ function AreaCircle({
       padding: '0 10px 0 6px',
       boxSizing: 'border-box',
       borderRadius: 999,
-      background: selected ? 'var(--navy-800)' : 'var(--white)',
-      color: selected ? 'var(--white)' : off ? 'var(--ink-3)' : 'var(--navy-800)',
+      background: selected ? 'var(--brand-800)' : 'var(--white)',
+      color: selected ? 'var(--white)' : off ? 'var(--ink-3)' : 'var(--brand-800)',
       boxShadow: 'var(--elev-2)',
       font: 'var(--type-label-m)',
       whiteSpace: 'nowrap',
@@ -19129,7 +19129,7 @@ function WatchAreasScreen({
     }, /*#__PURE__*/React.createElement(Icon, {
       name: "my_location",
       size: 22,
-      color: "var(--navy-800)"
+      color: "var(--brand-800)"
     }), /*#__PURE__*/React.createElement("div", {
       style: {
         display: 'flex',
@@ -19195,7 +19195,7 @@ function WatchAreasScreen({
     }, /*#__PURE__*/React.createElement(Icon, {
       name: "notifications",
       size: 16,
-      color: "var(--navy-800)"
+      color: "var(--brand-800)"
     }), /*#__PURE__*/React.createElement("span", null, "Kamu diberi tahu jika ada kejadian baru, update resmi, atau perubahan status di dalam lingkaran ini. Radius 500 m\u20133 km; batas 5 area masih asumsi desain."))), /*#__PURE__*/React.createElement("div", {
       style: {
         padding: '10px 16px 16px',
@@ -19266,7 +19266,7 @@ function WatchAreasScreen({
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "radar",
     size: 20,
-    color: "var(--navy-800)"
+    color: "var(--brand-800)"
   }), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',

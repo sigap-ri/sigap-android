@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Privasi & konten (settings.jsx PrivacySettingsScreen; MATERI_MTS.md S6 [T1] Preference). Nilai disimpan di DataStore
+  aplikasi (AppPreferences) lewat PreferenceDataStore kustom ([T2] mirip S7 DataStore). Copy foto saja (#2), SLA 2×24 (#1).
+-->
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <ListPreference
+        app:entries="@array/privacy_sensitive_labels"
+        app:entryValues="@array/privacy_sensitive_values"
+        app:key="sensitive"
+        app:title="@string/privacy_sensitive_title"
+        app:useSimpleSummaryProvider="true" />
+
+    <PreferenceCategory
+        app:summary="@string/privacy_identity_note"
+        app:title="@string/privacy_identity">
+
+        <SwitchPreferenceCompat
+            app:key="anon"
+            app:summary="@string/form_anon_desc"
+            app:title="@string/privacy_anon" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:summary="@string/privacy_data_note"
+        app:title="@string/privacy_data">
+
+        <SwitchPreferenceCompat
+            app:key="wifi"
+            app:summary="@string/privacy_wifi_desc"
+            app:title="@string/privacy_wifi" />
+    </PreferenceCategory>
+
+    <Preference
+        app:key="rules"
+        app:summary="@string/privacy_moderation_body"
+        app:title="@string/privacy_moderation" />
+</PreferenceScreen>

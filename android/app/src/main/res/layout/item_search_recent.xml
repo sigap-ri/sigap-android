@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Riwayat pencarian: ikon history 20 ink-3 + teks body-l, tombol hapus; garis bawah. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/recent_row"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/sigap_layout_search_recent_row"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/sigap_space_4"
+            android:paddingEnd="@dimen/sigap_space_2">
+
+            <id.sigapri.designsystem.view.SigapIconView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/sigap_layout_search_row_gap"
+                android:textColor="@color/sigap_ink_3"
+                app:symbol="history"
+                app:symbolSize="20dp" />
+
+            <TextView
+                android:id="@+id/recent_text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.Sigap.BodyL"
+                android:textColor="@color/sigap_ink_1" />
+        </LinearLayout>
+
+        <id.sigapri.designsystem.view.SigapButton
+            android:id="@+id/recent_remove"
+            style="@style/Widget.Sigap.IconButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:iconTint="@color/sigap_ink_3"
+            app:symbol="close" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/sigap_layout_hairline"
+        android:background="@color/sigap_line" />
+</LinearLayout>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Catatan berikon (InfoNote): radius 12, ikon 18 brand-800, teks body-s. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <id.sigapri.designsystem.view.SigapIconView
+        android:id="@+id/sigap_note_icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp"
+        android:textColor="@color/sigap_brand_800"
+        app:symbolSize="18dp" />
+
+    <TextView
+        android:id="@+id/sigap_note_text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+        android:textColor="@color/sigap_ink_2" />
+</merge>

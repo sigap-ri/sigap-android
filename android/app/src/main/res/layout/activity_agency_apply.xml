@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Pengajuan akun instansi tiga langkah (agency-apply.jsx, padanan AgencyScreens.kt): 1 instansi + cakupan,
+  2 email dinas .go.id + NIP + surat tugas, 3 ringkasan + persetujuan. Bilah bawah: Lanjut / Kirim pengajuan.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/agency_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sigap_paper"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/agency_toolbar"
+        style="@style/Widget.Sigap.Toolbar.Paper"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:title="@string/agency_title" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/agency_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/space_v20"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/sigap_space_4"
+            android:paddingTop="@dimen/sigap_space_1"
+            android:paddingEnd="@dimen/sigap_space_4"
+            android:paddingBottom="@dimen/sigap_space_6"
+            android:showDividers="middle">
+
+            <include
+                android:id="@+id/agency_header"
+                layout="@layout/include_step_header" />
+
+            <!-- Langkah 1 -->
+            <LinearLayout
+                android:id="@+id/agency_step1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:divider="@drawable/space_v20"
+                android:orientation="vertical"
+                android:showDividers="middle">
+
+                <LinearLayout
+                    android:id="@+id/agency_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:divider="@drawable/space_v8"
+                    android:orientation="vertical"
+                    android:showDividers="middle">
+
+                    <TextView
+                        style="@style/Widget.Sigap.SettingsGroup.Title"
+                        android:text="@string/agency_agency" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:divider="@drawable/space_v8"
+                    android:orientation="vertical"
+                    android:showDividers="middle">
+
+                    <TextView
+                        style="@style/Widget.Sigap.SettingsGroup.Title"
+                        android:text="@string/agency_scope" />
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/agency_scopes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:chipSpacingHorizontal="@dimen/sigap_space_2"
+                        app:chipSpacingVertical="0dp" />
+
+                    <TextView
+                        android:id="@+id/agency_scope_note"
+                        style="@style/Widget.Sigap.SettingsGroup.Note" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Langkah 2 -->
+            <LinearLayout
+                android:id="@+id/agency_step2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:divider="@drawable/space_v20"
+                android:orientation="vertical"
+                android:showDividers="middle">
+
+                <id.sigapri.designsystem.view.SigapTextField
+                    android:id="@+id/agency_email"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textEmailAddress"
+                    app:fieldLabel="@string/agency_email"
+                    app:symbol="mail" />
+
+                <id.sigapri.designsystem.view.SigapTextField
+                    android:id="@+id/agency_nip"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    app:fieldHelper="@string/agency_nip_helper"
+                    app:fieldLabel="@string/agency_nip"
+                    app:symbol="badge" />
+
+                <LinearLayout
+                    android:id="@+id/agency_doc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="72dp"
+                    android:orientation="horizontal"
+                    android:padding="14dp">
+
+                    <id.sigapri.designsystem.view.SigapIconView
+                        android:id="@+id/agency_doc_icon"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="12dp"
+                        app:symbolSize="22dp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/agency_doc"
+                            android:textAppearance="@style/TextAppearance.Sigap.TitleS"
+                            android:textColor="@color/sigap_ink_1" />
+
+                        <TextView
+                            android:id="@+id/agency_doc_hint"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                            android:textColor="@color/sigap_ink_3" />
+                    </LinearLayout>
+
+                    <id.sigapri.designsystem.view.SigapIconView
+                        android:id="@+id/agency_doc_close"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/sigap_ink_3"
+                        app:symbol="close"
+                        app:symbolSize="18dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/agency_doc_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- Langkah 3 -->
+            <LinearLayout
+                android:id="@+id/agency_step3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:divider="@drawable/space_v20"
+                android:orientation="vertical"
+                android:showDividers="middle">
+
+                <LinearLayout
+                    android:id="@+id/agency_summary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/sigap_bg_card_lg"
+                    android:divider="@drawable/divider_line"
+                    android:orientation="vertical"
+                    android:paddingStart="@dimen/sigap_layout_note_padding"
+                    android:paddingTop="@dimen/sigap_space_1"
+                    android:paddingEnd="@dimen/sigap_layout_note_padding"
+                    android:paddingBottom="@dimen/sigap_space_1"
+                    android:showDividers="middle" />
+
+                <LinearLayout
+                    android:id="@+id/agency_can"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Widget.Sigap.SettingsGroup.Title"
+                        android:text="@string/agency_can_do" />
+                </LinearLayout>
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/sigap_bg_card_lg"
+                    android:paddingStart="@dimen/sigap_layout_note_padding"
+                    android:paddingEnd="@dimen/sigap_layout_note_padding">
+
+                    <id.sigapri.designsystem.view.SwitchRowView
+                        android:id="@+id/agency_agree"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <id.sigapri.designsystem.view.OfficialBadgeView
+                        android:id="@+id/agency_badge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/sigap_layout_gap_10" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/agency_badge_example"
+                        android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                        android:textColor="@color/sigap_ink_3" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_white_top_line"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/sigap_space_4"
+        android:paddingTop="@dimen/sigap_space_3"
+        android:paddingEnd="@dimen/sigap_space_4"
+        android:paddingBottom="@dimen/sigap_space_4">
+
+        <id.sigapri.designsystem.view.SigapButton
+            android:id="@+id/agency_next"
+            style="@style/Widget.Sigap.Button.Large"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sigap_layout_gap_6"
+            android:gravity="center"
+            android:text="@string/agency_footer"
+            android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+            android:textColor="@color/sigap_ink_3" />
+    </LinearLayout>
+</LinearLayout>

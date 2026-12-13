@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Kerangka dokumen (docs.jsx DocScreen): app bar dengan garis saat digulir, isi padding 4/16/28 berjarak 24. Isi diisi
+  DocActivity sesuai jenis dokumen (Bantuan / Aturan / Kebijakan privasi).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/doc_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sigap_paper"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/doc_toolbar"
+        style="@style/Widget.Sigap.Toolbar.Paper"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <View
+        android:id="@+id/doc_divider"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/sigap_layout_hairline"
+        android:background="@color/sigap_line"
+        android:visibility="invisible" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/doc_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:id="@+id/doc_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/space_v24"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/sigap_space_4"
+            android:paddingTop="@dimen/sigap_space_1"
+            android:paddingEnd="@dimen/sigap_space_4"
+            android:paddingBottom="@dimen/sigap_layout_gap_28"
+            android:showDividers="middle" />
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

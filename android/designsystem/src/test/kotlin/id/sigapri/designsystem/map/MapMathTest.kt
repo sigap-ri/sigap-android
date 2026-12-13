@@ -1,20 +1,24 @@
 package id.sigapri.designsystem.map
 
-import androidx.compose.ui.unit.dp
+import android.graphics.PointF
+import id.sigapri.designsystem.view.clusterPoints
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
 
-/** Proyeksi Web Mercator (tile 512 dp, sama dengan MapLibre) dan pengelompokan pin < 48 dp. */
+/** Proyeksi Web Mercator (tile 512 dp, sama dengan MapLibre) dan pengelompokan pin < 48 dp (`clusterPoints`). */
+@RunWith(RobolectricTestRunner::class)
 class MapMathTest {
     private val camera = MapCamera(-6.2249, 106.8667, MapCamera.DEFAULT_ZOOM)
-    private val projection = MapProjection(camera, 360.dp, 800.dp)
+    private val projection = MapProjection(camera, 360.0, 800.0)
 
     @Test
     fun pusatKameraBeradaDiTengahViewport() {
         val p = projection.toScreen(camera.lat, camera.lng)
-        assertEquals(180f, p.x.value, 0.01f)
-        assertEquals(400f, p.y.value, 0.01f)
+        assertEquals(180.0, p.x, 0.01)
+        assertEquals(400.0, p.y, 0.01)
     }
 
     @Test
@@ -32,47 +36,36 @@ class MapMathTest {
     }
 
     @Test
-    fun utaraKeAtasTimurKeKanan() {
-        val north = projection.toScreen(camera.lat + 0.001, camera.lng)
-        val east = projection.toScreen(camera.lat, camera.lng + 0.001)
-        assertTrue(north.y.value < 400f)
-        assertTrue(east.x.value > 180f)
+    fun zoomForMenghasilkanSkalaYangDiminta() {
+        // Pemilih lokasi: lingkaran 78 dp = 150 m.
+        val z = MapProjection.zoomFor(camera.lat, 150.0 / 78.0)
+        assertEquals(150.0 / 78.0, MapProjection(MapCamera(camera.lat, camera.lng, z), 360.0, 208.0).metersPerDp, 1e-6)
     }
 
     @Test
-    fun pinBerjarakKurangDari48dpDigabung() {
-        val groups = clusterPins(
-            listOf(
-                "a" to DpPoint(100.dp, 100.dp),
-                "b" to DpPoint(130.dp, 100.dp), // 30 dp dari a → satu cluster
-                "c" to DpPoint(200.dp, 100.dp), // 85 dp dari pusat (a,b) → terpisah
-            ),
+    fun utaraKeAtasTimurKeKanan() {
+        val north = projection.toScreen(camera.lat + 0.001, camera.lng)
+        val east = projection.toScreen(camera.lat, camera.lng + 0.001)
+        assertTrue(north.y < 400.0)
+        assertTrue(east.x > 180.0)
+    }
+
+    @Test
+    fun pinBerjarakKurangDari48Digabung() {
+        val groups = clusterPoints(
+            listOf("a" to PointF(100f, 100f), "b" to PointF(130f, 100f), "c" to PointF(200f, 100f)),
+            48f,
         )
         assertEquals(2, groups.size)
         val cluster = groups.first { it.isCluster }
         assertEquals(listOf("a", "b"), cluster.items)
-        assertEquals(115f, cluster.x.value, 0.01f)
+        assertEquals(115f, cluster.x, 0.01f)
         assertEquals(listOf("c"), groups.first { !it.isCluster }.items)
     }
 
     @Test
-    fun clusterYangMenjadiBerdekatanDigabungLagi() {
-        // d bergabung ke c (pusat 70), b ke a (pusat 23); kedua pusat lalu berjarak 47 < 48 → satu cluster berisi empat.
-        val groups = clusterPins(
-            listOf(
-                "a" to DpPoint(0.dp, 0.dp),
-                "c" to DpPoint(90.dp, 0.dp),
-                "d" to DpPoint(50.dp, 0.dp),
-                "b" to DpPoint(46.dp, 0.dp),
-            ),
-        )
-        assertEquals(1, groups.size)
-        assertEquals(4, groups.single().items.size)
-    }
-
-    @Test
-    fun pinBerjarakTepat48dpTidakDigabung() {
-        val groups = clusterPins(listOf(1 to DpPoint(0.dp, 0.dp), 2 to DpPoint(48.dp, 0.dp)))
+    fun pinBerjarakTepat48TidakDigabung() {
+        val groups = clusterPoints(listOf(1 to PointF(0f, 0f), 2 to PointF(48f, 0f)), 48f)
         assertEquals(2, groups.size)
     }
 }

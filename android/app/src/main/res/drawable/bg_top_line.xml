@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Garis atas 1dp line di atas latar transparan. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:gravity="top" android:height="@dimen/sigap_layout_hairline">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/sigap_line" />
+        </shape>
+    </item>
+</layer-list>

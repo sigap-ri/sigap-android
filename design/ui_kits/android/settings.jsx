@@ -48,7 +48,7 @@ function NotifSettingsScreen({ onBack, onAreas }) {
           </div>
         </SettingsGroup>
         <div style={{ display: 'flex', gap: 10, alignItems: 'center', padding: '10px 4px 10px 12px', borderRadius: 12, background: 'var(--paper-2)' }}>
-          <Icon name="radar" size={18} color="var(--navy-800)" />
+          <Icon name="radar" size={18} color="var(--brand-800)" />
           <span style={{ flex: 1, font: 'var(--type-body-s)', color: 'var(--ink-2)' }}>Area Pantau menentukan lokasi notifikasi.</span>
           <Button variant="text" onClick={onAreas}>Atur area</Button>
         </div>
@@ -79,7 +79,7 @@ function PrivacySettingsScreen({ onBack }) {
           <Switch label="Unggah foto & video hanya via Wi-Fi" description="Hemat kuota. Foto kecil (di bawah 1 MB) tetap dikirim lewat data." checked={wifi} onChange={setWifi} />
         </SettingsGroup>
         <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 12, background: 'var(--paper-2)' }}>
-          <Icon name="gavel" size={18} color="var(--navy-800)" />
+          <Icon name="gavel" size={18} color="var(--brand-800)" />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
             <span style={{ font: 'var(--type-title-s)', color: 'var(--ink-1)' }}>Moderasi</span>
             <span style={{ font: 'var(--type-body-s)', color: 'var(--ink-2)', textWrap: 'pretty' }}>Laporan yang dilaporkan warga diperiksa moderator dalam 1×24 jam dan disembunyikan sementara selama pemeriksaan.</span>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Input kode OTP (OtpInput.jsx), di-inflate OtpInputView: 6 kotak 44×56 berjarak 8, angka 22 tebal; EditText asli
+  tak terlihat di atasnya menangani fokus, keyboard angka, dan isi otomatis SMS. Garis kotak diatur kode.
+-->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:parentTag="android.widget.FrameLayout">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/sigap_otp_box_0"
+            style="@style/Widget.Sigap.OtpBox" />
+
+        <TextView
+            android:id="@+id/sigap_otp_box_1"
+            style="@style/Widget.Sigap.OtpBox"
+            android:layout_marginStart="8dp" />
+
+        <TextView
+            android:id="@+id/sigap_otp_box_2"
+            style="@style/Widget.Sigap.OtpBox"
+            android:layout_marginStart="8dp" />
+
+        <TextView
+            android:id="@+id/sigap_otp_box_3"
+            style="@style/Widget.Sigap.OtpBox"
+            android:layout_marginStart="8dp" />
+
+        <TextView
+            android:id="@+id/sigap_otp_box_4"
+            style="@style/Widget.Sigap.OtpBox"
+            android:layout_marginStart="8dp" />
+
+        <TextView
+            android:id="@+id/sigap_otp_box_5"
+            style="@style/Widget.Sigap.OtpBox"
+            android:layout_marginStart="8dp" />
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/sigap_otp_input"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0.01"
+        android:autofillHints="smsOTPCode"
+        android:background="@null"
+        android:contentDescription="@string/sigap_otp_description"
+        android:cursorVisible="false"
+        android:importantForAutofill="yes"
+        android:inputType="numberPassword"
+        android:maxLength="6"
+        android:textColor="@android:color/transparent" />
+</merge>

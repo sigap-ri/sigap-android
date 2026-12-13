@@ -4,15 +4,6 @@ import id.sigapri.core.data.remote.AuthBackend
 import id.sigapri.core.data.remote.AuthSession
 import id.sigapri.core.data.remote.BackendException
 import id.sigapri.core.data.remote.OtpChannel
-import io.github.jan.supabase.SupabaseClient
-import io.github.jan.supabase.auth.OtpType
-import io.github.jan.supabase.auth.auth
-import io.github.jan.supabase.auth.providers.builtin.OTP
-import io.github.jan.supabase.auth.providers.builtin.Phone
-import io.github.jan.supabase.auth.status.SessionStatus
-import io.github.jan.supabase.exceptions.HttpRequestException
-import io.github.jan.supabase.exceptions.RestException
-import io.ktor.client.plugins.HttpRequestTimeoutException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -25,45 +16,48 @@ import kotlinx.coroutines.flow.stateIn
 import java.io.IOException
 
 /**
- * Masuk dengan nomor HP lewat Supabase Auth (OTP SMS, atau WhatsApp bila penyedia diaktifkan — api-gaps G13).
- * Penyedia SMS diatur pemilik proyek di dasbor Supabase (docs/setup-supabase.md); tanpa itu permintaan kode gagal
- * dengan pesan dari server.
+ * Masuk dengan nomor HP lewat Supabase Auth REST (Retrofit, S10): OTP SMS, atau WhatsApp bila penyedia diaktifkan
+ * (api-gaps G13). Penyedia SMS diatur pemilik proyek di dasbor Supabase (docs/setup-supabase.md); tanpa itu permintaan
+ * kode gagal dengan pesan dari server. Sesi disimpan di [SessionStore] dan dipakai semua permintaan RPC/Storage.
  */
-class SupabaseAuth(private val client: SupabaseClient) : AuthBackend {
+class SupabaseAuth(
+    private val api: SupabaseClients,
+    private val clock: () -> Long = { System.currentTimeMillis() / 1000 },
+) : AuthBackend {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    override val session: StateFlow<AuthSession?> = client.auth.sessionStatus
-        .map { status ->
-            (status as? SessionStatus.Authenticated)?.session?.user?.let { u -> AuthSession(u.id, u.phone.orEmpty()) }
-        }
-        .stateIn(scope, SharingStarted.Eagerly, null)
+    override val session: StateFlow<AuthSession?> = api.sessions.session
+        .map { s -> s?.takeIf { it.userId.isNotBlank() }?.let { AuthSession(it.userId, it.phone) } }
+        .stateIn(scope, SharingStarted.Eagerly, api.sessions.session.value?.let { AuthSession(it.userId, it.phone) })
 
-    private suspend fun <T> call(block: suspend () -> T): T = try {
-        block()
-    } catch (e: RestException) {
-        // 4xx dari Auth: kode salah/kedaluwarsa, nomor tidak valid, penyedia SMS belum diatur.
-        if (e.statusCode >= 500) throw IOException(e.message, e)
-        throw BackendException(if (e.statusCode == 403 || e.statusCode == 401) "otp_invalid" else "auth_${e.statusCode}", e.error)
-    } catch (e: HttpRequestException) {
-        throw IOException(e.message, e)
-    } catch (e: HttpRequestTimeoutException) {
-        throw IOException(e.message, e)
+    /** 5xx → IOException (coba lagi); 401/403 = kode salah/kedaluwarsa; 4xx lain mis. nomor tidak valid / SMS belum diatur. */
+    private suspend fun <T> call(block: suspend () -> retrofit2.Response<T>): retrofit2.Response<T> {
+        val response = block()
+        if (response.isSuccessful) return response
+        val code = response.code()
+        val raw = response.errorBody()?.string().orEmpty()
+        val message = runCatching { api.gson.fromJson(raw, AuthError::class.java)?.text }.getOrNull().orEmpty().ifBlank { "HTTP $code" }
+        if (code >= 500 || code == 408 || code == 429) throw IOException("Auth $code: $message")
+        throw BackendException(if (code == 403 || code == 401) "otp_invalid" else "auth_$code", message)
     }
 
-    override suspend fun requestOtp(phone: String, channel: OtpChannel) = call {
-        client.auth.signInWith(OTP) {
-            this.phone = phone
-            this.channel = if (channel == OtpChannel.WHATSAPP) Phone.Channel.WHATSAPP else Phone.Channel.SMS
-        }
+    override suspend fun requestOtp(phone: String, channel: OtpChannel) {
+        call { api.auth.requestOtp(OtpRequest(phone, if (channel == OtpChannel.WHATSAPP) "whatsapp" else "sms")) }.body()?.close()
     }
 
-    override suspend fun confirmOtp(phone: String, code: String): AuthSession = call {
-        client.auth.verifyPhoneOtp(type = OtpType.Phone.SMS, phone = phone, token = code)
-        session.value ?: client.auth.currentUserOrNull()?.let { AuthSession(it.id, it.phone ?: phone) }
+    override suspend fun confirmOtp(phone: String, code: String): AuthSession {
+        val dto = call { api.auth.confirmOtp(OtpConfirmRequest(phone, code)) }.body()
+        val stored = dto?.let { StoredSession(it, phone, clock()) }?.takeIf { it.userId.isNotBlank() }
             ?: throw BackendException("otp_invalid", "Sesi tidak terbentuk")
+        api.sessions.save(stored)
+        return AuthSession(stored.userId, stored.phone)
     }
 
-    override suspend fun signOut() = call { client.auth.signOut() }
+    /** Sesi lokal selalu dihapus; pencabutan token di server sebisanya (offline tetap bisa keluar). */
+    override suspend fun signOut() {
+        runCatching { api.auth.logout().body()?.close() }
+        api.sessions.save(null)
+    }
 }
 
 /** Tanpa kredensial Supabase: tidak bisa masuk (aplikasi tetap bisa dipakai sebagai tamu). */

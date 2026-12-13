@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Baris daftar Area Pantau: pemisah atas (inset) + WatchAreaItemView. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <View
+        android:id="@+id/area_divider"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/sigap_layout_hairline"
+        android:layout_marginStart="@dimen/sigap_layout_sheet_divider_inset"
+        android:background="@color/sigap_line" />
+
+    <id.sigapri.designsystem.view.WatchAreaItemView
+        android:id="@+id/area_item"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+</LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CategoryChip: terpilih = isi aksi brand-800, lain = putih (gading). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/sigap_brand_800" android:state_checked="true" />
+    <item android:color="@color/sigap_white" />
+</selector>

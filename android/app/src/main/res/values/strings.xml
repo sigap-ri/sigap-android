@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Copy layar warga, disalin dari design/ui_kits/android/*.jsx (file sumber disebut per bagian). Jangan ditulis ulang.
+  Copy layar warga, disalin dari design/ui_kits/android/*.jsx (file sumber disebut per bagian). Dipersingkat atas keputusan pemilik 2026-12-07 (lebih sedikit teks, lebih banyak ikon).
   Penggantian disengaja dicatat di CLAUDE.md » Keputusan tambahan; kalimat yang tidak ada di design ditandai "Bukan dari design".
 -->
 <resources>
@@ -11,70 +11,72 @@
     <string name="home_sub">%1$d kejadian dalam %2$s</string>
     <string name="home_sub_area">%1$d kejadian dalam %2$s · %3$s</string>
     <string name="home_offline_title">Kejadian terdekat · tersimpan</string>
-    <string name="home_offline_sub">Diurutkan menurut jarak dari lokasi terakhirmu</string>
-    <string name="home_offline_note">Kamu tetap bisa melapor. Laporan disimpan di HP dan dikirim otomatis saat sinyal kembali.</string>
+    <string name="home_offline_sub">Urut jarak dari lokasi terakhir</string>
+    <string name="home_offline_note">Tetap bisa melapor — dikirim otomatis saat ada sinyal.</string>
     <string name="home_offline_pending">%1$d laporan menunggu dikirim</string>
     <string name="home_safety_note">Ada kejadian di areamu.</string>
     <string name="home_safety_action">Kabari keluarga</string>
-    <string name="home_history_chip">Riwayat</string>
     <string name="home_locate">Lokasi saya</string>
+    <!-- Bukan dari design: tombol peta 3D (visual-diff V77). -->
+    <string name="home_view_3d">Tampilan 3D</string>
+    <string name="home_view_flat">Tampilan datar</string>
     <string name="home_cluster_toast">Peta diperbesar · %1$d kejadian dipisah</string>
     <!-- states.jsx (HomeStateScreen) -->
     <string name="home_loading_sub">Memuat kejadian dalam 2 km…</string>
     <string name="home_empty_title">Belum ada laporan di sekitarmu</string>
-    <string name="home_empty_body">Kamu akan diberi tahu jika ada kejadian baru di Area Pantau. Tetap ikuti informasi resmi setempat.</string>
+    <string name="home_empty_body">Kami kabari jika ada kejadian baru di Area Pantau.</string>
     <string name="home_empty_expand">Perluas ke 5 km</string>
     <string name="home_empty_areas">Atur Area Pantau</string>
     <string name="home_error_title">Kejadian belum bisa dimuat</string>
-    <string name="home_error_body">Server SIGAP RI tidak merespons. Kamu tetap bisa melapor; laporan disimpan dan dikirim otomatis.</string>
+    <string name="home_error_body">Server tidak merespons. Laporan tetap tersimpan &amp; dikirim otomatis.</string>
     <string name="retry_running">Mencoba lagi…</string>
 
     <!-- Feed (feed.jsx) -->
     <string name="feed_count">%1$d kejadian dalam 2 km</string>
     <string name="feed_sort_nearest">Terdekat</string>
     <string name="feed_sort_most">Terbanyak</string>
-    <string name="feed_sorted_nearest">Diurutkan menurut jarak</string>
-    <string name="feed_sorted_most">Diurutkan menurut jumlah laporan</string>
-    <string name="feed_confirmed_toast">Konfirmasi dicatat. Ini sinyal, bukan verifikasi resmi.</string>
+    <string name="feed_sorted_nearest">Urut jarak</string>
+    <string name="feed_sorted_most">Urut jumlah laporan</string>
+    <string name="feed_confirmed_toast">Konfirmasi dicatat · sinyal, bukan verifikasi resmi.</string>
     <string name="feed_unconfirmed_toast">Konfirmasi dibatalkan.</string>
-    <string name="feed_footer">Satu kartu berarti satu kejadian, bukan satu laporan. Laporan tentang kejadian yang sama digabung sistem.</string>
+    <string name="feed_footer">Satu kartu = satu kejadian.</string>
     <string name="feed_summary_updated">diperbarui %1$s</string>
 
     <!-- Pencarian (search.jsx) -->
     <string name="search_clear">Hapus pencarian</string>
     <string name="search_near_me">Sekitarku</string>
     <string name="search_watch_areas">Area Pantau</string>
-    <string name="search_recent">Pencarian terakhir</string>
+    <string name="search_recent">Terakhir</string>
     <string name="search_remove_recent">Hapus %1$s dari riwayat</string>
     <string name="search_active_one">%1$s berlangsung</string>
     <string name="search_active_many">%1$d kejadian berlangsung</string>
     <string name="search_empty_title">Tidak ada hasil untuk “%1$s”</string>
-    <string name="search_empty_body">Coba nama jalan atau kelurahan yang lebih umum, atau pilih titik langsung di peta.</string>
+    <string name="search_empty_body">Coba nama yang lebih umum atau pilih di peta.</string>
     <string name="search_pick_on_map">Pilih di peta</string>
 
     <!-- Detail (detail-screen.jsx) -->
-    <string name="detail_title">Detail kejadian</string>
+    <string name="detail_title">Detail</string>
     <string name="detail_share">Bagikan</string>
     <string name="detail_merged_into">“%1$s”</string>
-    <string name="detail_merged_rest">" sudah digabung ke kejadian ini. Laporan dan konfirmasi dari kejadian itu ikut dipindahkan."</string>
+    <string name="detail_merged_rest">" digabung ke kejadian ini."</string>
     <string name="detail_not_same">Bukan kejadian yang sama?</string>
-    <string name="detail_reports_strong">%1$d laporan warga</string>
-    <string name="detail_reports_rest">" digabung jadi satu kejadian"</string>
+    <string name="detail_reports_strong">%1$d laporan</string>
+    <string name="detail_reports_rest">" digabung"</string>
     <string name="detail_confirm_strong">%1$d orang</string>
-    <string name="detail_confirm_rest">" di sekitar lokasi mengonfirmasi"</string>
+    <string name="detail_confirm_rest">" di sekitar mengonfirmasi"</string>
     <string name="detail_confirm_none_strong">Belum ada konfirmasi</string>
-    <string name="detail_confirm_none_rest">" dari warga sekitar"</string>
-    <string name="detail_confirm_note">Konfirmasi adalah sinyal dari warga, bukan verifikasi resmi.</string>
-    <string name="detail_tip_strong">Cara membaca halaman ini:</string>
-    <string name="detail_tip_rest">" Informasi Resmi datang dari instansi. Ringkasan SIGAP AI dibuat otomatis dan bisa keliru. Laporan warga adalah sinyal, bukan bukti."</string>
+    <string name="detail_confirm_none_rest">""</string>
+    <string name="detail_confirm_note">Sinyal warga, bukan verifikasi resmi.</string>
+    <string name="detail_tip_strong">Tips:</string>
+    <string name="detail_tip_rest">" Resmi = instansi. AI bisa keliru. Laporan warga = sinyal."</string>
     <string name="detail_tip_close">Tutup petunjuk</string>
     <string name="detail_official">Informasi Resmi</string>
     <string name="detail_official_aside">Dari instansi</string>
     <string name="detail_official_empty_title">Belum ada informasi resmi</string>
-    <string name="detail_official_empty_body">Akan tampil di sini saat instansi memberi update.</string>
+    <string name="detail_official_empty_body">Tampil saat instansi memberi update.</string>
     <string name="detail_ai_basis">%1$d laporan warga</string>
-    <string name="detail_ai_empty_title">Ringkasan SIGAP AI belum tersedia</string>
-    <string name="detail_ai_empty_body">Ringkasan dibuat setelah ada minimal 3 laporan.</string>
+    <string name="detail_ai_empty_title">Ringkasan SIGAP AI belum ada</string>
+    <string name="detail_ai_empty_body">Muncul setelah 3 laporan.</string>
     <!-- "Foto & video" → "Foto" (Keputusan tambahan, resolusi #2: foto saja di rilis pertama) -->
     <string name="detail_media">Foto</string>
     <string name="detail_media_aside">%1$d item</string>
@@ -85,66 +87,66 @@
     <string name="detail_photos_count">%1$d foto</string>
     <string name="detail_comments">Komentar</string>
     <string name="detail_comments_aside">%1$d komentar</string>
-    <string name="detail_comments_note">Untuk tanya-jawab dan info tambahan. Tidak menambah jumlah laporan.</string>
+    <string name="detail_comments_note">Tidak menambah jumlah laporan.</string>
     <string name="detail_comments_helpful">Paling membantu</string>
     <string name="detail_comments_newest">Terbaru</string>
     <string name="detail_comments_closed_title">Komentar ditutup sementara</string>
-    <string name="detail_comments_closed_body">Komentar sedang ramai sehingga ditutup moderator untuk sementara. Laporan, konfirmasi, dan update resmi tetap berjalan. Komentar lama masih bisa dibaca.</string>
-    <string name="detail_comment_placeholder">Tulis info tambahan atau pertanyaan</string>
-    <string name="detail_comment_helper">Jangan bagikan alamat lengkap atau nomor HP orang lain.</string>
+    <string name="detail_comments_closed_body">Ditutup moderator sementara. Komentar lama tetap bisa dibaca.</string>
+    <string name="detail_comment_placeholder">Info tambahan atau pertanyaan</string>
+    <string name="detail_comment_helper">Jangan bagikan alamat atau nomor HP orang lain.</string>
     <string name="detail_comment_link">Tautan tidak diizinkan di komentar.</string>
     <string name="detail_comment_phone">Nomor HP tidak diizinkan di komentar.</string>
-    <string name="detail_comment_rate">Batas 5 komentar per jam tercapai. Coba lagi nanti.</string>
+    <string name="detail_comment_rate">Batas 5 komentar/jam tercapai.</string>
     <string name="detail_comment_as_anon">Sebagai Anonim</string>
     <string name="detail_comment_as">Sebagai %1$s</string>
     <string name="detail_comment_send">Kirim</string>
-    <string name="detail_comment_rules">Akun dengan nomor HP terdaftar · maks 5 komentar per jam · tanpa tautan atau nomor HP · disembunyikan otomatis setelah 3 laporan warga.</string>
-    <string name="detail_comment_sent">Komentar terkirim. Komentar tidak menambah jumlah laporan.</string>
-    <string name="detail_changes">Riwayat perubahan</string>
+    <string name="detail_comment_rules">Maks 5/jam · tanpa tautan &amp; nomor HP · disembunyikan setelah 3 laporan.</string>
+    <string name="detail_comment_sent">Komentar terkirim.</string>
+    <string name="detail_changes">Riwayat</string>
     <string name="detail_changes_aside">%1$d catatan</string>
     <string name="detail_changes_all">Lihat semua %1$d catatan</string>
     <string name="detail_changes_hide">Sembunyikan riwayat</string>
     <string name="detail_mismatch">Ada laporan yang tidak cocok?</string>
-    <string name="detail_distance_inside">Kamu berada %1$s dari lokasi.</string>
-    <string name="detail_distance_outside">Kamu berada %1$s dari lokasi. Hanya warga dalam radius 500 m yang bisa mengonfirmasi.</string>
+    <string name="detail_distance_inside">%1$s dari lokasi</string>
+    <string name="detail_distance_outside">%1$s dari lokasi · konfirmasi hanya dalam 500 m</string>
     <string name="detail_follow">Ikuti</string>
     <string name="detail_following">Diikuti</string>
     <string name="detail_following_outside">Mengikuti</string>
-    <string name="detail_confirm">Saya melihat ini</string>
-    <string name="detail_confirmed">Sudah dikonfirmasi</string>
+    <string name="detail_confirm">Saya lihat</string>
+    <string name="detail_confirmed">Dikonfirmasi</string>
     <!-- Sheet koreksi penggabungan -->
     <string name="sheet_merge_title">Laporan tidak cocok?</string>
-    <string name="sheet_merge_body">Laporan tentang kejadian yang sama digabung otomatis. Beri tahu kami jika penggabungan ini keliru — petugas akan memeriksa dan bisa memisahkannya.</string>
+    <string name="sheet_merge_body">Penggabungan otomatis bisa keliru. Petugas akan memeriksa.</string>
     <string name="sheet_merge_opt_different">Ini kejadian yang berbeda</string>
     <string name="sheet_merge_opt_far">Lokasinya terlalu jauh</string>
     <string name="sheet_merge_opt_category">Kategorinya salah</string>
     <string name="sheet_merge_opt_irrelevant">Ada laporan yang tidak relevan</string>
     <string name="sheet_merge_placeholder">Laporan mana yang tidak cocok?</string>
-    <string name="sheet_merge_done">Terima kasih. Petugas akan memeriksa penggabungan ini.</string>
+    <string name="sheet_merge_done">Terima kasih. Petugas akan memeriksa.</string>
     <string name="sheet_feedback_confirm">Kirim masukan</string>
     <!-- Sheet kategori keliru -->
     <string name="sheet_category_title">Kategori ini keliru?</string>
-    <string name="sheet_category_body">Sistem menyesuaikan kategori dari lokasi, waktu, dan isi laporan. Beri tahu kategori yang menurutmu benar — petugas akan memeriksa.</string>
-    <string name="sheet_category_placeholder">Jelaskan singkat kalau perlu</string>
-    <string name="sheet_category_done">Terima kasih. Petugas akan memeriksa kategori kejadian ini.</string>
+    <string name="sheet_category_body">Pilih kategori yang benar — petugas akan memeriksa.</string>
+    <string name="sheet_category_placeholder">Keterangan (opsional)</string>
+    <string name="sheet_category_done">Terima kasih. Petugas akan memeriksa.</string>
     <string name="adjust_dispute">Kategori ini keliru</string>
     <!-- Sheet penyalahgunaan. "1×24 jam" → "2×24 jam kerja" (Keputusan tambahan, resolusi #1) -->
     <string name="sheet_abuse_title">Laporkan penyalahgunaan</string>
-    <string name="sheet_abuse_body">Laporan ini akan diperiksa moderator. Konten yang melanggar disembunyikan sementara selama pemeriksaan.</string>
-    <string name="sheet_abuse_opt_misleading">Tidak benar atau menyesatkan</string>
+    <string name="sheet_abuse_body">Diperiksa moderator; disembunyikan sementara selama pemeriksaan.</string>
+    <string name="sheet_abuse_opt_misleading">Menyesatkan</string>
     <string name="sheet_abuse_opt_spam">Spam atau iklan</string>
-    <string name="sheet_abuse_opt_victim">Menampilkan wajah korban atau anak</string>
+    <string name="sheet_abuse_opt_victim">Wajah korban atau anak</string>
     <string name="sheet_abuse_opt_abusive">Kasar atau menyinggung</string>
-    <string name="sheet_abuse_placeholder">Tambahkan keterangan</string>
+    <string name="sheet_abuse_placeholder">Keterangan</string>
     <string name="sheet_abuse_confirm">Laporkan</string>
-    <string name="sheet_abuse_done">Laporan diterima. Moderator akan memeriksa dalam 2×24 jam kerja.</string>
+    <string name="sheet_abuse_done">Diterima · diperiksa maks 2×24 jam kerja.</string>
     <!-- Bukan dari design; kalimat baku (Keputusan tambahan 2026-10-11). -->
-    <string name="action_failed">Gagal mengirim. Periksa koneksi internet, lalu coba lagi.</string>
+    <string name="action_failed">Gagal mengirim. Periksa koneksi lalu coba lagi.</string>
     <!-- states.jsx (DetailStateScreen) -->
     <string name="detail_loading">Memuat detail kejadian</string>
-    <string name="detail_error_title">Detail kejadian belum bisa dimuat</string>
-    <string name="detail_error_body">Koneksi terputus saat memuat. Di bawah ini ringkasan terakhir yang tersimpan di HP.</string>
-    <string name="detail_error_back">Kembali ke peta</string>
+    <string name="detail_error_title">Detail belum bisa dimuat</string>
+    <string name="detail_error_body">Koneksi terputus. Ini data terakhir di HP.</string>
+    <string name="detail_error_back">Ke peta</string>
     <string name="detail_error_saved">Tersimpan · data terakhir %1$s</string>
 
     <!-- Penampil foto (capture.jsx PhotoViewer) -->
@@ -154,7 +156,7 @@
     <string name="viewer_prev">Sebelumnya</string>
     <string name="viewer_next">Berikutnya</string>
     <string name="viewer_sensitive_title">Konten sensitif</string>
-    <string name="viewer_sensitive_body">Foto ini ditandai berisi kondisi korban. Ketuk untuk melihat.</string>
+    <string name="viewer_sensitive_body">Berisi kondisi korban. Ketuk untuk melihat.</string>
     <string name="viewer_reveal">Tampilkan foto</string>
     <string name="viewer_photo">Foto</string>
     <string name="viewer_item">Lihat item %1$d</string>
@@ -162,17 +164,17 @@
 
     <!-- "Masih terjadi?" (still-happening.jsx) -->
     <string name="still_title">Masih terjadi?</string>
-    <string name="still_body">Kamu berada di dekat lokasi ini. Jawabanmu membantu warga lain mengetahui kondisi terkini.</string>
+    <string name="still_body">Kamu di dekat lokasi. Bantu warga lain tahu kondisi terkini.</string>
     <string name="still_yes">Masih terjadi</string>
     <string name="still_no">Sudah selesai</string>
     <string name="still_unknown">Tidak tahu</string>
-    <string name="still_footer">Jawaban dikirim tanpa nama. Status berubah setelah beberapa warga memberi jawaban yang sama.</string>
+    <string name="still_footer">Jawaban tanpa nama.</string>
     <!-- Bukan dari design; kalimat baku untuk pengingat pelapor tiap 3 jam (Keputusan tambahan #22, 2026-10-11). -->
-    <string name="still_body_reporter">Kamu melaporkan kejadian ini. Jawabanmu membantu warga lain mengetahui kondisi terkini.</string>
-    <string name="still_footer_reporter">Pertanyaan ini dikirim setiap 3 jam sampai kejadian selesai. Jawabanmu tidak ditampilkan bersama namamu.</string>
+    <string name="still_body_reporter">Kamu melaporkan kejadian ini. Bantu warga lain tahu kondisi terkini.</string>
+    <string name="still_footer_reporter">Ditanya tiap 3 jam sampai selesai · tanpa nama.</string>
     <string name="still_updated">diperbarui %1$s</string>
-    <string name="still_done_yes">Terima kasih. Jawaban \"Masih terjadi\" dicatat.</string>
-    <string name="still_done_no">Terima kasih. Jawaban \"Sudah selesai\" dicatat.</string>
+    <string name="still_done_yes">Dicatat: masih terjadi.</string>
+    <string name="still_done_no">Dicatat: sudah selesai.</string>
     <string name="still_closed">Pertanyaan ditutup.</string>
     <string name="still_again">Ulangi</string>
     <string name="from_you">%1$s darimu</string>
@@ -181,7 +183,7 @@
     <string name="safety_incident">%1$s · %2$s (%3$s darimu)</string>
     <string name="safety_incident_sub">Kejadian di Area Pantau kamu</string>
     <string name="safety_title">Kabari orang terdekat</string>
-    <string name="safety_body">Kirim kabar singkat lewat aplikasi pesan di HP-mu. SIGAP RI tidak mengirim petugas dan tidak membagikan kabar ini ke warga lain.</string>
+    <string name="safety_body">Dikirim lewat aplikasi pesanmu. Tidak sampai ke petugas.</string>
     <string name="safety_message_label">Pesan</string>
     <string name="safety_message_default">Saya aman. Sedang di rumah, air belum masuk. Nanti saya kabari lagi.</string>
     <string name="safety_message_helper">Lokasimu tidak dilampirkan otomatis.</string>
@@ -194,56 +196,63 @@
     <string name="safety_channel_sms">SMS</string>
 
     <!-- Form Lapor (ui_kits/android/report-form.jsx) -->
-    <string name="form_title">Buat laporan</string>
-    <string name="form_offline_detail">Laporan disimpan di HP dan dikirim otomatis</string>
-    <string name="form_section_category">Jenis kejadian</string>
+    <string name="form_title">Lapor</string>
+    <string name="form_offline_detail">Disimpan &amp; dikirim otomatis</string>
+    <string name="form_section_category">Jenis</string>
     <string name="form_subtype_prompt">Pilih yang paling dekat</string>
-    <string name="form_section_location">Lokasi kejadian</string>
+    <string name="form_section_location">Lokasi</string>
     <string name="form_gps_coords">Lokasi GPS · %1$s</string>
-    <string name="form_offline_location_note">Saat offline pin tidak bisa digeser; lokasi diambil dari GPS HP. Alamat dilengkapi otomatis saat laporan terkirim.</string>
-    <string name="form_pin_hint">Geser pin ke titik kejadian, maksimal 150 m dari lokasimu.</string>
-    <string name="form_pin_moved">Pin digeser ± %1$d m dari lokasimu.</string>
+    <string name="form_offline_location_note">Offline: pin terkunci di GPS. Alamat dilengkapi saat terkirim.</string>
+    <string name="form_pin_hint">Geser pin maks 150 m.</string>
+    <string name="form_pin_moved">Pin digeser ± %1$d m</string>
     <!-- Tanpa lokasi (permissions.jsx, layar izin lokasi ditolak). -->
-    <string name="form_manual_note">Tanpa izin lokasi, titik kejadian harus kamu pilih sendiri di peta dan indikator akurasi tidak tersedia.</string>
-    <string name="form_section_story">Ceritakan yang terjadi</string>
-    <string name="form_story_placeholder">Contoh: Air setinggi lutut di depan pasar, motor tidak bisa lewat.</string>
-    <string name="form_story_helper">Tulis yang kamu lihat langsung.</string>
+    <string name="form_manual_note">Tanpa izin lokasi — pilih titik di peta.</string>
+    <string name="form_section_story">Cerita</string>
+    <string name="form_story_placeholder">Contoh: air selutut di depan pasar</string>
+    <string name="form_story_helper">Yang kamu lihat langsung.</string>
     <string name="form_section_photo">Foto</string>
-    <string name="form_photo_hint">Opsional · %1$d dari 3</string>
-    <string name="form_photo_privacy">Hindari menampilkan wajah korban atau anak.</string>
-    <string name="form_photo_estimate">Perkiraan %1$s MB · dikompres otomatis sebelum dikirim</string>
-    <string name="form_wifi_label">Unggah hanya via Wi-Fi</string>
-    <string name="form_wifi_on">Teks laporan tetap dikirim sekarang; media menunggu Wi-Fi.</string>
-    <string name="form_wifi_off">Media dikirim lewat data seluler.</string>
-    <string name="form_anon_label">Tampilkan sebagai Anonim</string>
-    <string name="form_anon_desc">Namamu tidak ditampilkan ke warga lain.</string>
-    <string name="form_submit">Kirim Laporan</string>
+    <string name="form_photo_hint">%1$d/3</string>
+    <string name="form_photo_privacy">Hindari wajah korban atau anak.</string>
+    <string name="form_photo_estimate">± %1$s MB · dikompres otomatis</string>
+    <string name="form_wifi_label">Foto via Wi-Fi saja</string>
+    <string name="form_wifi_on">Teks terkirim sekarang, foto menunggu Wi-Fi.</string>
+    <string name="form_wifi_off">Foto lewat data seluler.</string>
+    <string name="form_anon_label">Anonim</string>
+    <string name="form_anon_desc">Namamu disembunyikan.</string>
+    <string name="form_submit">Kirim</string>
 
 
     <!-- Laporan tersimpan (report-saved.jsx) -->
     <string name="saved_title">Laporan tersimpan</string>
-    <string name="saved_body">Akan dikirim otomatis saat ada sinyal.</string>
-    <string name="saved_note">Kamu boleh menutup aplikasi. Laporan tetap tersimpan di HP ini dan tidak akan hilang.</string>
-    <string name="saved_my_reports">Lihat Laporan Saya</string>
-    <string name="saved_back_to_map">Kembali ke peta</string>
+    <string name="saved_body">Dikirim otomatis saat ada sinyal.</string>
+    <string name="saved_note">Aman ditutup — laporan tersimpan di HP.</string>
+    <string name="saved_my_reports">Laporan Saya</string>
+    <string name="saved_back_to_map">Ke peta</string>
 
     <!-- Laporan Saya (my-reports.jsx, empty-states.jsx, data-2.js) -->
     <string name="reports_title">Laporan Saya</string>
-    <string name="reports_note">Teks laporan dan foto dikirim terpisah. Laporan tetap diproses walau foto belum selesai terunggah.</string>
-    <string name="reports_processing">Sedang diproses</string>
-    <string name="reports_done">Selesai diproses</string>
+    <!-- Tab penyaring Laporan Saya (V86). Bukan dari design. -->
+    <string name="reports_filter_all">Semua</string>
+    <string name="reports_filter_done">Selesai</string>
+    <string name="reports_filter_empty">Tidak ada laporan.</string>
+    <string name="reports_note">Teks &amp; foto dikirim terpisah.</string>
+    <string name="reports_processing">Diproses</string>
+    <string name="reports_done">Selesai</string>
     <string name="reports_count">%1$d laporan</string>
     <string name="reports_photos_done">%1$d foto</string>
     <string name="reports_size_kb">%1$d KB</string>
     <string name="reports_size_progress">%1$d dari %2$d KB</string>
     <string name="reports_empty_title">Belum ada laporan</string>
-    <string name="reports_empty_body">Laporan yang kamu kirim akan muncul di sini, lengkap dengan status pengiriman dan kejadian tempat laporanmu digabung.</string>
-    <string name="reports_empty_action">Buat laporan</string>
-    <string name="reports_empty_note">Laporan tetap bisa dibuat saat offline. Disimpan di HP dan dikirim otomatis saat sinyal kembali.</string>
+    <string name="reports_empty_body">Laporanmu akan muncul di sini.</string>
+    <string name="reports_empty_action">Lapor</string>
+    <string name="reports_empty_note">Bisa offline — dikirim otomatis.</string>
     <string name="appeal_title">Ajukan banding</string>
-    <string name="appeal_body">Ditinjau moderator yang berbeda dari yang menghapus, paling lambat 3×24 jam kerja. Banding hanya bisa diajukan satu kali.</string>
-    <string name="appeal_label">Kenapa menurutmu ini keliru?</string>
-    <string name="appeal_helper">Tambahkan detail yang bisa dicek, misalnya patokan lokasi atau waktu.</string>
+    <string name="appeal_body">Ditinjau moderator lain, maks 3×24 jam kerja. Hanya sekali.</string>
+    <string name="appeal_label">Kenapa keliru?</string>
+    <string name="appeal_helper">Patokan lokasi atau waktu.</string>
     <string name="appeal_submit">Kirim banding</string>
-    <string name="appeal_sent">Banding terkirim. Kami beri tahu hasilnya.</string>
+    <string name="appeal_sent">Banding terkirim.</string>
+    <!-- SEMENTARA selama porting XML (docs/rencana-xml.md). Bukan dari design. -->
+    <string name="port_pending_body">Layar ini sedang dipindah ke tampilan XML.</string>
+    <string name="port_pending_open">Buka versi lama</string>
 </resources>

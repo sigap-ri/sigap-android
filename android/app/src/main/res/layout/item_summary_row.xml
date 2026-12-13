@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Baris ringkasan pengajuan instansi (langkah 3): label body-m ink-3 kiri, nilai label-l ink-1 rata kanan. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="true"
+    android:orientation="horizontal"
+    android:paddingTop="14dp"
+    android:paddingBottom="14dp">
+
+    <TextView
+        android:id="@+id/summary_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp"
+        android:layout_weight="1"
+        android:textAppearance="@style/TextAppearance.Sigap.BodyM"
+        android:textColor="@color/sigap_ink_3" />
+
+    <TextView
+        android:id="@+id/summary_value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:textAppearance="@style/TextAppearance.Sigap.LabelL"
+        android:textColor="@color/sigap_ink_1" />
+</LinearLayout>

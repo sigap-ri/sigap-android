@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bilah cari Beranda (home-screen.jsx SearchBar): tinggi 56, kapsul kaca, ikon search + petunjuk + lonceng. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <LinearLayout
+        android:id="@+id/sigap_search_field"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/sigap_touch_min"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/sigap_space_3"
+        android:paddingEnd="@dimen/sigap_space_3">
+
+        <id.sigapri.designsystem.view.SigapIconView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/sigap_space_3"
+            android:textColor="@color/sigap_ink_2"
+            app:symbol="search" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/sigap_search_placeholder"
+            android:textAppearance="@style/TextAppearance.Sigap.BodyL"
+            android:textColor="@color/sigap_ink_3" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/sigap_search_bell_frame"
+        android:layout_width="@dimen/sigap_touch_min"
+        android:layout_height="@dimen/sigap_touch_min"
+        android:layout_marginStart="@dimen/sigap_space_1">
+
+        <id.sigapri.designsystem.view.SigapButton
+            android:id="@+id/sigap_search_bell"
+            style="@style/Widget.Sigap.IconButton"
+            app:iconTint="@color/sigap_btn_ink1_fg"
+            app:symbol="notifications" />
+    </FrameLayout>
+</merge>

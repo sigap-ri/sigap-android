@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Baris kejadian (IncidentCard.jsx varian Row): glyph 40, judul title-s, keterangan body-s ink-3, status + jumlah laporan
+  + ikon resmi (membungkus lewat Flow pada skala font besar), chevron. Tinggi minimum 72. Satu baris per KEJADIAN.
+  [T1 S5] item layout RecyclerView.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:minHeight="72dp"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/sigap_space_4"
+    android:paddingTop="@dimen/sigap_space_3"
+    android:paddingEnd="@dimen/sigap_space_2"
+    android:paddingBottom="@dimen/sigap_space_3">
+
+    <id.sigapri.designsystem.view.CategoryGlyphView
+        android:id="@+id/incident_glyph"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="@dimen/sigap_space_3" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/incident_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Sigap.TitleS"
+            android:textColor="@color/sigap_ink_1" />
+
+        <TextView
+            android:id="@+id/incident_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+            android:textColor="@color/sigap_ink_3" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/incident_meta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp">
+
+            <id.sigapri.designsystem.view.StatusChipView
+                android:id="@+id/incident_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/incident_reports"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                android:textColor="@color/sigap_ink_3" />
+
+            <id.sigapri.designsystem.view.SigapIconView
+                android:id="@+id/incident_official"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/sigap_brand_800"
+                app:symbol="account_balance"
+                app:symbolFilled="true"
+                app:symbolSize="16dp" />
+
+            <androidx.constraintlayout.helper.widget.Flow
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:constraint_referenced_ids="incident_status,incident_reports,incident_official"
+                app:flow_horizontalBias="0"
+                app:flow_horizontalGap="@dimen/sigap_space_2"
+                app:flow_horizontalStyle="packed"
+                app:flow_verticalAlign="center"
+                app:flow_verticalGap="@dimen/sigap_space_1"
+                app:flow_wrapMode="chain"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+
+    <id.sigapri.designsystem.view.SigapIconView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/sigap_ink_3"
+        app:symbol="chevron_right" />
+</LinearLayout>

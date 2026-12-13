@@ -2,7 +2,6 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
@@ -24,7 +23,7 @@ android {
 
     defaultConfig {
         applicationId = "id.sigapri"
-        minSdk = 26
+        minSdk = 29  // MATERI_MTS.md §0.2.3
         targetSdk = 37
         versionCode = 1
         versionName = "0.1.0"
@@ -46,7 +45,6 @@ android {
     }
 
     buildFeatures {
-        compose = true
         buildConfig = true
     }
     compileOptions {
@@ -78,45 +76,38 @@ dependencies {
     implementation(project(":core"))
 
     implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.lifecycle.runtime.compose)
-    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    // View system (CLAUDE.md #31, MATERI_MTS.md): Fragment (S8), RecyclerView (S5), Preference (S6), lifecycleScope.
+    implementation(libs.androidx.fragment.ktx)
+    implementation(libs.androidx.activity.ktx)
+    implementation(libs.androidx.preference.ktx)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
+    implementation(libs.androidx.camera.view)
+    implementation(libs.coil.core)
     implementation(libs.androidx.lifecycle.process)
-    implementation(libs.androidx.navigation.compose)
-    implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.kotlinx.serialization.json)
     // Peta: MapLibre + tile OpenFreeMap (style dari tools/map-style/gen-styles.mjs). Atribusi © OpenStreetMap wajib.
     implementation(libs.maplibre.android)
-    // Kamera mode foto (CameraX + camera-compose) dan pratinjau foto draf (Coil). Galeri lewat Photo Picker sistem.
+    // Kamera mode foto (CameraX PreviewView) dan pratinjau foto draf (Coil, [T3]). Galeri lewat Photo Picker sistem.
     implementation(libs.androidx.camera.camera2)
     implementation(libs.androidx.camera.lifecycle)
-    implementation(libs.androidx.camera.compose)
-    implementation(libs.coil.compose)
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
-    debugImplementation(libs.compose.ui.tooling)
-    debugImplementation(libs.compose.ui.test.manifest)
 
-    // Varian prod: Supabase (Auth OTP, Postgrest RPC, Storage resumable/TUS, Realtime) di atas Ktor.
-    "prodImplementation"(platform(libs.supabase.bom))
-    "prodImplementation"(libs.supabase.auth)
-    "prodImplementation"(libs.supabase.postgrest)
-    "prodImplementation"(libs.supabase.storage)
-    "prodImplementation"(libs.supabase.realtime)
-    "prodImplementation"(libs.ktor.client.okhttp)
-    "testProdImplementation"(libs.ktor.client.mock)
+    // Varian prod: REST Supabase (Auth OTP, PostgREST RPC, Storage) lewat Retrofit + Gson di atas OkHttp (MATERI S10).
+    "prodImplementation"(libs.retrofit)
+    "prodImplementation"(libs.retrofit.converter.gson)
+    "prodImplementation"(libs.okhttp)
+    "testProdImplementation"(libs.okhttp.mockwebserver)
 
-    // Helper uji bersama: screenshot + audit semantics (:designsystem), lingkungan outbox (:core).
-    testImplementation(testFixtures(project(":designsystem")))
+    // Helper uji bersama: lingkungan outbox (:core).
     testImplementation(testFixtures(project(":core")))
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.androidx.test.ext.junit)
     testImplementation(libs.kotlinx.coroutines.test)
-    testImplementation(libs.compose.ui.test.junit4)
     testImplementation(libs.roborazzi)
-    testImplementation(libs.roborazzi.compose)
     testImplementation(libs.androidx.work.testing)
 }

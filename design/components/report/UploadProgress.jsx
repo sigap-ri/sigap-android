@@ -3,7 +3,7 @@ import { Icon } from '../core/Icon.jsx';
 
 const UPLOAD_STATES = {
   waiting: { icon: 'cloud_off', text: 'Menunggu jaringan', color: 'var(--ink-3)' },
-  uploading: { icon: 'cloud_upload', text: 'Mengunggah', color: 'var(--navy-800)' },
+  uploading: { icon: 'cloud_upload', text: 'Mengunggah', color: 'var(--brand-800)' },
   retrying: { icon: 'sync_problem', text: 'Terputus · dicoba lagi otomatis', color: 'var(--ink-2)' },
   done: { icon: 'check_circle', text: 'Terunggah', color: 'var(--success)' },
 };
@@ -27,7 +27,7 @@ export function UploadProgress({ kind = 'photo', name, state = 'waiting', progre
         </div>
         {showBar ? (
           <div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} style={{ height: 4, borderRadius: 2, background: 'var(--paper-2)', overflow: 'hidden' }}>
-            <div style={{ width: pct + '%', height: '100%', background: state === 'retrying' ? 'var(--ink-3)' : 'var(--navy-800)', borderRadius: 2, transition: 'width var(--dur-long) var(--ease-standard)' }}></div>
+            <div style={{ width: pct + '%', height: '100%', background: state === 'retrying' ? 'var(--ink-3)' : 'var(--brand-800)', borderRadius: 2, transition: 'width var(--dur-long) var(--ease-standard)' }}></div>
           </div>
         ) : null}
         {sizeText ? <span style={{ fontSize: 12, lineHeight: '16px', color: 'var(--ink-3)' }}>{sizeText}</span> : null}

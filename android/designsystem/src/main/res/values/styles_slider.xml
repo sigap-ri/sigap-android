@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Slider (Slider.jsx): rail 4dp brand-100, aktif brand-800, thumb 20dp brand-800 + halo putih, tanda brand-600. -->
+<resources>
+    <style name="Widget.Sigap.Slider" parent="Widget.Material3.Slider">
+        <item name="trackHeight">4dp</item>
+        <item name="trackColorActive">@color/sigap_brand_800</item>
+        <item name="trackColorInactive">@color/sigap_brand_100</item>
+        <item name="thumbColor">@color/sigap_brand_800</item>
+        <item name="thumbRadius">10dp</item>
+        <item name="thumbStrokeColor">@color/sigap_white</item>
+        <item name="thumbStrokeWidth">4dp</item>
+        <item name="thumbElevation">1dp</item>
+        <item name="tickColorActive">@color/sigap_slider_tick_on_track</item>
+        <item name="tickColorInactive">@color/sigap_brand_600</item>
+        <item name="haloColor">@color/sigap_ripple_brand</item>
+        <item name="labelBehavior">gone</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+</resources>

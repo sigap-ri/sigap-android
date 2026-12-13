@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Tombol SIGAP (padanan component/core/Button.kt + IconButton.kt). Hierarki MATERI_MTS.md 3.1:
+  satu aksi utama = Widget.Sigap.Button, kedua = .Secondary (outlined), ketiga = .Text.
+  Pill, tanpa bayangan, garis 1dp, tinggi minimum 48 (lg 56), label title-s (lg title-m, tinggi baris 20).
+-->
+<resources>
+    <style name="ShapeAppearance.Sigap.Full" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="Widget.Sigap.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/sigap_touch_min</item>
+        <item name="android:minWidth">@dimen/sigap_touch_min</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">@dimen/sigap_space_6</item>
+        <item name="android:paddingEnd">@dimen/sigap_space_6</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">6dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Sigap.Full</item>
+        <item name="android:textAppearance">@style/TextAppearance.Sigap.TitleS</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:breakStrategy">balanced</item>
+        <item name="iconSize">18dp</item>
+        <item name="symbolSize">18dp</item>
+        <item name="iconPadding">7dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="strokeWidth">@dimen/sigap_layout_hairline</item>
+        <item name="elevation">0dp</item>
+        <item name="android:stateListAnimator">@animator/sigap_press_scale</item>
+        <item name="backgroundTint">@color/sigap_btn_primary_bg</item>
+        <item name="strokeColor">@color/sigap_btn_primary_bg</item>
+        <item name="android:textColor">@color/sigap_btn_primary_fg</item>
+        <item name="iconTint">@color/sigap_btn_primary_fg</item>
+        <item name="rippleColor">@color/sigap_ripple_on_action</item>
+    </style>
+
+    <style name="Widget.Sigap.Button.Secondary">
+        <item name="backgroundTint">@color/sigap_btn_secondary_bg</item>
+        <item name="strokeColor">@color/sigap_btn_secondary_stroke</item>
+        <item name="android:textColor">@color/sigap_btn_brand_fg</item>
+        <item name="iconTint">@color/sigap_btn_brand_fg</item>
+        <item name="rippleColor">@color/sigap_ripple_brand</item>
+    </style>
+
+    <style name="Widget.Sigap.Button.Tonal">
+        <item name="backgroundTint">@color/sigap_btn_tonal_bg</item>
+        <item name="strokeColor">@color/sigap_btn_tonal_bg</item>
+        <item name="android:textColor">@color/sigap_btn_brand_fg</item>
+        <item name="iconTint">@color/sigap_btn_brand_fg</item>
+        <item name="rippleColor">@color/sigap_ripple_brand</item>
+    </style>
+
+    <style name="Widget.Sigap.Button.Text">
+        <item name="android:paddingStart">@dimen/sigap_space_3</item>
+        <item name="android:paddingEnd">@dimen/sigap_space_3</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="strokeColor">@android:color/transparent</item>
+        <item name="android:textColor">@color/sigap_btn_brand_fg</item>
+        <item name="iconTint">@color/sigap_btn_brand_fg</item>
+        <item name="rippleColor">@color/sigap_ripple_brand</item>
+    </style>
+
+    <!-- Aksi merusak varian teks (watch-areas.jsx "Hapus"). -->
+    <style name="Widget.Sigap.Button.Text.Danger">
+        <item name="android:textColor">@color/sigap_btn_danger_fg</item>
+        <item name="iconTint">@color/sigap_btn_danger_fg</item>
+        <item name="rippleColor">@color/sigap_ripple_ink</item>
+    </style>
+
+    <!-- lg 56dp untuk pilihan di bottom sheet ("Masih terjadi" / "Sudah selesai"). -->
+    <style name="Widget.Sigap.Button.Large">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:paddingStart">28dp</item>
+        <item name="android:paddingEnd">28dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.Sigap.Button.Large</item>
+        <item name="iconSize">@dimen/sigap_layout_icon_20</item>
+        <item name="symbolSize">@dimen/sigap_layout_icon_20</item>
+    </style>
+    <style name="Widget.Sigap.Button.Large.Secondary">
+        <item name="backgroundTint">@color/sigap_btn_secondary_bg</item>
+        <item name="strokeColor">@color/sigap_btn_secondary_stroke</item>
+        <item name="android:textColor">@color/sigap_btn_brand_fg</item>
+        <item name="iconTint">@color/sigap_btn_brand_fg</item>
+        <item name="rippleColor">@color/sigap_ripple_brand</item>
+    </style>
+    <style name="TextAppearance.Sigap.Button.Large" parent="TextAppearance.Sigap.TitleM">
+        <item name="android:lineHeight">20sp</item>
+        <item name="lineHeight">20sp</item>
+    </style>
+
+    <!-- IconButton bulat 48x48 (IconButton.jsx). contentDescription wajib (MATERI 3.1 no. 10). -->
+    <style name="Widget.Sigap.IconButton" parent="Widget.Sigap.Button">
+        <item name="android:layout_width">@dimen/sigap_touch_min</item>
+        <item name="android:layout_height">@dimen/sigap_touch_min</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="iconSize">24dp</item>
+        <item name="symbolSize">24dp</item>
+        <item name="iconPadding">0dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="strokeColor">@android:color/transparent</item>
+        <item name="iconTint">@color/sigap_btn_ink2_fg</item>
+        <item name="rippleColor">@color/sigap_ripple_ink</item>
+    </style>
+    <style name="Widget.Sigap.IconButton.Filled">
+        <item name="backgroundTint">@color/sigap_btn_primary_bg</item>
+        <item name="strokeColor">@color/sigap_btn_primary_bg</item>
+        <item name="iconTint">@color/sigap_btn_primary_fg</item>
+        <item name="rippleColor">@color/sigap_ripple_on_action</item>
+    </style>
+    <style name="Widget.Sigap.IconButton.Tonal">
+        <item name="backgroundTint">@color/sigap_btn_tonal_bg</item>
+        <item name="strokeColor">@color/sigap_btn_tonal_bg</item>
+        <item name="iconTint">@color/sigap_btn_brand_fg</item>
+        <item name="rippleColor">@color/sigap_ripple_brand</item>
+    </style>
+    <style name="Widget.Sigap.IconButton.Outlined">
+        <item name="backgroundTint">@color/sigap_btn_white_bg</item>
+        <item name="strokeColor">@color/sigap_btn_outlined_stroke</item>
+        <item name="iconTint">@color/sigap_btn_brand_fg</item>
+        <item name="rippleColor">@color/sigap_ripple_brand</item>
+    </style>
+    <!-- Kontrol di atas peta: kaca + elevasi (bayangan hanya untuk elemen di atas peta). -->
+    <style name="Widget.Sigap.IconButton.Surface">
+        <item name="backgroundTint">@color/sigap_glass_fallback</item>
+        <item name="strokeColor">@color/sigap_glass_hairline</item>
+        <item name="iconTint">@color/sigap_btn_ink1_fg</item>
+        <item name="elevation">4dp</item>
+        <item name="rippleColor">@color/sigap_ripple_ink</item>
+    </style>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Option menu Notifikasi (MATERI_MTS.md S6 [T1]). Ikon Material Symbols dipasang di kode. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_mark_all"
+        android:title="@string/notifs_mark_all"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_settings"
+        android:title="@string/notifs_settings"
+        app:showAsAction="always" />
+</menu>

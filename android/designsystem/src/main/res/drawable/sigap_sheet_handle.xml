@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pegangan sheet 32x4, radius 2, line-strong. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/sigap_line_strong" />
+    <corners android:radius="2dp" />
+    <size android:width="32dp" android:height="4dp" />
+</shape>

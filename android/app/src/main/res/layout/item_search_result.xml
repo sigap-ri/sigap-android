@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Hasil pencarian: ikon jenis tempat dalam lingkaran paper-2, nama title-s, hierarki + jarak body-s ink-3, penanda
+  kejadian berlangsung (warning 14 + label-m brand-800), chevron. Garis bawah.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/result_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/sigap_layout_search_result_row"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/sigap_space_4"
+        android:paddingTop="@dimen/sigap_layout_gap_10"
+        android:paddingEnd="@dimen/sigap_space_2"
+        android:paddingBottom="@dimen/sigap_layout_gap_10">
+
+        <id.sigapri.designsystem.view.SigapIconView
+            android:id="@+id/result_icon"
+            android:layout_width="@dimen/sigap_layout_search_result_icon"
+            android:layout_height="@dimen/sigap_layout_search_result_icon"
+            android:layout_marginEnd="@dimen/sigap_layout_search_row_gap"
+            android:background="@drawable/sigap_bg_circle_paper_2"
+            android:textColor="@color/sigap_ink_2"
+            app:symbolSize="20dp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/result_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.Sigap.TitleS"
+                android:textColor="@color/sigap_ink_1" />
+
+            <TextView
+                android:id="@+id/result_meta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                android:textColor="@color/sigap_ink_3" />
+
+            <LinearLayout
+                android:id="@+id/result_active"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <id.sigapri.designsystem.view.SigapIconView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/sigap_space_1"
+                    android:textColor="@color/sigap_brand_800"
+                    app:symbol="warning"
+                    app:symbolSize="14dp" />
+
+                <TextView
+                    android:id="@+id/result_active_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Sigap.LabelM"
+                    android:textColor="@color/sigap_brand_800" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <id.sigapri.designsystem.view.SigapIconView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/sigap_ink_3"
+            app:symbol="chevron_right"
+            app:symbolSize="@dimen/sigap_layout_signal_icon" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/sigap_layout_hairline"
+        android:background="@color/sigap_line" />
+</LinearLayout>

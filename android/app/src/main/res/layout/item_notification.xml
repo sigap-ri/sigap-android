@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Baris notifikasi: item + garis bawah (inset untuk baris dalam kelompok, penuh untuk baris terakhir). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <include layout="@layout/sigap_item_notification" />
+
+    <View
+        android:id="@+id/notif_divider"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/sigap_layout_hairline"
+        android:background="@color/sigap_line" />
+</LinearLayout>

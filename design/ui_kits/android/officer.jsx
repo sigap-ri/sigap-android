@@ -72,7 +72,7 @@ function StatusSheet({ current = 'active', onCancel, onSave }) {
         </div>
         {sel === 'resolved' ? (
           <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start', padding: '10px 12px', borderRadius: 12, background: 'var(--paper-2)', font: 'var(--type-body-s)', color: 'var(--ink-1)' }}>
-            <Icon name="info" size={18} color="var(--navy-800)" />
+            <Icon name="info" size={18} color="var(--brand-800)" />
             <span>Pengikut kejadian dan warga di Area Pantau sekitar akan diberi tahu.</span>
           </div>
         ) : null}
@@ -101,8 +101,8 @@ function SplitSheet({ onCancel, onConfirm }) {
         <div style={{ background: 'var(--white)', border: '1px solid var(--line)', borderRadius: 12, overflow: 'hidden' }}>
           {d.reportsList.map((r, i) => (
             <button key={i} type="button" role="checkbox" aria-checked={picked.includes(i)} onClick={() => toggle(i)}
-              style={{ width: '100%', minHeight: 56, display: 'flex', gap: 12, alignItems: 'flex-start', padding: 12, border: 0, borderTop: i ? '1px solid var(--line)' : 'none', background: picked.includes(i) ? 'var(--navy-50)' : 'transparent', textAlign: 'left', cursor: 'pointer' }}>
-              <span style={{ width: 20, height: 20, marginTop: 2, flexShrink: 0, borderRadius: 4, boxSizing: 'border-box', border: '2px solid ' + (picked.includes(i) ? 'var(--navy-800)' : 'var(--ink-3)'), background: picked.includes(i) ? 'var(--navy-800)' : 'transparent', color: 'var(--on-action)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{picked.includes(i) ? <Icon name="check" size={14} weight={600} /> : null}</span>
+              style={{ width: '100%', minHeight: 56, display: 'flex', gap: 12, alignItems: 'flex-start', padding: 12, border: 0, borderTop: i ? '1px solid var(--line)' : 'none', background: picked.includes(i) ? 'var(--brand-50)' : 'transparent', textAlign: 'left', cursor: 'pointer' }}>
+              <span style={{ width: 20, height: 20, marginTop: 2, flexShrink: 0, borderRadius: 4, boxSizing: 'border-box', border: '2px solid ' + (picked.includes(i) ? 'var(--brand-800)' : 'var(--ink-3)'), background: picked.includes(i) ? 'var(--brand-800)' : 'transparent', color: 'var(--on-action)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{picked.includes(i) ? <Icon name="check" size={14} weight={600} /> : null}</span>
               <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
                 <span style={{ font: 'var(--type-title-s)', color: 'var(--ink-1)' }}>{r.name + ' · ' + r.reportedAt}</span>
                 <span style={{ font: 'var(--type-body-s)', color: 'var(--ink-2)' }}>{r.text}</span>

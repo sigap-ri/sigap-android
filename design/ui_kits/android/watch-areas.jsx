@@ -11,9 +11,9 @@ function AreaCircle({ area, selected }) {
   const ease = ' var(--dur-medium) var(--ease-standard)';
   return (
     <React.Fragment>
-      <div style={{ position: 'absolute', left: area.x - r, top: area.y - r, width: r * 2, height: r * 2, borderRadius: '50%', boxSizing: 'border-box', background: off ? 'color-mix(in srgb, var(--ink-3) 8%, transparent)' : 'color-mix(in srgb, var(--navy-800) ' + (selected ? 15 : 8) + '%, transparent)', border: (selected ? 2 : 1.5) + 'px ' + (isCur || off ? 'dashed' : 'solid') + ' ' + (off ? 'var(--ink-3)' : 'var(--navy-600)'), transition: 'left' + ease + ', top' + ease + ', width' + ease + ', height' + ease, pointerEvents: 'none' }}></div>
+      <div style={{ position: 'absolute', left: area.x - r, top: area.y - r, width: r * 2, height: r * 2, borderRadius: '50%', boxSizing: 'border-box', background: off ? 'color-mix(in srgb, var(--ink-3) 8%, transparent)' : 'color-mix(in srgb, var(--brand-800) ' + (selected ? 15 : 8) + '%, transparent)', border: (selected ? 2 : 1.5) + 'px ' + (isCur || off ? 'dashed' : 'solid') + ' ' + (off ? 'var(--ink-3)' : 'var(--brand-600)'), transition: 'left' + ease + ', top' + ease + ', width' + ease + ', height' + ease, pointerEvents: 'none' }}></div>
       {isCur ? <UserDot x={area.x} y={area.y} /> : null}
-      <div style={{ position: 'absolute', left: area.x, top: area.y + (isCur ? 28 : 0), transform: 'translate(-50%,-50%)', display: 'inline-flex', alignItems: 'center', gap: 4, height: 28, padding: '0 10px 0 6px', boxSizing: 'border-box', borderRadius: 999, background: selected ? 'var(--navy-800)' : 'var(--white)', color: selected ? 'var(--white)' : (off ? 'var(--ink-3)' : 'var(--navy-800)'), boxShadow: 'var(--elev-2)', font: 'var(--type-label-m)', whiteSpace: 'nowrap', pointerEvents: 'none', transition: 'left' + ease + ', top' + ease }}>
+      <div style={{ position: 'absolute', left: area.x, top: area.y + (isCur ? 28 : 0), transform: 'translate(-50%,-50%)', display: 'inline-flex', alignItems: 'center', gap: 4, height: 28, padding: '0 10px 0 6px', boxSizing: 'border-box', borderRadius: 999, background: selected ? 'var(--brand-800)' : 'var(--white)', color: selected ? 'var(--white)' : (off ? 'var(--ink-3)' : 'var(--brand-800)'), boxShadow: 'var(--elev-2)', font: 'var(--type-label-m)', whiteSpace: 'nowrap', pointerEvents: 'none', transition: 'left' + ease + ', top' + ease }}>
         <Icon name={AREA_KIT_ICONS[area.kind] || 'location_on'} size={16} fill={!isCur} />{area.name || 'Area baru'}
       </div>
     </React.Fragment>
@@ -74,7 +74,7 @@ function WatchAreasScreen({ startEditing, onTab }) {
           <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', scrollbarWidth: 'none', padding: '4px 20px 16px', display: 'flex', flexDirection: 'column', gap: 16 }}>
             {isCur ? (
               <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-                <Icon name="my_location" size={22} color="var(--navy-800)" />
+                <Icon name="my_location" size={22} color="var(--brand-800)" />
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                   <span style={{ font: 'var(--type-title-s)', color: 'var(--ink-1)' }}>Lokasi saat ini</span>
                   <span style={{ font: 'var(--type-body-s)', color: 'var(--ink-2)' }}>Titik pusat hanya diperbarui saat kamu membuka aplikasi. SIGAP RI tidak melacak lokasimu di latar belakang.</span>
@@ -89,7 +89,7 @@ function WatchAreasScreen({ startEditing, onTab }) {
             <Slider label="Radius" min={500} max={3000} step={500} value={draft.radius} format={fmtRadius} onChange={v => upd({ radius: v })}
               marks={[{ value: 500, label: '500 m' }, { value: 1000, label: '1 km' }, { value: 2000, label: '2 km' }, { value: 3000, label: '3 km' }]} />
             <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start', font: 'var(--type-body-s)', color: 'var(--ink-2)' }}>
-              <Icon name="notifications" size={16} color="var(--navy-800)" />
+              <Icon name="notifications" size={16} color="var(--brand-800)" />
               <span>Kamu diberi tahu jika ada kejadian baru, update resmi, atau perubahan status di dalam lingkaran ini. Radius 500 m–3 km; batas 5 area masih asumsi desain.</span>
             </div>
           </div>
@@ -111,7 +111,7 @@ function WatchAreasScreen({ startEditing, onTab }) {
       </AreaMap>
       <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', scrollbarWidth: 'none', padding: '16px 16px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
         <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 12, background: 'var(--paper-2)' }}>
-          <Icon name="radar" size={20} color="var(--navy-800)" />
+          <Icon name="radar" size={20} color="var(--brand-800)" />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
             <span style={{ font: 'var(--type-title-s)', color: 'var(--ink-1)' }}>Notifikasi dikirim berdasarkan area ini</span>
             <span style={{ font: 'var(--type-body-s)', color: 'var(--ink-2)', textWrap: 'pretty' }}>Kamu diberi tahu jika ada kejadian di dalam lingkaran yang kamu pilih. SIGAP RI tidak melacak lokasimu di latar belakang; “Lokasi saat ini” hanya diperbarui saat kamu membuka aplikasi.</span>

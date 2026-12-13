@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Field teks (TextField.jsx/TextArea.jsx): putih, radius 12, garis 1dp line-strong; fokus 2dp brand-800; nonaktif paper-2. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/sigap_paper_2" />
+            <stroke android:width="1dp" android:color="@color/sigap_line_strong" />
+            <corners android:radius="@dimen/sigap_radius_md" />
+        </shape>
+    </item>
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/sigap_white" />
+            <stroke android:width="2dp" android:color="@color/sigap_brand_800" />
+            <corners android:radius="@dimen/sigap_radius_md" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/sigap_white" />
+            <stroke android:width="1dp" android:color="@color/sigap_line_strong" />
+            <corners android:radius="@dimen/sigap_radius_md" />
+        </shape>
+    </item>
+</selector>

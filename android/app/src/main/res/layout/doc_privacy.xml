@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Isi "Kebijakan privasi" (rules.jsx PrivacyScreen), dimasukkan ke doc_content (jarak antarbagian 24).
+  Daftar dari assets/content/privacy.json diisi baris item_*.xml oleh DocActivity.
+-->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- Pembuka: tanggal pembaruan (eyebrow) + judul, jarak 10. -->
+    <LinearLayout style="@style/Widget.Sigap.Doc.Section">
+
+        <TextView
+            android:id="@+id/privacy_updated"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Sigap.LabelM"
+            android:textColor="@color/sigap_ink_3" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:accessibilityHeading="true"
+            android:text="@string/privacy_policy_heading"
+            android:textAppearance="@style/TextAppearance.Sigap.HeadlineM"
+            android:textColor="@color/sigap_ink_1" />
+    </LinearLayout>
+
+    <!-- Ringkasan -->
+    <LinearLayout
+        android:id="@+id/privacy_summary"
+        style="@style/Widget.Sigap.Doc.List"
+        android:layout_marginTop="0dp" />
+
+    <!-- Data yang dikumpulkan -->
+    <LinearLayout style="@style/Widget.Sigap.Doc.Section">
+
+        <TextView
+            style="@style/Widget.Sigap.Doc.Title"
+            android:text="@string/privacy_collected" />
+
+        <TextView
+            style="@style/Widget.Sigap.Doc.Sub"
+            android:text="@string/privacy_collected_sub" />
+
+        <LinearLayout
+            android:id="@+id/privacy_collected"
+            style="@style/Widget.Sigap.Doc.Card" />
+    </LinearLayout>
+
+    <!-- Lama penyimpanan -->
+    <LinearLayout style="@style/Widget.Sigap.Doc.Section">
+
+        <TextView
+            style="@style/Widget.Sigap.Doc.Title"
+            android:text="@string/privacy_retention" />
+
+        <LinearLayout
+            android:id="@+id/privacy_retention"
+            style="@style/Widget.Sigap.Doc.Card" />
+    </LinearLayout>
+
+    <!-- Hak kamu -->
+    <LinearLayout style="@style/Widget.Sigap.Doc.Section">
+
+        <TextView
+            style="@style/Widget.Sigap.Doc.Title"
+            android:text="@string/privacy_rights" />
+
+        <LinearLayout
+            android:id="@+id/privacy_rights"
+            style="@style/Widget.Sigap.Doc.Card" />
+    </LinearLayout>
+
+    <include
+        android:id="@+id/privacy_note"
+        layout="@layout/item_doc_note" />
+
+    <id.sigapri.designsystem.view.SigapButton
+        android:id="@+id/privacy_next"
+        style="@style/Widget.Sigap.Button.Secondary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/help_title"
+        app:symbol="menu_book" />
+</merge>

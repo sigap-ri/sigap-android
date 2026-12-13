@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Field nomor HP (PhoneField.jsx), di-inflate PhoneFieldView: label title-s, kotak 56 (prefiks +62 tebal, padding 16/12,
+  garis line setinggi field, input body-l padding 14), helper/error body-s di bawah. Garis kotak diatur kode (fokus/error).
+-->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:orientation="vertical"
+    tools:parentTag="android.widget.LinearLayout">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:labelFor="@+id/sigap_phone_input"
+        android:text="@string/sigap_phone_label"
+        android:textAppearance="@style/TextAppearance.Sigap.TitleS"
+        android:textColor="@color/sigap_ink_1" />
+
+    <LinearLayout
+        android:id="@+id/sigap_phone_box"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center_vertical"
+        android:minHeight="56dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/sigap_phone_prefix"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="12dp"
+            android:fontFamily="@font/inter_bold"
+            android:text="@string/sigap_phone_prefix"
+            android:textAppearance="@style/TextAppearance.Sigap.BodyL"
+            android:textColor="@color/sigap_ink_1" />
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="@color/sigap_line" />
+
+        <EditText
+            android:id="@+id/sigap_phone_input"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:autofillHints="phone"
+            android:background="@null"
+            android:hint="@string/sigap_phone_placeholder"
+            android:inputType="phone"
+            android:letterSpacing="0.02"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:textAppearance="@style/TextAppearance.Sigap.BodyL"
+            android:textColor="@color/sigap_ink_1"
+            android:textColorHint="@color/sigap_ink_3" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/sigap_phone_support"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+        android:textColor="@color/sigap_ink_3" />
+</merge>

@@ -7,7 +7,7 @@ export function AuditItem({ kind = 'status', actor, official = false, action, re
   return (
     <div style={{ display: 'flex', gap: 12, fontFamily: 'var(--font-sans)' }}>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flexShrink: 0 }}>
-        <span style={{ width: 28, height: 28, borderRadius: '50%', background: official ? 'var(--navy-800)' : 'var(--paper-2)', color: official ? 'var(--on-action)' : 'var(--ink-2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <span style={{ width: 28, height: 28, borderRadius: '50%', background: official ? 'var(--brand-800)' : 'var(--paper-2)', color: official ? 'var(--on-action)' : 'var(--ink-2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <Icon name={AUDIT_ICONS[kind] || 'history'} size={16} />
         </span>
         {!last ? <span style={{ flex: 1, width: 2, background: 'var(--line)', marginTop: 2, minHeight: 12 }}></span> : null}

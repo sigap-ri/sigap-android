@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Tambah / ubah Area Pantau (watch-areas.jsx bagian draft): peta (ketuk = pindah titik pusat), sheet berisi nama,
+  alamat, slider radius (langsung terlihat di peta), catatan notifikasi; bilah Hapus + Simpan.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/edit_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sigap_paper"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/edit_toolbar"
+        style="@style/Widget.Sigap.Toolbar.Paper"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <id.sigapri.map.AreaMapView
+        android:id="@+id/edit_map"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/sigap_layout_area_edit_map" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/sigap_layout_area_sheet_overlap_neg"
+        android:layout_weight="1"
+        android:background="@drawable/sigap_bg_sheet"
+        android:elevation="8dp"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/sigap_layout_sheet_handle_zone">
+
+            <View
+                android:layout_width="32dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center"
+                android:background="@drawable/sigap_sheet_handle" />
+        </FrameLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:divider="@drawable/space_v16"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/sigap_space_5"
+                android:paddingTop="@dimen/sigap_space_1"
+                android:paddingEnd="@dimen/sigap_space_5"
+                android:paddingBottom="@dimen/sigap_space_4"
+                android:showDividers="middle">
+
+                <LinearLayout
+                    android:id="@+id/edit_current"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <id.sigapri.designsystem.view.SigapIconView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/sigap_space_3"
+                        android:textColor="@color/sigap_brand_800"
+                        app:symbol="my_location"
+                        app:symbolSize="20dp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/edit_current_name"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.Sigap.TitleS"
+                            android:textColor="@color/sigap_ink_1" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/sigap_layout_gap_2"
+                            android:text="@string/areas_current_note"
+                            android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                            android:textColor="@color/sigap_ink_2" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <id.sigapri.designsystem.view.SigapTextField
+                    android:id="@+id/edit_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/areas_name_placeholder"
+                    android:inputType="textCapWords"
+                    app:fieldLabel="@string/areas_name" />
+
+                <id.sigapri.designsystem.view.SigapTextField
+                    android:id="@+id/edit_address"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/sigap_search_placeholder"
+                    android:inputType="textPostalAddress"
+                    app:fieldLabel="@string/areas_address"
+                    app:symbol="search" />
+
+                <id.sigapri.designsystem.view.SigapSliderView
+                    android:id="@+id/edit_radius"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:id="@+id/edit_radius_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:drawablePadding="@dimen/sigap_space_2"
+                    android:text="@string/areas_radius_note"
+                    android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                    android:textColor="@color/sigap_ink_2" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_top_line"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/sigap_space_4"
+            android:paddingTop="@dimen/sigap_layout_action_bar_top"
+            android:paddingEnd="@dimen/sigap_space_4"
+            android:paddingBottom="@dimen/sigap_space_4">
+
+            <id.sigapri.designsystem.view.SigapButton
+                android:id="@+id/edit_delete"
+                style="@style/Widget.Sigap.Button.Text.Danger"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/sigap_space_2"
+                android:text="@string/areas_delete"
+                app:symbol="delete" />
+
+            <id.sigapri.designsystem.view.SigapButton
+                android:id="@+id/edit_save"
+                style="@style/Widget.Sigap.Button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/areas_save" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

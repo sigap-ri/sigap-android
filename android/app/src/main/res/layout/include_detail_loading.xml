@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Skeleton Detail (states.jsx DetailStateScreen loading) mengikuti tata letak asli. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:accessibilityLiveRegion="polite"
+    android:contentDescription="@string/detail_loading"
+    android:orientation="vertical"
+    android:visibility="gone">
+
+    <LinearLayout
+        android:id="@+id/detail_skeleton"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@drawable/space_v24"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/sigap_space_4"
+        android:paddingTop="@dimen/sigap_space_1"
+        android:paddingEnd="@dimen/sigap_space_4"
+        android:showDividers="middle">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/space_v10"
+            android:orientation="vertical"
+            android:showDividers="middle">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="@dimen/sigap_layout_detail_glyph"
+                    android:layout_height="@dimen/sigap_layout_detail_glyph"
+                    android:background="@drawable/sigap_bg_skeleton_circle" />
+
+                <View
+                    android:layout_width="@dimen/sigap_layout_skeleton_cat_w"
+                    android:layout_height="@dimen/sigap_layout_skeleton_line"
+                    android:layout_marginStart="@dimen/sigap_space_2"
+                    android:background="@drawable/sigap_bg_skeleton" />
+
+                <View
+                    android:layout_width="@dimen/sigap_layout_skeleton_status_w"
+                    android:layout_height="@dimen/sigap_layout_skeleton_title"
+                    android:layout_marginStart="@dimen/sigap_space_2"
+                    android:background="@drawable/sigap_bg_skeleton" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/sigap_layout_skeleton_title"
+                android:layout_marginEnd="28dp"
+                android:background="@drawable/sigap_bg_skeleton" />
+
+            <View
+                android:layout_width="180dp"
+                android:layout_height="@dimen/sigap_layout_skeleton_title"
+                android:background="@drawable/sigap_bg_skeleton" />
+
+            <View
+                android:layout_width="260dp"
+                android:layout_height="@dimen/sigap_layout_skeleton_line"
+                android:background="@drawable/sigap_bg_skeleton" />
+
+            <View
+                android:layout_width="150dp"
+                android:layout_height="@dimen/sigap_layout_skeleton_line_xs"
+                android:background="@drawable/sigap_bg_skeleton" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="112dp"
+            android:background="@drawable/sigap_bg_skeleton" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/sigap_layout_skeleton_card_tall"
+            android:background="@drawable/sigap_bg_skeleton" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/sigap_layout_skeleton_card_ai"
+            android:background="@drawable/sigap_bg_skeleton" />
+    </LinearLayout>
+</LinearLayout>

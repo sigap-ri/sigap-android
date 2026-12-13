@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Banner offline (OfflineBanner.jsx): surface-inverse, ikon cloud_off 20, "Offline · data terakhir HH.MM", Coba lagi. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <id.sigapri.designsystem.view.SigapIconView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/sigap_space_3"
+        android:textColor="@color/sigap_text_on_inverse"
+        app:symbol="cloud_off"
+        app:symbolSize="20dp" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/sigap_offline_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Sigap.TitleS"
+            android:textColor="@color/sigap_text_on_inverse" />
+
+        <TextView
+            android:id="@+id/sigap_offline_detail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+            android:textColor="@color/sigap_text_on_inverse_muted"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/sigap_offline_retry"
+        style="@style/Widget.Sigap.Button.Text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/sigap_space_3"
+        android:text="@string/sigap_retry"
+        android:textColor="@color/sigap_text_on_inverse"
+        android:visibility="gone" />
+</merge>

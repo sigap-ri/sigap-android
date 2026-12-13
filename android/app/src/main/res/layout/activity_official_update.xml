@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  "Tulis Update Resmi" (officer.jsx OfficialUpdateForm): top bar (Batal), bar mode petugas, ringkasan kejadian, isi
+  (TextArea 5 baris), tautan sumber, kirim notifikasi, pratinjau OfficialNotice untuk warga; bilah Terbitkan + catatan.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/upd_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sigap_paper"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/upd_toolbar"
+        style="@style/Widget.Sigap.Toolbar.Paper"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:title="@string/officer_form_title" />
+
+    <include
+        android:id="@+id/upd_officer"
+        layout="@layout/sigap_view_officer_bar" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/space_v20"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/sigap_space_4"
+            android:paddingTop="@dimen/sigap_space_4"
+            android:paddingEnd="@dimen/sigap_space_4"
+            android:paddingBottom="@dimen/sigap_space_6"
+            android:showDividers="middle">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_md"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/sigap_space_3">
+
+                <id.sigapri.designsystem.view.CategoryGlyphView
+                    android:id="@+id/upd_glyph"
+                    android:layout_width="@dimen/sigap_layout_glyph_36"
+                    android:layout_height="@dimen/sigap_layout_glyph_36"
+                    android:layout_marginEnd="@dimen/sigap_space_3" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/upd_title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.Sigap.TitleS"
+                        android:textColor="@color/sigap_ink_1" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sigap_space_1"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <id.sigapri.designsystem.view.StatusChipView
+                            android:id="@+id/upd_status"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/sigap_layout_gap_6" />
+
+                        <TextView
+                            android:id="@+id/upd_reports"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                            android:textColor="@color/sigap_ink_3" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <id.sigapri.designsystem.view.SigapTextArea
+                android:id="@+id/upd_body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:maxLength="500"
+                android:minLines="5"
+                app:fieldHelper="@string/officer_form_body_helper"
+                app:fieldLabel="@string/officer_form_body" />
+
+            <id.sigapri.designsystem.view.SigapTextField
+                android:id="@+id/upd_source"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/officer_form_source_placeholder"
+                android:inputType="textUri"
+                app:fieldLabel="@string/officer_form_source"
+                app:symbol="link" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/sigap_bg_card_lg"
+                android:paddingStart="@dimen/sigap_space_4"
+                android:paddingEnd="@dimen/sigap_space_4">
+
+                <id.sigapri.designsystem.view.SwitchRowView
+                    android:id="@+id/upd_notify"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:divider="@drawable/space_v10"
+                android:orientation="vertical"
+                android:showDividers="middle">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityHeading="true"
+                    android:text="@string/officer_form_preview"
+                    android:textAppearance="@style/TextAppearance.Sigap.TitleS"
+                    android:textColor="@color/sigap_ink_1" />
+
+                <include
+                    android:id="@+id/upd_preview"
+                    layout="@layout/sigap_view_official_notice" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_white_top_line"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/sigap_space_4"
+        android:paddingTop="@dimen/sigap_space_3"
+        android:paddingEnd="@dimen/sigap_space_4"
+        android:paddingBottom="@dimen/sigap_space_4">
+
+        <id.sigapri.designsystem.view.SigapButton
+            android:id="@+id/upd_publish"
+            style="@style/Widget.Sigap.Button.Large"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/officer_form_publish"
+            app:symbol="campaign" />
+
+        <TextView
+            android:id="@+id/upd_footer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sigap_space_2"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+            android:textColor="@color/sigap_ink_3" />
+    </LinearLayout>
+</LinearLayout>

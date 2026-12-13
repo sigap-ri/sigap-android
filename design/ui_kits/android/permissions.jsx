@@ -25,12 +25,12 @@ const PERMISSION_COPY = {
 
 function SystemPermissionDialog({ text, icon, onChoose }) {
   const { Icon } = window.SIGAPRIDesignSystem_796cd8;
-  const opt = (label, v) => <button key={v} type="button" onClick={() => onChoose(v)} style={{ minHeight: 48, border: 0, borderRadius: 999, background: 'var(--navy-50)', color: 'var(--navy-800)', font: 'var(--type-label-l)', cursor: 'pointer' }}>{label}</button>;
+  const opt = (label, v) => <button key={v} type="button" onClick={() => onChoose(v)} style={{ minHeight: 48, border: 0, borderRadius: 999, background: 'var(--brand-50)', color: 'var(--brand-800)', font: 'var(--type-label-l)', cursor: 'pointer' }}>{label}</button>;
   return (
     <React.Fragment>
       <div style={{ position: 'absolute', inset: 0, background: 'var(--scrim)', zIndex: 20 }}></div>
       <div role="dialog" style={{ position: 'absolute', left: 24, right: 24, top: '50%', transform: 'translateY(-50%)', background: 'var(--white)', borderRadius: 28, padding: 24, zIndex: 21, display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'center' }}>
-        <Icon name={icon} size={24} color="var(--navy-800)" />
+        <Icon name={icon} size={24} color="var(--brand-800)" />
         <p style={{ margin: 0, font: 'var(--type-title-m)', color: 'var(--ink-1)', textAlign: 'center' }}>{text}</p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignSelf: 'stretch' }}>
           {[opt('Saat aplikasi digunakan', 'while'), opt('Hanya kali ini', 'once'), opt('Jangan izinkan', 'deny')]}
@@ -49,8 +49,8 @@ function PermissionScreen({ kind = 'location', step = 1, total = 2, onDone }) {
     <div style={{ position: 'relative', width: 360, height: 800, display: 'flex', flexDirection: 'column', background: 'var(--paper)', overflow: 'hidden' }}>
       <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', scrollbarWidth: 'none', padding: '32px 24px 16px', display: 'flex', flexDirection: 'column', gap: 20 }}>
         <span style={{ font: 'var(--type-label-m)', color: 'var(--ink-3)' }}>{'Langkah ' + step + ' dari ' + total}</span>
-        <span style={{ width: 72, height: 72, borderRadius: '50%', background: 'var(--navy-100)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <Icon name={c.icon} size={36} color="var(--navy-800)" fill />
+        <span style={{ width: 72, height: 72, borderRadius: '50%', background: 'var(--brand-100)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <Icon name={c.icon} size={36} color="var(--brand-800)" fill />
         </span>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <h2 style={{ margin: 0, font: 'var(--type-headline-l)', color: 'var(--ink-1)' }}>{c.title}</h2>
@@ -59,7 +59,7 @@ function PermissionScreen({ kind = 'location', step = 1, total = 2, onDone }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           {c.points.map(p => (
             <div key={p[1]} style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}>
-              <Icon name={p[0]} size={22} color="var(--navy-800)" />
+              <Icon name={p[0]} size={22} color="var(--brand-800)" />
               <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                 <span style={{ font: 'var(--type-title-s)', color: 'var(--ink-1)' }}>{p[1]}</span>
                 <span style={{ font: 'var(--type-body-m)', color: 'var(--ink-2)' }}>{p[2]}</span>
@@ -130,7 +130,7 @@ function PermissionDeniedScreen({ kind = 'location', onContinue, onBack }) {
         {list('Tetap bisa dipakai', c.works, 'check_circle', 'var(--success)')}
         {list('Tidak tersedia', c.blocked, 'remove_circle_outline', 'var(--ink-3)')}
         <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 12, background: 'var(--paper-2)' }}>
-          <Icon name="settings" size={18} color="var(--navy-800)" />
+          <Icon name="settings" size={18} color="var(--brand-800)" />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             <span style={{ font: 'var(--type-title-s)', color: 'var(--ink-1)' }}>Cara menyalakan lagi</span>
             <span style={{ font: 'var(--type-body-s)', color: 'var(--ink-2)', textWrap: 'pretty' }}>{c.steps}</span>

@@ -54,7 +54,7 @@ export function IncidentFeedCard({ category, status = 'active', statusMeta, titl
       </button>
       <div style={{ display: 'flex', borderTop: '1px solid var(--line)' }}>
         <button type="button" aria-pressed={confirmed} onClick={onConfirm}
-          style={{ flex: 1, minHeight: 48, border: 0, borderRight: '1px solid var(--line)', background: confirmed ? 'var(--navy-50)' : 'none', color: confirmed ? 'var(--navy-800)' : 'var(--ink-2)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>
+          style={{ flex: 1, minHeight: 48, border: 0, borderRight: '1px solid var(--line)', background: confirmed ? 'var(--brand-50)' : 'none', color: confirmed ? 'var(--brand-800)' : 'var(--ink-2)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>
           <Icon name={confirmed ? 'check' : 'visibility'} size={18} />{confirmed ? 'Dikonfirmasi' : 'Saya melihat ini'}
         </button>
         <button type="button" onClick={onComment}

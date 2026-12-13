@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Isi "Aturan komunitas" (rules.jsx RulesScreen), dimasukkan ke doc_content (jarak antarbagian 24).
+  Daftar dari assets/content/rules.json diisi baris item_*.xml oleh DocActivity.
+-->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <LinearLayout style="@style/Widget.Sigap.Doc.Section">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityHeading="true"
+            android:text="@string/rules_heading"
+            android:textAppearance="@style/TextAppearance.Sigap.HeadlineM"
+            android:textColor="@color/sigap_ink_1" />
+
+        <TextView
+            android:id="@+id/rules_intro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textAppearance="@style/TextAppearance.Sigap.BodyM"
+            android:textColor="@color/sigap_ink_2" />
+    </LinearLayout>
+
+    <!-- Yang berguna -->
+    <LinearLayout style="@style/Widget.Sigap.Doc.Section">
+
+        <TextView
+            style="@style/Widget.Sigap.Doc.Title"
+            android:text="@string/rules_useful" />
+
+        <LinearLayout
+            android:id="@+id/rules_dos"
+            style="@style/Widget.Sigap.Doc.List" />
+    </LinearLayout>
+
+    <!-- Yang tidak boleh -->
+    <LinearLayout style="@style/Widget.Sigap.Doc.Section">
+
+        <TextView
+            style="@style/Widget.Sigap.Doc.Title"
+            android:text="@string/rules_forbidden" />
+
+        <TextView
+            style="@style/Widget.Sigap.Doc.Sub"
+            android:text="@string/rules_forbidden_sub" />
+
+        <LinearLayout
+            android:id="@+id/rules_donts"
+            style="@style/Widget.Sigap.Doc.Card" />
+    </LinearLayout>
+
+    <!-- Penegakan -->
+    <LinearLayout style="@style/Widget.Sigap.Doc.Section">
+
+        <TextView
+            style="@style/Widget.Sigap.Doc.Title"
+            android:text="@string/rules_enforcement" />
+
+        <LinearLayout
+            android:id="@+id/rules_enforcement"
+            style="@style/Widget.Sigap.Doc.List" />
+    </LinearLayout>
+
+    <include
+        android:id="@+id/rules_note"
+        layout="@layout/item_doc_note" />
+
+    <id.sigapri.designsystem.view.SigapButton
+        android:id="@+id/rules_next"
+        style="@style/Widget.Sigap.Button.Secondary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/rules_read_privacy"
+        app:symbol="policy" />
+</merge>

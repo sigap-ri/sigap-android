@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Turunan gaya teks yang dipakai komponen (padanan .copy(fontWeight = …) di Compose).
+     Berat lewat file font tunggal: textFontWeight saja diabaikan AppCompatTextView. -->
+<resources>
+    <style name="TextAppearance.Sigap.LabelM.Bold">
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="fontFamily">@font/inter_bold</item>
+        <item name="android:textFontWeight">700</item>
+    </style>
+    <style name="TextAppearance.Sigap.LabelL.Bold">
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="fontFamily">@font/inter_bold</item>
+        <item name="android:textFontWeight">700</item>
+    </style>
+    <style name="TextAppearance.Sigap.BodyM.Semibold">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:textFontWeight">600</item>
+    </style>
+    <style name="TextAppearance.Sigap.BodyS.Semibold">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:textFontWeight">600</item>
+    </style>
+    <!-- Appearance bawaan tema (TextView/EditText tanpa gaya eksplisit): ukuran AppCompat + Inter. -->
+    <style name="TextAppearance.Sigap.Fallback.Small" parent="TextAppearance.AppCompat.Small">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+    </style>
+    <style name="TextAppearance.Sigap.Fallback.Medium" parent="TextAppearance.AppCompat.Medium">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+    </style>
+    <style name="TextAppearance.Sigap.Fallback.Large" parent="TextAppearance.AppCompat.Large">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+    </style>
+    <style name="TextAppearance.Sigap.Fallback.MediumInverse" parent="TextAppearance.AppCompat.Medium.Inverse">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+    </style>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bilah bawah padat: putih + garis atas 1dp line. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/sigap_line" />
+        </shape>
+    </item>
+    <item android:top="@dimen/sigap_layout_hairline">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/sigap_white" />
+        </shape>
+    </item>
+</layer-list>

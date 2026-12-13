@@ -28,102 +28,62 @@ import id.sigapri.core.model.SigapJson
 import id.sigapri.core.model.StillHappeningAnswer
 import id.sigapri.core.model.UserProfile
 import id.sigapri.core.model.WatchArea
-import io.github.jan.supabase.SupabaseClient
-import io.github.jan.supabase.auth.Auth
-import io.github.jan.supabase.auth.MemoryCodeVerifierCache
-import io.github.jan.supabase.auth.MemorySessionManager
-import io.github.jan.supabase.auth.auth
-import io.github.jan.supabase.createSupabaseClient
-import io.github.jan.supabase.exceptions.RestException
-import io.github.jan.supabase.postgrest.Postgrest
-import io.github.jan.supabase.postgrest.exception.PostgrestRestException
-import io.github.jan.supabase.postgrest.postgrest
-import io.github.jan.supabase.postgrest.rpc
-import io.github.jan.supabase.realtime.Realtime
-import io.github.jan.supabase.serializer.KotlinXSerializer
-import io.github.jan.supabase.storage.Storage
-import io.github.jan.supabase.storage.resumable.MemoryResumableCache
-import io.github.jan.supabase.storage.resumable.ResumableUpload
-import io.github.jan.supabase.storage.storage
-import io.ktor.client.engine.HttpClientEngine
-import io.ktor.client.plugins.HttpRequestTimeoutException
-import io.ktor.http.ContentType
-import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
+import okhttp3.MediaType
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.RequestBody
+import okhttp3.RequestBody.Companion.toRequestBody
+import okio.BufferedSink
 import java.io.IOException
-import kotlin.time.Duration.Companion.seconds
 
 /** Backend gabungan varian prod. */
 interface ProdBackend : IncidentBackend, ReportBackend, UserBackend, OfficerBackend
 
 /**
- * Membuat klien Supabase SIGAP (Auth OTP telepon, Postgrest, Storage resumable/TUS, Realtime).
- * Default: sesi & cache unggahan TUS disimpan di perangkat sehingga unggahan foto bisa dilanjutkan setelah proses mati.
- * [inMemoryStorage] hanya untuk uji JVM (tanpa SharedPreferences dan lifecycle Android).
- */
-fun createSigapSupabase(
-    url: String,
-    anonKey: String,
-    engine: HttpClientEngine? = null,
-    inMemoryStorage: Boolean = false,
-): SupabaseClient =
-    createSupabaseClient(supabaseUrl = url, supabaseKey = anonKey) {
-        defaultSerializer = KotlinXSerializer(SigapJson)
-        if (engine != null) httpEngine = engine
-        install(Auth) {
-            if (inMemoryStorage) {
-                sessionManager = MemorySessionManager()
-                codeVerifierCache = MemoryCodeVerifierCache()
-                autoLoadFromStorage = false
-                alwaysAutoRefresh = false
-                enableLifecycleCallbacks = false
-            }
-        }
-        install(Postgrest)
-        install(Storage) {
-            if (inMemoryStorage) resumable { cache = MemoryResumableCache() }
-        }
-        install(Realtime)
-    }
-
-/**
- * Implementasi kontrak backend di atas Supabase, mengikuti usulan docs/data-contract.md §3 (RPC) & §4 (Storage).
+ * Implementasi kontrak backend di atas REST Supabase lewat Retrofit (S10), mengikuti usulan docs/data-contract.md
+ * §3 (RPC) & §4 (Storage).
  * Kesalahan: jaringan/timeout/5xx → IOException (worker mencoba ulang); 4xx → [BackendException] (permanen).
  * Data perangkat (pencarian terakhir, kontak "Saya aman") tidak pernah dikirim ke server.
  */
-class SupabaseBackend(private val client: SupabaseClient) : ProdBackend {
+class SupabaseBackend(private val api: SupabaseClients) : ProdBackend {
 
-    private suspend fun <T> call(block: suspend () -> T): T = try {
-        block()
-    } catch (e: RestException) {
-        val pgCode = (e as? PostgrestRestException)?.code
-        if (e.statusCode >= 500 || e.statusCode == 408 || e.statusCode == 429) throw IOException("Server ${e.statusCode}: ${e.error}", e)
+    /**
+     * Jalankan permintaan Retrofit lalu petakan status: jaringan/timeout (IOException dari OkHttp), 5xx, 408, 429,
+     * 401 dan SQLSTATE 28000 → IOException (dicoba ulang); 4xx lain → [BackendException] permanen.
+     */
+    private suspend fun <T> call(block: suspend () -> retrofit2.Response<T>): retrofit2.Response<T> {
+        val response = block()
+        if (response.isSuccessful) return response
+        val code = response.code()
+        val raw = response.errorBody()?.string().orEmpty()
+        val error = runCatching { api.gson.fromJson(raw, PostgrestError::class.java) }.getOrNull()
+        val message = error?.message ?: raw.ifBlank { "HTTP $code" }
+        if (code >= 500 || code == 408 || code == 429) throw IOException("Server $code: $message")
         // Belum masuk / sesi kedaluwarsa (401, atau RAISE 28000 di RPC): bukan penolakan isi — laporan menunggu di outbox
         // dan dicoba lagi setelah pengguna masuk (offline-first: "Kirim Laporan" tidak pernah gagal permanen).
-        if (e.statusCode == 401 || pgCode == AUTH_REQUIRED) throw IOException("Belum masuk / sesi berakhir: ${e.error}", e)
-        // `error` = pesan server; kode Postgres (mis. P0001 dari RAISE di RPC) bila ada.
-        throw BackendException(pgCode ?: "http_${e.statusCode}", e.error)
-    } catch (e: HttpRequestTimeoutException) {
-        throw IOException(e.message, e)
+        if (code == 401 || error?.code == AUTH_REQUIRED) throw IOException("Belum masuk / sesi berakhir: $message")
+        throw BackendException(error?.code ?: "http_$code", message)
     }
 
-    private suspend fun <T> rpc(function: String, params: JsonObject, serializer: KSerializer<T>): T = call {
-        val result = client.postgrest.rpc(function, params)
-        SigapJson.decodeFromString(serializer, result.data)
+    private fun json(value: JsonObject): RequestBody = value.toString().toRequestBody(JSON)
+
+    private suspend fun <T> rpc(function: String, params: JsonObject, serializer: KSerializer<T>): T {
+        val body = call { api.rest.rpc(function, json(params)) }.body()?.string().orEmpty()
+        return SigapJson.decodeFromString(serializer, body)
     }
 
     /** RPC `returns void` — PostgREST menjawab tanpa isi, jadi tidak di-decode. */
     private suspend fun rpcUnit(function: String, params: JsonObject) {
-        call { client.postgrest.rpc(function, params) }
+        call { api.rest.rpc(function, json(params)) }.body()?.close()
     }
 
     private inline fun <reified P> params(value: P, serializer: KSerializer<P>): JsonObject =
@@ -186,54 +146,35 @@ class SupabaseBackend(private val client: SupabaseClient) : ProdBackend {
         rpc("submit_report", params(payload, SubmitReportPayload.serializer()), SubmitReportResult.serializer())
 
     override suspend fun uploadPhoto(reportId: String, photoId: String, position: Int, bytes: ByteArray, onProgress: suspend (Float) -> Unit) {
-        val owner = client.auth.currentUserOrNull()?.id ?: throw BackendException("unauthenticated", "Sesi berakhir")
+        val owner = api.sessions.session.value?.userId?.takeIf { it.isNotBlank() } ?: throw BackendException("unauthenticated", "Sesi berakhir")
         val path = "$owner/$reportId/$position.jpg"
-        call {
-            try {
-                val upload = client.storage.from(PHOTO_BUCKET).resumable.createOrContinueUpload(bytes, source = photoId, path = path) {
-                    upsert = false
-                    contentType = ContentType.Image.JPEG
-                }
-                upload.uploadUntilStalled(onProgress)
-            } catch (e: IllegalStateException) {
-                throw mapTusFailure(e) ?: return@call // null = objek sudah ada (percobaan sebelumnya sampai)
-            }
-        }
+        upload(PHOTO_BUCKET, path, bytes, JPEG, onProgress)
         rpcUnit("register_report_photo", params(PhotoParams(reportId, photoId, position, path, bytes.size), PhotoParams.serializer()))
         onProgress(1f)
     }
 
     /**
-     * Klien TUS supabase-kt mencoba ulang sendiri tanpa batas saat jaringan putus. Agar WorkManager yang mengatur backoff
-     * (CLAUDE.md » Offline-first), percobaan dihentikan bila tidak ada kemajuan selama [STALL_LIMIT]; percobaan berikutnya
-     * melanjutkan dari offset server (cache TUS).
+     * Unggah satu objek (POST Storage, `x-upsert: false`). Objek yang sudah ada (percobaan sebelumnya sampai) dihitung
+     * berhasil. Kemajuan dilaporkan dari jumlah byte yang ditulis OkHttp; koneksi macet > batas waktu tulis → IOException.
      */
-    private suspend fun ResumableUpload.uploadUntilStalled(onProgress: suspend (Float) -> Unit) = coroutineScope {
-        var stalled = false
-        val uploading = launch { startOrResumeUploading() }
-        val watchdog = launch {
-            stateFlow.map { it.progress }.distinctUntilChanged().collectLatest { p ->
-                onProgress(p)
-                delay(STALL_LIMIT)
-                stalled = true
-                uploading.cancel()
+    private suspend fun upload(bucket: String, path: String, bytes: ByteArray, type: MediaType, onProgress: suspend (Float) -> Unit) {
+        val progress = MutableStateFlow(0f)
+        val response = withContext(Dispatchers.IO) {
+            val reporter = CoroutineScope(coroutineContext).launch { progress.collect { onProgress(it) } }
+            try {
+                api.rest.upload(bucket, path, ProgressBody(bytes, type) { progress.value = it })
+            } finally {
+                reporter.cancel()
             }
         }
-        uploading.join()
-        watchdog.cancel()
-        if (stalled) throw IOException("Unggah foto tidak maju selama ${STALL_LIMIT.inWholeSeconds} detik")
-    }
-
-    /** Kegagalan klien TUS (IllegalStateException) → null bila objek sudah ada, selain itu IOException/BackendException. */
-    private fun mapTusFailure(e: IllegalStateException): Exception? {
-        val message = e.message.orEmpty()
-        if (message.startsWith("Specified path already exists") || message.startsWith("File already uploaded")) return null
-        val status = Regex("""status (\d{3})""").find(message)?.groupValues?.get(1)?.toInt()
-        return if (status != null && status in 400..499 && status != 408 && status != 429) {
-            BackendException("upload_$status", message)
-        } else {
-            IOException(message, e)
-        }
+        if (response.isSuccessful) return
+        val code = response.code()
+        val raw = response.errorBody()?.string().orEmpty()
+        val error = runCatching { api.gson.fromJson(raw, StorageError::class.java) }.getOrNull()
+        if (code == 409 || error?.statusCode == "409" || error?.error == "Duplicate") return
+        val message = error?.message ?: raw.ifBlank { "HTTP $code" }
+        if (code >= 500 || code == 408 || code == 429 || code == 401) throw IOException("Unggah gagal $code: $message")
+        throw BackendException("upload_$code", message)
     }
 
     override suspend fun reportStatus(ids: List<String>): List<ReportStatusResult> =
@@ -287,10 +228,10 @@ class SupabaseBackend(private val client: SupabaseClient) : ProdBackend {
 
     /** Lampiran (surat tugas) diunggah dulu ke bucket privat `agency-docs/{uid}/…`, lalu path-nya ikut pengajuan. */
     override suspend fun submitAgencyApplication(application: AgencyApplication, document: ByteArray?): AgencyApplicationStatus {
-        val owner = client.auth.currentUserOrNull()?.id ?: throw IOException("Belum masuk")
+        val owner = api.sessions.session.value?.userId?.takeIf { it.isNotBlank() } ?: throw IOException("Belum masuk")
         val path = document?.let { bytes ->
             val p = "$owner/${java.util.UUID.randomUUID()}-${application.documentName.replace(Regex("[^A-Za-z0-9._-]"), "_")}"
-            call { client.storage.from(AGENCY_DOCS_BUCKET).upload(p, bytes) { upsert = false } }
+            upload(AGENCY_DOCS_BUCKET, p, bytes, OCTET_STREAM) {}
             p
         }
         return rpc(
@@ -325,9 +266,26 @@ class SupabaseBackend(private val client: SupabaseClient) : ProdBackend {
         /** SQLSTATE `invalid_authorization_specification` — dipakai RPC usulan saat `auth.uid()` kosong. */
         const val AUTH_REQUIRED = "28000"
 
-        /** Batas tanpa kemajuan per percobaan unggah sebelum diserahkan ke backoff WorkManager. */
-        val STALL_LIMIT = 30.seconds
+        private val JSON = "application/json".toMediaType()
+        private val JPEG = "image/jpeg".toMediaType()
+        private val OCTET_STREAM = "application/octet-stream".toMediaType()
     }
+}
+
+/** Isi unggahan yang melaporkan kemajuan (0..1) per potongan 8 KB yang ditulis OkHttp. */
+private class ProgressBody(private val bytes: ByteArray, private val type: MediaType, private val onProgress: (Float) -> Unit) : RequestBody() {
+    override fun contentType(): MediaType = type
+    override fun contentLength(): Long = bytes.size.toLong()
+    override fun writeTo(sink: BufferedSink) {
+        var written = 0
+        while (written < bytes.size) {
+            val n = minOf(CHUNK, bytes.size - written)
+            sink.write(bytes, written, n)
+            written += n
+            onProgress(written.toFloat() / bytes.size)
+        }
+    }
+    private companion object { const val CHUNK = 8 * 1024 }
 }
 
 /**

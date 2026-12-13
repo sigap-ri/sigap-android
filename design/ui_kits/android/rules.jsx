@@ -87,7 +87,7 @@ function PrivacyScreen({ onBack, onHelp }) {
             <React.Fragment key={r.label}>
               {i > 0 ? <div style={{ height: 1, background: 'var(--line)' }}></div> : null}
               <button type="button" style={{ width: '100%', minHeight: 56, display: 'flex', gap: 14, alignItems: 'center', padding: '10px 0', border: 0, background: 'none', textAlign: 'left', cursor: 'pointer', fontFamily: 'var(--font-sans)' }}>
-                <Icon name={r.icon} size={20} color="var(--navy-800)" />
+                <Icon name={r.icon} size={20} color="var(--brand-800)" />
                 <span style={{ flex: 1, font: 'var(--type-body-l)', color: 'var(--ink-1)' }}>{r.label}</span>
                 <Icon name="chevron_right" size={20} color="var(--ink-3)" />
               </button>

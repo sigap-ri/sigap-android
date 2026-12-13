@@ -89,13 +89,13 @@ function HomeScreen({ offline = false, dense = false, initialSheet, onOpenIncide
           </div>
           {offline ? (
             <div style={{ margin: '0 16px 4px', padding: '10px 12px', borderRadius: 12, background: 'var(--paper)', display: 'flex', gap: 10, alignItems: 'flex-start', font: 'var(--type-body-s)', color: 'var(--ink-2)' }}>
-              <Icon name="schedule_send" size={18} color="var(--navy-800)" />
+              <Icon name="schedule_send" size={18} color="var(--brand-800)" />
               <span>Kamu tetap bisa melapor. Laporan disimpan di HP dan dikirim otomatis saat sinyal kembali.</span>
             </div>
           ) : null}
           {!offline && alertInArea && onSafety ? (
             <div style={{ margin: '0 16px 6px', padding: '8px 4px 8px 12px', borderRadius: 12, background: 'var(--paper-2)', display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Icon name="volunteer_activism" size={18} color="var(--navy-800)" />
+              <Icon name="volunteer_activism" size={18} color="var(--brand-800)" />
               <span style={{ flex: 1, font: 'var(--type-body-s)', color: 'var(--ink-2)' }}>Ada kejadian di areamu.</span>
               <Button variant="text" onClick={onSafety}>Kabari keluarga</Button>
             </div>

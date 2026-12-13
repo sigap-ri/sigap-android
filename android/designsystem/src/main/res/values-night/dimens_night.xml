@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Scrim gelap: scrim rgba(0,0,0,.58). -->
+    <item name="sigap_scrim_dim" format="float" type="dimen">0.58</item>
+</resources>

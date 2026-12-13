@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Tab Profil (profile.jsx, padanan ProfileScreens.kt): kartu tamu / identitas, catatan anonim, kontribusi (3 kartu),
+  kelompok Akun · Pengaturan · Tentang (ProfileRow di kartu), logo + versi, menu debug (varian mock).
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sigap_paper">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/profile_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/space_v20"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/sigap_space_4"
+            android:paddingEnd="@dimen/sigap_space_4"
+            android:paddingBottom="@dimen/sigap_space_6"
+            android:showDividers="middle">
+
+            <!-- Tamu -->
+            <LinearLayout
+                android:id="@+id/profile_guest"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/sigap_bg_card_lg"
+                android:divider="@drawable/space_v12"
+                android:orientation="vertical"
+                android:padding="@dimen/sigap_space_4"
+                android:showDividers="middle">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityHeading="true"
+                    android:text="@string/login_title"
+                    android:textAppearance="@style/TextAppearance.Sigap.TitleL"
+                    android:textColor="@color/sigap_ink_1" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/login_body"
+                    android:textAppearance="@style/TextAppearance.Sigap.BodyM"
+                    android:textColor="@color/sigap_ink_2" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/login_guest_note"
+                    android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                    android:textColor="@color/sigap_ink_3" />
+
+                <id.sigapri.designsystem.view.SigapButton
+                    android:id="@+id/profile_sign_in"
+                    style="@style/Widget.Sigap.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/otp_submit" />
+            </LinearLayout>
+
+            <!-- Identitas -->
+            <LinearLayout
+                android:id="@+id/profile_identity"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/profile_initials"
+                    android:layout_width="@dimen/sigap_layout_badge_64"
+                    android:layout_height="@dimen/sigap_layout_badge_64"
+                    android:layout_marginEnd="@dimen/sigap_layout_note_padding"
+                    android:background="@drawable/bg_circle_brand_100"
+                    android:gravity="center"
+                    android:importantForAccessibility="no"
+                    android:textAppearance="@style/TextAppearance.Sigap.HeadlineL"
+                    android:textColor="@color/sigap_brand_800" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/profile_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:accessibilityHeading="true"
+                        android:textAppearance="@style/TextAppearance.Sigap.TitleL"
+                        android:textColor="@color/sigap_ink_1" />
+
+                    <TextView
+                        android:id="@+id/profile_phone"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sigap_layout_gap_2"
+                        android:textAppearance="@style/TextAppearance.Sigap.BodyM"
+                        android:textColor="@color/sigap_ink_2" />
+
+                    <TextView
+                        android:id="@+id/profile_joined"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sigap_layout_gap_2"
+                        android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                        android:textColor="@color/sigap_ink_3" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Anonim -->
+            <LinearLayout
+                android:id="@+id/profile_anon"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/sigap_bg_note_paper_2"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/sigap_layout_note_padding"
+                android:paddingTop="@dimen/sigap_space_3"
+                android:paddingEnd="@dimen/sigap_layout_note_padding"
+                android:paddingBottom="@dimen/sigap_space_3">
+
+                <id.sigapri.designsystem.view.SigapIconView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/sigap_layout_gap_10"
+                    android:textColor="@color/sigap_brand_800"
+                    app:symbol="visibility_off"
+                    app:symbolSize="20dp" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/profile_anon_title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.Sigap.TitleS"
+                        android:textColor="@color/sigap_ink_1" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sigap_space_1"
+                        android:text="@string/profile_anon_body"
+                        android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                        android:textColor="@color/sigap_ink_2" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Kontribusi -->
+            <LinearLayout
+                android:id="@+id/profile_contrib"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:divider="@drawable/space_v8"
+                android:orientation="vertical"
+                android:showDividers="middle">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityHeading="true"
+                    android:text="@string/profile_contrib"
+                    android:textAppearance="@style/TextAppearance.Sigap.TitleS"
+                    android:textColor="@color/sigap_ink_2" />
+
+                <id.sigapri.designsystem.view.StatRowLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <id.sigapri.designsystem.view.StatCardView
+                        android:id="@+id/profile_stat_reports"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                    <id.sigapri.designsystem.view.StatCardView
+                        android:id="@+id/profile_stat_merged"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                    <id.sigapri.designsystem.view.StatCardView
+                        android:id="@+id/profile_stat_confirm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </id.sigapri.designsystem.view.StatRowLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/profile_contrib_note"
+                    android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                    android:textColor="@color/sigap_ink_3" />
+            </LinearLayout>
+
+            <!-- Akun -->
+            <LinearLayout
+                android:id="@+id/profile_account"
+                style="@style/Widget.Sigap.SettingsGroup">
+
+                <TextView
+                    style="@style/Widget.Sigap.SettingsGroup.Title"
+                    android:text="@string/profile_account" />
+
+                <LinearLayout style="@style/Widget.Sigap.SettingsGroup.Card">
+
+                    <id.sigapri.designsystem.view.ProfileRowView
+                        android:id="@+id/row_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/profile_name"
+                        app:symbol="badge" />
+
+                    <id.sigapri.designsystem.view.ProfileRowView
+                        android:id="@+id/row_phone"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/profile_phone"
+                        app:symbol="smartphone" />
+
+                    <id.sigapri.designsystem.view.ProfileRowView
+                        android:id="@+id/row_agency"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/profile_agency"
+                        app:symbol="shield_person" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Pengaturan -->
+            <LinearLayout style="@style/Widget.Sigap.SettingsGroup">
+
+                <TextView
+                    style="@style/Widget.Sigap.SettingsGroup.Title"
+                    android:text="@string/profile_settings" />
+
+                <LinearLayout style="@style/Widget.Sigap.SettingsGroup.Card">
+
+                    <id.sigapri.designsystem.view.ProfileRowView
+                        android:id="@+id/row_areas"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/profile_areas"
+                        app:symbol="radar" />
+
+                    <id.sigapri.designsystem.view.ProfileRowView
+                        android:id="@+id/row_notifications"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/profile_notifications"
+                        app:rowValue="@string/profile_notifications_value"
+                        app:symbol="notifications" />
+
+                    <id.sigapri.designsystem.view.ProfileRowView
+                        android:id="@+id/row_theme"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/profile_theme"
+                        app:symbol="dark_mode" />
+
+                    <id.sigapri.designsystem.view.ProfileRowView
+                        android:id="@+id/row_privacy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/privacy_settings_title"
+                        app:rowValue="@string/profile_privacy_value"
+                        app:symbol="lock" />
+
+                    <id.sigapri.designsystem.view.ProfileRowView
+                        android:id="@+id/row_history"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/history_title"
+                        app:rowValue="@string/profile_history_value"
+                        app:symbol="history" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Tentang -->
+            <LinearLayout style="@style/Widget.Sigap.SettingsGroup">
+
+                <TextView
+                    style="@style/Widget.Sigap.SettingsGroup.Title"
+                    android:text="@string/profile_about" />
+
+                <LinearLayout style="@style/Widget.Sigap.SettingsGroup.Card">
+
+                    <id.sigapri.designsystem.view.ProfileRowView
+                        android:id="@+id/row_help"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/help_title"
+                        app:rowValue="@string/profile_help_value"
+                        app:symbol="menu_book" />
+
+                    <id.sigapri.designsystem.view.ProfileRowView
+                        android:id="@+id/row_rules"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/rules_title"
+                        app:rowValue="@string/profile_rules_value"
+                        app:symbol="gavel" />
+
+                    <id.sigapri.designsystem.view.ProfileRowView
+                        android:id="@+id/row_policy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/privacy_policy_title"
+                        app:rowValue="@string/profile_privacy_policy_value"
+                        app:symbol="policy" />
+
+                    <id.sigapri.designsystem.view.ProfileRowView
+                        android:id="@+id/row_logout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/profile_logout"
+                        app:rowDanger="true"
+                        app:symbol="logout" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sigap_space_1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/sigap_layout_logo_small"
+                    android:adjustViewBounds="true"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/sigap_logo_mark" />
+
+                <TextView
+                    android:id="@+id/profile_version"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/sigap_layout_gap_6"
+                    android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                    android:textColor="@color/sigap_ink_3" />
+            </LinearLayout>
+
+            <FrameLayout
+                android:id="@+id/profile_extra"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:id="@+id/profile_top"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/sigap_glass_fallback"
+        android:orientation="vertical">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            style="@style/Widget.Sigap.Toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            app:title="@string/profile_title" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/sigap_layout_hairline"
+            android:background="@color/sigap_glass_hairline" />
+    </LinearLayout>
+</FrameLayout>

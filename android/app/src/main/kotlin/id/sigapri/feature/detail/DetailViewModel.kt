@@ -3,7 +3,6 @@ package id.sigapri.feature.detail
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.navigation.toRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.sigapri.R
 import id.sigapri.core.data.CommentRules
@@ -28,7 +27,6 @@ import id.sigapri.core.platform.SigapClock
 import id.sigapri.core.settings.AppPreferences
 import id.sigapri.core.settings.FeatureFlags
 import id.sigapri.feature.home.UiMessage
-import id.sigapri.navigation.DetailRoute
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -104,7 +102,8 @@ class DetailViewModel @Inject constructor(
     flags: FeatureFlags,
     private val clock: SigapClock,
 ) : ViewModel() {
-    val incidentId: String = savedState.toRoute<DetailRoute>().id
+    // Activity: extra Intent "id" (S3); NavHost lama: route type-safe.
+    val incidentId: String = requireNotNull(savedState.get<String>(ARG_ID))
 
     private data class Load(val loading: Boolean = true, val failed: Boolean = false)
     private data class Me(val name: String? = null, val anonDefault: Boolean = true, val officer: OfficerRole? = null)
@@ -237,4 +236,8 @@ class DetailViewModel @Inject constructor(
 
     private fun statusLabel(s: IncidentStatus): String = id.sigapri.core.data.fake.FakeBackend.STATUS_LABEL.getValue(s)
 
+    companion object {
+        /** Extra Intent id kejadian (Screens.incident). */
+        const val ARG_ID = "id"
+    }
 }

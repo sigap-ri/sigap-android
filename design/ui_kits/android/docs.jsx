@@ -30,7 +30,7 @@ function DocPoint({ icon, title, body, color }) {
   const { Icon } = window.SIGAPRIDesignSystem_796cd8;
   return (
     <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-      <Icon name={icon} size={22} color={color || 'var(--navy-800)'} />
+      <Icon name={icon} size={22} color={color || 'var(--brand-800)'} />
       <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
         <span style={{ font: 'var(--type-title-s)', color: 'var(--ink-1)' }}>{title}</span>
         {body ? <span style={{ font: 'var(--type-body-m)', color: 'var(--ink-2)', textWrap: 'pretty' }}>{body}</span> : null}
@@ -43,7 +43,7 @@ function DocNote({ icon = 'info', children }) {
   const { Icon } = window.SIGAPRIDesignSystem_796cd8;
   return (
     <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 12, background: 'var(--paper-2)', font: 'var(--type-body-s)', color: 'var(--ink-1)' }}>
-      <Icon name={icon} size={18} color="var(--navy-800)" />
+      <Icon name={icon} size={18} color="var(--brand-800)" />
       <span style={{ textWrap: 'pretty' }}>{children}</span>
     </div>
   );
@@ -105,7 +105,7 @@ function HelpScreen({ onBack, onRules }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           {H.sources.map(s => (
             <div key={s.kind} style={{ background: s.kind === 'official' ? 'var(--surface-official)' : 'var(--white)', border: s.kind === 'ai' ? '1px dashed var(--border-ai)' : '1px solid ' + (s.kind === 'official' ? 'var(--border-official)' : 'var(--line)'), borderRadius: 16, padding: 14, display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {s.kind === 'official' ? <OfficialBadge agency="BPBD DKI Jakarta" /> : s.kind === 'ai' ? <AILabel /> : <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, font: 'var(--type-label-m)', color: 'var(--ink-1)' }}><Icon name="groups" size={18} color="var(--navy-800)" />8 orang mengonfirmasi</span>}
+              {s.kind === 'official' ? <OfficialBadge agency="BPBD DKI Jakarta" /> : s.kind === 'ai' ? <AILabel /> : <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, font: 'var(--type-label-m)', color: 'var(--ink-1)' }}><Icon name="groups" size={18} color="var(--brand-800)" />8 orang mengonfirmasi</span>}
               <span style={{ font: 'var(--type-title-s)', color: 'var(--ink-1)' }}>{s.title}</span>
               <span style={{ font: 'var(--type-body-m)', color: 'var(--ink-2)', textWrap: 'pretty' }}>{s.body}</span>
             </div>

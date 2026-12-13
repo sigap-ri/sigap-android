@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Theme overlay per gaya tombol untuk SigapButton.create (tombol dibuat dari kode). Gaya widget tidak bisa dipakai
+     sebagai tema ContextThemeWrapper (bentuk & warna hilang); overlay mengarahkan materialButtonStyle ke gayanya. -->
+<resources>
+    <style name="ThemeOverlay.Sigap.Button" parent="">
+        <item name="materialButtonStyle">@style/Widget.Sigap.Button</item>
+    </style>
+    <style name="ThemeOverlay.Sigap.Button.Secondary" parent="">
+        <item name="materialButtonStyle">@style/Widget.Sigap.Button.Secondary</item>
+    </style>
+    <style name="ThemeOverlay.Sigap.Button.Tonal" parent="">
+        <item name="materialButtonStyle">@style/Widget.Sigap.Button.Tonal</item>
+    </style>
+    <style name="ThemeOverlay.Sigap.Button.Text" parent="">
+        <item name="materialButtonStyle">@style/Widget.Sigap.Button.Text</item>
+    </style>
+    <style name="ThemeOverlay.Sigap.Button.Text.Danger" parent="">
+        <item name="materialButtonStyle">@style/Widget.Sigap.Button.Text.Danger</item>
+    </style>
+    <style name="ThemeOverlay.Sigap.Button.Large" parent="">
+        <item name="materialButtonStyle">@style/Widget.Sigap.Button.Large</item>
+    </style>
+    <style name="ThemeOverlay.Sigap.Button.Large.Secondary" parent="">
+        <item name="materialButtonStyle">@style/Widget.Sigap.Button.Large.Secondary</item>
+    </style>
+    <style name="ThemeOverlay.Sigap.IconButton" parent="">
+        <item name="materialButtonStyle">@style/Widget.Sigap.IconButton</item>
+    </style>
+    <style name="ThemeOverlay.Sigap.IconButton.Filled" parent="">
+        <item name="materialButtonStyle">@style/Widget.Sigap.IconButton.Filled</item>
+    </style>
+    <style name="ThemeOverlay.Sigap.IconButton.Tonal" parent="">
+        <item name="materialButtonStyle">@style/Widget.Sigap.IconButton.Tonal</item>
+    </style>
+    <style name="ThemeOverlay.Sigap.IconButton.Outlined" parent="">
+        <item name="materialButtonStyle">@style/Widget.Sigap.IconButton.Outlined</item>
+    </style>
+    <style name="ThemeOverlay.Sigap.IconButton.Surface" parent="">
+        <item name="materialButtonStyle">@style/Widget.Sigap.IconButton.Surface</item>
+    </style>
+</resources>

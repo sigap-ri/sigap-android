@@ -1,29 +1,34 @@
 :root{
---font-sans:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+--font-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
 --fw-regular:400; /* @kind font */
 --fw-semibold:600; /* @kind font */
 --fw-bold:700; /* @kind font */
 --fw-extrabold:800; /* @kind font */
---fs-display:28px;--lh-display:36px;
---fs-headline-l:22px;--lh-headline-l:28px;
---fs-headline-m:20px;--lh-headline-m:26px;
---fs-title-l:18px;--lh-title-l:24px;
---fs-title-m:16px;--lh-title-m:22px;
---fs-title-s:14px;--lh-title-s:20px;
---fs-body-l:16px;--lh-body-l:24px;
---fs-body-m:14px;--lh-body-m:20px;
---fs-body-s:12px;--lh-body-s:16px;
---fs-label-l:14px;--lh-label-l:20px;
+/* Skala gaya Apple (2026-12-02): isi 17, sekunder 15, keterangan 13; judul 600/700, tanpa 800 di teks UI. */
+--fs-display:28px;--lh-display:34px;
+--fs-headline-l:24px;--lh-headline-l:30px;
+--fs-headline-m:22px;--lh-headline-m:28px;
+--fs-title-l:20px;--lh-title-l:25px;
+--fs-title-m:17px;--lh-title-m:22px;
+--fs-title-s:15px;--lh-title-s:20px;
+--fs-body-l:17px;--lh-body-l:24px;
+--fs-body-m:15px;--lh-body-m:21px;
+--fs-body-s:13px;--lh-body-s:18px;
+--fs-label-l:14px;--lh-label-l:19px;
 --fs-label-m:12px;--lh-label-m:16px;
---type-display:800 28px/36px var(--font-sans);
---type-headline-l:800 22px/28px var(--font-sans);
---type-headline-m:800 20px/26px var(--font-sans);
---type-title-l:800 18px/24px var(--font-sans);
---type-title-m:700 16px/22px var(--font-sans);
---type-title-s:700 14px/20px var(--font-sans);
---type-body-l:400 16px/24px var(--font-sans);
---type-body-m:400 14px/20px var(--font-sans);
---type-body-s:400 12px/16px var(--font-sans);
---type-label-l:600 14px/20px var(--font-sans);
+--type-display:700 28px/34px var(--font-sans);
+--type-headline-l:700 24px/30px var(--font-sans);
+--type-headline-m:700 22px/28px var(--font-sans);
+--type-title-l:600 20px/25px var(--font-sans);
+--type-title-m:600 17px/22px var(--font-sans);
+--type-title-s:600 15px/20px var(--font-sans);
+--type-body-l:400 17px/24px var(--font-sans);
+--type-body-m:400 15px/21px var(--font-sans);
+--type-body-s:400 13px/18px var(--font-sans);
+--type-label-l:600 14px/19px var(--font-sans);
 --type-label-m:600 12px/16px var(--font-sans);
+/* Jarak huruf per gaya, dalam em (angka tanpa satuan; CSS: calc(var(--ls-x) * 1em)).
+   Kurva tracking dinamis Inter — makin besar makin rapat ("Apple tight"); 12 px ke bawah netral. */
+--ls-display:-0.021;--ls-headline-l:-0.019;--ls-headline-m:-0.018;--ls-title-l:-0.017;--ls-title-m:-0.013;--ls-title-s:-0.009;
+--ls-body-l:-0.013;--ls-body-m:-0.009;--ls-body-s:-0.003;--ls-label-l:-0.006;--ls-label-m:0;
 }

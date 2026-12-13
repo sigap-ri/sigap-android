@@ -30,7 +30,7 @@ function SafetySheet({ onClose, onSent }) {
         <TextArea label="Pesan" value={msg} onChange={setMsg} rows={3} maxLength={200} helper="Lokasimu tidak dilampirkan otomatis." />
         <Button size="lg" fullWidth icon="check_circle" disabled={!picked} onClick={() => onSent && onSent(picked)}>{picked ? 'Kirim “Saya aman” ke ' + picked + ' kontak' : 'Pilih kontak dulu'}</Button>
         <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '10px 12px', borderRadius: 12, background: 'var(--paper-2)', font: 'var(--type-body-s)', color: 'var(--ink-1)' }}>
-          <Icon name="info" size={18} color="var(--navy-800)" />
+          <Icon name="info" size={18} color="var(--brand-800)" />
           <span>Butuh pertolongan? Kabar ini tidak sampai ke petugas.</span>
         </div>
         <EmergencyCallout />

@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Form Lapor (report-form.jsx, padanan feature/report/ReportFormScreen.kt): top bar (tutup), banner offline, isi
+  bergulir (kategori, lokasi, cerita, foto, anonim), bilah bawah "Kirim Laporan" + "Darurat jiwa? Hubungi 112" yang
+  selalu terlihat.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/form_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sigap_paper"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/form_toolbar"
+        style="@style/Widget.Sigap.Toolbar.Paper"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:title="@string/form_title" />
+
+    <id.sigapri.designsystem.view.OfflineBannerView
+        android:id="@+id/form_offline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/form_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/space_v24"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/sigap_space_4"
+            android:paddingTop="@dimen/sigap_space_2"
+            android:paddingEnd="@dimen/sigap_space_4"
+            android:paddingBottom="@dimen/sigap_space_6"
+            android:showDividers="middle">
+
+            <!-- Kategori -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:divider="@drawable/space_v10"
+                android:orientation="vertical"
+                android:showDividers="middle">
+
+                <id.sigapri.designsystem.view.FormSectionHeadView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/form_section_category"
+                    app:symbol="category" />
+
+                <id.sigapri.designsystem.view.TileGridLayout
+                    android:id="@+id/form_categories"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <id.sigapri.designsystem.view.TileGridLayout
+                    android:id="@+id/form_subtypes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- Lokasi -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:divider="@drawable/space_v10"
+                android:orientation="vertical"
+                android:showDividers="middle">
+
+                <id.sigapri.designsystem.view.FormSectionHeadView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/form_section_location"
+                    app:symbol="location_on" />
+
+                <id.sigapri.map.LocationPickerView
+                    android:id="@+id/form_picker"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <id.sigapri.designsystem.view.SigapIconView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/sigap_space_2"
+                        android:textColor="@color/sigap_brand_800"
+                        app:symbol="location_on"
+                        app:symbolSize="20dp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/form_place"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.Sigap.LabelL"
+                            android:textColor="@color/sigap_ink_1" />
+
+                        <TextView
+                            android:id="@+id/form_place_area"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                            android:textColor="@color/sigap_ink_3" />
+
+                        <TextView
+                            android:id="@+id/form_place_note"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                            android:textColor="@color/sigap_ink_3" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Cerita -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:divider="@drawable/space_v10"
+                android:orientation="vertical"
+                android:showDividers="middle">
+
+                <id.sigapri.designsystem.view.FormSectionHeadView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/form_section_story"
+                    app:symbol="edit_note" />
+
+                <id.sigapri.designsystem.view.SigapTextArea
+                    android:id="@+id/form_story"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/form_story_placeholder"
+                    android:maxLength="500"
+                    android:minLines="4"
+                    app:fieldHelper="@string/form_story_helper" />
+            </LinearLayout>
+
+            <!-- Foto -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:divider="@drawable/space_v10"
+                android:orientation="vertical"
+                android:showDividers="middle">
+
+                <id.sigapri.designsystem.view.FormSectionHeadView
+                    android:id="@+id/form_photo_head"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/form_section_photo"
+                    app:symbol="photo_camera" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/form_photos"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:divider="@drawable/space_h8"
+                        android:orientation="horizontal"
+                        android:showDividers="middle">
+
+                        <id.sigapri.designsystem.view.MediaAddTileView
+                            android:id="@+id/form_add_photo"
+                            android:layout_width="@dimen/sigap_layout_form_media_tile"
+                            android:layout_height="@dimen/sigap_layout_form_media_tile" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+
+                <id.sigapri.designsystem.view.InfoNoteView
+                    android:id="@+id/form_photo_privacy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <LinearLayout
+                    android:id="@+id/form_photo_extra"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/form_photo_estimate"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:drawablePadding="@dimen/sigap_space_2"
+                        android:gravity="center_vertical"
+                        android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                        android:textColor="@color/sigap_ink_3" />
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sigap_layout_gap_6"
+                        android:background="@drawable/bg_card_md"
+                        android:paddingStart="@dimen/sigap_layout_note_padding"
+                        android:paddingEnd="@dimen/sigap_layout_note_padding">
+
+                        <id.sigapri.designsystem.view.SwitchRowView
+                            android:id="@+id/form_wifi"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+                    </FrameLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Anonim -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/sigap_bg_card_lg"
+                android:paddingStart="@dimen/sigap_space_4"
+                android:paddingEnd="@dimen/sigap_space_4">
+
+                <id.sigapri.designsystem.view.SwitchRowView
+                    android:id="@+id/form_anon"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </FrameLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Bilah kirim: selalu terlihat -->
+    <LinearLayout
+        android:id="@+id/form_bottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_white_top_line"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/sigap_space_4"
+        android:paddingTop="@dimen/sigap_space_3"
+        android:paddingEnd="@dimen/sigap_space_4"
+        android:paddingBottom="@dimen/sigap_space_1">
+
+        <id.sigapri.designsystem.view.SigapButton
+            android:id="@+id/form_submit"
+            style="@style/Widget.Sigap.Button.Large"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/form_submit"
+            app:symbol="send" />
+
+        <id.sigapri.designsystem.view.EmergencyCalloutView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sigap_layout_gap_2" />
+    </LinearLayout>
+</LinearLayout>

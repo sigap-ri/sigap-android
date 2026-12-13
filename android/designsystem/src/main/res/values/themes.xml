@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Tema View system SIGAP RI (CLAUDE.md #31; MATERI_MTS.md S6 Styles & Themes, §3.4).
+  Peran warna Material 3 disusun MANUAL dari token (padanan SigapColorScheme.kt; tidak dihitung otomatis).
+  Mode gelap otomatis lewat values-night/colors.xml (parent DayNight); pilihan pengguna diterapkan
+  dengan AppCompatDelegate.setDefaultNightMode (pola S6).
+-->
+<resources>
+    <style name="Theme.Sigap.Base" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Aksi: merah bata logo satu-satunya warna aksi. -->
+        <item name="colorPrimary">@color/sigap_action_primary</item>
+        <item name="colorOnPrimary">@color/sigap_on_action</item>
+        <item name="colorPrimaryContainer">@color/sigap_action_tonal</item>
+        <item name="colorOnPrimaryContainer">@color/sigap_brand_800</item>
+        <item name="colorPrimaryInverse">@color/sigap_brand_200</item>
+        <item name="colorSecondary">@color/sigap_brand_700</item>
+        <item name="colorOnSecondary">@color/sigap_on_action</item>
+        <item name="colorSecondaryContainer">@color/sigap_brand_100</item>
+        <item name="colorOnSecondaryContainer">@color/sigap_brand_800</item>
+        <item name="colorTertiary">@color/sigap_brand_600</item>
+        <item name="colorOnTertiary">@color/sigap_on_action</item>
+        <item name="colorTertiaryContainer">@color/sigap_brand_50</item>
+        <item name="colorOnTertiaryContainer">@color/sigap_brand_800</item>
+        <!-- Permukaan -->
+        <item name="android:colorBackground">@color/sigap_surface_app</item>
+        <item name="colorOnBackground">@color/sigap_text_primary</item>
+        <item name="colorSurface">@color/sigap_surface_card</item>
+        <item name="colorOnSurface">@color/sigap_text_primary</item>
+        <item name="colorSurfaceVariant">@color/sigap_paper_2</item>
+        <item name="colorOnSurfaceVariant">@color/sigap_text_secondary</item>
+        <item name="colorSurfaceInverse">@color/sigap_surface_inverse</item>
+        <item name="colorOnSurfaceInverse">@color/sigap_text_on_inverse</item>
+        <item name="colorSurfaceBright">@color/sigap_surface_card</item>
+        <item name="colorSurfaceDim">@color/sigap_paper_2</item>
+        <item name="colorSurfaceContainerLowest">@color/sigap_white</item>
+        <item name="colorSurfaceContainerLow">@color/sigap_paper</item>
+        <item name="colorSurfaceContainer">@color/sigap_paper_2</item>
+        <item name="colorSurfaceContainerHigh">@color/sigap_paper_2</item>
+        <item name="colorSurfaceContainerHighest">@color/sigap_paper_3</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <!-- Error & garis -->
+        <item name="colorError">@color/sigap_error</item>
+        <item name="colorOnError">@color/sigap_on_action</item>
+        <item name="colorErrorContainer">@color/sigap_error_soft</item>
+        <item name="colorOnErrorContainer">@color/sigap_error</item>
+        <item name="colorOutline">@color/sigap_line_strong</item>
+        <item name="colorOutlineVariant">@color/sigap_line</item>
+        <!-- Teks: Inter + skala type-* dari token. fontFamily TIDAK dipasang di tema: atribut tema berlaku sebagai nilai
+             langsung di tiap TextView dan mengalahkan fontFamily dari textAppearance (semua teks jadi 400). Teks tanpa
+             gaya eksplisit mendapat Inter lewat appearance bawaan di bawah. -->
+        <item name="android:textAppearanceSmall">@style/TextAppearance.Sigap.Fallback.Small</item>
+        <item name="android:textAppearanceMedium">@style/TextAppearance.Sigap.Fallback.Medium</item>
+        <item name="android:textAppearanceLarge">@style/TextAppearance.Sigap.Fallback.Large</item>
+        <item name="android:textAppearanceMediumInverse">@style/TextAppearance.Sigap.Fallback.MediumInverse</item>
+        <item name="android:textAppearanceListItem">@style/TextAppearance.Sigap.TitleM</item>
+        <item name="android:textAppearanceListItemSecondary">@style/TextAppearance.Sigap.BodyM</item>
+        <item name="android:textAppearanceListItemSmall">@style/TextAppearance.Sigap.TitleM</item>
+        <item name="android:textColorPrimary">@color/sigap_text_primary</item>
+        <item name="android:textColorSecondary">@color/sigap_text_secondary</item>
+        <item name="android:textColorTertiary">@color/sigap_text_tertiary</item>
+        <item name="android:textColorLink">@color/sigap_text_brand</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Sigap.HeadlineL</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Sigap.HeadlineM</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Sigap.TitleL</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Sigap.TitleL</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Sigap.TitleM</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Sigap.TitleS</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Sigap.BodyL</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Sigap.BodyM</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Sigap.BodyS</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Sigap.LabelL</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Sigap.LabelM</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.Sigap.LabelM</item>
+        <item name="chipStyle">@style/Widget.Sigap.Chip</item>
+        <item name="materialSwitchStyle">@style/Widget.Sigap.Switch</item>
+        <item name="sigapSliderStyle">@style/Widget.Sigap.Slider</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Sigap.BottomSheetDialog</item>
+        <!-- Jendela: edge-to-edge, latar kertas -->
+        <item name="android:windowBackground">@color/sigap_surface_app</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">@bool/sigap_light_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/sigap_light_bars</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+    </style>
+</resources>

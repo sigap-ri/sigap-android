@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Komentar (CommentItem.jsx): avatar 32 (instansi = brand-800 + account_balance), nama atau badge Resmi, isi,
+  tombol "Membantu" (thumb_up), waktu, bendera. Konteks, bukan laporan.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingTop="12dp"
+    android:paddingBottom="12dp">
+
+    <FrameLayout
+        android:id="@+id/sigap_comment_avatar"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginEnd="12dp"
+        android:importantForAccessibility="noHideDescendants">
+
+        <TextView
+            android:id="@+id/sigap_comment_initials"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.Sigap.LabelM.Bold"
+            android:textColor="@color/sigap_ink_2" />
+
+        <id.sigapri.designsystem.view.SigapIconView
+            android:id="@+id/sigap_comment_agency_icon"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textColor="@color/sigap_on_action"
+            app:symbol="account_balance"
+            app:symbolFilled="true"
+            app:symbolSize="18dp" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <id.sigapri.designsystem.view.OfficialBadgeView
+            android:id="@+id/sigap_comment_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/sigap_comment_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Sigap.BodyM"
+            android:textColor="@color/sigap_ink_1" />
+
+        <TextView
+            android:id="@+id/sigap_comment_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="@style/TextAppearance.Sigap.BodyM"
+            android:textColor="@color/sigap_ink_1" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="-8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/sigap_comment_helpful"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/sigap_bg_tonal_pill"
+                android:gravity="center_vertical"
+                android:minHeight="48dp"
+                android:orientation="horizontal"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp">
+
+                <id.sigapri.designsystem.view.SigapIconView
+                    android:id="@+id/sigap_comment_helpful_icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="5dp"
+                    app:symbol="thumb_up"
+                    app:symbolSize="16dp" />
+
+                <TextView
+                    android:id="@+id/sigap_comment_helpful_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Sigap.LabelM" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/sigap_comment_time"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                android:textColor="@color/sigap_ink_3" />
+
+            <id.sigapri.designsystem.view.SigapButton
+                android:id="@+id/sigap_comment_flag"
+                style="@style/Widget.Sigap.IconButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="-8dp"
+                app:iconTint="@color/sigap_ink_3"
+                app:symbol="flag"
+                app:symbolSize="16dp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

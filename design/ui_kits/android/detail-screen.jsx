@@ -11,7 +11,7 @@ function SignalRow({ icon, strong, rest }) {
   const { Icon } = window.SIGAPRIDesignSystem_796cd8;
   return (
     <div style={{ minHeight: 48, display: 'flex', alignItems: 'center', gap: 12, font: 'var(--type-body-m)', color: 'var(--ink-1)' }}>
-      <Icon name={icon} size={22} color="var(--navy-800)" />
+      <Icon name={icon} size={22} color="var(--brand-800)" />
       <span><b style={{ fontWeight: 700 }}>{strong}</b>{rest}</span>
     </div>
   );
@@ -99,9 +99,9 @@ function DetailScreen({ outside = false, fullLength = false, onBack, data, offic
       {officer ? <OfficerModeBar agency={officer.agency} officer={officer.name} /> : null}
       <div ref={scrollRef} onScroll={e => setScrolled(e.currentTarget.scrollTop > 4)} style={{ flex: 1, minHeight: 0, overflowY: fullLength ? 'visible' : 'auto', overflowX: 'hidden', scrollbarWidth: 'none', padding: '4px 16px 24px', display: 'flex', flexDirection: 'column', gap: 24 }}>
         {d.redirectFrom ? (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 2, padding: '12px 14px 4px', borderRadius: 12, background: 'var(--navy-50)', border: '1px solid var(--navy-100)' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 2, padding: '12px 14px 4px', borderRadius: 12, background: 'var(--brand-50)', border: '1px solid var(--brand-100)' }}>
             <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', font: 'var(--type-body-s)', color: 'var(--ink-1)' }}>
-              <Icon name="call_merge" size={20} color="var(--navy-800)" />
+              <Icon name="call_merge" size={20} color="var(--brand-800)" />
               <span><b style={{ fontWeight: 700 }}>{'“' + d.redirectFrom + '”'}</b> sudah digabung ke kejadian ini. Laporan dan konfirmasi dari kejadian itu ikut dipindahkan.</span>
             </div>
             <Button variant="text" onClick={() => setSheet('merge')}>Bukan kejadian yang sama?</Button>
@@ -127,8 +127,8 @@ function DetailScreen({ outside = false, fullLength = false, onBack, data, offic
         </div>
         {inconsistency ? <SystemNote kind="inconsistency" title={inconsistency.title} body={inconsistency.body} time={inconsistency.time} actionLabel={officer ? 'Tinjau laporan' : undefined} onAction={() => setSheet('merge')} /> : null}
         {showTip ? (
-          <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 4px 12px 14px', borderRadius: 12, background: 'var(--navy-50)', border: '1px solid var(--navy-100)' }}>
-            <Icon name="lightbulb" size={20} color="var(--navy-800)" />
+          <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 4px 12px 14px', borderRadius: 12, background: 'var(--brand-50)', border: '1px solid var(--brand-100)' }}>
+            <Icon name="lightbulb" size={20} color="var(--brand-800)" />
             <span style={{ flex: 1, font: 'var(--type-body-s)', color: 'var(--ink-1)', textWrap: 'pretty' }}>
               <b style={{ fontWeight: 700 }}>Cara membaca halaman ini:</b> Informasi Resmi datang dari instansi. Ringkasan SIGAP AI dibuat otomatis dan bisa keliru. Laporan warga adalah sinyal, bukan bukti.
             </span>
@@ -164,8 +164,8 @@ function DetailScreen({ outside = false, fullLength = false, onBack, data, offic
             <span style={{ flex: 1, font: 'var(--type-body-s)', color: 'var(--ink-3)' }}>Untuk tanya-jawab dan info tambahan. Tidak menambah jumlah laporan.</span>
           </div>
           <div style={{ display: 'flex', gap: 4, marginTop: 4, marginLeft: -8 }}>
-            <Button variant="text" onClick={() => setCommentSort('helpful')} style={{ color: commentSort === 'helpful' ? 'var(--navy-800)' : 'var(--ink-3)' }}>Paling membantu</Button>
-            <Button variant="text" onClick={() => setCommentSort('newest')} style={{ color: commentSort === 'newest' ? 'var(--navy-800)' : 'var(--ink-3)' }}>Terbaru</Button>
+            <Button variant="text" onClick={() => setCommentSort('helpful')} style={{ color: commentSort === 'helpful' ? 'var(--brand-800)' : 'var(--ink-3)' }}>Paling membantu</Button>
+            <Button variant="text" onClick={() => setCommentSort('newest')} style={{ color: commentSort === 'newest' ? 'var(--brand-800)' : 'var(--ink-3)' }}>Terbaru</Button>
           </div>
           {sortedComments.map((cm, i) => (
             <React.Fragment key={cm.id}>
@@ -190,7 +190,7 @@ function DetailScreen({ outside = false, fullLength = false, onBack, data, offic
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <button type="button" role="switch" aria-checked={anonComment} onClick={() => setAnonComment(a => !a)}
                 style={{ flex: 1, minHeight: 48, display: 'flex', alignItems: 'center', gap: 8, border: 0, background: 'none', textAlign: 'left', cursor: 'pointer', font: 'var(--type-body-s)', color: 'var(--ink-2)' }}>
-                <Icon name={anonComment ? 'visibility_off' : 'person'} size={18} color="var(--navy-800)" />
+                <Icon name={anonComment ? 'visibility_off' : 'person'} size={18} color="var(--brand-800)" />
                 {anonComment ? 'Sebagai Anonim' : 'Sebagai Rina S.'}
               </button>
               <Button icon="send" disabled={draft.trim().length < 3 || !!commentIssue || rateLimited} onClick={postComment}>Kirim</Button>

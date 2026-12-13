@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- marginTop -24 (watch-areas.jsx): sheet ubah area menutup tepi bawah peta. Sama dengan -sigap_layout_area_sheet_overlap. -->
+    <dimen name="sigap_layout_area_sheet_overlap_neg">-24dp</dimen>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Banner atas daftar notifikasi: radar + teks + "Atur" (paper-2, radius-md). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/sigap_space_4"
+    android:paddingEnd="@dimen/sigap_space_4">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/sigap_bg_note_paper_2"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/sigap_space_3"
+        android:paddingTop="@dimen/sigap_layout_gap_2"
+        android:paddingEnd="@dimen/sigap_layout_gap_2"
+        android:paddingBottom="@dimen/sigap_layout_gap_2">
+
+        <id.sigapri.designsystem.view.SigapIconView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/sigap_layout_gap_10"
+            android:textColor="@color/sigap_brand_800"
+            app:symbol="radar"
+            app:symbolSize="18dp" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/notifs_banner"
+            android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+            android:textColor="@color/sigap_ink_2" />
+
+        <id.sigapri.designsystem.view.SigapButton
+            android:id="@+id/notifs_banner_action"
+            style="@style/Widget.Sigap.Button.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/notifs_banner_action" />
+    </LinearLayout>
+</FrameLayout>

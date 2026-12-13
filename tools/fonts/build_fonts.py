@@ -1,15 +1,16 @@
 """Bangun font yang dibundel di :designsystem.
 
 Pemakaian (dari root repo):  python tools/fonts/build_fonts.py
-Masukan  : tools/fonts/source/PlusJakartaSans-VF.ttf, MaterialSymbolsRounded-VF.ttf (unduhan, tidak di-commit)
+Masukan  : tools/fonts/source/Inter-VF.ttf (google/fonts ofl/inter, sumbu opsz+wght), MaterialSymbolsRounded-VF.ttf
+           (unduhan, tidak di-commit). Tanpa MaterialSymbolsRounded-VF.ttf hanya Inter yang dibangun.
 Keluaran :
-  android/designsystem/src/main/res/font/plus_jakarta_sans_{regular,semibold,bold,extrabold}.ttf
+  android/designsystem/src/main/res/font/inter_{regular,semibold,bold,extrabold}.ttf
   android/designsystem/src/main/res/font/material_symbols_rounded.ttf  (subset ligatur yang dipakai)
   android/designsystem/src/main/kotlin/id/sigapri/designsystem/icon/generated/SigapIconSubset.kt
   android/designsystem/src/main/assets/licenses/  (OFL & Apache 2.0)
 
-Plus Jakarta Sans diinstansiasi ke 4 berat statis (400/600/700/800 sesuai tokens/typography.css) karena
-font statis dirender konsisten di Robolectric. Material Symbols Rounded tetap variabel (FILL, wght, opsz)
+Inter diinstansiasi ke 4 berat statis (400/600/700/800 sesuai tokens/typography.css) karena font statis dirender
+konsisten di Robolectric. Ukuran optik dipatok: 14 (teks) untuk 400, 20 untuk 600/700/800 (judul 15–24 sp). Material Symbols Rounded tetap variabel (FILL, wght, opsz)
 dengan GRAD dipatok 0, lalu di-subset ke ligatur yang dipakai design + tools/fonts/extra-icons.txt.
 """
 from __future__ import annotations
@@ -32,11 +33,21 @@ KT_OUT = DS / "kotlin" / "id" / "sigapri" / "designsystem" / "icon" / "generated
 WEIGHTS = {400: "regular", 600: "semibold", 700: "bold", 800: "extrabold"}
 
 
-def build_jakarta() -> None:
+OPSZ = {400: 14, 600: 20, 700: 20, 800: 20}
+
+
+def build_inter() -> None:
     for wght, name in WEIGHTS.items():
-        font = TTFont(SRC / "PlusJakartaSans-VF.ttf")
-        static = instancer.instantiateVariableFont(font, {"wght": wght}, updateFontNames=False)
-        out = RES_FONT / f"plus_jakarta_sans_{name}.ttf"
+        font = TTFont(SRC / "Inter-VF.ttf")
+        static = instancer.instantiateVariableFont(font, {"wght": wght, "opsz": OPSZ[wght]}, updateFontNames=False)
+        # Latin + Latin Extended-A + tanda baca umum, panah, ±, ×, −, €: cukup untuk copy Bahasa Indonesia.
+        opts = subset.Options()
+        opts.layout_features = ["*"]
+        opts.name_IDs = ["*"]
+        sub = subset.Subsetter(opts)
+        sub.populate(unicodes=[*range(0x20, 0x17F + 1), *range(0x2000, 0x206F + 1), 0x20AC, *range(0x2190, 0x2193 + 1), 0x2212, 0x2248, 0x2264, 0x2265])
+        sub.subset(static)
+        out = RES_FONT / f"inter_{name}.ttf"
         static.save(out)
         print(f"  {out.name}: {out.stat().st_size // 1024} KB")
 
@@ -126,13 +137,16 @@ def write_kotlin(names: list[str]) -> None:
 def main() -> None:
     RES_FONT.mkdir(parents=True, exist_ok=True)
     LICENSES.mkdir(parents=True, exist_ok=True)
-    print("Plus Jakarta Sans:")
-    build_jakarta()
-    print("Material Symbols Rounded:")
-    names = build_symbols()
-    write_kotlin(names)
-    shutil.copy(SRC / "OFL-PlusJakartaSans.txt", LICENSES / "OFL-PlusJakartaSans.txt")
-    shutil.copy(SRC / "LICENSE-MaterialSymbols.txt", LICENSES / "LICENSE-MaterialSymbols.txt")
+    print("Inter:")
+    build_inter()
+    shutil.copy(SRC / "OFL-Inter.txt", LICENSES / "OFL-Inter.txt")
+    if (SRC / "MaterialSymbolsRounded-VF.ttf").exists():
+        print("Material Symbols Rounded:")
+        names = build_symbols()
+        write_kotlin(names)
+        shutil.copy(SRC / "LICENSE-MaterialSymbols.txt", LICENSES / "LICENSE-MaterialSymbols.txt")
+    else:
+        print("Material Symbols Rounded: sumber tidak ada, subset yang sudah di-commit dipakai apa adanya.")
     print("OK")
 
 

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inter (OFL) — satu-satunya font UI (CLAUDE.md). Berat 400/600/700; 800 hanya untuk wordmark logo. -->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <font android:font="@font/inter_regular" android:fontStyle="normal" android:fontWeight="400"
+        app:font="@font/inter_regular" app:fontStyle="normal" app:fontWeight="400" />
+    <font android:font="@font/inter_semibold" android:fontStyle="normal" android:fontWeight="600"
+        app:font="@font/inter_semibold" app:fontStyle="normal" app:fontWeight="600" />
+    <font android:font="@font/inter_bold" android:fontStyle="normal" android:fontWeight="700"
+        app:font="@font/inter_bold" app:fontStyle="normal" app:fontWeight="700" />
+    <font android:font="@font/inter_extrabold" android:fontStyle="normal" android:fontWeight="800"
+        app:font="@font/inter_extrabold" app:fontStyle="normal" app:fontWeight="800" />
+</font-family>

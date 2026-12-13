@@ -28,7 +28,7 @@ function MyReports({ onTab }) {
       <TopAppBar title="Laporan Saya" />
       <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', scrollbarWidth: 'none', padding: '0 16px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '10px 12px', borderRadius: 12, background: 'var(--paper-2)', font: 'var(--type-body-s)', color: 'var(--ink-2)' }}>
-          <Icon name="info" size={18} color="var(--navy-800)" />
+          <Icon name="info" size={18} color="var(--brand-800)" />
           <span>Teks laporan dan foto dikirim terpisah. Laporan tetap diproses walau foto belum selesai terunggah.</span>
         </div>
         {head('Sedang diproses', processing.length)}

@@ -19,7 +19,7 @@ export function MapPin({ category, status = 'active', count, label, selected = f
         </span>
       </span>
       {count > 1 ? (
-        <span style={{ position: 'absolute', right: -6, top: -6, minWidth: 24, height: 24, padding: '0 6px', boxSizing: 'border-box', borderRadius: 12, background: 'var(--navy-800)', color: 'var(--on-action)', border: '2px solid var(--pin-ring)', fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '18px', fontWeight: 700, textAlign: 'center' }}>{count}</span>
+        <span style={{ position: 'absolute', right: -6, top: -6, minWidth: 24, height: 24, padding: '0 6px', boxSizing: 'border-box', borderRadius: 12, background: 'var(--brand-800)', color: 'var(--on-action)', border: '2px solid var(--pin-ring)', fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '18px', fontWeight: 700, textAlign: 'center' }}>{count}</span>
       ) : null}
       {tag ? (
         <span style={{ position: 'absolute', top: '100%', left: '50%', transform: 'translateX(-50%)', marginTop: 2, padding: '2px 8px', borderRadius: 'var(--radius-full)', background: 'var(--white)', color: 'var(--ink-2)', boxShadow: 'var(--elev-1)', fontFamily: 'var(--font-sans)', fontSize: 12, lineHeight: '16px', fontWeight: 600, whiteSpace: 'nowrap' }}>{tag}</span>

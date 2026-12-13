@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import id.sigapri.core.model.SensitiveMediaMode
 import id.sigapri.core.model.SigapJson
+import id.sigapri.core.model.ThemeMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -68,6 +69,13 @@ class AppPreferences(private val context: Context) : ReportDefaults {
         p[sensitive]?.let { runCatching { SensitiveMediaMode.valueOf(it) }.getOrNull() } ?: SensitiveMediaMode.HIDE
     }
     suspend fun setSensitiveMedia(mode: SensitiveMediaMode) { context.sigapPrefs.edit { it[sensitive] = mode.name } }
+
+    // ---- Tampilan: Ikuti sistem (default) / Terang / Gelap. ----
+    private val theme = stringPreferencesKey("theme_mode")
+    val themeMode: Flow<ThemeMode> = context.sigapPrefs.data.map { p ->
+        p[theme]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: ThemeMode.SYSTEM
+    }
+    suspend fun setThemeMode(mode: ThemeMode) { context.sigapPrefs.edit { it[theme] = mode.name } }
 
     val recentSearches: Flow<List<String>> = context.sigapPrefs.data.map { p ->
         p[recent]?.let { runCatching { SigapJson.decodeFromString(listSerializer, it) }.getOrNull() } ?: emptyList()

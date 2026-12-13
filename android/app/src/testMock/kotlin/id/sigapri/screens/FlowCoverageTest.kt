@@ -9,8 +9,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Cakupan FLOWS (prototype.jsx → tools/inventory/out/flows.json): ke-66 id punya kasus layar yang direkam & diaudit
- * ([ScreenCases]), atau — untuk yang bukan layar aplikasi — uji yang mencakupnya ([NonScreenFlows]).
+ * Cakupan FLOWS (prototype.jsx → tools/inventory/out/flows.json): ke-66 id punya layar View system ([ScreenCases]), atau — untuk yang bukan layar aplikasi — uji yang mencakupnya ([NonScreenFlows]).
  */
 class FlowCoverageTest {
     private val ids: List<String> by lazy {
@@ -28,6 +27,13 @@ class FlowCoverageTest {
         assertEquals("Kasus layar tanpa id FLOWS", emptyList<String>(), ScreenCases.keys.filterNot { it in ids })
         assertEquals("Id bukan-layar tanpa id FLOWS", emptyList<String>(), NonScreenFlows.keys.filterNot { it in ids })
         assertTrue("Id bukan-layar juga punya kasus layar", NonScreenFlows.keys.none { it in ScreenCases })
+    }
+
+    @Test
+    fun kelasLayarAda() {
+        // Setiap id menunjuk Activity / Fragment / sheet View system yang benar-benar ada (CLAUDE.md #31).
+        val missing = ScreenCases.filterValues { runCatching { Class.forName(it) }.isFailure }
+        assertTrue("Kelas layar tidak ditemukan: $missing", missing.isEmpty())
     }
 
     @Test

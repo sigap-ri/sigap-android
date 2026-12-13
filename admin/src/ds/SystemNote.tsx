@@ -30,7 +30,7 @@ export function SystemNote({ kind = 'adjustment', title, body, time, actionLabel
         </div>
       </div>
       {actionLabel ? (
-        <button type="button" onClick={onAction} style={{ alignSelf: 'flex-start', minHeight: 48, padding: '0 8px', marginLeft: 20, border: 0, background: 'none', display: 'inline-flex', alignItems: 'center', gap: 2, color: 'var(--navy-800)', fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700, whiteSpace: 'nowrap', cursor: 'pointer' }}>
+        <button type="button" onClick={onAction} style={{ alignSelf: 'flex-start', minHeight: 48, padding: '0 8px', marginLeft: 20, border: 0, background: 'none', display: 'inline-flex', alignItems: 'center', gap: 2, color: 'var(--brand-800)', fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700, whiteSpace: 'nowrap', cursor: 'pointer' }}>
           {actionLabel}<Icon name="chevron_right" size={20} />
         </button>
       ) : null}

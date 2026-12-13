@@ -3,7 +3,7 @@ function ProfileRow({ icon, label, value, danger = false, onClick, trailing = 'c
   return (
     <button type="button" onClick={onClick}
       style={{ width: '100%', minHeight: 56, display: 'flex', alignItems: 'center', gap: 16, padding: '10px 0', border: 0, background: 'none', textAlign: 'left', cursor: 'pointer', fontFamily: 'var(--font-sans)' }}>
-      <Icon name={icon} size={22} color={danger ? 'var(--error)' : 'var(--navy-800)'} />
+      <Icon name={icon} size={22} color={danger ? 'var(--error)' : 'var(--brand-800)'} />
       <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
         <span style={{ font: 'var(--type-title-s)', color: danger ? 'var(--error)' : 'var(--ink-1)' }}>{label}</span>
         {value ? <span style={{ font: 'var(--type-body-s)', color: 'var(--ink-3)' }}>{value}</span> : null}
@@ -25,7 +25,7 @@ function ProfileScreen({ onTab, onOpen }) {
       <TopAppBar title="Profil" />
       <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', scrollbarWidth: 'none', padding: '0 16px 24px', display: 'flex', flexDirection: 'column', gap: 20 }}>
         <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
-          <span aria-hidden="true" style={{ width: 64, height: 64, flexShrink: 0, borderRadius: '50%', background: 'var(--navy-100)', color: 'var(--navy-800)', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '800 22px var(--font-sans)' }}>{P.initials}</span>
+          <span aria-hidden="true" style={{ width: 64, height: 64, flexShrink: 0, borderRadius: '50%', background: 'var(--brand-100)', color: 'var(--brand-800)', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '800 22px var(--font-sans)' }}>{P.initials}</span>
           <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
             <span style={{ font: 'var(--type-title-l)', color: 'var(--ink-1)' }}>{P.name}</span>
             <span style={{ font: 'var(--type-body-m)', color: 'var(--ink-2)' }}>{P.phone}</span>
@@ -33,7 +33,7 @@ function ProfileScreen({ onTab, onOpen }) {
           </div>
         </div>
         <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 12, background: 'var(--paper-2)' }}>
-          <Icon name="visibility_off" size={20} color="var(--navy-800)" />
+          <Icon name="visibility_off" size={20} color="var(--brand-800)" />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
             <span style={{ font: 'var(--type-title-s)', color: 'var(--ink-1)' }}>{P.anonDefault ? 'Kamu melapor sebagai Anonim' : 'Namamu tampil di laporan'}</span>
             <span style={{ font: 'var(--type-body-s)', color: 'var(--ink-2)', textWrap: 'pretty' }}>Nama dan nomor HP tidak pernah ditampilkan ke warga lain. Nomor HP hanya dipakai untuk masuk.</span>
@@ -44,7 +44,7 @@ function ProfileScreen({ onTab, onOpen }) {
           <div style={{ display: 'flex', gap: 8 }}>
             {P.stats.map(s => (
               <div key={s.key} style={{ flex: 1, minWidth: 0, background: 'var(--white)', border: '1px solid var(--line)', borderRadius: 16, padding: '12px 10px', display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <Icon name={s.icon} size={20} color="var(--navy-800)" />
+                <Icon name={s.icon} size={20} color="var(--brand-800)" />
                 <span style={{ font: 'var(--type-title-l)', color: 'var(--ink-1)' }}>{s.value}</span>
                 <span style={{ font: 'var(--type-body-s)', color: 'var(--ink-2)', textWrap: 'pretty' }}>{s.label}</span>
               </div>
@@ -104,7 +104,7 @@ function ProfileScreen({ onTab, onOpen }) {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10, padding: '12px 14px', borderRadius: 12, background: 'var(--paper-2)' }}>
               {[['work', 'Surat tugas atau ID pegawai'], ['mail', 'Email dinas aktif'], ['schedule', 'Verifikasi 2–3 hari kerja']].map(p => (
                 <div key={p[0]} style={{ display: 'flex', gap: 10, alignItems: 'center', font: 'var(--type-body-s)', color: 'var(--ink-1)' }}>
-                  <Icon name={p[0]} size={18} color="var(--navy-800)" />{p[1]}
+                  <Icon name={p[0]} size={18} color="var(--brand-800)" />{p[1]}
                 </div>
               ))}
             </div>

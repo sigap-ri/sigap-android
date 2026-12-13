@@ -23,17 +23,19 @@ import id.sigapri.platform.DeviceGeocoder
 import id.sigapri.platform.DeviceLocationProvider
 import javax.inject.Singleton
 
-/** Varian prod: Supabase (kredensial dari local.properties) + konektivitas perangkat. */
+/** Varian prod: REST Supabase lewat Retrofit (kredensial dari local.properties) + konektivitas perangkat. */
 @Module
 @InstallIn(SingletonComponent::class)
 object ProdModule {
-    /** Satu klien Supabase untuk data dan Auth (sesi yang sama dipakai RPC). */
-    private val supabase by lazy { createSigapSupabase(BuildConfig.SUPABASE_URL, BuildConfig.SUPABASE_ANON_KEY) }
-    private fun client() = supabase
+    private val configured get() = BuildConfig.SUPABASE_URL.isNotBlank() && BuildConfig.SUPABASE_ANON_KEY.isNotBlank()
+
+    /** Satu set klien Retrofit untuk data dan Auth (sesi yang sama dipakai RPC & Storage). */
+    @Provides @Singleton
+    fun clients(@ApplicationContext context: Context): SupabaseClients =
+        createSupabaseClients(BuildConfig.SUPABASE_URL.ifBlank { "https://belum-dikonfigurasi.invalid" }, BuildConfig.SUPABASE_ANON_KEY, PrefsSessionStore(context))
 
     @Provides @Singleton
-    fun backend(): ProdBackend =
-        if (BuildConfig.SUPABASE_URL.isBlank() || BuildConfig.SUPABASE_ANON_KEY.isBlank()) UnconfiguredBackend() else SupabaseBackend(client())
+    fun backend(clients: dagger.Lazy<SupabaseClients>): ProdBackend = if (configured) SupabaseBackend(clients.get()) else UnconfiguredBackend()
 
     @Provides fun incidentBackend(b: ProdBackend): IncidentBackend = b
     @Provides fun reportBackend(b: ProdBackend): ReportBackend = b
@@ -42,8 +44,7 @@ object ProdModule {
     @Provides fun officerBackend(b: ProdBackend): OfficerBackend = b
 
     @Provides @Singleton
-    fun auth(): AuthBackend =
-        if (BuildConfig.SUPABASE_URL.isBlank() || BuildConfig.SUPABASE_ANON_KEY.isBlank()) UnconfiguredAuth() else SupabaseAuth(client())
+    fun auth(clients: dagger.Lazy<SupabaseClients>): AuthBackend = if (configured) SupabaseAuth(clients.get()) else UnconfiguredAuth()
 
     @Provides @Singleton
     fun connectivity(@ApplicationContext context: Context): ConnectivityStatus = DeviceConnectivity(context)

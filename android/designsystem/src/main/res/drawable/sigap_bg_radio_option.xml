@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RadioOption: terpilih = brand-50 + garis 1,5dp brand-800; lain = putih + garis 1dp line. Radius 12. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/sigap_brand_50" />
+            <stroke android:width="1.5dp" android:color="@color/sigap_brand_800" />
+            <corners android:radius="@dimen/sigap_radius_md" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/sigap_white" />
+            <stroke android:width="1dp" android:color="@color/sigap_line" />
+            <corners android:radius="@dimen/sigap_radius_md" />
+        </shape>
+    </item>
+</selector>

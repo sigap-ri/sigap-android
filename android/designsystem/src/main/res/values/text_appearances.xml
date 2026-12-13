@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DIHASILKAN oleh tools/tokens/gen-tokens.mjs dari design/tokens/*.css — jangan diedit manual. -->
+<resources>
+    <!-- Gaya teks dari token type-*: Inter, berat, ukuran sp, tinggi baris, jarak huruf ls-* (em). display tidak dipakai di aplikasi. -->
+    <style name="TextAppearance.Sigap.Display" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="fontFamily">@font/inter_bold</item>
+        <item name="android:textFontWeight">700</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:lineHeight">34sp</item>
+        <item name="lineHeight">34sp</item>
+        <item name="android:letterSpacing">-0.021</item>
+    </style>
+    <style name="TextAppearance.Sigap.HeadlineL" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="fontFamily">@font/inter_bold</item>
+        <item name="android:textFontWeight">700</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:lineHeight">30sp</item>
+        <item name="lineHeight">30sp</item>
+        <item name="android:letterSpacing">-0.019</item>
+    </style>
+    <style name="TextAppearance.Sigap.HeadlineM" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="fontFamily">@font/inter_bold</item>
+        <item name="android:textFontWeight">700</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:lineHeight">28sp</item>
+        <item name="lineHeight">28sp</item>
+        <item name="android:letterSpacing">-0.018</item>
+    </style>
+    <style name="TextAppearance.Sigap.TitleL" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:textFontWeight">600</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:lineHeight">25sp</item>
+        <item name="lineHeight">25sp</item>
+        <item name="android:letterSpacing">-0.017</item>
+    </style>
+    <style name="TextAppearance.Sigap.TitleM" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:textFontWeight">600</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:lineHeight">22sp</item>
+        <item name="lineHeight">22sp</item>
+        <item name="android:letterSpacing">-0.013</item>
+    </style>
+    <style name="TextAppearance.Sigap.TitleS" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:textFontWeight">600</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineHeight">20sp</item>
+        <item name="lineHeight">20sp</item>
+        <item name="android:letterSpacing">-0.009</item>
+    </style>
+    <style name="TextAppearance.Sigap.BodyL" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:textFontWeight">400</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:lineHeight">24sp</item>
+        <item name="lineHeight">24sp</item>
+        <item name="android:letterSpacing">-0.013</item>
+    </style>
+    <style name="TextAppearance.Sigap.BodyM" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:textFontWeight">400</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineHeight">21sp</item>
+        <item name="lineHeight">21sp</item>
+        <item name="android:letterSpacing">-0.009</item>
+    </style>
+    <style name="TextAppearance.Sigap.BodyS" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:textFontWeight">400</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:lineHeight">18sp</item>
+        <item name="lineHeight">18sp</item>
+        <item name="android:letterSpacing">-0.003</item>
+    </style>
+    <style name="TextAppearance.Sigap.LabelL" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:textFontWeight">600</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineHeight">19sp</item>
+        <item name="lineHeight">19sp</item>
+        <item name="android:letterSpacing">-0.006</item>
+    </style>
+    <style name="TextAppearance.Sigap.LabelM" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:textFontWeight">600</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:lineHeight">16sp</item>
+        <item name="lineHeight">16sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+</resources>

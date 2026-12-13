@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Warna literal komponen (padanan theme/SigapComponentColors.kt; sumber tiap nilai disebut di sana). Sama di kedua tema. -->
+<resources>
+    <color name="sigap_glyph_highlight">#FFFFFFFF</color>
+    <color name="sigap_glyph_sheen_top">#73FFFFFF</color>
+    <color name="sigap_glyph_sheen_bottom">#00FFFFFF</color>
+    <color name="sigap_resolved_icon">#FFFFFFFF</color>
+    <color name="sigap_chip_dot_ring">#FFFFFFFF</color>
+    <color name="sigap_cluster_dot_ring">#A6FFFFFF</color>
+    <color name="sigap_slider_tick_on_track">#B3FFFFFF</color>
+    <color name="sigap_sensitive_stripe_a">#FF2B3442</color>
+    <color name="sigap_sensitive_stripe_b">#FF323C4B</color>
+    <color name="sigap_on_overlay">#FFFFFFFF</color>
+    <color name="sigap_logo_pin_on_dark">#FFF9F7DC</color>
+    <color name="sigap_camera_background">#FF0B0F15</color>
+    <color name="sigap_camera_surface">#FF171E27</color>
+    <color name="sigap_camera_surface_raised">#FF1C242F</color>
+    <color name="sigap_camera_muted">#FF5E6673</color>
+    <color name="sigap_camera_foreground">#FFFFFFFF</color>
+    <color name="sigap_camera_chip">#24FFFFFF</color>
+    <color name="sigap_camera_note">#1FFFFFFF</color>
+    <color name="sigap_camera_shutter_fill">#38FFFFFF</color>
+    <color name="sigap_camera_scrim">#EB0B0F15</color>
+    <color name="sigap_camera_scrim_clear">#000B0F15</color>
+    <color name="sigap_viewer_stripe_a">#FF1A222D</color>
+    <color name="sigap_viewer_stripe_b">#FF202935</color>
+</resources>

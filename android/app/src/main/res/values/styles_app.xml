@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gaya khusus layar aplikasi. -->
+<resources>
+    <!-- Tab urutan komentar (detail-screen.jsx SortTab): label-l, aktif brand-800, lain ink-3; tinggi min 48. -->
+    <style name="Widget.Sigap.SortTab" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/sigap_touch_min</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">@dimen/sigap_space_3</item>
+        <item name="android:paddingEnd">@dimen/sigap_space_3</item>
+        <item name="android:background">@drawable/sigap_bg_tonal_pill</item>
+        <item name="android:textAppearance">@style/TextAppearance.Sigap.LabelL</item>
+        <item name="android:textColor">@color/sort_tab_fg</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+</resources>

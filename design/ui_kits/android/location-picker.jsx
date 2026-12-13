@@ -21,7 +21,7 @@ function LocationPicker({ category = 'flood', offline = false, onMoved }) {
         <path d="M0 122 C120 116 220 120 328 112" stroke="var(--map-road)" strokeWidth="9" fill="none"></path>
         <text style={lbl} transform="translate(149 36) rotate(84)">Jl. Kemanggisan Raya</text>
         <text style={lbl} x="210" y="110">Jl. Kemanggisan Ilir</text>
-        {!offline ? <circle cx={C.x} cy={C.y} r={R} fill="color-mix(in srgb, var(--navy-800) 8%, transparent)" stroke="var(--navy-600)" strokeWidth="1.5" strokeDasharray="5 4"></circle> : null}
+        {!offline ? <circle cx={C.x} cy={C.y} r={R} fill="color-mix(in srgb, var(--brand-800) 8%, transparent)" stroke="var(--brand-600)" strokeWidth="1.5" strokeDasharray="5 4"></circle> : null}
         <circle cx={C.x} cy={C.y} r={offline ? 30 : 12} fill="color-mix(in srgb, var(--user-location) 18%, transparent)"></circle>
         <circle cx={C.x} cy={C.y} r="6" fill="var(--user-location)" stroke="var(--pin-ring)" strokeWidth="2.5"></circle>
       </svg>

@@ -3,9 +3,9 @@ import { Icon } from './Icon.jsx';
 
 const BTN_VARIANTS = {
   primary: { bg: 'var(--action-primary)', fg: 'var(--on-action)', bd: 'var(--action-primary)' },
-  secondary: { bg: 'var(--white)', fg: 'var(--navy-800)', bd: 'var(--navy-800)' },
-  tonal: { bg: 'var(--navy-100)', fg: 'var(--navy-800)', bd: 'var(--navy-100)' },
-  text: { bg: 'transparent', fg: 'var(--navy-800)', bd: 'transparent' },
+  secondary: { bg: 'var(--white)', fg: 'var(--brand-800)', bd: 'var(--brand-800)' },
+  tonal: { bg: 'var(--brand-100)', fg: 'var(--brand-800)', bd: 'var(--brand-100)' },
+  text: { bg: 'transparent', fg: 'var(--brand-800)', bd: 'transparent' },
 };
 
 export function Button({ variant = 'primary', size = 'md', icon, trailingIcon, fullWidth = false, disabled = false, children, onClick, style }) {

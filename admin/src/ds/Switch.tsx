@@ -16,8 +16,8 @@ export function Switch({ checked, defaultChecked = false, onChange, label, descr
   const on = checked !== undefined ? checked : inner;
   const toggle = () => { if (disabled) return; setInner(!on); if (onChange) onChange(!on); };
   const track = (
-    <span aria-hidden="true" style={{ position: 'relative', width: 52, height: 32, flexShrink: 0, borderRadius: 16, boxSizing: 'border-box', background: on ? 'var(--navy-800)' : 'var(--paper-2)', border: on ? '2px solid var(--navy-800)' : '2px solid var(--line-strong)', transition: 'background var(--dur-medium) var(--ease-standard)', opacity: disabled ? 0.5 : 1 }}>
-      <span style={{ position: 'absolute', top: '50%', left: on ? 22 : 6, width: on ? 24 : 16, height: on ? 24 : 16, marginTop: on ? -12 : -8, borderRadius: '50%', background: on ? 'var(--on-action)' : 'var(--ink-3)', color: 'var(--navy-800)', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all var(--dur-medium) var(--ease-standard)' }}>
+    <span aria-hidden="true" style={{ position: 'relative', width: 52, height: 32, flexShrink: 0, borderRadius: 16, boxSizing: 'border-box', background: on ? 'var(--brand-800)' : 'var(--paper-2)', border: on ? '2px solid var(--brand-800)' : '2px solid var(--line-strong)', transition: 'background var(--dur-medium) var(--ease-standard)', opacity: disabled ? 0.5 : 1 }}>
+      <span style={{ position: 'absolute', top: '50%', left: on ? 22 : 6, width: on ? 24 : 16, height: on ? 24 : 16, marginTop: on ? -12 : -8, borderRadius: '50%', background: on ? 'var(--on-action)' : 'var(--ink-3)', color: 'var(--brand-800)', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all var(--dur-medium) var(--ease-standard)' }}>
         {on ? <Icon name="check" size={16} weight={600} /> : null}
       </span>
     </span>

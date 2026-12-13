@@ -22,8 +22,8 @@ import id.sigapri.core.model.SigapJson
 import id.sigapri.core.platform.ConnectivityStatus
 import id.sigapri.core.platform.SigapClock
 import id.sigapri.core.settings.ReportDefaults
-import id.sigapri.designsystem.component.screen.LOCATION_PICKER_MAX_SHIFT_M
-import id.sigapri.designsystem.component.screen.LocationPickerMode
+import id.sigapri.designsystem.model.LOCATION_PICKER_MAX_SHIFT_M
+import id.sigapri.designsystem.model.LocationPickerMode
 import id.sigapri.feature.home.HomeViewModel
 import java.time.Instant
 import javax.inject.Inject

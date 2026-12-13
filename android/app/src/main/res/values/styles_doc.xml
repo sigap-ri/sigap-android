@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Bagian dokumen statis (docs.jsx DocSection / rules.jsx): judul title-m ink-1, subjudul body-s ink-3 (jarak 2), isi
+  berjarak 12; kartu baris putih radius-lg padding 14/4 berpemisah; daftar butir berjarak 16. [T1 S6] styles.
+-->
+<resources>
+    <style name="Widget.Sigap.Doc.Section" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+    <style name="Widget.Sigap.Doc.Title" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:accessibilityHeading">true</item>
+        <item name="android:textAppearance">@style/TextAppearance.Sigap.TitleM</item>
+        <item name="android:textColor">@color/sigap_ink_1</item>
+    </style>
+    <style name="Widget.Sigap.Doc.Sub" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.Sigap.BodyS</item>
+        <item name="android:textColor">@color/sigap_ink_3</item>
+    </style>
+    <!-- Daftar butir (DocPoint) berjarak 16, 12 di bawah judul. -->
+    <style name="Widget.Sigap.Doc.List" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:divider">@drawable/space_v16</item>
+        <item name="android:showDividers">middle</item>
+    </style>
+    <!-- Kartu baris (rowsCard): putih, garis 1 dp, radius-lg, padding samping 14, pemisah antarbaris. -->
+    <style name="Widget.Sigap.Doc.Card" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/sigap_bg_card_lg</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:divider">@drawable/sigap_divider</item>
+        <item name="android:showDividers">middle</item>
+    </style>
+    <!-- Kartu sumber informasi (SourceCard): padding 14, kepala lalu judul & isi berjarak 8. -->
+    <style name="Widget.Sigap.Doc.SourceCard" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">14dp</item>
+    </style>
+    <style name="Widget.Sigap.Doc.SourceTitle" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.Sigap.TitleS</item>
+        <item name="android:textColor">@color/sigap_ink_1</item>
+    </style>
+    <style name="Widget.Sigap.Doc.SourceBody" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.Sigap.BodyM</item>
+        <item name="android:textColor">@color/sigap_ink_2</item>
+    </style>
+</resources>

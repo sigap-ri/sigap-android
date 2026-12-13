@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ilustrasi onboarding halaman 1 (onboarding.jsx OnboardVisual 0): tiga laporan mini berselang-seling + catatan
+  "dikirim saat ada sinyal". Teks laporan mini diisi OnboardingActivity (id include).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center_vertical"
+    android:gravity="center_vertical"
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/onb_mini_a"
+        layout="@layout/item_mini_report"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp" />
+
+    <include
+        android:id="@+id/onb_mini_b"
+        layout="@layout/item_mini_report"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="20dp" />
+
+    <include
+        android:id="@+id/onb_mini_c"
+        layout="@layout/item_mini_report"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/sigap_layout_onboarding_indent"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="20dp" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="16dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <id.sigapri.designsystem.view.SigapIconView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:textColor="@color/sigap_brand_800"
+            app:symbol="schedule_send"
+            app:symbolSize="16dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/onboarding_v0_note"
+            android:textAppearance="@style/TextAppearance.Sigap.LabelM"
+            android:textColor="@color/sigap_ink_2" />
+    </LinearLayout>
+</LinearLayout>

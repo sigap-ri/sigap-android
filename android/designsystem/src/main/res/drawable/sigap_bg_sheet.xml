@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bottom sheet: kaca tebal (fallback), sudut atas radius-xl 28 (BottomSheet.kt). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/sigap_glass_fallback" />
+    <corners android:topLeftRadius="@dimen/sigap_radius_xl" android:topRightRadius="@dimen/sigap_radius_xl"
+        android:bottomLeftRadius="0dp" android:bottomRightRadius="0dp" />
+</shape>

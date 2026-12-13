@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Riwayat perubahan (AuditItem.jsx): ikon 16 dalam lingkaran 28 (resmi = brand-800), garis waktu 2dp, aksi/alasan/aktor. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="12dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <id.sigapri.designsystem.view.SigapIconView
+            android:id="@+id/sigap_audit_icon"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            app:symbolSize="16dp" />
+
+        <View
+            android:id="@+id/sigap_audit_line"
+            android:layout_width="2dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="2dp"
+            android:layout_weight="1"
+            android:background="@color/sigap_line"
+            android:minHeight="12dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/sigap_audit_body"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingBottom="16dp">
+
+        <TextView
+            android:id="@+id/sigap_audit_action"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Sigap.BodyM"
+            android:textColor="@color/sigap_ink_1" />
+
+        <TextView
+            android:id="@+id/sigap_audit_reason"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textAppearance="@style/TextAppearance.Sigap.BodyM"
+            android:textColor="@color/sigap_ink_2" />
+
+        <TextView
+            android:id="@+id/sigap_audit_actor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+            android:textColor="@color/sigap_ink_3" />
+    </LinearLayout>
+</LinearLayout>

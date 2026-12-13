@@ -4,7 +4,7 @@
 SIGAP RI adalah aplikasi pelaporan bencana berbasis komunitas di Jakarta. Warga melaporkan kejadian (banjir, kebakaran, jalan tertutup, longsor, lainnya). Laporan tentang kejadian yang sama digabung sistem menjadi satu Incident, sehingga peta menampilkan satu pin per kejadian. Prinsip: banyak laporan → satu kejadian → satu gambaran yang jelas. Ini aplikasi darurat, bukan media sosial: tenang, jelas, bisa diandalkan saat sinyal buruk.
 
 ## Sumber kebenaran (baca, jangan tebak)
-Folder `design/` adalah design system (read-only — jangan diubah dari repo kode). Urutan prioritas kalau ada konflik:
+Folder `design/` adalah design system (read-only — jangan diubah dari repo kode, kecuali atas keputusan pemilik proyek seperti gaya Apple 2026-12-02). Urutan prioritas kalau ada konflik:
 1. `design/daftar-kesepakatan.md` dan `design/keputusan-produk.md` — keputusan produk dan angka ambang. Dikoreksi oleh bagian "Keputusan tambahan" di bawah.
 2. `design/tokens/*.css` — semua warna, tipografi, spacing, radius, elevasi, motion. Nilai di sini menang atas ingatanmu tentang Material 3.
 3. `design/components/**/*.jsx` + `*.d.ts` + `*.prompt.md` — perilaku dan props tiap komponen.
@@ -16,21 +16,23 @@ Folder `design/` adalah design system (read-only — jangan diubah dari repo kod
 Sebelum membuat layar atau komponen apa pun, buka file sumbernya dan salin nilainya. Jangan membulatkan angka ke kelipatan 4/8 dan jangan mengganti dengan default Material.
 
 ## Stack
-- Android (`android/`): Kotlin 2.4, Jetpack Compose (BOM 2026.09), Material 3, minSdk 26, compile/targetSdk 37, AGP 9.2.1 + Gradle 9.6 (AGP tidak boleh melebihi versi yang didukung Android Studio pemilik proyek — 2026.1.1 mendukung s.d. AGP 9.2.1). Navigation Compose, Hilt, Room, WorkManager, kotlinx.serialization, Coil, MapLibre Android (tile OpenFreeMap, atribusi © OpenStreetMap wajib tampil), CameraX (foto saja).
+- Android (`android/`): Kotlin 2.4, **layout XML / View system** (Material Components 3) sesuai `MATERI_MTS.md` — Jetpack Compose sudah dihapus seluruhnya (Keputusan #31, rencana `docs/rencana-xml.md`), minSdk 29, compile/targetSdk 37, AGP 9.2.1 + Gradle 9.6 (AGP tidak boleh melebihi versi yang didukung Android Studio pemilik proyek — 2026.1.1 mendukung s.d. AGP 9.2.1). Activity + Intent & Fragment (tab), Preference library, Hilt, Room, WorkManager, kotlinx.serialization, Coil, MapLibre Android (tile OpenFreeMap, atribusi © OpenStreetMap wajib tampil), CameraX (foto saja).
 - Modul: `:designsystem` (tema + komponen, bebas domain), `:core` (domain, data, Room, WorkManager, Supabase, fake), `:app` (navigasi, layar, flavor `mock`/`prod`).
-- Backend prod: **Supabase** lewat supabase-kt (Auth OTP telepon, Postgrest, Storage resumable/TUS, Realtime) di atas Ktor. Retrofit tidak dipakai. Kredensial di `android/local.properties` dan `admin/.env.local`, diisi pemilik proyek — tidak pernah ditulis Claude.
+- Backend prod: **Supabase** lewat REST dengan **Retrofit + Gson** di atas OkHttp (Auth OTP telepon, PostgREST RPC, Storage) — X9, 2026-12-13; supabase-kt/Ktor dihapus. Isi RPC tetap memakai kontrak kotlinx.serialization `SigapJson`. Tanpa Realtime: data dimuat ulang saat layar dibuka + WorkManager. Kredensial di `android/local.properties` dan `admin/.env.local`, diisi pemilik proyek — tidak pernah ditulis Claude.
 - Admin web (`admin/`): React 18 + TypeScript + Vite. Impor `design/styles.css` langsung — token CSS dipakai apa adanya, tidak diterjemahkan. supabase-js untuk prod.
 - Mock: Android memakai Fake di build variant `mock`; admin memakai MSW. Keduanya membaca fixture yang dihasilkan `tools/fixtures/` dari `data*.js`.
 - Semua perintah Gradle lewat `scripts/gw.ps1` (mengeset `JAVA_HOME` ke JBR Android Studio).
 
 ## Aturan visual yang tidak boleh dilanggar
-- Navy `#13294B` satu-satunya warna aksi. **Amber hanya untuk logo**, tidak pernah untuk tombol, link, fokus, atau aksen — oranye/kuning milik kategori di peta.
+- Gaya visual mengikuti DESIGN.md Apple (awesome-design-md, keputusan pemilik 2026-12-02) dengan palet logo sigapRI (2026-12-06): latar krem `#F9F7DC`, kartu putih ber-hairline, ink hangat `#231C17`, blok penekanan = dark tile `--surface-inverse`.
+- Merah bata logo `#C43C1E` (`--brand-800`; gelap `#F07A5A`) satu-satunya warna aksi. Logo = `design/assets/logo*.svg` (dilacak dari `design/assets/logo-source.png`), komponen `Logo` (varian Full/Stacked/Mark/Wordmark/AppIcon) — jangan menggambar ulang logo dengan teks/font. Oranye/kuning tetap milik kategori di peta, tidak pernah untuk aksi.
 - Kategori selalu ikon + label, tidak pernah warna saja. Status dibedakan lewat gaya pin (penuh / outline / pudar 50% / abu), bukan warna.
-- Font hanya Plus Jakarta Sans. Ukuran teks dalam **sp**, bukan dp. Minimum 12 sp. Judul di dalam aplikasi maksimum 22 sp (`headline-l`). Token `display` (28) tidak dipakai di aplikasi. Isi input wajib 16 sp.
+- Font hanya Inter (pengganti terbuka SF Pro; SF Pro tidak boleh dibundel). Berat 400/600/700 — 800 hanya untuk wordmark logo. Jarak huruf dari token `--ls-*`. Ukuran teks dalam **sp**, bukan dp. Minimum 12 sp. Judul di dalam aplikasi maksimum 24 sp (`headline-l`). Token `display` (28) tidak dipakai di aplikasi. Isi input minimal 16 sp (`body-l` 17).
 - Target sentuh minimum 48 dp. Kontras teks minimum 4.5:1.
-- Tanpa gradasi dekoratif, tanpa emoji, tanpa status bar palsu, tanpa Garuda/lambang instansi/komposisi merah-putih.
-- Ikon: Material Symbols Rounded, weight 400, 24 dp; versi filled hanya untuk state aktif dan ikon kategori.
+- Tanpa gradasi dekoratif (pengecualian pemilik 2026-12-03: rona tunggal terang-di-puncak pada ikon kategori & pin, V85), tanpa emoji, tanpa status bar palsu, tanpa Garuda/lambang instansi/komposisi merah-putih.
+- Ikon: Material Symbols Rounded, weight 400, 24 dp untuk UI; versi filled hanya untuk state aktif. Ikon kategori & subtipe = ilustrasi berwarna Icons8 Fluency (`design/assets/categories/`, `R.drawable.ic_cat_*`/`ic_sub_*`), lihat keputusan #28.
 - Bayangan hanya untuk elemen yang melayang di atas peta. Kartu di atas latar kertas memakai border 1 dp, bukan bayangan.
+- Kaca (glass, `theme/SigapGlass.kt`, token `--glass-*`) hanya untuk lapisan navigasi & kontrol yang melayang di atas konten: bilah cari, pengalih Peta/Feed, tombol peta, sheet, navigasi bawah, top bar. Kartu isi tetap padat. Efeknya Liquid Glass (`haze-glass`, gaya Regular: pembiasan, kilau, tepi bercahaya). Gaya iOS 26 (2026-12-03): kontrol berbentuk kapsul melayang, navigasi bawah = kapsul kaca (bukan bilah selebar layar), pilihan aktif = lensa transparan `glassSelection` + ikon `blue-800`, bukan blok biru padat. Layar tab & Detail memakai `GlassScaffold` (tab: `floatingBottomBar = true`) (isi bergulir di belakang top bar & navigasi; daftar menambahkan `LocalGlassContentPadding`); Beranda & Feed memakai `GlassHost` + `glassSource`.
 - Mode gelap memakai blok `[data-theme="dark"]` di `design/tokens/colors.css`. Di Compose, buat `darkColorScheme` dari nilai itu, jangan dihitung otomatis.
 
 ## Aturan produk yang tidak boleh dilanggar
@@ -85,7 +87,7 @@ Setiap jawaban atas pertanyaan, dengan tanggal. Bagian ini menang atas dokumen d
 4. Copy warga memakai "kejadian", bukan "Incident" (mis. notifikasi gabungan).
 5. Kewenangan instansi rilis 1: BPBD DKI Jakarta = banjir, longsor, lainnya; Damkar = kebakaran; jalan tertutup belum punya instansi (fixture disesuaikan, `road` dihapus dari cakupan BPBD).
 6. Teks di bawah 12 px di sumber (badge `IconButton` 10 px, tagline `Logo` 11 px, inisial onboarding 11 px) dinaikkan ke 12 sp.
-7. Teks/ikon di atas permukaan navy memakai `on-action`, bukan `#FFFFFF` (`CategoryChip` terpilih). Warna literal lain di komponen (garis konten sensitif, palet kamera/penampil foto) menjadi konstanta bernama di tema dengan rujukan sumber.
+7. Teks/ikon di atas permukaan biru aksi memakai `on-action`, bukan `#FFFFFF` (`CategoryChip` terpilih). Warna literal lain di komponen (garis konten sensitif, palet kamera/penampil foto) menjadi konstanta bernama di tema dengan rujukan sumber.
 8. Unggah via Wi-Fi: pengaturan global di Privasi & konten (default ON; foto < 1 MB tetap lewat data seluler, sesuai `settings.jsx`); switch di form laporan diisi dari nilai global.
 9. Email pengajuan akun instansi wajib berdomain `.go.id`.
 10. Copy "asumsi desain" untuk batas 5 Area Pantau dan radius 500 m–3 km dihapus (sudah diputuskan di keputusan-produk §3).
@@ -96,7 +98,7 @@ Setiap jawaban atas pertanyaan, dengan tanggal. Bagian ini menang atas dokumen d
 15. Pola kata terlarang: `verified|verify|verifies|terverifikasi` (tanpa membedakan huruf besar). Kata benda "verifikasi" dalam penafian ("bukan verifikasi resmi") tidak termasuk pola dan dipertahankan karena merupakan copy design yang jujur.
 
 ### 2026-10-04 — tambahan (oleh Claude, Tahap 6)
-16. Nama API pihak ketiga yang tidak bisa diganti dan memuat pola kata terlarang dikecualikan **persis per identifier** di `config/banned-words-allow.txt` (fungsi konfirmasi OTP telepon supabase-kt dan konfirmasi kode TOTP supabase-js untuk panel). Nama milik proyek tetap dilarang — fungsi aplikasi bernama `confirmOtp`, panel `confirmCode`.
+16. Nama API pihak ketiga yang tidak bisa diganti dan memuat pola kata terlarang dikecualikan **persis per identifier** di `config/banned-words-allow.txt` (path REST konfirmasi OTP telepon Supabase Auth di Retrofit — dulu fungsi supabase-kt — dan konfirmasi kode TOTP supabase-js untuk panel). Nama milik proyek tetap dilarang — fungsi aplikasi bernama `confirmOtp`, panel `confirmCode`.
 
 ### 2026-10-11 — jawaban pertanyaan terbuka (dari pemilik proyek)
 17. Semua asumsi yang sudah berjalan disetujui (frontend-plan Q1–Q9, Q-T4-1…5, Q-T5-1…3, Q-T6-3, Q-T6-5, Q-T6-7, Q-T7-1…5, V19), termasuk: banding 3×24 jam kerja, angka moderasi di layar/admin, "Lokasi saat ini" dikirim hanya saat aplikasi dibuka, subtipe Lainnya berupa pilihan, tanpa tombol foto sensitif di form, kategori awal Banjir.
@@ -108,6 +110,22 @@ Setiap jawaban atas pertanyaan, dengan tanggal. Bagian ini menang atas dokumen d
     **Pengingat pelapor tiap 3 jam** (notifikasi `my_report_still_happening` → sheet "Masih terjadi?" versi pelapor): dikirim ke semua pelapor kejadian yang belum Selesai, di luar jam tenang. "Masih terjadi" → ditanya lagi 3 jam kemudian; "Sudah selesai" → berhenti untuk orang itu, dan status menjadi Mereda bila 3 pelapor berbeda menjawab selesai atau pelapornya hanya satu. 3 pengingat berturut-turut tidak dijawab → berhenti. Selesai tetap: 24 jam tanpa aktivitas atau ditutup instansi. Pertanyaan "Masih terjadi?" untuk warga sekitar (status Mereda, pengaturan "Pertanyaan Masih terjadi?") tetap seperti design.
 23. Fitur "Saya aman" (Kabari orang terdekat) **dibekukan**: flag `safetyCheck` default OFF menyembunyikan baris "Kabari keluarga" di Beranda; kode, layar, dan uji tetap ada agar bisa dinyalakan lagi.
 24. Antrean "Mungkin terkait": kejadian baru yang nyaris cocok = kategori sama, ≤ 600 m dan ≤ 3 jam dari aktivitas terakhir kejadian lain (disetujui pemilik proyek 2026-10-13).
+
+### 2026-12-02 — gaya Apple (dari pemilik proyek)
+25. Tampilan mengikuti `design-md/apple/DESIGN.md` dari github.com/VoltAgent/awesome-design-md: warna aksi biru Apple, font Inter, perubahan ditulis di `design/tokens/` lalu di-generate (`node tools/tokens/gen-tokens.mjs`, `python tools/fonts/build_fonts.py`). Token primitif `--navy-*` berganti nama menjadi `--brand-*`. Aturan keselamatan produk (target sentuh 48 dp, kontras 4,5:1, kategori ikon + label, tanpa gradasi, kata terlarang) tetap berlaku.
+
+26. Peta gaya Apple Maps 3D (token `map-*`, bangunan timbul mulai zoom 16; peta Beranda bisa dimiringkan + tombol "Tampilan 3D"). Chip kategori & "Riwayat" di Beranda/Feed dihapus. Lapisan kontrol memakai Liquid Glass (Haze 2.2.0 `haze-glass`; penuh di Android 13+, terbatas di 12, lapisan hampir padat di bawahnya). MapLibre memakai TextureView agar peta bisa diburamkan.
+
+### 2026-12-06 — logo & warna sigapRI (dari pemilik proyek)
+27. Logo diganti dengan `ubah/sigapRI logo.png` (ikon peta + pin, wordmark "sigapRI", merah bata `#C43C1E` di atas krem `#F9F7DC`). Path vektor dilacak dengan potrace dan dipakai di `Logo.kt`, `admin/src/ds/Logo.tsx`, `design/components/brand/Logo.jsx`, `design/assets/*.svg`, ikon launcher, dan favicon panel. Tema mengikuti warna logo: token `--blue-*` berganti nama menjadi `--brand-*` (merah bata), latar `--paper` krem, ink & garis hangat. Token amber (`--amber-*`, `--logo-amber`) dihapus karena logo baru tidak memakai amber. Layar Masuk memakai varian Stacked (`SigapLayout.logoHero` 64 dp). Catatan: warna aksi kini sekeluarga dengan kategori Kebakaran (`--cat-fire`) dan `--error`; pembeda tetap ikon + label.
+
+### 2026-12-07 — ikon Icons8, warna senada, lebih sedikit teks (dari pemilik proyek)
+28. **Ikon kategori** (Banjir, Kebakaran, Jalan tertutup, Longsor, Lainnya) dan subtipe Lainnya memakai ilustrasi berwarna **Icons8 Fluency** (PNG 192 px; SVG Icons8 butuh lisensi berbayar): `floods`, `burning-house`, `road-closure`, `landslide`, `error`; subtipe `deciduous-tree`, `electricity`, `earthquakes`, `wind`, `crashed-car`, `more`. Disimpan di `design/assets/categories/` dan `android/designsystem/src/main/res/drawable-nodpi/`. `CategoryGlyph` = tile squircle `-soft` + ilustrasi 68% (Belum terkonfirmasi = garis warna kategori, Mereda = pudar 50%, Selesai = grayscale). `MapPin` = isi warna kategori + cakram kartu berisi ilustrasi. Form Lapor memakai `CategoryTile`/`SubtypeTile` (ubin ikon besar + label pendek). Kategori tetap ikon + label (label boleh lewat contentDescription bila judul sudah memuatnya).
+29. **Warna senada**: putih murni diganti gading `#FFFCF2` (`--white`/`--surface-card`), latar krem `#F8F4E3`, garis & kaca ikut keluarga krem. Tile logo tetap `#F9F7DC`.
+30. **Lebih sedikit teks**: copy di `strings*.xml` dipersingkat (aturan "jangan menulis ulang copy" dicabut untuk keputusan ini; penafian wajib tetap ada: "bisa keliru", "bukan verifikasi resmi", "Resmi · [Instansi]", 112). Kartu feed: jumlah laporan/konfirmasi = ikon + angka, komentar = ikon + angka (kalimat lengkap tetap dibacakan TalkBack). Navigasi bawah: hanya tab aktif yang berlabel. Judul bagian form diberi ikon dan dipendekkan.
+
+### 2026-12-10 — UI XML murni sesuai MATERI_MTS.md (dari pemilik proyek)
+31. **Seluruh UI Android dipindah dari Jetpack Compose ke layout XML (View system)** karena `MATERI_MTS.md` (mata kuliah MTS) wajib untuk penilaian: Activity + Intent (S3), layout XML (S4), RecyclerView (S5), menu/tema/Preference (S6), Fragment (S8), Retrofit + Gson (S10). Google Maps tidak wajib — MapLibre `MapView` tetap. Tampilan harus tetap sama/mirip (acuan: screenshot Compose di `docs/reference-screens/`). Efek Liquid Glass Haze (khusus Compose) diganti lapisan kaca fallback + blur bila tersedia; dicatat di `docs/visual-diff.md`. Sebelum menulis kode Android, baca `MATERI_MTS.md` §0 dan tandai kode non-T1 dengan `// [T2]` / `// [T3]`. Aturan di bagian lain file ini yang menyebut Compose (`@Preview`, `GlassScaffold`, `SigapGlass.kt`, dsb.) berlaku untuk padanan XML-nya. minSdk naik 26 → 29 (§0.2.3).
 
 ### Penggantian copy (kata terlarang)
 | Sumber | Asli | Pengganti |

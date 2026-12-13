@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Pengaturan notifikasi (settings.jsx; MATERI_MTS.md S6 [T1] Preference library). Nilai disimpan ke SERVER (bukan
+  SharedPreferences) lewat PreferenceDataStore kustom → NotifSettingsViewModel ([T2]).
+-->
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory
+        app:summary="@string/notif_types_note"
+        app:title="@string/notif_types_title">
+
+        <SwitchPreferenceCompat
+            app:key="type_area"
+            app:summary="@string/notif_type_area_desc"
+            app:title="@string/notif_type_area" />
+        <SwitchPreferenceCompat
+            app:key="type_official"
+            app:summary="@string/notif_type_official_desc"
+            app:title="@string/notif_type_official" />
+        <SwitchPreferenceCompat
+            app:key="type_following"
+            app:summary="@string/notif_type_following_desc"
+            app:title="@string/notif_type_following" />
+        <SwitchPreferenceCompat
+            app:key="type_mine"
+            app:summary="@string/notif_type_mine_desc"
+            app:title="@string/notif_type_mine" />
+        <SwitchPreferenceCompat
+            app:key="type_ask"
+            app:summary="@string/notif_type_ask_desc"
+            app:title="@string/notif_type_ask" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:summary="@string/notif_quiet_note"
+        app:title="@string/notif_quiet_title">
+
+        <SwitchPreferenceCompat
+            app:key="quiet"
+            app:summary="@string/notif_quiet_desc"
+            app:title="@string/notif_quiet_switch" />
+        <EditTextPreference
+            app:dependency="quiet"
+                app:key="quiet_from"
+            app:title="@string/notif_quiet_from"
+            app:useSimpleSummaryProvider="true" />
+        <EditTextPreference
+            app:dependency="quiet"
+                app:key="quiet_to"
+            app:title="@string/notif_quiet_to"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:summary="@string/notif_distance_note"
+        app:title="@string/notif_distance_title">
+
+        <SeekBarPreference
+            android:max="3000"
+            app:key="radius"
+            app:min="500"
+            app:seekBarIncrement="500"
+            app:showSeekBarValue="false"
+            app:title="@string/notif_distance_label"
+            app:updatesContinuously="true"
+            xmlns:android="http://schemas.android.com/apk/res/android" />
+    </PreferenceCategory>
+
+    <Preference
+        app:key="areas"
+        app:summary="@string/notif_areas_note"
+        app:title="@string/notif_areas_action" />
+</PreferenceScreen>

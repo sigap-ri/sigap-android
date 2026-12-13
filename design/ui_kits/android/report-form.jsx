@@ -70,7 +70,7 @@ function ReportForm({ offline = false, fullLength = false, startCategory = 'floo
         <FormSection title="Lokasi kejadian">
           <LocationPicker category={cat} offline={offline} onMoved={setMoved} />
           <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
-            <Icon name="location_on" size={20} color="var(--navy-800)" />
+            <Icon name="location_on" size={20} color="var(--brand-800)" />
             <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               {offline ? (
                 <React.Fragment>
@@ -96,7 +96,7 @@ function ReportForm({ offline = false, fullLength = false, startCategory = 'floo
             {media.map((m, i) => <MediaTile key={i} kind={m.kind} caption={m.caption} duration={m.duration} width={104} height={104} />)}
           </div>
           <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '10px 12px', borderRadius: 12, background: 'var(--paper-2)', font: 'var(--type-body-s)', color: 'var(--ink-1)' }}>
-            <Icon name="privacy_tip" size={18} color="var(--navy-800)" />
+            <Icon name="privacy_tip" size={18} color="var(--brand-800)" />
             <span>Hindari menampilkan wajah korban atau anak.</span>
           </div>
           {media.length ? (

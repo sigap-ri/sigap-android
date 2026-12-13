@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Isi "Cara SIGAP RI bekerja" (docs.jsx HelpScreen), dimasukkan ke doc_content (jarak antarbagian 24).
+  Daftar dari assets/content/help.json diisi baris item_*.xml oleh DocActivity.
+-->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- Pembuka -->
+    <LinearLayout style="@style/Widget.Sigap.Doc.Section">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityHeading="true"
+            android:text="@string/help_heading"
+            android:textAppearance="@style/TextAppearance.Sigap.HeadlineM"
+            android:textColor="@color/sigap_ink_1" />
+
+        <TextView
+            android:id="@+id/help_intro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textAppearance="@style/TextAppearance.Sigap.BodyM"
+            android:textColor="@color/sigap_ink_2" />
+    </LinearLayout>
+
+    <!-- Alur laporan -->
+    <LinearLayout style="@style/Widget.Sigap.Doc.Section">
+
+        <TextView
+            style="@style/Widget.Sigap.Doc.Title"
+            android:text="@string/help_flow" />
+
+        <LinearLayout
+            android:id="@+id/help_flow"
+            style="@style/Widget.Sigap.Doc.List" />
+    </LinearLayout>
+
+    <!-- Arti status -->
+    <LinearLayout style="@style/Widget.Sigap.Doc.Section">
+
+        <TextView
+            style="@style/Widget.Sigap.Doc.Title"
+            android:text="@string/help_statuses" />
+
+        <TextView
+            style="@style/Widget.Sigap.Doc.Sub"
+            android:text="@string/help_statuses_sub" />
+
+        <LinearLayout
+            android:id="@+id/help_statuses"
+            style="@style/Widget.Sigap.Doc.Card" />
+    </LinearLayout>
+
+    <!-- Tiga sumber informasi -->
+    <LinearLayout style="@style/Widget.Sigap.Doc.Section">
+
+        <TextView
+            style="@style/Widget.Sigap.Doc.Title"
+            android:text="@string/help_sources" />
+
+        <TextView
+            style="@style/Widget.Sigap.Doc.Sub"
+            android:text="@string/help_sources_sub" />
+
+        <LinearLayout
+            style="@style/Widget.Sigap.Doc.List"
+            android:divider="@drawable/space_v12">
+
+            <LinearLayout
+                style="@style/Widget.Sigap.Doc.SourceCard"
+                android:background="@drawable/sigap_bg_official">
+
+                <id.sigapri.designsystem.view.OfficialBadgeView
+                    android:id="@+id/help_source_official_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:id="@+id/help_source_official_title"
+                    style="@style/Widget.Sigap.Doc.SourceTitle" />
+
+                <TextView
+                    android:id="@+id/help_source_official_body"
+                    style="@style/Widget.Sigap.Doc.SourceBody" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/Widget.Sigap.Doc.SourceCard"
+                android:background="@drawable/sigap_bg_source_ai">
+
+                <id.sigapri.designsystem.view.AILabelView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:id="@+id/help_source_ai_title"
+                    style="@style/Widget.Sigap.Doc.SourceTitle" />
+
+                <TextView
+                    android:id="@+id/help_source_ai_body"
+                    style="@style/Widget.Sigap.Doc.SourceBody" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/Widget.Sigap.Doc.SourceCard"
+                android:background="@drawable/sigap_bg_card_lg">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <id.sigapri.designsystem.view.SigapIconView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:textColor="@color/sigap_brand_800"
+                        app:symbol="groups"
+                        app:symbolSize="18dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/onboarding_v2_confirm"
+                        android:textAppearance="@style/TextAppearance.Sigap.LabelM"
+                        android:textColor="@color/sigap_ink_1" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/help_source_citizen_title"
+                    style="@style/Widget.Sigap.Doc.SourceTitle" />
+
+                <TextView
+                    android:id="@+id/help_source_citizen_body"
+                    style="@style/Widget.Sigap.Doc.SourceBody" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Imbauan instansi -->
+    <LinearLayout style="@style/Widget.Sigap.Doc.Section">
+
+        <TextView
+            style="@style/Widget.Sigap.Doc.Title"
+            android:text="@string/help_guidance" />
+
+        <TextView
+            style="@style/Widget.Sigap.Doc.Sub"
+            android:text="@string/help_guidance_sub" />
+
+        <include
+            android:id="@+id/help_guidance_example"
+            layout="@layout/sigap_view_guidance"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" />
+    </LinearLayout>
+
+    <!-- Tanya jawab -->
+    <LinearLayout style="@style/Widget.Sigap.Doc.Section">
+
+        <TextView
+            style="@style/Widget.Sigap.Doc.Title"
+            android:text="@string/help_faq" />
+
+        <LinearLayout
+            android:id="@+id/help_faq"
+            style="@style/Widget.Sigap.Doc.Card"
+            android:paddingStart="0dp"
+            android:paddingTop="0dp"
+            android:paddingEnd="0dp"
+            android:paddingBottom="0dp" />
+    </LinearLayout>
+
+    <include
+        android:id="@+id/help_note"
+        layout="@layout/item_doc_note" />
+
+    <id.sigapri.designsystem.view.SigapButton
+        android:id="@+id/help_next"
+        style="@style/Widget.Sigap.Button.Secondary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/help_read_rules"
+        app:symbol="gavel" />
+</merge>

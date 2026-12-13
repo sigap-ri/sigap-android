@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Informasi resmi (OfficialNotice.jsx): badge Resmi + waktu, judul, isi, tautan "Lihat sumber". -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/sigap_bg_official"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingTop="14dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1">
+
+            <id.sigapri.designsystem.view.OfficialBadgeView
+                android:id="@+id/sigap_official_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/sigap_official_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+            android:textColor="@color/sigap_ink_3" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/sigap_official_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:accessibilityHeading="true"
+        android:textAppearance="@style/TextAppearance.Sigap.TitleS"
+        android:textColor="@color/sigap_ink_1" />
+
+    <TextView
+        android:id="@+id/sigap_official_body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textAppearance="@style/TextAppearance.Sigap.BodyM"
+        android:textColor="@color/sigap_ink_1" />
+
+    <id.sigapri.designsystem.view.SigapButton
+        android:id="@+id/sigap_official_source"
+        style="@style/Widget.Sigap.Button.Text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="-12dp"
+        android:layout_marginBottom="-10dp"
+        android:text="@string/sigap_see_source"
+        app:symbolEnd="open_in_new"
+        app:symbolSize="16dp" />
+</LinearLayout>

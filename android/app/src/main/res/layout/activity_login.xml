@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Masuk dengan nomor HP (onboarding.jsx LoginPhone): logo Stacked 64 + tagline, judul, field +62, Kirim kode, catatan
+  tamu; bawah: "Lihat peta tanpa masuk" + persetujuan Aturan & Kebijakan privasi (tautan).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/login_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sigap_paper"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/space_v24"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/sigap_space_6"
+            android:paddingTop="@dimen/sigap_space_10"
+            android:paddingEnd="@dimen/sigap_space_6"
+            android:showDividers="middle">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Ukuran bawaan vector: ikon 64 dp (logoHero = tinggi ikon, Logo.jsx variant stacked), total 99,68 dp. -->
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/sigap_logo_stacked" />
+
+                <!-- Tagline Logo.jsx: 400, unit × 24,56 × 0,55 ≈ 13 (body-s), jarak 0,12 × 64 ≈ 8 dp. -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/sigap_space_2"
+                    android:text="@string/sigap_tagline"
+                    android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                    android:textColor="@color/sigap_ink_2" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityHeading="true"
+                    android:text="@string/login_title"
+                    android:textAppearance="@style/TextAppearance.Sigap.HeadlineL"
+                    android:textColor="@color/sigap_ink_1" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/sigap_space_2"
+                    android:text="@string/login_body"
+                    android:textAppearance="@style/TextAppearance.Sigap.BodyM"
+                    android:textColor="@color/sigap_ink_2" />
+            </LinearLayout>
+
+            <id.sigapri.designsystem.view.PhoneFieldView
+                android:id="@+id/login_phone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <id.sigapri.designsystem.view.SigapButton
+                android:id="@+id/login_send"
+                style="@style/Widget.Sigap.Button.Large"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/login_send" />
+
+            <id.sigapri.designsystem.view.InfoNoteView
+                android:id="@+id/login_note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/sigap_space_6"
+        android:paddingTop="@dimen/sigap_space_2"
+        android:paddingEnd="@dimen/sigap_space_6"
+        android:paddingBottom="@dimen/sigap_space_6">
+
+        <id.sigapri.designsystem.view.SigapButton
+            android:id="@+id/login_guest"
+            style="@style/Widget.Sigap.Button.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/login_guest" />
+
+        <TextView
+            android:id="@+id/login_agree"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sigap_space_1"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+            android:textColor="@color/sigap_ink_3" />
+    </LinearLayout>
+</LinearLayout>

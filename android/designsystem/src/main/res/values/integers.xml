@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DIHASILKAN oleh tools/tokens/gen-tokens.mjs dari design/tokens/*.css — jangan diedit manual. -->
+<resources>
+    <!-- Durasi motion (ms). -->
+    <integer name="sigap_dur_short">150</integer>
+    <integer name="sigap_dur_medium">250</integer>
+    <integer name="sigap_dur_long">350</integer>
+</resources>

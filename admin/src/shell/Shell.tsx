@@ -27,10 +27,10 @@ export function AdminSidebar({ me, section, counts, onSection, onSignOut }: {
           const s = ADMIN_SECTIONS[k], on = k === section, n = counts[k];
           return (
             <button key={k} type="button" aria-current={on ? 'page' : undefined} onClick={() => onSection(k)}
-              style={{ minHeight: 48, display: 'flex', alignItems: 'center', gap: 12, padding: '0 10px 0 12px', border: 0, borderRadius: 10, background: on ? 'var(--navy-100)' : 'transparent', color: on ? 'var(--navy-800)' : 'var(--ink-1)', font: on ? 'var(--type-label-l)' : 'var(--type-body-m)', textAlign: 'left', cursor: 'pointer' }}>
+              style={{ minHeight: 48, display: 'flex', alignItems: 'center', gap: 12, padding: '0 10px 0 12px', border: 0, borderRadius: 10, background: on ? 'var(--brand-100)' : 'transparent', color: on ? 'var(--brand-800)' : 'var(--ink-1)', font: on ? 'var(--type-label-l)' : 'var(--type-body-m)', textAlign: 'left', cursor: 'pointer' }}>
               <Icon name={s.icon} size={20} fill={on} />
               <span style={{ flex: 1 }}>{s.label}</span>
-              {n ? <span style={{ minWidth: 22, height: 22, padding: '0 7px', boxSizing: 'border-box', borderRadius: 11, background: on ? 'var(--navy-800)' : 'var(--paper-2)', color: on ? 'var(--on-action)' : 'var(--ink-2)', font: '700 12px/22px var(--font-sans)', textAlign: 'center' }}>{n}</span> : null}
+              {n ? <span style={{ minWidth: 22, height: 22, padding: '0 7px', boxSizing: 'border-box', borderRadius: 11, background: on ? 'var(--brand-800)' : 'var(--paper-2)', color: on ? 'var(--on-action)' : 'var(--ink-2)', font: '700 12px/22px var(--font-sans)', textAlign: 'center' }}>{n}</span> : null}
             </button>
           );
         })}
@@ -38,7 +38,7 @@ export function AdminSidebar({ me, section, counts, onSection, onSignOut }: {
       <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: 10 }}>
         <div style={{ padding: 12, borderRadius: 12, background: 'var(--paper)', display: 'flex', flexDirection: 'column', gap: 6 }}>
           <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
-            <span aria-hidden="true" style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--navy-800)', color: 'var(--on-action)', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '700 12px var(--font-sans)', flexShrink: 0 }}>{me.initials}</span>
+            <span aria-hidden="true" style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--brand-800)', color: 'var(--on-action)', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '700 12px var(--font-sans)', flexShrink: 0 }}>{me.initials}</span>
             <span style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
               <span style={{ font: 'var(--type-title-s)', color: 'var(--ink-1)' }}>{me.name}</span>
               <span style={{ font: 'var(--type-body-s)', color: 'var(--ink-3)' }}>{me.title + ' · ' + me.org}</span>
@@ -67,7 +67,7 @@ export function PageHeader({ section, extra }: { section: Section; extra?: React
 
 export type PillTone = 'strong' | 'neutral' | 'outline' | 'dashed' | 'good' | 'bad';
 const PILL_TONES: Record<PillTone, { bg: string; fg: string; bd: string; style: string }> = {
-  strong: { bg: 'var(--navy-800)', fg: 'var(--on-action)', bd: 'var(--navy-800)', style: 'solid' },
+  strong: { bg: 'var(--brand-800)', fg: 'var(--on-action)', bd: 'var(--brand-800)', style: 'solid' },
   neutral: { bg: 'var(--paper-2)', fg: 'var(--ink-2)', bd: 'var(--paper-2)', style: 'solid' },
   outline: { bg: 'var(--white)', fg: 'var(--ink-2)', bd: 'var(--line-strong)', style: 'solid' },
   dashed: { bg: 'var(--white)', fg: 'var(--ink-1)', bd: 'var(--line-strong)', style: 'dashed' },
@@ -95,7 +95,7 @@ export function QueueRow({ selected, onClick, glyph, title, sub, meta, badges }:
 }) {
   return (
     <button type="button" aria-pressed={selected} onClick={onClick}
-      style={{ width: '100%', display: 'flex', gap: 12, alignItems: 'flex-start', padding: '14px 16px', border: 0, borderBottom: '1px solid var(--line)', background: selected ? 'var(--navy-50)' : 'var(--white)', boxShadow: selected ? 'inset 0 0 0 1.5px var(--navy-800)' : 'none', textAlign: 'left', cursor: 'pointer', fontFamily: 'var(--font-sans)' }}>
+      style={{ width: '100%', display: 'flex', gap: 12, alignItems: 'flex-start', padding: '14px 16px', border: 0, borderBottom: '1px solid var(--line)', background: selected ? 'var(--brand-50)' : 'var(--white)', boxShadow: selected ? 'inset 0 0 0 1.5px var(--brand-800)' : 'none', textAlign: 'left', cursor: 'pointer', fontFamily: 'var(--font-sans)' }}>
       {glyph}
       <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
         <span style={{ font: 'var(--type-title-s)', color: 'var(--ink-1)', textWrap: 'pretty' }}>{title}</span>

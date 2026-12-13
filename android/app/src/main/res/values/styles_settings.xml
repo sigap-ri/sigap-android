@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Kelompok pengaturan (settings.jsx SettingsGroup): judul title-s ink-2, kartu putih garis 1dp radius-lg padding samping
+  16, pemisah 1dp antarbaris; catatan body-s ink-3 di bawah. [T1 S6] styles.
+-->
+<resources>
+    <style name="Widget.Sigap.SettingsGroup" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:divider">@drawable/space_v8</item>
+        <item name="android:showDividers">middle</item>
+    </style>
+    <style name="Widget.Sigap.SettingsGroup.Title" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:accessibilityHeading">true</item>
+        <item name="android:textAppearance">@style/TextAppearance.Sigap.TitleS</item>
+        <item name="android:textColor">@color/sigap_ink_2</item>
+    </style>
+    <style name="Widget.Sigap.SettingsGroup.Card" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/sigap_bg_card_lg</item>
+        <item name="android:paddingStart">@dimen/sigap_space_4</item>
+        <item name="android:paddingEnd">@dimen/sigap_space_4</item>
+        <item name="android:divider">@drawable/divider_line</item>
+        <item name="android:showDividers">middle</item>
+    </style>
+    <style name="Widget.Sigap.SettingsGroup.Note" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">@style/TextAppearance.Sigap.BodyS</item>
+        <item name="android:textColor">@color/sigap_ink_3</item>
+    </style>
+
+    <!-- Preference library (S6): kategori dengan keterangan beberapa baris, sakelar MaterialSwitch. -->
+    <style name="ThemeOverlay.Sigap.Preference" parent="PreferenceThemeOverlay">
+        <item name="preferenceCategoryStyle">@style/Preference.Sigap.Category</item>
+        <item name="switchPreferenceCompatStyle">@style/Preference.Sigap.Switch</item>
+    </style>
+    <style name="Preference.Sigap.Category" parent="Preference.Category.Material">
+        <item name="android:layout">@layout/sigap_pref_category</item>
+    </style>
+    <style name="Preference.Sigap.Switch" parent="Preference.SwitchPreferenceCompat.Material">
+        <item name="android:widgetLayout">@layout/sigap_pref_switch</item>
+    </style>
+</resources>

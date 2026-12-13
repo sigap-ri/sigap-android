@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Ajukan akun instansi" (profile.jsx sheet agency): badge Resmi, judul, isi, syarat, tombol mulai. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:divider="@drawable/space_v12"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/sigap_space_5"
+    android:paddingTop="@dimen/sigap_space_1"
+    android:paddingEnd="@dimen/sigap_space_5"
+    android:paddingBottom="@dimen/sigap_space_4"
+    android:showDividers="middle">
+
+    <id.sigapri.designsystem.view.OfficialBadgeView
+        android:id="@+id/agency_badge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:text="@string/profile_agency"
+        android:textAppearance="@style/TextAppearance.Sigap.TitleL"
+        android:textColor="@color/sigap_ink_1" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/profile_agency_body"
+        android:textAppearance="@style/TextAppearance.Sigap.BodyM"
+        android:textColor="@color/sigap_ink_2" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/sigap_bg_note_paper_2"
+        android:divider="@drawable/space_v10"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/sigap_layout_note_padding"
+        android:paddingTop="@dimen/sigap_space_3"
+        android:paddingEnd="@dimen/sigap_layout_note_padding"
+        android:paddingBottom="@dimen/sigap_space_3"
+        android:showDividers="middle">
+
+        <TextView
+            android:id="@+id/agency_req1"
+            style="@style/Widget.Sigap.ReqRow"
+            android:text="@string/profile_agency_req1" />
+
+        <TextView
+            android:id="@+id/agency_req2"
+            style="@style/Widget.Sigap.ReqRow"
+            android:text="@string/profile_agency_req2" />
+
+        <TextView
+            android:id="@+id/agency_req3"
+            style="@style/Widget.Sigap.ReqRow"
+            android:text="@string/profile_agency_req3" />
+    </LinearLayout>
+
+    <id.sigapri.designsystem.view.SigapButton
+        android:id="@+id/sheet_confirm"
+        style="@style/Widget.Sigap.Button.Large"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/profile_agency_start" />
+</LinearLayout>

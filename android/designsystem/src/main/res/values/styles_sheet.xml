@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Sheet modal (components/navigation/BottomSheet.jsx, padanan ModalBottomSheetHost): kaca tebal (fallback padat), sudut
+  atas radius-xl 28, scrim `scrim` (40% terang, 58% gelap — sigap_scrim_dim), pegangan 32×4 dalam zona 22dp.
+  [T2] mirip: BottomSheetDialogFragment (turunan Fragment, MATERI_MTS.md S8) + tema (S6).
+-->
+<resources>
+    <item name="sigap_scrim_dim" format="float" type="dimen">0.4</item>
+
+    <style name="ThemeOverlay.Sigap.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.Sigap.BottomSheet.Modal</item>
+        <item name="android:backgroundDimAmount">@dimen/sigap_scrim_dim</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightNavigationBar">@bool/sigap_light_bars</item>
+        <item name="enableEdgeToEdge">true</item>
+    </style>
+
+    <style name="Widget.Sigap.BottomSheet.Modal" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/sigap_glass_fallback</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Sigap.SheetTop</item>
+        <item name="android:elevation">8dp</item>
+        <item name="behavior_skipCollapsed">true</item>
+    </style>
+</resources>

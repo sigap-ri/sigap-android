@@ -3,7 +3,7 @@ function StepHeader({ step, total, title, body }) {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
       <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
         {Array.from({ length: total }).map((_, i) => (
-          <span key={i} style={{ flex: 1, height: 4, borderRadius: 2, background: i <= step ? 'var(--navy-800)' : 'var(--line)' }}></span>
+          <span key={i} style={{ flex: 1, height: 4, borderRadius: 2, background: i <= step ? 'var(--brand-800)' : 'var(--line)' }}></span>
         ))}
       </div>
       <span style={{ font: 'var(--type-label-m)', color: 'var(--ink-3)' }}>{'Langkah ' + (step + 1) + ' dari ' + total}</span>
@@ -17,8 +17,8 @@ function UploadRow({ label, hint, done, onPick }) {
   const { Icon } = window.SIGAPRIDesignSystem_796cd8;
   return (
     <button type="button" onClick={onPick}
-      style={{ width: '100%', minHeight: 72, display: 'flex', gap: 12, alignItems: 'center', padding: 14, border: '1.5px dashed ' + (done ? 'var(--navy-200)' : 'var(--line-strong)'), borderRadius: 12, background: done ? 'var(--navy-50)' : 'var(--white)', textAlign: 'left', cursor: 'pointer', fontFamily: 'var(--font-sans)', boxSizing: 'border-box' }}>
-      <Icon name={done ? 'check_circle' : 'upload_file'} size={22} fill={done} color={done ? 'var(--success)' : 'var(--navy-800)'} />
+      style={{ width: '100%', minHeight: 72, display: 'flex', gap: 12, alignItems: 'center', padding: 14, border: '1.5px dashed ' + (done ? 'var(--brand-200)' : 'var(--line-strong)'), borderRadius: 12, background: done ? 'var(--brand-50)' : 'var(--white)', textAlign: 'left', cursor: 'pointer', fontFamily: 'var(--font-sans)', boxSizing: 'border-box' }}>
+      <Icon name={done ? 'check_circle' : 'upload_file'} size={22} fill={done} color={done ? 'var(--success)' : 'var(--brand-800)'} />
       <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
         <span style={{ font: 'var(--type-title-s)', color: 'var(--ink-1)' }}>{label}</span>
         <span style={{ font: 'var(--type-body-s)', color: 'var(--ink-3)' }}>{done ? 'surat-tugas.pdf · 480 KB' : hint}</span>
@@ -74,7 +74,7 @@ function AgencyApplyScreen({ startStep = 0, onClose, onSubmitted }) {
             <TextField label="NIP atau nomor ID pegawai" leadingIcon="badge" value={nip} onChange={setNip} helper="Hanya dilihat admin, tidak ditampilkan ke warga." />
             <UploadRow label="Surat tugas atau kartu pegawai" hint="PDF atau foto, maks 5 MB" done={doc} onPick={() => { setDoc(d => !d); setToast(doc ? 'Lampiran dihapus.' : 'Lampiran ditambahkan.'); }} />
             <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 12, background: 'var(--paper-2)', font: 'var(--type-body-s)', color: 'var(--ink-1)' }}>
-              <Icon name="lock" size={18} color="var(--navy-800)" />
+              <Icon name="lock" size={18} color="var(--brand-800)" />
               <span style={{ textWrap: 'pretty' }}>Dokumen disimpan terenkripsi dan dihapus 30 hari setelah verifikasi selesai.</span>
             </div>
           </React.Fragment>
@@ -123,8 +123,8 @@ function AgencyPendingScreen({ onClose, onHelp }) {
       <TopAppBar title="" navIcon="close" navLabel="Tutup" onBack={onClose || (() => {})} />
       <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', scrollbarWidth: 'none', padding: '0 16px 24px', display: 'flex', flexDirection: 'column', gap: 20 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'flex-start' }}>
-          <span style={{ width: 64, height: 64, borderRadius: '50%', background: 'var(--navy-100)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Icon name="hourglass_top" size={32} color="var(--navy-800)" />
+          <span style={{ width: 64, height: 64, borderRadius: '50%', background: 'var(--brand-100)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Icon name="hourglass_top" size={32} color="var(--brand-800)" />
           </span>
           <h2 style={{ margin: 0, font: 'var(--type-headline-l)', color: 'var(--ink-1)', textWrap: 'pretty' }}>Pengajuan sedang diperiksa</h2>
           <p style={{ margin: 0, font: 'var(--type-body-m)', color: 'var(--ink-2)', textWrap: 'pretty' }}>Kamu tetap bisa memakai SIGAP RI seperti biasa sebagai warga. Kami beri tahu lewat notifikasi dan email dinas setelah selesai.</p>

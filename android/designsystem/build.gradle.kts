@@ -3,7 +3,6 @@
 
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.roborazzi)
 }
 
@@ -12,10 +11,9 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        minSdk = 26
+        minSdk = 29  // MATERI_MTS.md §0.2.3
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
-    buildFeatures { compose = true }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -26,8 +24,6 @@ android {
         // AGP & Gradle sengaja dipatok ke versi yang didukung Android Studio pemilik proyek (CLAUDE.md » Stack).
         disable += "AndroidGradlePluginVersion"
     }
-    // Helper uji bersama (Snap, SemanticsAudit) dipakai uji :designsystem dan :app.
-    testFixtures { enable = true }
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
@@ -41,28 +37,19 @@ roborazzi {
 }
 
 dependencies {
-    api(platform(libs.compose.bom))
-    api(libs.compose.ui)
-    api(libs.compose.ui.graphics)
-    api(libs.compose.foundation)
-    api(libs.compose.material3)
-    api(libs.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.activity.compose)
-    debugImplementation(libs.compose.ui.tooling)
-    debugImplementation(libs.compose.ui.test.manifest)
+    // View system (CLAUDE.md #31, MATERI_MTS.md §0.2): tema Material3 + komponen XML.
+    api(libs.material)
+    api(libs.androidx.appcompat)
+    api(libs.androidx.constraintlayout)
+    api(libs.androidx.recyclerview)
+    api(libs.androidx.fragment.ktx)
 
-    testFixturesApi(libs.compose.ui.test.junit4)
-    testFixturesImplementation(libs.roborazzi)
-    testFixturesImplementation(libs.roborazzi.compose)
 
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.androidx.test.ext.junit)
-    testImplementation(libs.compose.ui.test.junit4)
-    testImplementation(libs.compose.ui.test.junit4.accessibility)
     testImplementation(libs.roborazzi)
-    testImplementation(libs.roborazzi.compose)
     testImplementation(libs.roborazzi.junit.rule)
 }

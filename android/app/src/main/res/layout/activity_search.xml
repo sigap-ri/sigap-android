@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Pencarian (search.jsx, padanan feature/search/SearchScreen.kt): baris atas = kembali + field pill 48dp (isi body-l
+  16sp+), daftar riwayat/hasil di RecyclerView (S5), keadaan tanpa hasil = EmptyState.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/search_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sigap_paper"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/sigap_space_1"
+        android:paddingTop="@dimen/sigap_space_2"
+        android:paddingEnd="@dimen/sigap_space_1"
+        android:paddingBottom="@dimen/sigap_space_2">
+
+        <id.sigapri.designsystem.view.SigapButton
+            android:id="@+id/search_back"
+            style="@style/Widget.Sigap.IconButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/sigap_space_1"
+            android:contentDescription="@string/sigap_back"
+            app:iconTint="@color/sigap_ink_1"
+            app:symbol="arrow_back" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="@dimen/sigap_touch_min"
+            android:layout_weight="1"
+            android:background="@drawable/bg_search_field"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/sigap_layout_search_field_start"
+            android:paddingEnd="@dimen/sigap_space_1">
+
+            <EditText
+                android:id="@+id/search_input"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@null"
+                android:hint="@string/sigap_search_placeholder"
+                android:imeOptions="actionSearch"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.Sigap.BodyL"
+                android:textColor="@color/sigap_ink_1"
+                android:textColorHint="@color/sigap_ink_3"
+                android:textCursorDrawable="@drawable/cursor_brand" />
+
+            <id.sigapri.designsystem.view.SigapButton
+                android:id="@+id/search_clear"
+                style="@style/Widget.Sigap.IconButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/sigap_space_2"
+                android:contentDescription="@string/search_clear"
+                android:visibility="gone"
+                app:iconTint="@color/sigap_ink_2"
+                app:symbol="close" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/search_list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false" />
+
+    <id.sigapri.designsystem.view.EmptyStateView
+        android:id="@+id/search_empty"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingTop="@dimen/sigap_space_8"
+        android:visibility="gone" />
+</LinearLayout>

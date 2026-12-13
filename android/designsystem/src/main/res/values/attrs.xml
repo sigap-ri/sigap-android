@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SigapIconView: ikon Material Symbols Rounded (padanan icon/Icon.kt). -->
+    <attr name="symbol" format="string" />
+    <attr name="symbolSize" format="dimension" />
+    <attr name="symbolFilled" format="boolean" />
+    <attr name="symbolWeight" format="integer" />
+    <attr name="symbolEnd" format="string" />
+
+    <declare-styleable name="SigapIconView">
+        <!-- Nama ligatur Material Symbols, mis. "home", "add_a_photo". -->
+        <attr name="symbol" />
+        <!-- Ukuran glyph (dp, tidak ikut skala font). Default 24dp. -->
+        <attr name="symbolSize" />
+        <!-- Versi terisi — hanya untuk state aktif. -->
+        <attr name="symbolFilled" />
+        <!-- Berat sumbu wght. Default 400. -->
+        <attr name="symbolWeight" />
+    </declare-styleable>
+    <!-- SigapButton: tombol pill/ikon dengan ikon Material Symbols. -->
+    <declare-styleable name="SigapButton">
+        <attr name="symbol" />
+        <attr name="symbolEnd" />
+        <attr name="symbolSize" />
+        <attr name="symbolFilled" />
+    </declare-styleable>
+    <!-- Kategori & status (urutan = enum CategoryKey / StatusKey). -->
+    <attr name="category" format="enum">
+        <enum name="fire" value="0" />
+        <enum name="flood" value="1" />
+        <enum name="road" value="2" />
+        <enum name="landslide" value="3" />
+        <enum name="other" value="4" />
+    </attr>
+    <attr name="status" format="enum">
+        <enum name="single_report" value="0" />
+        <enum name="active" value="1" />
+        <enum name="monitoring" value="2" />
+        <enum name="resolved" value="3" />
+    </attr>
+    <declare-styleable name="CategoryGlyphView">
+        <attr name="category" />
+        <attr name="status" />
+    </declare-styleable>
+    <declare-styleable name="StatusChipView">
+        <attr name="status" />
+    </declare-styleable>
+    <declare-styleable name="OfficialBadgeView">
+        <attr name="agency" format="string" />
+        <attr name="badgeSmall" format="boolean" />
+    </declare-styleable>
+    <!-- SigapTextField / SigapTextArea (TextField.jsx, TextArea.jsx). -->
+    <attr name="fieldLabel" format="string" />
+    <attr name="fieldHelper" format="string" />
+    <declare-styleable name="SigapField">
+        <attr name="fieldLabel" />
+        <attr name="fieldHelper" />
+        <attr name="symbol" />
+        <attr name="android:hint" />
+        <attr name="android:maxLength" />
+        <attr name="android:minLines" />
+        <attr name="android:inputType" />
+    </declare-styleable>
+    <!-- Gaya Slider SIGAP (diset di tema). -->
+    <attr name="sigapSliderStyle" format="reference" />
+</resources>

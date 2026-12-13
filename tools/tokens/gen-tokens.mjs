@@ -57,7 +57,7 @@ for (const k of Object.keys(darkDecl)) if (!(k in root)) throw new Error('token 
 
 // ---------- klasifikasi ----------
 const isColor = (v) => /^#[0-9a-f]{3,8}$/i.test(v) || /^rgba?\(/i.test(v);
-const LOGO_ONLY = new Set(['--amber-on-dark', '--amber-on-light', '--logo-pin', '--logo-amber', '--logo-tile', '--logo-tile-ink']);
+const LOGO_ONLY = new Set(['--logo-pin', '--logo-tile', '--logo-tile-ink']);
 const colorNames = Object.keys(root).filter((k) => isColor(light[k]));
 const kt = (name) => name.replace(/^--/, '').replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
 
@@ -94,8 +94,8 @@ const dimNames = Object.keys(root).filter((k) => /^--(space|screen-margin|touch-
 L.push('    /** Spacing, margin layar, target sentuh, frame, dan radius (dp). */');
 L.push('    val dimensionsDp: Map<String, Float> = mapOf(', ...dimNames.map((k) => `        "${k}" to ${fl(px(light[k]))},`), '    )', '');
 
-const numNames = Object.keys(root).filter((k) => /^--(state-|fw-)/.test(k));
-L.push('    /** Angka tanpa satuan: opasitas state layer dan berat font. */');
+const numNames = Object.keys(root).filter((k) => /^--(state-|fw-|ls-)/.test(k));
+L.push('    /** Angka tanpa satuan: opasitas state layer, berat font, dan jarak huruf (em). */');
 L.push('    val numbers: Map<String, Float> = mapOf(', ...numNames.map((k) => `        "${k}" to ${fl(parseFloat(light[k]))},`), '    )', '');
 
 const fsNames = Object.keys(root).filter((k) => /^--(fs|lh)-/.test(k));
@@ -120,7 +120,7 @@ const elevLines = elevNames.map((k) => {
   });
   return `        "${k}" to listOf(${layers.join(', ')}),`;
 });
-L.push('    /** Elevasi (box-shadow berlapis, ber-tint navy). Hanya untuk elemen yang melayang di atas peta. */');
+L.push('    /** Elevasi (box-shadow berlapis, netral). Hanya untuk elemen yang melayang di atas peta. */');
 L.push('    val shadows: Map<String, List<ShadowLayerToken>> = mapOf(', ...elevLines, '    )', '');
 
 const durNames = Object.keys(root).filter((k) => k.startsWith('--dur-'));
@@ -150,8 +150,8 @@ C.push('import androidx.compose.runtime.Immutable');
 C.push('import androidx.compose.ui.graphics.Color');
 C.push('import id.sigapri.designsystem.theme.generated.SigapTokenTable', '');
 C.push('/**');
-C.push(' * Semua warna UI SIGAP RI, satu properti per token CSS (`--navy-800` → [navy800]).');
-C.push(' * Amber dan token logo sengaja TIDAK ada di sini — hanya di [LogoColors] (amber hanya untuk logo).');
+C.push(' * Semua warna UI SIGAP RI, satu properti per token CSS (`--brand-800` → [blue800]).');
+C.push(' * Token logo sengaja TIDAK ada di sini — hanya di [LogoColors] (dipakai komponen `Logo` saja).');
 C.push(' */');
 C.push('@Suppress("unused") // satu properti per token CSS; tidak semua token dipakai aplikasi');
 C.push('@Immutable');
@@ -161,7 +161,7 @@ C.push(')', '');
 C.push('internal fun sigapColorsFrom(table: Map<String, Color>): SigapColors = SigapColors(');
 for (const k of uiColors) C.push(`    ${kt(k)} = table.getValue("${k}"),`);
 C.push(')', '');
-C.push('/** Warna khusus logo (termasuk amber). Hanya dipakai komponen `Logo`. */');
+C.push('/** Warna khusus logo. Hanya dipakai komponen `Logo`. */');
 C.push('@Suppress("unused") // semua token warna logo dari CSS; tidak semua dipakai');
 C.push('@Immutable');
 C.push('internal class LogoColors(');
@@ -175,9 +175,63 @@ C.push('internal val DarkSigapColors: SigapColors = sigapColorsFrom(SigapTokenTa
 C.push('internal val LightLogoColors: LogoColors = logoColorsFrom(SigapTokenTable.colorsLight)');
 C.push('internal val DarkLogoColors: LogoColors = logoColorsFrom(SigapTokenTable.colorsDark)', '');
 
+// ---------- resource XML (View system, CLAUDE.md #31) ----------
+// values/colors.xml, dimens.xml, integers.xml, text_appearances.xml (TextAppearance.Sigap.* dari --type-* + --ls-*),
+// values-night/colors.xml. Nama: --brand-800 → @color/sigap_brand_800.
+const RES = path.join(ROOT, 'android', 'designsystem', 'src', 'main', 'res');
+const res = (name) => 'sigap_' + name.replace(/^--/, '').replace(/-/g, '_');
+const hex2 = (n) => Math.round(n).toString(16).padStart(2, '0').toUpperCase();
+function xmlColor(v) {
+  let m = v.match(/^#([0-9a-f]{6})$/i);
+  if (m) return '#' + m[1].toUpperCase();
+  m = v.match(/^rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*([\d.]+)\s*\)$/i);
+  if (m) return '#' + hex2(parseFloat(m[4]) * 255) + hex2(+m[1]) + hex2(+m[2]) + hex2(+m[3]);
+  throw new Error('format warna tak didukung: ' + v);
+}
+const HEAD = '<?xml version="1.0" encoding="utf-8"?>\n<!-- DIHASILKAN oleh tools/tokens/gen-tokens.mjs dari design/tokens/*.css — jangan diedit manual. -->';
+// Nama file mengikuti konvensi MATERI_MTS.md §3.4: colors.xml, dimens.xml, integers.xml, values-night/colors.xml.
+const X = [HEAD, '<resources>', '    <!-- Warna mode terang (:root). Mode gelap: values-night/colors.xml. -->'];
+for (const k of colorNames) X.push(`    <color name="${res(k)}">${xmlColor(light[k])}</color>`);
+X.push('</resources>', '');
+const D = [HEAD, '<resources>', '    <!-- Spacing, margin layar, target sentuh, frame, radius (dp). -->'];
+for (const k of dimNames) D.push(`    <dimen name="${res(k)}">${px(light[k])}dp</dimen>`);
+D.push('    <!-- Ukuran font & tinggi baris (sp). -->');
+for (const k of fsNames) D.push(`    <dimen name="${res(k)}">${px(light[k])}sp</dimen>`);
+D.push('</resources>', '');
+const I = [HEAD, '<resources>', '    <!-- Durasi motion (ms). -->'];
+for (const k of durNames) I.push(`    <integer name="${res(k)}">${parseInt(light[k], 10)}</integer>`);
+I.push('</resources>', '');
+const N = [HEAD, '<resources>', '    <!-- Warna mode gelap ([data-theme="dark"] + warisan :root). -->'];
+for (const k of colorNames) N.push(`    <color name="${res(k)}">${xmlColor(dark[k])}</color>`);
+N.push('</resources>', '');
+const T = [HEAD, '<resources>'];
+T.push('    <!-- Gaya teks dari token type-*: Inter, berat, ukuran sp, tinggi baris, jarak huruf ls-* (em). display tidak dipakai di aplikasi. -->');
+const pascal = (s) => s.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join('');
+for (const k of typeNames) {
+  const n = k.replace('--type-', '');
+  const m = light[k].match(/^(\d+)\s+([\d.]+)px\/([\d.]+)px\s/);
+  T.push(`    <style name="TextAppearance.Sigap.${pascal(n)}" parent="TextAppearance.Material3.BodyLarge">`);
+  // textFontWeight dari TextAppearance diabaikan AppCompatTextView (berat kembali 400), jadi berat ≠ 400 menunjuk file font tunggal.
+  const font = { 600: 'inter_semibold', 700: 'inter_bold', 800: 'inter_extrabold' }[m[1]] ?? 'inter';
+  T.push(`        <item name="android:fontFamily">@font/${font}</item>`, `        <item name="fontFamily">@font/${font}</item>`);
+  T.push(`        <item name="android:textFontWeight">${m[1]}</item>`);
+  T.push(`        <item name="android:textSize">${parseFloat(m[2])}sp</item>`);
+  T.push(`        <item name="android:lineHeight">${parseFloat(m[3])}sp</item>`, `        <item name="lineHeight">${parseFloat(m[3])}sp</item>`);
+  T.push(`        <item name="android:letterSpacing">${light['--ls-' + n] ?? 0}</item>`);
+  T.push('    </style>');
+}
+T.push('</resources>', '');
+for (const d of ['values', 'values-night']) fs.mkdirSync(path.join(RES, d), { recursive: true });
+for (const old of ['values/sigap_tokens.xml', 'values-night/sigap_colors.xml', 'values/sigap_type.xml']) fs.rmSync(path.join(RES, old), { force: true });
+fs.writeFileSync(path.join(RES, 'values', 'colors.xml'), X.join('\n'));
+fs.writeFileSync(path.join(RES, 'values', 'dimens.xml'), D.join('\n'));
+fs.writeFileSync(path.join(RES, 'values', 'integers.xml'), I.join('\n'));
+fs.writeFileSync(path.join(RES, 'values-night', 'colors.xml'), N.join('\n'));
+fs.writeFileSync(path.join(RES, 'values', 'text_appearances.xml'), T.join('\n'));
+
 fs.mkdirSync(OUT, { recursive: true });
-fs.writeFileSync(path.join(OUT, 'SigapTokenTable.kt'), L.join('\n'));
-fs.writeFileSync(path.join(OUT, '..', 'SigapColors.kt'), C.join('\n'));
+// (2026-12-12, Keputusan #31) Tabel & warna Kotlin Compose tidak lagi dihasilkan — UI memakai resource XML di atas.
+
 console.log(`OK: ${colorNames.length} warna (${uiColors.length} UI + ${colorNames.length - uiColors.length} logo), ${dimNames.length} dimensi, ${numNames.length} angka, ${fsNames.length} metrik font, ${typeNames.length} gaya teks, ${elevNames.length} elevasi, ${durNames.length} durasi, ${easeNames.length} easing.`);
 const covered = colorNames.length + dimNames.length + numNames.length + fsNames.length + typeNames.length + elevNames.length + durNames.length + easeNames.length + 1;
 if (covered !== Object.keys(root).length) {

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pemisah 1dp line antarbaris di kartu pengaturan (SettingsDivider). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/sigap_line" />
+    <size android:height="@dimen/sigap_layout_hairline" />
+</shape>

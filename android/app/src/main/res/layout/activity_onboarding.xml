@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Onboarding tiga halaman (onboarding.jsx; padanan OnboardingScreen Compose): logo + Lewati, panel ilustrasi (gambar,
+  tidak ikut skala font, tidak dibacakan TalkBack), judul + isi, titik halaman + Lanjut / Mulai.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/onb_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sigap_paper"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/sigap_layout_header_height"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/sigap_space_4"
+        android:paddingEnd="@dimen/sigap_space_1">
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/sigap_layout_logo_small"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/sigap_logo" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <id.sigapri.designsystem.view.SigapButton
+            android:id="@+id/onb_skip"
+            style="@style/Widget.Sigap.Button.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/onboarding_skip" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/sigap_space_4"
+            android:paddingTop="@dimen/sigap_space_2"
+            android:paddingEnd="@dimen/sigap_space_4">
+
+            <FrameLayout
+                android:id="@+id/onb_panel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_onboarding_panel"
+                android:importantForAccessibility="noHideDescendants"
+                android:minHeight="@dimen/sigap_layout_onboarding_panel"
+                android:paddingTop="@dimen/sigap_space_4"
+                android:paddingBottom="@dimen/sigap_space_4" />
+
+            <TextView
+                android:id="@+id/onb_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/sigap_space_2"
+                android:layout_marginTop="@dimen/sigap_layout_gap_28"
+                android:layout_marginEnd="@dimen/sigap_space_2"
+                android:accessibilityHeading="true"
+                android:textAppearance="@style/TextAppearance.Sigap.HeadlineL"
+                android:textColor="@color/sigap_ink_1" />
+
+            <TextView
+                android:id="@+id/onb_body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/sigap_space_2"
+                android:layout_marginTop="@dimen/sigap_layout_gap_10"
+                android:layout_marginEnd="@dimen/sigap_space_2"
+                android:textAppearance="@style/TextAppearance.Sigap.BodyL"
+                android:textColor="@color/sigap_ink_2" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/sigap_space_6"
+        android:paddingTop="@dimen/sigap_space_4"
+        android:paddingEnd="@dimen/sigap_space_6"
+        android:paddingBottom="@dimen/sigap_space_6">
+
+        <id.sigapri.designsystem.view.PageDotsView
+            android:id="@+id/onb_dots"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+
+        <id.sigapri.designsystem.view.SigapButton
+            android:id="@+id/onb_next"
+            style="@style/Widget.Sigap.Button.Large"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+</LinearLayout>

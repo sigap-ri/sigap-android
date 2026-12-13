@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Baris syarat berikon (ikon 18 brand-800 dipasang di kode, teks body-s ink-1). -->
+    <style name="Widget.Sigap.ReqRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:drawablePadding">@dimen/sigap_layout_gap_10</item>
+        <item name="android:textAppearance">@style/TextAppearance.Sigap.BodyS</item>
+        <item name="android:textColor">@color/sigap_ink_1</item>
+    </style>
+</resources>

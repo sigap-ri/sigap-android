@@ -29,11 +29,11 @@ function AuditLog({ entries, role }) {
             </thead>
             <tbody>
               {shown.map(e => (
-                <tr key={e.id} style={{ background: e.fresh ? 'var(--navy-50)' : 'transparent' }}>
+                <tr key={e.id} style={{ background: e.fresh ? 'var(--brand-50)' : 'transparent' }}>
                   <td style={{ padding: '12px 16px', borderBottom: '1px solid var(--line)', font: 'var(--type-body-s)', color: 'var(--ink-2)', whiteSpace: 'nowrap', verticalAlign: 'top' }}>{e.time}</td>
                   <td style={{ padding: '12px 16px', borderBottom: '1px solid var(--line)', verticalAlign: 'top' }}>
                     <span style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
-                      <Icon name={ACTOR_ICON[e.actorType]} size={18} color={e.actorType === 'sistem' ? 'var(--ink-3)' : 'var(--navy-800)'} />
+                      <Icon name={ACTOR_ICON[e.actorType]} size={18} color={e.actorType === 'sistem' ? 'var(--ink-3)' : 'var(--brand-800)'} />
                       <span style={{ display: 'flex', flexDirection: 'column' }}>
                         <span style={{ font: 'var(--type-label-l)', color: 'var(--ink-1)' }}>{e.actor}</span>
                         <span style={{ font: 'var(--type-body-s)', color: 'var(--ink-3)' }}>{ACTOR_TYPES[e.actorType]}</span>

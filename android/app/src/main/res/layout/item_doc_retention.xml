@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Baris "Berapa lama disimpan": label body-m ink-1 kiri, nilai label-l ink-2 kanan (lebar maks privacy_value_max). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingTop="14dp"
+    android:paddingBottom="14dp">
+
+    <TextView
+        android:id="@+id/retention_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp"
+        android:layout_weight="1"
+        android:textAppearance="@style/TextAppearance.Sigap.BodyM"
+        android:textColor="@color/sigap_ink_1" />
+
+    <TextView
+        android:id="@+id/retention_value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:maxWidth="@dimen/sigap_layout_privacy_value_max"
+        android:textAppearance="@style/TextAppearance.Sigap.LabelL"
+        android:textColor="@color/sigap_ink_2" />
+</LinearLayout>

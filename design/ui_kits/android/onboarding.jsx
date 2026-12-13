@@ -15,7 +15,7 @@ function OnboardVisual({ index }) {
       <MiniReport initials="RS" text="Air masuk rumah RT 04" style={{ alignSelf: 'flex-start', marginLeft: 20 }} />
       <MiniReport initials="DA" text="Motor tidak bisa lewat" style={{ alignSelf: 'flex-end', marginRight: 20 }} />
       <MiniReport initials="W" text="Arus deras dari kali" style={{ alignSelf: 'flex-start', marginLeft: 44 }} />
-      <div style={{ display: 'flex', gap: 6, alignItems: 'center', font: 'var(--type-label-m)', color: 'var(--ink-2)', marginTop: 4 }}><Icon name="schedule_send" size={16} color="var(--navy-800)" />Tersimpan dulu, terkirim saat ada sinyal</div>
+      <div style={{ display: 'flex', gap: 6, alignItems: 'center', font: 'var(--type-label-m)', color: 'var(--ink-2)', marginTop: 4 }}><Icon name="schedule_send" size={16} color="var(--brand-800)" />Tersimpan dulu, terkirim saat ada sinyal</div>
     </div>
   );
   if (index === 1) return (
@@ -25,7 +25,7 @@ function OnboardVisual({ index }) {
         <MiniReport initials="DA" text="Motor mogok" />
       </div>
       <MiniReport initials="W" text="Arus deras dari kali" />
-      <Icon name="south" size={24} color="var(--navy-800)" />
+      <Icon name="south" size={24} color="var(--brand-800)" />
       <div style={{ width: 296, background: 'var(--white)', borderRadius: 16, boxShadow: 'var(--elev-2)', overflow: 'hidden' }}>
         <IncidentCard category="flood" status="active" title="Banjir · Jl. Jatinegara Barat" subtitle="Kampung Melayu" reports={23} />
       </div>
@@ -35,7 +35,7 @@ function OnboardVisual({ index }) {
     <div style={{ ...panel, alignItems: 'stretch', padding: '0 24px', gap: 10 }}>
       {[
         [<OfficialBadge agency="BPBD DKI Jakarta" />, 'Dari instansi. Paling bisa dipegang.'],
-        [<span style={{ display: 'inline-flex', gap: 6, alignItems: 'center', font: 'var(--type-label-m)', color: 'var(--ink-1)' }}><Icon name="groups" size={18} color="var(--navy-800)" />8 orang mengonfirmasi</span>, 'Sinyal dari warga, bukan bukti.']
+        [<span style={{ display: 'inline-flex', gap: 6, alignItems: 'center', font: 'var(--type-label-m)', color: 'var(--ink-1)' }}><Icon name="groups" size={18} color="var(--brand-800)" />8 orang mengonfirmasi</span>, 'Sinyal dari warga, bukan bukti.']
       ].map((r, i) => (
         <div key={i} style={{ background: 'var(--white)', borderRadius: 14, padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'flex-start', boxShadow: 'var(--elev-1)' }}>
           {r[0]}
@@ -86,7 +86,7 @@ function LoginPhone({ onSent }) {
         <PhoneField value={digits} onChange={setDigits} helper="Kami kirim kode 6 digit lewat SMS." />
         <Button size="lg" fullWidth disabled={!ok} onClick={onSent}>Kirim kode</Button>
         <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 12, background: 'var(--paper-2)', font: 'var(--type-body-s)', color: 'var(--ink-2)' }}>
-          <Icon name="map" size={18} color="var(--navy-800)" />
+          <Icon name="map" size={18} color="var(--brand-800)" />
           <span>Peta dan info kejadian bisa dilihat tanpa masuk. Masuk hanya diperlukan untuk melapor dan mengonfirmasi.</span>
         </div>
       </div>

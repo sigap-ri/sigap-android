@@ -6,7 +6,6 @@ import android.app.Notification
 import android.app.NotificationManager
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import id.sigapri.MainActivity
 import id.sigapri.core.data.fake.FakeBackend
 import id.sigapri.core.model.AppNotification
 import id.sigapri.core.model.IncidentStatus
@@ -15,6 +14,7 @@ import id.sigapri.core.notifications.PushContent
 import id.sigapri.core.notifications.PushContentBuilder
 import id.sigapri.core.notifications.PushTarget
 import id.sigapri.core.platform.NetworkSimulator
+import id.sigapri.ui.main.MainActivity
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

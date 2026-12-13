@@ -3,11 +3,11 @@ const TAB_ROUTE = { home: 'home', reports: 'reports', watch: 'areas', profile: '
 function RailItem({ item, index, active, onClick }) {
   return (
     <button type="button" onClick={onClick} aria-current={active ? 'true' : undefined}
-      style={{ width: '100%', minHeight: 44, display: 'flex', gap: 10, alignItems: 'flex-start', padding: '8px 10px', border: 0, borderRadius: 10, background: active ? 'var(--navy-800)' : 'transparent', color: active ? 'var(--on-action)' : 'var(--ink-1)', textAlign: 'left', cursor: 'pointer', fontFamily: 'var(--font-sans)' }}>
-      <span style={{ width: 22, flexShrink: 0, font: 'var(--type-label-m)', color: active ? 'var(--navy-200)' : 'var(--ink-3)', paddingTop: 2 }}>{String(index + 1).padStart(2, '0')}</span>
+      style={{ width: '100%', minHeight: 44, display: 'flex', gap: 10, alignItems: 'flex-start', padding: '8px 10px', border: 0, borderRadius: 10, background: active ? 'var(--brand-800)' : 'transparent', color: active ? 'var(--on-action)' : 'var(--ink-1)', textAlign: 'left', cursor: 'pointer', fontFamily: 'var(--font-sans)' }}>
+      <span style={{ width: 22, flexShrink: 0, font: 'var(--type-label-m)', color: active ? 'var(--brand-200)' : 'var(--ink-3)', paddingTop: 2 }}>{String(index + 1).padStart(2, '0')}</span>
       <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 1 }}>
         <span style={{ font: 'var(--type-label-l)' }}>{item.label}</span>
-        <span style={{ font: 'var(--type-body-s)', color: active ? 'var(--navy-200)' : 'var(--ink-3)', textWrap: 'pretty' }}>{item.note}</span>
+        <span style={{ font: 'var(--type-body-s)', color: active ? 'var(--brand-200)' : 'var(--ink-3)', textWrap: 'pretty' }}>{item.note}</span>
       </span>
     </button>
   );

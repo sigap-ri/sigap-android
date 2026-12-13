@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Switch (Switch.jsx, padanan Controls.kt Switch): track 52x32, aktif brand-800, mati paper-2 + garis line-strong. -->
+<resources>
+    <style name="Widget.Sigap.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="trackTint">@color/sigap_switch_track</item>
+        <item name="trackDecorationTint">@color/sigap_switch_track_stroke</item>
+        <item name="thumbTint">@color/sigap_switch_thumb</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="thumbIcon">@drawable/sigap_switch_thumb_icon</item>
+        <item name="thumbIconTint">@color/sigap_brand_800</item>
+    </style>
+</resources>

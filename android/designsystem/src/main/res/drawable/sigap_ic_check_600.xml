@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Glyph "check" Material Symbols Rounded (wght 600, opsz 20) dari font/material_symbols_rounded.ttf (fontTools),
+     untuk thumb sakelar yang didefinisikan di XML (Switch.jsx: Icon check 16 berat 600). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="16dp" android:height="16dp"
+    android:viewportWidth="960" android:viewportHeight="960">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M389 571.8 677.8 283Q692.8 268 712.9 268Q733.1 268 748 283Q763 297.9 763 317.8Q763 337.7 748 352.6L424.6 676.5Q409.7 691.4 389.5 691.4Q369.3 691.4 354.4 676.5L212.5 534.6Q197.6 519.7 197.3 499.8Q197 479.9 212 465Q226.9 450 246.8 450Q266.7 450 281.6 465Z" />
+</vector>
