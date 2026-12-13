@@ -14,6 +14,7 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
 import id.sigapri.designsystem.R
 import id.sigapri.designsystem.model.CategoryKey
@@ -112,7 +113,8 @@ fun View.bindFeedCard(d: FeedCardData, onOpen: () -> Unit, onConfirm: () -> Unit
         setBackgroundColor(if (d.confirmed) c.sigapColor(R.color.sigap_brand_50) else 0)
         isEnabled = d.confirmEnabled
         isActivated = d.confirmed
-        stateDescription = c.getString(if (d.confirmed) R.string.sigap_feed_confirmed else R.string.sigap_feed_confirm)
+        // ViewCompat: View.stateDescription baru ada di API 30 (minSdk 29 — crash di Android 10).
+        ViewCompat.setStateDescription(this, c.getString(if (d.confirmed) R.string.sigap_feed_confirmed else R.string.sigap_feed_confirm))
         setOnClickListener { onConfirm() }
     }
     findViewById<SigapIconView>(R.id.feed_confirm_action_icon).apply { icon = if (d.confirmed) "check" else "visibility"; setTextColor(confirmFg) }

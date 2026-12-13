@@ -11,6 +11,7 @@ import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.widget.FrameLayout
+import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.LifecycleOwner
 import id.sigapri.R
@@ -109,11 +110,15 @@ class LocationPickerView @JvmOverloads constructor(context: Context, attrs: Attr
         val modeChanged = mode != this.mode
         this.mode = mode
         pin.bind(category, StatusKey.Active, null, null)
-        pin.stateDescription = when (mode) {
-            LocationPickerMode.Gps -> context.getString(DsR.string.sigap_picker_hint_drag)
-            LocationPickerMode.Offline -> context.getString(DsR.string.sigap_picker_hint_locked)
-            LocationPickerMode.Manual -> null
-        }
+        // ViewCompat: View.stateDescription baru ada di API 30 (minSdk 29 — crash di Android 10).
+        ViewCompat.setStateDescription(
+            pin,
+            when (mode) {
+                LocationPickerMode.Gps -> context.getString(DsR.string.sigap_picker_hint_drag)
+                LocationPickerMode.Offline -> context.getString(DsR.string.sigap_picker_hint_locked)
+                LocationPickerMode.Manual -> null
+            },
+        )
         overlay.mode = mode
         overlay.invalidate()
         map.setMuted(mode == LocationPickerMode.Offline)

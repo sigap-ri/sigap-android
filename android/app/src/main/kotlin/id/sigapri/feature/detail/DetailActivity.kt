@@ -318,7 +318,8 @@ class DetailActivity : AppCompatActivity() {
             if (anon || s.myName == null) getString(R.string.detail_comment_as_anon) else getString(R.string.detail_comment_as, s.myName)
         findViewById<View>(R.id.detail_comment_anon).apply {
             isEnabled = s.myName != null
-            stateDescription = getString(if (anon) R.string.detail_comment_as_anon else R.string.detail_comment_send)
+            // ViewCompat: View.stateDescription baru ada di API 30 (minSdk 29 — crash di Android 10).
+            ViewCompat.setStateDescription(this, getString(if (anon) R.string.detail_comment_as_anon else R.string.detail_comment_send))
         }
         composer.isEnabled = s.online
         findViewById<View>(R.id.detail_comment_send).isEnabled = s.online && CommentRules.canPost(draft, s.myRecentComments)
