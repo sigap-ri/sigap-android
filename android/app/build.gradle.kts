@@ -84,7 +84,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.camera.view)
     implementation(libs.coil.core)
-    implementation(libs.androidx.lifecycle.process)
+    implementation(libs.play.services.auth.api.phone) // [T3] OTP otomatis (SMS User Consent)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.kotlinx.serialization.json)
     // Peta: MapLibre + tile OpenFreeMap (style dari tools/map-style/gen-styles.mjs). Atribusi © OpenStreetMap wajib.

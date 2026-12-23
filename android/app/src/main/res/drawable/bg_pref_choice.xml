@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Pilihan di dalam kartu Pengaturan (Keputusan #37): terpilih = rona brand-50 radius-md; lainnya transparan (kartu
+  sudah bergaris, jadi pilihan tidak diberi garis sendiri seperti RadioOption berdiri sendiri).
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/sigap_brand_50" />
+            <corners android:radius="@dimen/sigap_radius_md" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent" />
+            <corners android:radius="@dimen/sigap_radius_md" />
+        </shape>
+    </item>
+</selector>

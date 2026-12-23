@@ -47,11 +47,12 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
+    <!-- Top bar padat (Keputusan #34): kaca 94% membuat isi yang lewat di belakang status bar terbaca bertumpuk. -->
     <LinearLayout
         android:id="@+id/reports_top"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/sigap_glass_fallback"
+        android:background="@color/sigap_paper"
         android:orientation="vertical">
 
         <com.google.android.material.appbar.MaterialToolbar
@@ -67,6 +68,9 @@
             style="@style/Widget.Sigap.FilterTabs"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            app:tabContentStart="0dp"
+            app:tabGravity="fill"
+            app:tabMode="fixed"
             android:visibility="gone" />
 
         <View

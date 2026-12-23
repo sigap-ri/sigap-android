@@ -31,8 +31,8 @@ const FLOWS = [
     { id: 'reports', label: 'Laporan Saya', note: 'Status teks & foto terpisah · satu laporan dihapus, bisa banding' },
     { id: 'reports-empty', label: 'Laporan Saya — kosong', note: 'Menyebut laporan tetap bisa offline' } ] },
   { flow: 'Detail kejadian', items: [
-    { id: 'detail', label: 'Detail kejadian', note: 'Imbauan instansi di atas · gulir di dalam frame' },
-    { id: 'detail-tip', label: 'Detail + petunjuk', note: 'Cara membaca halaman, sekali tampil' },
+    { id: 'detail', label: 'Detail kejadian', note: 'Informasi | Komentar · pengalih menempel saat digulir' },
+    { id: 'detail-tip', label: 'Detail + menu ⋮', note: 'Bagikan · laporan tidak cocok · cara SIGAP RI bekerja' },
     { id: 'detail-outside', label: 'Detail — di luar radius', note: 'Tombol berganti menjadi Ikuti' },
     { id: 'detail-merged', label: 'Kejadian tujuan gabungan', note: 'Dibuka dari notifikasi gabungan' },
     { id: 'detail-merge-sheet', label: 'Koreksi penggabungan', note: 'Bukan kejadian yang sama?' },

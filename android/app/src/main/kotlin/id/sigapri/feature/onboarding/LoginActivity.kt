@@ -11,6 +11,7 @@ import android.text.method.LinkMovementMethod
 import android.text.style.ClickableSpan
 import android.text.style.StyleSpan
 import android.view.View
+import android.view.inputmethod.EditorInfo
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -21,7 +22,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import dagger.hilt.android.AndroidEntryPoint
 import id.sigapri.R
-import id.sigapri.designsystem.view.InfoNoteView
 import id.sigapri.designsystem.view.PhoneFieldView
 import id.sigapri.designsystem.view.sigapColor
 import id.sigapri.ui.main.Screens
@@ -51,8 +51,16 @@ class LoginActivity : AppCompatActivity() {
         val phone = findViewById<PhoneFieldView>(R.id.login_phone)
         phone.setHelper(getString(R.string.login_helper))
         phone.doAfterDigitsChanged(vm::updateDigits)
-        findViewById<View>(R.id.login_send).setOnClickListener { vm.send() }
-        findViewById<InfoNoteView>(R.id.login_note).bind("map", getString(R.string.login_guest_note))
+        val send = findViewById<View>(R.id.login_send)
+        send.setOnClickListener { vm.send() }
+        // Tombol "Kirim" di keyboard = "Kirim kode". Keyboard mengambang tidak memberi inset IME, jadi tombol di
+        // bawah layar bisa tertutup keyboard (temuan galeri 2026-12-17); aksi IME tetap bisa mengirim.
+        phone.editText.imeOptions = EditorInfo.IME_ACTION_SEND
+        phone.editText.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId != EditorInfo.IME_ACTION_SEND) return@setOnEditorActionListener false
+            if (send.isEnabled) vm.send()
+            true
+        }
         findViewById<View>(R.id.login_guest).setOnClickListener { guest() }
         findViewById<TextView>(R.id.login_agree).apply {
             text = agreeText()
@@ -62,7 +70,7 @@ class LoginActivity : AppCompatActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
                     combine(vm.digitsFlow, vm.sendingFlow, vm.errorFlow) { d, s, e -> Triple(d, s, e) }.collect { (d, sending, err) ->
-                        findViewById<View>(R.id.login_send).isEnabled = !sending && d.trimStart('0').length >= MIN_PHONE_DIGITS
+                        send.isEnabled = !sending && d.trimStart('0').length >= MIN_PHONE_DIGITS
                         phone.setError(err?.let(::getString))
                     }
                 }

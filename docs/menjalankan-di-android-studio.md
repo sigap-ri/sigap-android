@@ -40,13 +40,14 @@ Tanpa Android Studio, dari terminal di folder `android` (emulator sudah menyala)
 ```
 
 ### Yang bisa dicoba di `mockDebug`
-- **Masuk**: nomor HP bebas; kode OTP bebas kecuali `000000` (= kode salah). Lalu izin lokasi (langkah 1) dan kamera (langkah 2); pilih "Don't allow" untuk melihat layar izin ditolak.
-- **Beranda**: geser/zoom peta, ketuk pin → Detail, ketuk cluster (zoom out) → memisah, tombol "Lokasi saya" dan "Tampilan 3D", tarik sheet (3 tinggi), pengalih **Peta / Feed**.
+- **Masuk**: nomor HP bebas; kode OTP bebas kecuali `000000` (= kode salah). Isi otomatis OTP bisa dicoba di emulator: `adb emu sms send 6282100000000 "Kode SIGAP RI kamu 123456"` saat layar OTP terbuka. Lalu izin lokasi (langkah 1) dan kamera (langkah 2); pilih "Don't allow" untuk melihat layar izin ditolak.
+- **Layar pembuka**: logo sigapRI + tagline di tengah (Android 12+ lewat SplashScreen bawaan).
+- **Beranda**: geser/zoom peta, ketuk pin → Detail, ketuk cluster (zoom out) → memisah, tombol "Lokasi saya" dan "Tampilan 3D", tarik sheet (3 tinggi; daftar dikelompokkan Berlangsung / Belum terkonfirmasi / Mereda), pengalih **Peta / Feed**.
 - **Feed**: "Saya lihat" (hanya kejadian ≤ 500 m), ikon komentar → Detail langsung di bagian Komentar, urut Terdekat/Terbanyak.
 - **Pencarian** (ketuk bilah cari): ketik "Jatinegara"; hasil berkejadian membuka Detail, lainnya memusatkan peta.
-- **Detail**: Ikuti, Saya melihat ini, kirim komentar (coba tautan/nomor HP → ditolak), Membantu, laporkan penyalahgunaan (bendera), "Bukan kejadian yang sama?", "Kategori ini keliru", riwayat perubahan, foto → penampil foto, Bagikan.
+- **Detail** (tab Informasi | Komentar; ke-14 kejadian contoh punya data lengkap): Ikuti, Saya melihat ini (snackbar + Batalkan), kirim komentar (coba tautan/nomor HP → ditolak), Membantu, laporkan penyalahgunaan (bendera), "Bukan kejadian yang sama?", "Kategori ini keliru", riwayat perubahan, foto → penampil foto, Bagikan.
 - **Lapor** (tombol Lapor): pilih kategori, geser pin (≤ 150 m), tulis cerita, Tambah foto (kamera, maks 3), Kirim → "Laporan tersimpan" → **Laporan Saya** (status teks & foto terpisah).
-- **Area Pantau** (maks 5, radius 500 m–3 km), **Notifikasi** (ikon lonceng) + Pengaturan notifikasi, **Profil** (riwayat, privasi, tampilan, bantuan, aturan, kebijakan privasi, pengajuan akun instansi).
+- **Area Pantau** (maks 5, radius 500 m–3 km), **Notifikasi** (ikon lonceng) + Pengaturan notifikasi (kartu, jam senyap dengan pemilih jam), **Profil** (riwayat, privasi, tampilan, bantuan, aturan, kebijakan privasi, pengajuan akun instansi).
 - **Menu debug** (alat pengembang, hanya mock): tab **Profil** › gulir ke bawah › **"Menu debug (mock)"**.
   Isi: Online / Offline / Putus-sambung / Lambat / Server tidak merespons · lokasi Kampung Melayu / Kemanggisan / di luar Jakarta / tidak diketahui · tutup komentar · "Masih terjadi?" · pengingat pelapor (tiap 3 jam) · peran warga / BPBD / Damkar · notifikasi contoh · Laporan Saya (sembunyikan/kosongkan/isi ulang) · tampilkan lagi petunjuk Detail · hapus cache kejadian · ulang onboarding.
 - **Offline**: Menu debug › Offline › kembali → peta pudar, banner "Offline · data terakhir HH.MM", daftar cache urut jarak. Kembalikan ke **Online** setelah selesai.

@@ -9,7 +9,7 @@ import id.sigapri.designsystem.model.CategoryKey
 import id.sigapri.designsystem.model.StatusKey
 
 /**
- * Isi `sigap_item_notification` (padanan `NotificationItem` Compose). Isi hanya fakta mekanis atau kutipan resmi — tidak
+ * Isi `sigap_item_notification` (design: `NotificationItem`). Isi hanya fakta mekanis atau kutipan resmi — tidak
  * pernah ringkasan AI. Belum dibaca = latar putih, judul tebal, titik brand.
  */
 fun View.bindNotification(
@@ -25,7 +25,8 @@ fun View.bindNotification(
     onClick: () -> Unit,
 ) {
     val ctx = this.context
-    setBackgroundColor(if (unread) ctx.sigapColor(R.color.sigap_white) else Color.TRANSPARENT)
+    // Keputusan #34: gading (#FFFCF2) di atas kertas (#F8F4E3) nyaris tak terlihat; rona brand-50 + titik + tebal.
+    setBackgroundColor(if (unread) ctx.sigapColor(R.color.sigap_brand_50) else Color.TRANSPARENT)
     findViewById<CategoryGlyphView>(R.id.sigap_notif_glyph).apply {
         isVisible = category != null
         if (category != null) bind(category, status)

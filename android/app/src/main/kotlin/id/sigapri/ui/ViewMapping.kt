@@ -9,7 +9,7 @@ import id.sigapri.designsystem.view.FeedMediaItem
 import coil3.load
 import java.time.Instant
 
-/* Pemetaan model → teks untuk layout XML (padanan fungsi @Composable di Mapping.kt, tanpa Compose). */
+/* Pemetaan model → teks untuk layout XML. */
 
 fun Context.categoryText(c: Category): String = getString(c.key.labelRes)
 

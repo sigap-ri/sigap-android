@@ -9,7 +9,6 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Checkable
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.TextView
 import androidx.core.content.ContextCompat
 import id.sigapri.designsystem.R
 import id.sigapri.designsystem.model.CategoryKey
@@ -73,7 +72,7 @@ class CategoryTileView @JvmOverloads constructor(context: Context, attrs: Attrib
         background = if (checked) {
             context.roundedBg(context.sigapColor(R.color.sigap_brand_50), r, context.sigapColor(R.color.sigap_brand_800), dpi(2f))
         } else {
-            context.roundedBg(context.sigapColor(R.color.sigap_surface_card), r, context.sigapColor(R.color.sigap_line), dpi(1f))
+            context.roundedBg(context.sigapColor(R.color.sigap_surface_card), r, context.sigapColor(R.color.sigap_card_border), dpi(1f))
         }
         label.setTextColor(context.sigapColor(if (checked) R.color.sigap_brand_800 else R.color.sigap_ink_1))
     }
@@ -251,5 +250,3 @@ fun View.sizeDp(w: Float, h: Float) {
     layoutParams = (layoutParams ?: ViewGroup.LayoutParams(0, 0)).apply { width = dpi(w); height = dpi(h) }
 }
 
-/** Untuk teks atribusi agar bisa dipakai TextView biasa. */
-internal fun TextView.boldText() = interWeight(700)

@@ -40,7 +40,6 @@ class CategoryGlyphView @JvmOverloads constructor(
 
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
-    private val artPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val grayscale = ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0f) })
     private val path = Path()
     private val artRect = RectF()
@@ -106,7 +105,7 @@ class CategoryGlyphView @JvmOverloads constructor(
         private const val SMOOTHING = 0.6f
 
         /**
-         * Squircle (sudut kontinu gaya ikon iOS), padanan `ContinuousRoundedCornerShape(radius, smoothing 0.6)` Haze:
+         * Squircle (sudut kontinu gaya ikon iOS, smoothing 0,6):
          * kurva sudut dimulai (1 + smoothing) × radius dari pojok, satu kubik per sudut.
          */
         fun squirclePath(path: Path, r: RectF, radius: Float) {

@@ -16,7 +16,6 @@ import id.sigapri.core.platform.SigapClock
 import id.sigapri.core.platform.NetworkCondition
 import id.sigapri.core.platform.NetworkSimulator
 import id.sigapri.core.settings.AppPreferences
-import id.sigapri.navigation.DeepLinks
 import id.sigapri.navigation.FlavorNavigation
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -120,7 +119,6 @@ class DebugMenuViewModel @Inject constructor(
         }
     }
 
-    fun showTipAgain() = viewModelScope.launch { prefs.setDetailTipSeen(false) }
 
     /** Laporan Saya: laporan selesai pertama tanpa catatan moderasi → "Disembunyikan sementara" (tinjauan 2×24 jam kerja). */
     fun hideOneReport() = viewModelScope.launch {

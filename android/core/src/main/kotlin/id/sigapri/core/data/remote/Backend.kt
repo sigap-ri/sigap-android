@@ -193,10 +193,12 @@ object ProfileRules {
     const val NAME_MAX = 40
 }
 
-/** Batas isi aksi petugas (officer.jsx: update ≥ 20 karakter, alasan ≥ 5; data-contract `official_updates.body`). */
+/**
+ * Batas isi aksi petugas (officer.jsx: update ≥ 20 karakter, alasan ≥ 5; data-contract `official_updates.body`).
+ * Batas atas alasan (200) = `android:maxLength` di sheet petugas.
+ */
 object OfficerRules {
     const val UPDATE_MIN = 20
     const val UPDATE_MAX = 500
     const val REASON_MIN = 5
-    const val REASON_MAX = 200
 }

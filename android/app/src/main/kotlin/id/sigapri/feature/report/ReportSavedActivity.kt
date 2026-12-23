@@ -24,7 +24,7 @@ import kotlinx.coroutines.launch
 import id.sigapri.designsystem.R as DsR
 
 /**
- * "Laporan tersimpan" (report-saved.jsx; padanan `ReportSavedScreen` Compose): tombol kirim tidak pernah gagal karena
+ * "Laporan tersimpan" (report-saved.jsx): tombol kirim tidak pernah gagal karena
  * jaringan — laporan sudah di HP. Kartu mengikuti outbox (status teks & foto berubah saat WorkManager berjalan).
  * Activity + Intent extra id laporan (S3 [T1]).
  */

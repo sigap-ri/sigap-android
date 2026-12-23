@@ -32,7 +32,7 @@ fun MaterialToolbar.setSigapNavigation(icon: String = "arrow_back", onClick: () 
     setNavigationOnClickListener { onClick() }
 }
 
-/** Kunci tab navigasi bawah (navigation/Routes.kt Destinations). */
+/** Kunci tab navigasi bawah (BottomNav.jsx DEFAULT_NAV). */
 object SigapNav {
     const val HOME = "home"
     const val REPORTS = "reports"

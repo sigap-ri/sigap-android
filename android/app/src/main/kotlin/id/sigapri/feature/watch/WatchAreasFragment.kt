@@ -1,5 +1,6 @@
 package id.sigapri.feature.watch
 
+import id.sigapri.ui.main.tabBottomClearance
 import android.app.Activity
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -39,7 +40,7 @@ import javax.inject.Inject
 import id.sigapri.designsystem.R as DsR
 
 /**
- * Tab Area Pantau (watch-areas.jsx; padanan `WatchAreasScreen` Compose). Fragment tab (S8 [T1]); daftar area =
+ * Tab Area Pantau (watch-areas.jsx). Fragment tab (S8 [T1]); daftar area =
  * RecyclerView (S5 [T1]); ubah/tambah area dibuka dengan Activity Result API dan mengembalikan pesan Snackbar (S3 [T2]).
  * Area milik akun: tamu masuk dulu sebelum menambah.
  */
@@ -103,7 +104,7 @@ class WatchAreasFragment : Fragment(R.layout.fragment_watch_areas), TabFragment 
         v.findViewById<View>(R.id.areas_content).updatePadding(top = topH)
         v.findViewById<View>(R.id.areas_scroll).updatePadding(
             // + space_6 seperti Laporan Saya/Feed: kapsul navigasi punya margin, item terakhir tidak boleh tertutup.
-            bottom = resources.getDimensionPixelSize(DsR.dimen.sigap_layout_bottom_nav_height) + navInset + resources.getDimensionPixelSize(DsR.dimen.sigap_space_6),
+            bottom = resources.tabBottomClearance(navInset),
         )
     }
 
@@ -140,6 +141,10 @@ class WatchAreasFragment : Fragment(R.layout.fragment_watch_areas), TabFragment 
         }
         v.findViewById<TextView>(R.id.areas_count).text = getString(R.string.areas_count, s.areas.size, WatchAreaRules.MAX_AREAS)
         v.findViewById<View>(R.id.areas_add).isEnabled = s.canAdd
+        v.findViewById<TextView>(R.id.areas_add_hint).apply {
+            isVisible = !s.canAdd
+            text = getString(R.string.areas_add_full, WatchAreaRules.MAX_AREAS)
+        }
         adapter.submitList(s.areas.map { a ->
             AreaRow(
                 a,

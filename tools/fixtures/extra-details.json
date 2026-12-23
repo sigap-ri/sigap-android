@@ -1,0 +1,162 @@
+{
+  "_catatan": "Data uji tambahan untuk varian mock — BUKAN dari design (permintaan pemilik 2026-12-22: detail kejadian lebih lengkap). Digabung oleh normalize.mjs ke incident_details.json setelah data design: laporan/komentar/media ditambahkan di belakang, Informasi Resmi & riwayat diurutkan terbaru dulu. Waktu memakai format design (\"16.52\" = hari jangkar 26 Sep, \"Kemarin, 08.10\", \"23 Sep, 05.10\"). Aturan produk tetap: instansi rilis 1 saja (BPBD DKI Jakarta: banjir/longsor/lainnya; Damkar: kebakaran; jalan tertutup tanpa instansi), komentar tanpa tautan/nomor HP, tanpa kata terlarang.",
+  "incidents": {
+    "flood-jatinegara": {
+      "official": [
+        { "agency": "BPBD DKI Jakarta", "time": "14.05", "body": "Tim BPBD sudah di lokasi dengan dua perahu karet. Evakuasi didahulukan untuk lansia, ibu hamil, dan anak-anak di RT 04 dan RT 05." }
+      ],
+      "reports": [
+        { "name": "Bayu P.", "distance": 180, "time": "15.40", "photos": 1, "text": "Air di depan Terminal Kampung Melayu sekitar 60 cm. Angkot berhenti beroperasi." },
+        { "name": "Lestari N.", "distance": 520, "time": "16.10", "sent": "16.25", "photos": 2, "text": "Gang Kampung Pulo tergenang selutut. Lansia mulai dipindahkan ke masjid." },
+        { "name": "Warga (anonim)", "distance": 300, "time": "16.35", "text": "Listrik di RT 05 dipadamkan sementara demi keamanan." }
+      ],
+      "comments": [
+        { "name": "Rudi H.", "distance": 200, "time": "16.55", "helpful": 15, "text": "Perahu karet sudah sampai di mulut gang Kampung Pulo. Yang perlu dievakuasi kumpul di sana." },
+        { "name": "Warga (anonim)", "distance": 900, "time": "17.12", "helpful": 1, "text": "Terima kasih infonya, saya putar lewat Jl. Otista." }
+      ]
+    },
+    "fire-palmeriam": {
+      "reports": [
+        { "name": "Yusuf R.", "distance": 120, "time": "16.25", "photos": 2, "text": "Api merambat ke atap rumah sebelah. Warga menyiram dari luar sambil menunggu damkar." },
+        { "name": "Nadia F.", "distance": 400, "time": "16.58", "text": "Asap hitam terlihat dari Jl. Matraman Raya." }
+      ],
+      "comments": [
+        { "agency": "Damkar Jakarta Timur", "time": "16.40", "helpful": 21, "text": "Jl. Tegalan ditutup sementara untuk unit pemadam. Mohon tidak mendekat dan beri jalan untuk mobil damkar." },
+        { "name": "Yusuf R.", "distance": 150, "time": "16.45", "helpful": 5, "text": "Rumah di kiri-kanan sudah dikosongkan, semua penghuni sudah keluar." },
+        { "name": "Warga (anonim)", "distance": 700, "time": "16.52", "helpful": 3, "text": "Jl. Matraman arah Jatinegara macet karena mobil damkar lewat." }
+      ]
+    },
+    "flood-kemanggisan": {
+      "reports": [
+        { "name": "Teguh S.", "distance": 140, "time": "15.20", "photos": 1, "text": "Air masuk ke halaman sekolah, murid dipulangkan lebih awal." },
+        { "name": "Warga (anonim)", "distance": 320, "time": "16.40", "sent": "17.02", "text": "Genangan mulai turun di ujung jalan, tapi tengah jalan masih dalam." }
+      ],
+      "comments": [
+        { "agency": "BPBD DKI Jakarta", "time": "16.20", "helpful": 18, "text": "Pompa portabel dikirim ke Jl. Kemanggisan Raya. Hindari melintas sampai air turun." },
+        { "name": "Fitri A.", "distance": 250, "time": "16.48", "helpful": 4, "text": "Musala di gang 3 dibuka untuk warga yang rumahnya kemasukan air." }
+      ]
+    },
+    "slide-ciliwung": {
+      "guidance": { "agency": "BPBD DKI Jakarta", "time": "14.20", "text": "Jauhi tepi tebing Kali Ciliwung · tanah masih labil" },
+      "official": [
+        { "agency": "BPBD DKI Jakarta", "time": "14.20", "body": "Garis pembatas dipasang di sepanjang tebing RW 02 Bali Mester. Tiga rumah di tepi tebing dikosongkan sementara; penghuninya menumpang di rumah kerabat." }
+      ],
+      "reports": [
+        { "name": "Agus M.", "distance": 300, "time": "13.30", "photos": 1, "text": "Tanah tebing di belakang rumah warga RW 02 runtuh sekitar 5 meter dan menimpa pagar." },
+        { "name": "Nur A.", "distance": 450, "time": "13.55", "text": "Ada retakan baru di jalan setapak dekat tebing." },
+        { "name": "Teguh S.", "distance": 250, "time": "14.10", "text": "Warga memasang terpal di bagian tebing yang terbuka supaya tidak terkena hujan." },
+        { "name": "Warga (anonim)", "distance": 600, "time": "14.30", "text": "Tidak ada longsor susulan sejak siang, tapi tanahnya masih basah." }
+      ],
+      "comments": [
+        { "name": "Dewi K.", "distance": 400, "time": "14.40", "helpful": 6, "text": "Anak-anak tolong jangan main di dekat tebing dulu ya." },
+        { "name": "Warga (anonim)", "distance": 1100, "time": "15.05", "helpful": 1, "text": "Jalan setapak ke Bukit Duri masih bisa dilewati?" }
+      ],
+      "changes": [
+        { "time": "14.30", "actor": "Sistem SIGAP · aturan otomatis", "kind": "status", "action": "Status diubah Berlangsung → Mereda", "reason": "3 pelapor menjawab sudah selesai" },
+        { "time": "14.20", "actor": "BPBD DKI Jakarta · Andi P.", "agency": true, "kind": "update", "action": "Update resmi diterbitkan" },
+        { "time": "13.58", "actor": "Sistem SIGAP · aturan otomatis", "kind": "status", "action": "Status diubah Belum terkonfirmasi → Berlangsung", "reason": "tiga akun berbeda melapor atau mengonfirmasi dalam radius 500 m" },
+        { "time": "13.30", "actor": "Sistem SIGAP", "kind": "create", "action": "Kejadian dibuat dari 1 laporan warga" }
+      ],
+      "media": [ { "reporter": "Agus M.", "time": "13.32" } ]
+    },
+    "flood-bidara": {
+      "reports": [
+        { "name": "Siti R.", "distance": 120, "time": "14.30", "text": "Air setinggi mata kaki di depan Pasar Bidara Cina." },
+        { "name": "Hadi W.", "distance": 200, "time": "14.52", "text": "Selokan meluap, genangan sekitar 30 cm di Jl. Bidara Raya." },
+        { "name": "Warga (anonim)", "distance": 350, "time": "15.10", "sent": "15.34", "text": "Mobil masih bisa lewat pelan-pelan." },
+        { "name": "Maya L.", "distance": 90, "time": "15.30", "text": "Air mulai surut, tinggal genangan kecil di dekat masjid." }
+      ],
+      "changes": [
+        { "time": "16.30", "actor": "Sistem SIGAP · aturan otomatis", "kind": "status", "action": "Status diubah Berlangsung → Mereda", "reason": "3 pelapor menjawab sudah selesai" },
+        { "time": "14.50", "actor": "Sistem SIGAP", "kind": "merge", "action": "4 laporan baru digabung ke kejadian ini" },
+        { "time": "14.45", "actor": "Sistem SIGAP · aturan otomatis", "kind": "status", "action": "Status diubah Belum terkonfirmasi → Berlangsung", "reason": "tiga akun berbeda melapor atau mengonfirmasi dalam radius 500 m" },
+        { "time": "14.30", "actor": "Sistem SIGAP", "kind": "create", "action": "Kejadian dibuat dari 1 laporan warga" }
+      ]
+    },
+    "other-matraman": {
+      "reports": [
+        { "name": "Andre K.", "distance": 60, "time": "15.30", "photos": 2, "text": "Pohon angsana tumbang menutup separuh jalur arah Jatinegara." },
+        { "name": "Warga (anonim)", "distance": 150, "time": "15.42", "text": "Kabel listrik ikut tertarik, jangan mendekat." },
+        { "name": "Putri A.", "distance": 300, "time": "16.20", "text": "Petugas mulai memotong batang pohon." }
+      ],
+      "comments": [
+        { "name": "Bagas Y.", "distance": 500, "time": "16.35", "helpful": 7, "text": "Lajur kanan sudah bisa dilewati motor." }
+      ],
+      "changes": [
+        { "time": "15.48", "actor": "Sistem SIGAP · aturan otomatis", "kind": "status", "action": "Status diubah Belum terkonfirmasi → Berlangsung", "reason": "tiga akun berbeda melapor atau mengonfirmasi dalam radius 500 m" },
+        { "time": "15.30", "actor": "Sistem SIGAP", "kind": "create", "action": "Kejadian dibuat dari 1 laporan warga" }
+      ],
+      "media": [ { "reporter": "Andre K.", "time": "15.31" }, { "reporter": "Andre K.", "time": "15.31" } ]
+    },
+    "road-otista": {
+      "changes": [
+        { "time": "16.40", "actor": "Sistem SIGAP", "kind": "create", "action": "Kejadian dibuat dari 1 laporan warga" }
+      ]
+    },
+    "fire-kebonpala": {
+      "official": [
+        { "agency": "Damkar Jakarta Timur", "time": "Kemarin, 21.45", "body": "Api padam pukul 21.40 dan pendinginan selesai. Tidak ada korban jiwa; dua rumah rusak berat." },
+        { "agency": "Damkar Jakarta Timur", "time": "Kemarin, 19.50", "body": "Enam unit pemadam dikerahkan ke Jl. Kebon Pala. Warga diminta menjauh dari lokasi." }
+      ],
+      "reports": [
+        { "name": "Warga (anonim)", "distance": 80, "time": "Kemarin, 19.20", "text": "Api besar dari rumah di gang belakang Jl. Kebon Pala." },
+        { "name": "Hendra T.", "distance": 200, "time": "Kemarin, 19.35", "photos": 1, "text": "Asap terlihat sampai Terminal Kampung Melayu." },
+        { "name": "Rina S.", "distance": 350, "time": "Kemarin, 21.50", "text": "Api sudah padam, warga mulai kembali ke rumah." }
+      ],
+      "changes": [
+        { "time": "Kemarin, 22.05", "actor": "Damkar Jakarta Timur · Rizal H.", "agency": true, "kind": "status", "action": "Status diubah Mereda → Selesai", "reason": "pendinginan selesai" },
+        { "time": "Kemarin, 21.45", "actor": "Damkar Jakarta Timur · Rizal H.", "agency": true, "kind": "status", "action": "Status diubah Berlangsung → Mereda", "reason": "api padam" },
+        { "time": "Kemarin, 19.40", "actor": "Damkar Jakarta Timur · Rizal H.", "agency": true, "kind": "status", "action": "Status diubah Belum terkonfirmasi → Berlangsung", "reason": "unit tiba di lokasi" },
+        { "time": "Kemarin, 19.20", "actor": "Sistem SIGAP", "kind": "create", "action": "Kejadian dibuat dari 1 laporan warga" }
+      ],
+      "media": [ { "reporter": "Hendra T.", "time": "Kemarin, 19.36" } ]
+    },
+    "history:h2": {
+      "official": [
+        { "agency": "BPBD DKI Jakarta", "time": "23 Sep, 14.20", "body": "Air di Jl. Jatinegara Barat sudah surut. Posko pengungsian GOR Jatinegara ditutup." }
+      ],
+      "reports": [
+        { "name": "Dimas A.", "distance": 150, "time": "23 Sep, 05.10", "text": "Air naik cepat dari arah kali, sudah sebetis." },
+        { "name": "Rina S.", "distance": 250, "time": "23 Sep, 06.30", "text": "Genangan di depan rumah sekitar 40 cm." },
+        { "name": "Warga (anonim)", "distance": 400, "time": "23 Sep, 13.50", "text": "Jalan sudah kering, tinggal lumpur." }
+      ],
+      "changes": [
+        { "time": "23 Sep, 14.30", "actor": "BPBD DKI Jakarta · Andi P.", "agency": true, "kind": "status", "action": "Status diubah Mereda → Selesai", "reason": "air surut di semua titik pantau" },
+        { "time": "23 Sep, 05.10", "actor": "Sistem SIGAP", "kind": "create", "action": "Kejadian dibuat dari 1 laporan warga" }
+      ]
+    },
+    "history:h3": {
+      "reports": [
+        { "name": "Bayu P.", "distance": 100, "time": "22 Sep, 07.40", "text": "Truk mogok melintang, satu lajur ditutup." },
+        { "name": "Warga (anonim)", "distance": 300, "time": "22 Sep, 09.00", "text": "Truk sudah diderek, jalan kembali normal." }
+      ],
+      "changes": [
+        { "time": "22 Sep, 09.15", "actor": "Sistem SIGAP · aturan otomatis", "kind": "status", "action": "Status diubah Mereda → Selesai", "reason": "pelapor menjawab sudah selesai" },
+        { "time": "22 Sep, 07.40", "actor": "Sistem SIGAP", "kind": "create", "action": "Kejadian dibuat dari 1 laporan warga" }
+      ]
+    },
+    "history:h4": {
+      "official": [
+        { "agency": "BPBD DKI Jakarta", "time": "21 Sep, 08.20", "body": "Tebing sudah diperkuat karung pasir. Warga boleh kembali ke rumah, tetap waspada saat hujan deras." }
+      ],
+      "reports": [
+        { "name": "Agus M.", "distance": 250, "time": "20 Sep, 16.00", "text": "Tebing longsor setelah hujan deras, menutup jalan setapak." },
+        { "name": "Warga (anonim)", "distance": 500, "time": "20 Sep, 17.15", "text": "Warga gotong royong membersihkan tanah di jalan setapak." }
+      ],
+      "changes": [
+        { "time": "21 Sep, 08.30", "actor": "BPBD DKI Jakarta · Andi P.", "agency": true, "kind": "status", "action": "Status diubah Mereda → Selesai", "reason": "tebing sudah diperkuat" },
+        { "time": "20 Sep, 16.00", "actor": "Sistem SIGAP", "kind": "create", "action": "Kejadian dibuat dari 1 laporan warga" }
+      ]
+    },
+    "history:h5": {
+      "reports": [
+        { "name": "Putri A.", "distance": 90, "time": "19 Sep, 13.15", "text": "Pohon tumbang menutup trotoar dan sebagian jalan." },
+        { "name": "Warga (anonim)", "distance": 200, "time": "19 Sep, 15.30", "text": "Pohon sudah dipotong dan diangkut." }
+      ],
+      "changes": [
+        { "time": "19 Sep, 15.40", "actor": "Sistem SIGAP · aturan otomatis", "kind": "status", "action": "Status diubah Mereda → Selesai", "reason": "pelapor menjawab sudah selesai" },
+        { "time": "19 Sep, 13.15", "actor": "Sistem SIGAP", "kind": "create", "action": "Kejadian dibuat dari 1 laporan warga" }
+      ]
+    }
+  }
+}

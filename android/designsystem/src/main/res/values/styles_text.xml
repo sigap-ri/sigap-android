@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Turunan gaya teks yang dipakai komponen (padanan .copy(fontWeight = …) di Compose).
+<!-- Turunan gaya teks yang dipakai komponen (berat/ukuran lain dari token).
      Berat lewat file font tunggal: textFontWeight saja diabaikan AppCompatTextView. -->
 <resources>
     <style name="TextAppearance.Sigap.LabelM.Bold">
@@ -7,20 +7,24 @@
         <item name="fontFamily">@font/inter_bold</item>
         <item name="android:textFontWeight">700</item>
     </style>
-    <style name="TextAppearance.Sigap.LabelL.Bold">
-        <item name="android:fontFamily">@font/inter_bold</item>
-        <item name="fontFamily">@font/inter_bold</item>
-        <item name="android:textFontWeight">700</item>
-    </style>
-    <style name="TextAppearance.Sigap.BodyM.Semibold">
-        <item name="android:fontFamily">@font/inter_semibold</item>
-        <item name="fontFamily">@font/inter_semibold</item>
-        <item name="android:textFontWeight">600</item>
-    </style>
     <style name="TextAppearance.Sigap.BodyS.Semibold">
         <item name="android:fontFamily">@font/inter_semibold</item>
         <item name="fontFamily">@font/inter_semibold</item>
         <item name="android:textFontWeight">600</item>
+    </style>
+    <!-- Keputusan #36: baris metadata (area · jarak · waktu, jumlah, waktu pembaruan) — 14 sp, ink-2. body-s 13 sp + ink-3
+         di atas krem terlalu kecil & pucat untuk dipindai cepat. Bukan token CSS; turunan dari body-s. -->
+    <!-- Tag status opsi A (Keputusan #40): label 13 sp/600 agar terbaca sekilas (sebelumnya label-m 12 sp). -->
+    <style name="TextAppearance.Sigap.Status" parent="TextAppearance.Sigap.LabelM">
+        <item name="android:textSize">13sp</item>
+        <item name="android:lineHeight">18sp</item>
+        <item name="lineHeight">18sp</item>
+    </style>
+
+    <style name="TextAppearance.Sigap.Meta" parent="TextAppearance.Sigap.BodyS">
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineHeight">19sp</item>
+        <item name="lineHeight">19sp</item>
     </style>
     <!-- Appearance bawaan tema (TextView/EditText tanpa gaya eksplisit): ukuran AppCompat + Inter. -->
     <style name="TextAppearance.Sigap.Fallback.Small" parent="TextAppearance.AppCompat.Small">

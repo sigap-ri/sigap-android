@@ -1,5 +1,6 @@
 package id.sigapri.feature.reports
 
+import id.sigapri.ui.main.tabBottomClearance
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -40,7 +41,7 @@ import javax.inject.Inject
 import id.sigapri.designsystem.R as DsR
 
 /**
- * Tab "Laporan Saya" (my-reports.jsx; padanan `MyReportsScreen` Compose): status teks & foto per laporan, dikelompokkan
+ * Tab "Laporan Saya" (my-reports.jsx): status teks & foto per laporan, dikelompokkan
  * "Sedang diproses" / "Selesai diproses", tab penyaring status (TabLayout), banding sekali untuk laporan yang dihapus.
  * Fragment tab di MainActivity (S8 [T1]); daftar = RecyclerView multi-tipe (S5 [T1]).
  */
@@ -55,7 +56,7 @@ class MyReportsFragment : Fragment(R.layout.fragment_my_reports), TabFragment {
     private lateinit var adapter: ReportsAdapter
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        savedInstanceState?.getString(KEY_FILTER)?.let { filter = ReportFilter.valueOf(it) }
+        savedInstanceState?.getString(KEY_FILTER)?.let { name -> ReportFilter.entries.firstOrNull { it.name == name }?.let { filter = it } }
         adapter = ReportsAdapter(
             onOpenIncident = { startActivity(Screens.incident(requireContext(), it)) },
             onDispute = { startActivity(Screens.incident(requireContext(), it, categorySheet = true)) },
@@ -120,7 +121,7 @@ class MyReportsFragment : Fragment(R.layout.fragment_my_reports), TabFragment {
     private fun updateListPadding() {
         val v = view ?: return
         val top = v.findViewById<View>(R.id.reports_top).height
-        val bottom = resources.getDimensionPixelSize(DsR.dimen.sigap_layout_bottom_nav_height) + navInset + resources.getDimensionPixelSize(DsR.dimen.sigap_space_6)
+        val bottom = resources.tabBottomClearance(navInset)
         v.findViewById<View>(R.id.reports_list).updatePadding(top = top, bottom = bottom)
         v.findViewById<View>(R.id.reports_empty).updatePadding(top = top, bottom = bottom)
     }
@@ -133,12 +134,14 @@ class MyReportsFragment : Fragment(R.layout.fragment_my_reports), TabFragment {
         tabs.isVisible = s.loaded && s.reports.isNotEmpty()
         val labels = mapOf(
             ReportFilter.All to getString(R.string.reports_filter_all),
-            ReportFilter.Queued to getString(DsR.string.sigap_track_waiting),
-            ReportFilter.Sent to getString(DsR.string.sigap_track_sent),
-            ReportFilter.Matching to getString(DsR.string.sigap_track_matching),
+            ReportFilter.Processing to getString(R.string.reports_processing),
             ReportFilter.Done to getString(R.string.reports_filter_done),
         )
-        ReportFilter.entries.forEachIndexed { i, f -> tabs.getTabAt(i)?.text = labels.getValue(f) + " " + s.inFilter(f).size }
+        // Angka hanya bila ada isinya (tidak menampilkan "0").
+        ReportFilter.entries.forEachIndexed { i, f ->
+            val n = s.inFilter(f).size
+            tabs.getTabAt(i)?.text = if (n > 0) labels.getValue(f) + " " + n else labels.getValue(f)
+        }
 
         val empty = s.loaded && s.reports.isEmpty()
         v.findViewById<View>(R.id.reports_empty).isVisible = empty

@@ -6,6 +6,12 @@
         <item>@string/privacy_sensitive_ask</item>
         <item>@string/privacy_sensitive_show</item>
     </string-array>
+    <!-- Keterangan per pilihan, urutan sama dengan privacy_sensitive_labels (Keputusan #37: tampil langsung di kartu). -->
+    <string-array name="privacy_sensitive_descs">
+        <item>@string/privacy_sensitive_hide_desc</item>
+        <item>@string/privacy_sensitive_ask_desc</item>
+        <item>@string/privacy_sensitive_show_desc</item>
+    </string-array>
     <string-array name="privacy_sensitive_values" translatable="false">
         <item>HIDE</item>
         <item>ASK</item>

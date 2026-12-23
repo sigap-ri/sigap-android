@@ -12,7 +12,6 @@ import android.view.Gravity
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.LinearLayout
-import android.widget.TextView
 import androidx.core.view.isVisible
 import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.slider.Slider
@@ -132,7 +131,8 @@ class WatchAreaItemView @JvmOverloads constructor(context: Context, attrs: Attri
     }
     private val icon = SigapIconView(context).apply { setIconSizePx(dpi(22f)) }
     private val title = context.sigapText(R.style.TextAppearance_Sigap_TitleS, R.color.sigap_ink_1)
-    private val address = context.sigapText(R.style.TextAppearance_Sigap_BodyS, R.color.sigap_ink_3).apply { maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END }
+    // Keputusan #36: alamat area = metadata utama → Meta 14 sp ink-2.
+    private val address = context.sigapText(R.style.TextAppearance_Sigap_Meta, R.color.sigap_ink_2).apply { maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END }
     private val active = context.sigapText(R.style.TextAppearance_Sigap_BodyS, R.color.sigap_ink_3)
     private val note = context.sigapText(R.style.TextAppearance_Sigap_BodyS, R.color.sigap_ink_3)
     val toggle = MaterialSwitch(context)

@@ -36,7 +36,7 @@ import kotlinx.coroutines.launch
 import id.sigapri.designsystem.R as DsR
 
 /**
- * Pencarian (search.jsx; padanan `SearchScreen` Compose). Activity tersendiri yang dibuka dengan Intent dari Beranda
+ * Pencarian (search.jsx). Activity tersendiri yang dibuka dengan Intent dari Beranda
  * (MATERI_MTS.md S3 [T1]); riwayat & hasil di satu RecyclerView dengan beberapa tipe baris (S5 [T1] + [T2] multi-viewType).
  * - Hasil berisi kejadian berlangsung → Detail. Hasil lain → kembali ke Beranda dan peta dipusatkan ke tempat itu.
  * - Field fokus otomatis; IME "Cari" memilih hasil pertama.

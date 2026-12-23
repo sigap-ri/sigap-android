@@ -20,7 +20,7 @@ import java.time.ZoneId
 import kotlin.math.roundToInt
 
 /**
- * Data kartu "Laporan Saya" untuk satu laporan outbox (padanan `OwnReportCard` Compose). Kategori yang tampil =
+ * Data kartu "Laporan Saya" untuk satu laporan outbox. Kategori yang tampil =
  * pilihan PELAPOR; penyesuaian sistem tampil sebagai catatan. Semua foto terunggah → satu baris ringkas "N foto" (V84).
  */
 fun Context.ownReportCard(report: OwnReport, now: Instant, highlight: Boolean = report.syncState == ReportSyncState.QUEUED): MyReportCardData {

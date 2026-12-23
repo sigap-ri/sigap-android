@@ -6,7 +6,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import id.sigapri.R
 import id.sigapri.core.data.repository.ReportRepository
 import id.sigapri.core.model.OwnReport
-import id.sigapri.core.model.ReportSyncState
 import id.sigapri.core.platform.ConnectivityStatus
 import id.sigapri.core.platform.SigapClock
 import id.sigapri.feature.home.UiMessage
@@ -34,12 +33,13 @@ data class MyReportsUiState(
     fun inFilter(filter: ReportFilter): List<OwnReport> = reports.filter(filter.matches)
 }
 
-/** Tab penyaring "Laporan Saya" (V86): mengikuti status teks `queued → sent → matching → merged | new_incident`. */
+/**
+ * Tab penyaring "Laporan Saya" (V86, diringkas Keputusan #33): Semua · Diproses (`queued`/`sent`/`matching`) ·
+ * Selesai (`merged`/`new_incident`). Langkah rinci tetap terlihat di bilah status tiap kartu.
+ */
 enum class ReportFilter(val matches: (OwnReport) -> Boolean) {
     All({ true }),
-    Queued({ it.syncState == ReportSyncState.QUEUED }),
-    Sent({ it.syncState == ReportSyncState.SENT }),
-    Matching({ it.syncState == ReportSyncState.MATCHING }),
+    Processing({ !it.syncState.isFinal }),
     Done({ it.syncState.isFinal }),
 }
 
@@ -69,8 +69,7 @@ class MyReportsViewModel @Inject constructor(
     }
 
     companion object {
-        /** Alasan banding minimal 10 karakter, maks 400 (my-reports.jsx). */
+        /** Alasan banding minimal 10 karakter (my-reports.jsx); maks 400 = `android:maxLength` di sheet_appeal.xml. */
         const val APPEAL_MIN = 10
-        const val APPEAL_MAX = 400
     }
 }

@@ -28,7 +28,7 @@ import kotlin.math.cos
 import id.sigapri.designsystem.R as DsR
 
 /**
- * Peta Area Pantau (watch-areas.jsx `AreaMap`; padanan `AreaMap` Compose): peta tidak bisa digeser, berpusat di fokus
+ * Peta Area Pantau (watch-areas.jsx `AreaMap`): peta tidak bisa digeser, berpusat di fokus
  * dengan skala 15 m/dp, lingkaran semua area ([AreaOverlayView]), chip area di luar peta ("Kantor · 6,8 km dari sini").
  * [onPick] (ubah area) = ketuk peta untuk memindahkan titik pusat. [T2] mirip: S11 peta.
  */

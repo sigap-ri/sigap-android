@@ -47,14 +47,15 @@
                     android:textAppearance="@style/TextAppearance.Sigap.LabelM"
                     android:textColor="@color/sigap_ink_3" />
 
+                <!-- Keputusan #34: lencana izin 72 → 96 dp (ikon 36 → 48) agar layar izin punya titik fokus yang jelas. -->
                 <id.sigapri.designsystem.view.SigapIconView
                     android:id="@+id/perm_badge"
-                    android:layout_width="72dp"
-                    android:layout_height="72dp"
+                    android:layout_width="96dp"
+                    android:layout_height="96dp"
                     android:background="@drawable/sigap_bg_circle_brand_100"
                     android:textColor="@color/sigap_brand_800"
                     app:symbolFilled="true"
-                    app:symbolSize="36dp" />
+                    app:symbolSize="48dp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"

@@ -2,6 +2,6 @@
 <!-- Kartu di atas kertas: border 1dp, bukan bayangan (CLAUDE.md). radius-lg. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <solid android:color="@color/sigap_surface_card" />
-    <stroke android:width="@dimen/sigap_layout_hairline" android:color="@color/sigap_line" />
+    <stroke android:width="@dimen/sigap_layout_hairline" android:color="@color/sigap_card_border" />
     <corners android:radius="@dimen/sigap_radius_lg" />
 </shape>

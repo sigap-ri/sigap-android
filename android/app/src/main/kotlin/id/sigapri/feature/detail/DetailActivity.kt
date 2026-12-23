@@ -4,8 +4,10 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.text.TextUtils
 import android.view.LayoutInflater
 import android.view.View
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
@@ -14,6 +16,7 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
@@ -40,28 +43,29 @@ import id.sigapri.core.model.MergeFeedbackReason
 import id.sigapri.core.model.SensitiveMediaMode
 import id.sigapri.core.settings.AppPreferences
 import id.sigapri.designsystem.model.SystemNoteKind
+import id.sigapri.designsystem.view.sigapHapticConfirm
 import id.sigapri.designsystem.view.CategoryGlyphView
 import id.sigapri.designsystem.view.EmptyInlineView
 import id.sigapri.designsystem.view.EmptyStateView
+import id.sigapri.designsystem.view.HomeToggleView
 import id.sigapri.designsystem.view.IncidentRowData
 import id.sigapri.designsystem.view.MediaTileView
 import id.sigapri.designsystem.view.OfflineBannerView
+import id.sigapri.designsystem.view.ProfileRowView
 import id.sigapri.designsystem.view.ReasonSheetFragment
 import id.sigapri.designsystem.view.SigapButton
 import id.sigapri.designsystem.view.SigapIconView
 import id.sigapri.designsystem.view.SigapTextArea
-import id.sigapri.designsystem.view.SignalRowView
+import id.sigapri.designsystem.view.StatCardView
 import id.sigapri.designsystem.view.StatusChipView
 import id.sigapri.designsystem.view.SymbolDrawable
 import id.sigapri.designsystem.view.applySymbols
 import id.sigapri.designsystem.view.bindAiSummary
-import id.sigapri.designsystem.view.bindAudit
 import id.sigapri.designsystem.view.bindComment
 import id.sigapri.designsystem.view.bindGuidance
 import id.sigapri.designsystem.view.bindIncidentRow
 import id.sigapri.designsystem.view.bindOfficerBar
 import id.sigapri.designsystem.view.bindOfficialNotice
-import id.sigapri.designsystem.view.bindReportItem
 import id.sigapri.designsystem.view.bindSectionHead
 import id.sigapri.designsystem.view.bindSystemNote
 import id.sigapri.designsystem.view.boldLead
@@ -77,32 +81,40 @@ import id.sigapri.ui.incidentCategoryText
 import id.sigapri.ui.key
 import id.sigapri.ui.main.Screens
 import kotlinx.coroutines.launch
-import java.time.Duration
 import javax.inject.Inject
 import id.sigapri.designsystem.R as DsR
 
 /**
- * Detail kejadian (detail-screen.jsx + states.jsx; padanan `DetailScreen` Compose). Activity yang dibuka dengan Intent
+ * Detail kejadian (detail-screen.jsx + states.jsx), versi ringkas Keputusan #32. Activity yang dibuka dengan Intent
  * berisi id kejadian (MATERI_MTS.md S3 [T1] `putExtra`); data dari [DetailViewModel] (StateFlow, `repeatOnLifecycle`).
- * - Top bar = MaterialToolbar + option menu "Bagikan" (S6 [T1] + errata NoActionBar).
- * - Sheet (gabungan keliru, kategori keliru, penyalahgunaan, ubah status, pisahkan) = BottomSheetDialogFragment;
- *   hasil lewat Fragment Result API (S8 [T2]).
+ * - Kepala (kategori, status, judul, lokasi · jarak · waktu, imbauan) lalu pengalih Informasi | Komentar. Saat digulir,
+ *   pengalih menempel di bawah top bar dan top bar menampilkan judul + status · jarak.
+ * - Top bar = MaterialToolbar + option menu: Bagikan, "Ada laporan yang tidak cocok?", "Cara SIGAP RI bekerja"
+ *   (S6 [T1] + errata NoActionBar).
+ * - Sheet (gabungan keliru, kategori keliru, penyalahgunaan, ubah status, pisahkan, daftar laporan/riwayat)
+ *   = BottomSheetDialogFragment; hasil lewat Fragment Result API (S8 [T2]).
  * - "Tulis Update Resmi" dibuka dengan Activity Result API (S3 [T2] `registerForActivityResult`).
  */
 @AndroidEntryPoint
 class DetailActivity : AppCompatActivity() {
     @Inject lateinit var prefs: AppPreferences
 
+    private enum class Tab { Info, Comments }
+
     private val vm: DetailViewModel by viewModels()
     private var state: DetailUiState? = null
+    private var tab = Tab.Info
     private var byHelpful = true
     private var anonymous: Boolean? = null
-    private var allChanges = false
-    private var focusPending = false
+    private var officialExpanded = false
+    private var aiExpanded = false
     private var revealSensitive = false
+    private var compactTitle = false
     private var navInset = 0
     private lateinit var scroll: NestedScrollView
     private lateinit var composer: SigapTextArea
+    private lateinit var tabs: HomeToggleView
+    private lateinit var stickyTabs: HomeToggleView
 
     private val officialUpdate = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         val message = r.data?.getStringExtra(Screens.EXTRA_MESSAGE)
@@ -118,21 +130,33 @@ class DetailActivity : AppCompatActivity() {
         setContentView(R.layout.activity_detail)
         savedInstanceState?.let {
             byHelpful = it.getBoolean(KEY_SORT, true)
-            allChanges = it.getBoolean(KEY_ALL_CHANGES)
+            officialExpanded = it.getBoolean(KEY_OFFICIAL)
+            aiExpanded = it.getBoolean(KEY_AI)
+            tab = Tab.entries[it.getInt(KEY_TAB, Tab.Info.ordinal)]
             if (it.containsKey(KEY_ANON)) anonymous = it.getBoolean(KEY_ANON)
         }
-        focusPending = savedInstanceState == null && intent.getBooleanExtra(EXTRA_FOCUS_COMMENTS, false)
+        // Dibuka dari tombol Komentar (Feed / tautan): langsung di tab Komentar.
+        if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_FOCUS_COMMENTS, false)) tab = Tab.Comments
         scroll = findViewById(R.id.detail_scroll)
         composer = findViewById(R.id.detail_comment_input)
+        tabs = findViewById(R.id.detail_tabs)
+        stickyTabs = findViewById(R.id.detail_tabs_sticky)
+        // Penulis menempel di bawah: tumbuh sampai 4 baris lalu bergulir di dalam field.
+        composer.editText.maxLines = COMPOSER_MAX_LINES
+        composer.maxLength = CommentRules.MAX_LENGTH
+        composer.counterThreshold = COUNTER_FROM
 
         setupBars()
+        setupTabs()
         setupSheets()
         setupComments()
-        findViewById<View>(R.id.detail_tip_close).setOnClickListener { vm.dismissTip() }
         findViewById<View>(R.id.detail_not_same).setOnClickListener { openMergeSheet() }
-        findViewById<View>(R.id.detail_mismatch).setOnClickListener { openMergeSheet() }
-        findViewById<View>(R.id.detail_split).setOnClickListener { openSplitSheet() }
-        findViewById<View>(R.id.detail_changes_toggle).setOnClickListener { allChanges = !allChanges; state?.let(::render) }
+        findViewById<View>(R.id.detail_official_more).setOnClickListener { officialExpanded = !officialExpanded; state?.let(::render) }
+        findViewById<View>(R.id.detail_ai).setOnClickListener { v ->
+            if (v.findViewById<View>(DsR.id.sigap_ai_more).isVisible) { aiExpanded = !aiExpanded; state?.let(::render) }
+        }
+        findViewById<View>(R.id.detail_row_reports).setOnClickListener { openList(DetailListSheet.Kind.Reports) }
+        findViewById<View>(R.id.detail_row_changes).setOnClickListener { openList(DetailListSheet.Kind.Changes) }
         findViewById<LinearLayout>(R.id.detail_skeleton).let { l -> (0 until l.childCount).forEach { l.getChildAt(it).startSkeletonPulse() } }
 
         // Dibuka dari catatan penyesuaian kategori di Laporan Saya: sheet kategori sekali saja.
@@ -150,52 +174,128 @@ class DetailActivity : AppCompatActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putBoolean(KEY_SORT, byHelpful)
-        outState.putBoolean(KEY_ALL_CHANGES, allChanges)
+        outState.putBoolean(KEY_OFFICIAL, officialExpanded)
+        outState.putBoolean(KEY_AI, aiExpanded)
+        outState.putInt(KEY_TAB, tab.ordinal)
         anonymous?.let { outState.putBoolean(KEY_ANON, it) }
     }
 
-    // ---------------- Kerangka: top bar, bilah aksi, inset ----------------
+    // ---------------- Kerangka: top bar, pengalih, bilah bawah, inset ----------------
 
     private fun setupBars() {
         val toolbar = findViewById<MaterialToolbar>(R.id.detail_toolbar)
         toolbar.setSigapNavigation { finish() }
         toolbar.inflateMenu(R.menu.menu_detail)
         toolbar.menu.applySymbols(this, mapOf(R.id.action_share to "share"))
+        toolbar.overflowIcon = SymbolDrawable(this, "more_vert")
+        toolbar.setSubtitleTextAppearance(this, DsR.style.TextAppearance_Sigap_BodyS)
+        toolbar.setSubtitleTextColor(sigapColor(DsR.color.sigap_ink_2))
         toolbar.setOnMenuItemClickListener { item ->
-            if (item.itemId == R.id.action_share) share()
+            when (item.itemId) {
+                R.id.action_share -> share()
+                R.id.action_mismatch -> openMergeSheet()
+                R.id.action_split -> openSplitSheet()
+                R.id.action_guide -> startActivity(Screens.help(this))
+            }
             true
         }
         val top = findViewById<View>(R.id.detail_top)
         val bar = findViewById<View>(R.id.detail_action_bar)
+        val composerBar = findViewById<View>(R.id.detail_composer_bar)
         val barBottom = bar.paddingBottom
+        val composerBottom = composerBar.paddingBottom
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.detail_root)) { _, insets ->
             val sys = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             val ime = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom
             navInset = maxOf(sys.bottom, ime)
             top.updatePadding(top = sys.top, left = sys.left, right = sys.right)
             bar.updatePadding(bottom = barBottom + sys.bottom)
-            bar.isVisible = bar.isVisible && ime == 0
+            // Penulis komentar naik di atas keyboard (adjustResize + edge-to-edge: lewat inset IME).
+            composerBar.updatePadding(bottom = composerBottom + navInset)
             updateContentPadding()
             insets
         }
-        // Isi bergulir di belakang top bar & bilah aksi: padding isi mengikuti tinggi keduanya.
-        top.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> updateContentPadding() }
-        bar.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> updateContentPadding() }
-        scroll.setOnScrollChangeListener { _: NestedScrollView, _, y, _, _ ->
-            findViewById<View>(R.id.detail_top_divider).visibility = if (y > SCROLLED_PX) View.VISIBLE else View.INVISIBLE
+        // Isi bergulir di belakang top bar & bilah bawah: padding isi mengikuti tinggi keduanya.
+        val relayout = View.OnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> updateContentPadding() }
+        top.addOnLayoutChangeListener(relayout)
+        bar.addOnLayoutChangeListener(relayout)
+        composerBar.addOnLayoutChangeListener(relayout)
+        scroll.setOnScrollChangeListener { _: NestedScrollView, _, y, _, _ -> onScrolled(y) }
+    }
+
+    private fun setupTabs() {
+        listOf(tabs, stickyTabs).forEach { t ->
+            t.setOptions("info", getString(R.string.detail_tab_info), "forum", getString(R.string.detail_tab_comments), getString(R.string.detail_tabs))
+            t.setFloating(false)
+            t.setMode(modeOf(tab))
+            t.setOnModeChange { m -> selectTab(if (m == HomeToggleView.Mode.Map) Tab.Info else Tab.Comments) }
+        }
+    }
+
+    private fun modeOf(t: Tab) = if (t == Tab.Info) HomeToggleView.Mode.Map else HomeToggleView.Mode.Feed
+
+    private fun selectTab(t: Tab) {
+        if (t == tab) return
+        // Bila pengalih sedang menempel, tab baru dibuka dari posisi pengalih (kepala tetap tergulir keluar).
+        val anchor = tabs.top
+        val pinned = scroll.scrollY > anchor
+        tab = t
+        tabs.setMode(modeOf(t))
+        stickyTabs.setMode(modeOf(t))
+        if (t == Tab.Info) {
+            composer.editText.clearFocus()
+            WindowCompat.getInsetsController(window, composer).hide(WindowInsetsCompat.Type.ime())
+        }
+        state?.let(::render)
+        if (pinned) scroll.post { scroll.scrollTo(0, anchor) }
+    }
+
+    /** Pengalih menempel + judul ringkas di top bar sesuai posisi gulir. */
+    private fun onScrolled(y: Int) {
+        val ready = state?.phase == DetailPhase.Ready
+        val pinned = ready && tabs.isVisible && y > tabs.top
+        val sticky = findViewById<View>(R.id.detail_sticky_tabs)
+        if (sticky.isVisible != pinned) sticky.isVisible = pinned
+        findViewById<View>(R.id.detail_top_divider).visibility = if (y > SCROLLED_PX && !pinned) View.VISIBLE else View.INVISIBLE
+        val headlineBottom = findViewById<View>(R.id.detail_header).top + findViewById<View>(R.id.detail_headline).bottom
+        val compact = ready && y > headlineBottom
+        if (compact != compactTitle) {
+            compactTitle = compact
+            applyToolbarTitle()
+        }
+    }
+
+    /** Judul top bar: "Detail", atau judul kejadian + "status · jarak" setelah judul besar tergulir keluar. */
+    private fun applyToolbarTitle() {
+        val toolbar = findViewById<MaterialToolbar>(R.id.detail_toolbar)
+        val s = state
+        val i = s?.incident
+        if (compactTitle && s != null && i != null) {
+            toolbar.title = i.title
+            toolbar.subtitle = listOfNotNull(getString(i.status.key.labelRes), s.distanceM?.let(SigapFormat::distance))
+                .joinToString(getString(DsR.string.sigap_meta_separator))
+        } else {
+            toolbar.title = getString(R.string.detail_title)
+            toolbar.subtitle = null
         }
     }
 
     private fun updateContentPadding() {
         val top = findViewById<View>(R.id.detail_top).height
         val bar = findViewById<View>(R.id.detail_action_bar)
-        val bottom = if (bar.isVisible) bar.height else navInset
+        val composerBar = findViewById<View>(R.id.detail_composer_bar)
+        val bottom = when {
+            bar.isVisible -> bar.height
+            composerBar.isVisible -> composerBar.height
+            else -> navInset
+        }
         scroll.updatePadding(top = top, bottom = bottom)
+        val sticky = findViewById<View>(R.id.detail_sticky_tabs)
+        if ((sticky.layoutParams as FrameLayout.LayoutParams).topMargin != top) {
+            sticky.updateLayoutParams<FrameLayout.LayoutParams> { topMargin = top }
+        }
         findViewById<View>(R.id.detail_error).updatePadding(top = top, bottom = navInset)
         findViewById<View>(R.id.detail_loading).updatePadding(top = top, bottom = navInset)
-        findViewById<View>(R.id.detail_split).updateLayoutParams<android.widget.FrameLayout.LayoutParams> {
-            bottomMargin = navInset + resources.getDimensionPixelSize(DsR.dimen.sigap_layout_split_button_bottom)
-        }
     }
 
     private fun share() {
@@ -204,9 +304,15 @@ class DetailActivity : AppCompatActivity() {
         runCatching { startActivity(Intent.createChooser(send, null)) }
     }
 
-    private fun toast(text: String) {
+    private fun toast(text: String, actionLabel: String? = null, onAction: (() -> Unit)? = null) {
         val bar = findViewById<View>(R.id.detail_action_bar)
-        findViewById<View>(R.id.detail_root).sigapSnackbar(text, bottomMarginPx = if (bar.isVisible) bar.height else navInset)
+        val composerBar = findViewById<View>(R.id.detail_composer_bar)
+        val bottom = when {
+            bar.isVisible -> bar.height
+            composerBar.isVisible -> composerBar.height
+            else -> navInset
+        }
+        findViewById<View>(R.id.detail_root).sigapSnackbar(text, actionLabel, onAction, bottomMarginPx = bottom)
     }
 
     private fun requireLogin() = startActivity(Screens.login(this, Screens.LOGIN_NEXT_BACK))
@@ -237,6 +343,8 @@ class DetailActivity : AppCompatActivity() {
         if (supportFragmentManager.findFragmentByTag(tag) == null) sheet.show(supportFragmentManager, tag)
     }
 
+    private fun openList(kind: DetailListSheet.Kind) = showOnce(DetailListSheet.TAG, DetailListSheet.of(kind))
+
     private fun openMergeSheet() = showOnce(
         REQ_MERGE,
         ReasonSheetFragment.of(
@@ -261,16 +369,26 @@ class DetailActivity : AppCompatActivity() {
         ),
     )
 
-    private fun openAbuseSheet(target: ContentTarget, id: String) = showOnce(
+    /** Juga dipanggil dari [DetailListSheet] ("Laporkan" pada laporan warga). */
+    internal fun openAbuseSheet(target: ContentTarget, id: String) = showOnce(
         REQ_ABUSE,
         ReasonSheetFragment.of(
             REQ_ABUSE,
             getString(R.string.sheet_abuse_title),
             getString(R.string.sheet_abuse_body),
-            listOf(R.string.sheet_abuse_opt_misleading, R.string.sheet_abuse_opt_spam, R.string.sheet_abuse_opt_victim, R.string.sheet_abuse_opt_abusive).map(::getString),
+            listOf(R.string.sheet_abuse_opt_misleading, R.string.sheet_abuse_opt_spam, R.string.sheet_abuse_opt_victim, R.string.sheet_abuse_opt_abusive, R.string.sheet_abuse_opt_other).map(::getString),
             getString(R.string.sheet_abuse_placeholder),
             getString(R.string.sheet_abuse_confirm),
             tag = "${target.name}|$id",
+            // Keputusan #34: cuplikan isi yang dilaporkan + "Lainnya" wajib keterangan.
+            quote = state?.detail?.let { d ->
+                when (target) {
+                    ContentTarget.REPORT -> d.reports.firstOrNull { it.id == id }?.text
+                    ContentTarget.COMMENT -> d.comments.firstOrNull { it.id == id }?.text
+                    else -> null
+                }
+            },
+            noteRequiredAt = ABUSE_ORDER.indexOf(AbuseReason.OTHER),
         ),
     )
 
@@ -308,11 +426,14 @@ class DetailActivity : AppCompatActivity() {
             issue == CommentRules.Issue.LINK -> getString(R.string.detail_comment_link)
             issue == CommentRules.Issue.PHONE -> getString(R.string.detail_comment_phone)
             s.myRecentComments >= CommentRules.MAX_PER_HOUR -> getString(R.string.detail_comment_rate)
+            // Komentar tidak masuk antrean offline seperti laporan — katakan alasannya (Keputusan #34).
+            !s.online -> getString(R.string.detail_comment_offline)
             else -> null
         }
         findViewById<View>(R.id.detail_comment_problem).isVisible = problem != null
         findViewById<TextView>(R.id.detail_comment_problem_text).text = problem
         val anon = anonymous ?: s.anonDefault
+        // Ikon netral (ink-2): merah brand di sini terbaca sebagai peringatan (Keputusan #34).
         findViewById<SigapIconView>(R.id.detail_comment_anon_icon).icon = if (anon) "visibility_off" else "person"
         findViewById<TextView>(R.id.detail_comment_anon_text).text =
             if (anon || s.myName == null) getString(R.string.detail_comment_as_anon) else getString(R.string.detail_comment_as, s.myName)
@@ -330,10 +451,21 @@ class DetailActivity : AppCompatActivity() {
     private fun render(s: DetailUiState) {
         state = s
         val ready = s.phase == DetailPhase.Ready
+        if (!s.commentsEnabled && tab == Tab.Comments) {
+            tab = Tab.Info
+            tabs.setMode(modeOf(tab))
+            stickyTabs.setMode(modeOf(tab))
+        }
         scroll.isVisible = ready
         findViewById<View>(R.id.detail_loading).isVisible = s.phase == DetailPhase.Loading
         findViewById<View>(R.id.detail_error).isVisible = s.phase == DetailPhase.Error
-        findViewById<MaterialToolbar>(R.id.detail_toolbar).menu.findItem(R.id.action_share)?.isVisible = ready
+        findViewById<MaterialToolbar>(R.id.detail_toolbar).menu.apply {
+            findItem(R.id.action_share)?.isVisible = ready
+            // Koreksi penggabungan (dulu tautan di akhir halaman): bukan untuk kejadian hasil gabungan atau petugas.
+            findItem(R.id.action_mismatch)?.isVisible = ready && s.detail?.mergedFrom == null && s.officer == null
+            // Petugas: "Pisahkan laporan" (dulu tombol melayang yang menutupi isi) — aksi jarang & berisiko → menu ⋮.
+            findItem(R.id.action_split)?.isVisible = ready && s.canChangeStatus && s.detail?.reports?.isNotEmpty() == true
+        }
         findViewById<View>(R.id.detail_officer_bar).apply {
             isVisible = s.officer != null
             s.officer?.let { bindOfficerBar(it.agency, SigapFormat.shortName(it.officerName)) }
@@ -347,8 +479,9 @@ class DetailActivity : AppCompatActivity() {
             DetailPhase.Ready -> renderContent(s, s.incident!!, s.detail!!)
             DetailPhase.Loading -> Unit
         }
-        renderActionBar(s)
-        findViewById<View>(R.id.detail_split).isVisible = s.canChangeStatus && ready && s.detail?.reports?.isNotEmpty() == true
+        renderBottom(s)
+        applyToolbarTitle()
+        onScrolled(scroll.scrollY)
     }
 
     private fun renderError(s: DetailUiState) {
@@ -367,7 +500,7 @@ class DetailActivity : AppCompatActivity() {
         findViewById<View>(R.id.detail_error_card).isVisible = i != null
         if (i != null) {
             findViewById<TextView>(R.id.detail_error_saved).text = getString(R.string.detail_error_saved, s.lastSync?.let(SigapFormat::clock) ?: "–")
-            val card = findViewById<android.widget.FrameLayout>(R.id.detail_error_card)
+            val card = findViewById<FrameLayout>(R.id.detail_error_card)
             val row = card.getChildAt(0) ?: LayoutInflater.from(this).inflate(DsR.layout.sigap_item_incident_row, card, true).let { card.getChildAt(0) }
             row.bindIncidentRow(
                 IncidentRowData(
@@ -385,7 +518,6 @@ class DetailActivity : AppCompatActivity() {
     }
 
     private fun renderContent(s: DetailUiState, incident: Incident, detail: IncidentDetail) {
-        val now = s.now
         val sep = getString(DsR.string.sigap_meta_separator)
 
         // Digabung & penyesuaian kategori.
@@ -400,7 +532,7 @@ class DetailActivity : AppCompatActivity() {
             }
         }
 
-        // Kepala.
+        // Kepala: satu baris meta "Kampung Melayu · 350 m · terakhir 11.36" (jarak pindah dari bilah bawah).
         val cat = incident.canonicalCategory.key
         findViewById<CategoryGlyphView>(R.id.detail_glyph).bind(cat, incident.status.key)
         findViewById<TextView>(R.id.detail_category).apply {
@@ -409,8 +541,11 @@ class DetailActivity : AppCompatActivity() {
         }
         findViewById<StatusChipView>(R.id.detail_status).bind(incident.status.key)
         findViewById<TextView>(R.id.detail_headline).text = incident.title
-        findViewById<TextView>(R.id.detail_area).text = incident.areaLong ?: incident.areaShort
-        findViewById<TextView>(R.id.detail_time).text = SigapFormat.incidentTime(incident.startedAt, incident.lastReportAt, incident.reportCount, now)
+        findViewById<TextView>(R.id.detail_meta).text = listOfNotNull(
+            incident.areaShort,
+            s.distanceM?.let(SigapFormat::distance),
+            SigapFormat.incidentTimeShort(incident.startedAt, incident.lastReportAt, incident.reportCount, s.now),
+        ).joinToString(sep)
 
         // Imbauan instansi (tidak pernah dari AI).
         findViewById<View>(R.id.detail_guidance).apply {
@@ -418,17 +553,24 @@ class DetailActivity : AppCompatActivity() {
             detail.guidance?.let { g -> bindGuidance(g.text, "Imbauan ${g.agency}$sep${SigapFormat.clock(g.issuedAt)}") }
         }
 
-        // Sinyal warga.
-        findViewById<SignalRowView>(R.id.detail_signal_reports).bind(
-            "description", getString(R.string.detail_reports_strong, incident.reportCount), getString(R.string.detail_reports_rest),
-        )
-        findViewById<SignalRowView>(R.id.detail_signal_confirm).apply {
-            if (incident.corroborationCount > 0) {
-                bind("groups", getString(R.string.detail_confirm_strong, incident.corroborationCount), getString(R.string.detail_confirm_rest))
-            } else {
-                bind("groups", getString(R.string.detail_confirm_none_strong), getString(R.string.detail_confirm_none_rest))
-            }
+        // Pengalih Informasi | Komentar (hanya bila komentar warga aktif).
+        tabs.isVisible = s.commentsEnabled
+        val commentsLabel = getString(R.string.detail_tab_comments_count, detail.comments.size)
+        listOf(tabs, stickyTabs).forEach {
+            it.setOptions("info", getString(R.string.detail_tab_info), "forum", commentsLabel, getString(R.string.detail_tabs))
         }
+        findViewById<View>(R.id.detail_info_pane).isVisible = tab == Tab.Info
+        findViewById<View>(R.id.detail_comments_pane).isVisible = tab == Tab.Comments
+        renderInfo(s, incident, detail)
+        if (s.commentsEnabled) renderComments(s, incident, detail)
+    }
+
+    private fun renderInfo(s: DetailUiState, incident: Incident, detail: IncidentDetail) {
+        // Sinyal warga: dua angka + penafian (sinyal, bukan bukti).
+        findViewById<StatCardView>(R.id.detail_stat_reports).bind("description", incident.reportCount.toString(), getString(R.string.detail_stat_reports))
+        // Angka langsung ikut berubah saat "Saya lihat" diketuk, sebelum server menjawab (Keputusan #34).
+        val optimistic = (if (s.corroborated) 1 else 0) - (if (detail.viewer.corroborated) 1 else 0)
+        findViewById<StatCardView>(R.id.detail_stat_confirm).bind("groups", (incident.corroborationCount + optimistic).coerceAtLeast(0).toString(), getString(R.string.detail_stat_confirm))
         findViewById<View>(R.id.detail_inconsistency).apply {
             isVisible = incident.inconsistency != null
             incident.inconsistency?.let { inc ->
@@ -439,44 +581,70 @@ class DetailActivity : AppCompatActivity() {
                 )
             }
         }
-        findViewById<View>(R.id.detail_tip).isVisible = s.tipVisible
-        findViewById<TextView>(R.id.detail_tip_text).text = boldLead(getString(R.string.detail_tip_strong), getString(R.string.detail_tip_rest))
 
-        // Informasi resmi.
-        val official = findViewById<LinearLayout>(R.id.detail_official)
-        findViewById<View>(R.id.detail_official_head).bindSectionHead(getString(R.string.detail_official))
-        while (official.childCount > 2) official.removeViewAt(2)
-        findViewById<EmptyInlineView>(R.id.detail_official_empty).apply {
-            isVisible = detail.officialUpdates.isEmpty()
-            bind("account_balance", getString(R.string.detail_official_empty_title), getString(R.string.detail_official_empty_body))
-        }
-        detail.officialUpdates.forEach { o ->
-            val v = LayoutInflater.from(this).inflate(DsR.layout.sigap_view_official_notice, official, false)
-            v.bindOfficialNotice(o.agency, o.body, SigapFormat.clock(o.publishedAt), o.title, o.sourceUrl?.let { url -> { openUrl(url) } })
-            official.addView(v)
+        // Informasi Resmi: update terbaru dulu, dilipat 3 baris; sisanya lewat "Lihat semua".
+        val updates = detail.officialUpdates.sortedByDescending { it.publishedAt }
+        findViewById<View>(R.id.detail_official).isVisible = updates.isNotEmpty()
+        if (updates.isNotEmpty()) {
+            findViewById<View>(R.id.detail_official_head).bindSectionHead(
+                getString(R.string.detail_official),
+                updates.size.takeIf { it > 1 }?.let { getString(R.string.detail_official_count, it) },
+            )
+            val list = findViewById<LinearLayout>(R.id.detail_official_list)
+            list.removeAllViews()
+            var firstBody: TextView? = null
+            (if (officialExpanded) updates else updates.take(1)).forEach { o ->
+                val v = LayoutInflater.from(this).inflate(DsR.layout.sigap_view_official_notice, list, false)
+                v.bindOfficialNotice(o.agency, o.body, SigapFormat.clock(o.publishedAt), o.title, o.sourceUrl?.let { url -> { openUrl(url) } })
+                if (!officialExpanded) {
+                    firstBody = v.findViewById<TextView>(DsR.id.sigap_official_body).apply {
+                        maxLines = OFFICIAL_LINES
+                        ellipsize = TextUtils.TruncateAt.END
+                    }
+                }
+                list.addView(v)
+            }
+            val more = findViewById<SigapButton>(R.id.detail_official_more)
+            if (officialExpanded) {
+                more.isVisible = true
+                more.text = getString(R.string.detail_less)
+                more.setSymbol("expand_less", trailing = true)
+            } else {
+                more.text = if (updates.size > 1) getString(R.string.detail_official_all, updates.size) else getString(R.string.detail_official_more)
+                more.setSymbol("expand_more", trailing = true)
+                more.isVisible = updates.size > 1
+                val body = firstBody
+                if (updates.size == 1 && body != null) body.post { more.isVisible = body.isEllipsized() }
+            }
         }
 
-        // Ringkasan AI (selalu berlabel + "bisa keliru").
+        // Ringkasan AI (selalu berlabel + "bisa keliru"), dilipat 2 baris; seluruh kartu diketuk untuk membuka.
         val ai = detail.aiSummary ?: incident.aiSummary
-        findViewById<View>(R.id.detail_ai).apply {
-            isVisible = ai != null
-            ai?.let { bindAiSummary(it.summary, SigapFormat.ageLong(it.generatedAt, now), getString(R.string.detail_ai_basis, it.basisReportCount)) }
-        }
-        findViewById<EmptyInlineView>(R.id.detail_ai_empty).apply {
-            isVisible = ai == null
-            bind("auto_awesome", getString(R.string.detail_ai_empty_title), getString(R.string.detail_ai_empty_body))
+        val aiView = findViewById<View>(R.id.detail_ai)
+        aiView.isVisible = ai != null
+        if (ai != null) {
+            aiView.bindAiSummary(ai.summary, SigapFormat.ageLong(ai.generatedAt, s.now), getString(R.string.detail_ai_basis, ai.basisReportCount))
+            val text = aiView.findViewById<TextView>(DsR.id.sigap_ai_summary)
+            val more = aiView.findViewById<TextView>(DsR.id.sigap_ai_more)
+            if (aiExpanded) {
+                text.maxLines = Int.MAX_VALUE
+                text.ellipsize = null
+                more.text = getString(R.string.detail_less)
+                more.isVisible = true
+            } else {
+                text.maxLines = AI_LINES
+                text.ellipsize = TextUtils.TruncateAt.END
+                more.text = getString(R.string.detail_ai_more)
+                text.post { more.isVisible = text.isEllipsized() }
+            }
         }
 
-        // Media.
+        // Foto: hanya bila ada.
+        findViewById<View>(R.id.detail_media).isVisible = detail.media.isNotEmpty()
         findViewById<View>(R.id.detail_media_head).bindSectionHead(
             getString(R.string.detail_media),
             incident.mediaCount.takeIf { it > 0 }?.let { getString(R.string.detail_media_aside, it) },
         )
-        findViewById<View>(R.id.detail_media_scroll).isVisible = detail.media.isNotEmpty()
-        findViewById<EmptyInlineView>(R.id.detail_media_empty).apply {
-            isVisible = detail.media.isEmpty()
-            bind("image", getString(R.string.detail_media_empty), null)
-        }
         val mediaList = findViewById<LinearLayout>(R.id.detail_media_list)
         mediaList.removeAllViews()
         val tile = (120 * resources.displayMetrics.density).toInt()
@@ -491,60 +659,43 @@ class DetailActivity : AppCompatActivity() {
             )
         }
 
-        // Laporan warga.
-        findViewById<View>(R.id.detail_reports_head).bindSectionHead(getString(R.string.detail_reports), getString(R.string.detail_reports_aside, incident.reportCount))
-        val reports = findViewById<LinearLayout>(R.id.detail_reports)
-        reports.removeAllViews()
-        detail.reports.forEachIndexed { i, r ->
-            if (i > 0) reports.addView(hairline(DsR.dimen.sigap_layout_report_divider_inset))
-            val late = Duration.between(r.reportedAt, r.receivedAt) >= LATE_SEND
-            val v = LayoutInflater.from(this).inflate(DsR.layout.sigap_item_report, reports, false)
-            v.bindReportItem(
-                name = r.displayName,
-                text = r.text,
-                reportedAt = SigapFormat.clock(r.reportedAt),
-                distance = r.distanceM?.let { getString(R.string.detail_distance_from, SigapFormat.distance(it.toDouble())) },
-                sentAt = if (late) SigapFormat.clock(r.receivedAt) else null,
-                media = r.photoCount.takeIf { it > 0 }?.let { getString(R.string.detail_photos_count, it) },
-                onReport = { openAbuseSheet(ContentTarget.REPORT, r.id) },
-            )
-            reports.addView(v)
+        // Satu baris untuk semua yang belum ada, bukan tiga kotak kosong berturut-turut.
+        val missing = buildList {
+            if (updates.isEmpty()) add(getString(R.string.detail_missing_official))
+            if (detail.media.isEmpty()) add(getString(R.string.detail_missing_media))
+            if (ai == null) add(getString(R.string.detail_missing_ai))
         }
-
-        // Komentar.
-        findViewById<View>(R.id.detail_comments).isVisible = s.commentsEnabled
-        if (s.commentsEnabled) renderComments(s, incident, detail)
-
-        // Riwayat perubahan.
-        findViewById<View>(R.id.detail_changes).isVisible = detail.changes.isNotEmpty()
-        if (detail.changes.isNotEmpty()) {
-            findViewById<View>(R.id.detail_changes_head).bindSectionHead(getString(R.string.detail_changes), getString(R.string.detail_changes_aside, detail.changes.size))
-            val list = if (allChanges) detail.changes else detail.changes.take(2)
-            val box = findViewById<LinearLayout>(R.id.detail_change_list)
-            box.removeAllViews()
-            list.forEachIndexed { i, ch ->
-                val v = LayoutInflater.from(this).inflate(DsR.layout.sigap_item_audit, box, false)
-                v.bindAudit(ch.actorDisplay, ch.action, ch.kind.key, ch.official, ch.reason, SigapFormat.clock(ch.occurredAt), i == list.lastIndex)
-                box.addView(v)
-            }
-            findViewById<SigapButton>(R.id.detail_changes_toggle).apply {
-                isVisible = detail.changes.size > 2
-                text = if (allChanges) getString(R.string.detail_changes_hide) else getString(R.string.detail_changes_all, detail.changes.size)
-                setSymbol(if (allChanges) "expand_less" else "expand_more", trailing = true)
+        findViewById<EmptyInlineView>(R.id.detail_missing).apply {
+            isVisible = missing.isNotEmpty()
+            if (missing.isNotEmpty()) {
+                val body = if (ai == null && incident.reportCount < AI_MIN_REPORTS) getString(R.string.detail_missing_ai_body) else null
+                bind("schedule", getString(R.string.detail_missing, joinOr(missing)), body)
             }
         }
-        findViewById<View>(R.id.detail_mismatch).isVisible = detail.mergedFrom == null && s.officer == null
 
-        // Dibuka dari tombol Komentar (Feed): gulir ke Komentar, 12dp di bawah tepi atas.
-        if (focusPending && s.commentsEnabled) {
-            focusPending = false
-            val target = findViewById<View>(R.id.detail_comments)
-            scroll.post { scroll.scrollTo(0, (target.top - resources.getDimensionPixelSize(DsR.dimen.sigap_space_3)).coerceAtLeast(0)) }
+        // Laporan warga: langsung tampil bila ≤ 2; selebihnya baris navigasi ke sheet. Riwayat selalu lewat sheet.
+        val inline = incident.reportCount <= INLINE_REPORTS && detail.reports.isNotEmpty()
+        findViewById<View>(R.id.detail_reports_inline).isVisible = inline
+        if (inline) {
+            findViewById<View>(R.id.detail_reports_head).bindSectionHead(getString(R.string.detail_reports), getString(R.string.detail_reports_aside, incident.reportCount))
+            findViewById<LinearLayout>(R.id.detail_reports).renderReports(detail.reports) { r -> openAbuseSheet(ContentTarget.REPORT, r.id) }
         }
+        val rowReports = findViewById<ProfileRowView>(R.id.detail_row_reports).apply {
+            isVisible = !inline && detail.reports.isNotEmpty()
+            setValue(getString(R.string.detail_reports_aside, incident.reportCount))
+        }
+        val rowChanges = findViewById<ProfileRowView>(R.id.detail_row_changes).apply {
+            isVisible = detail.changes.isNotEmpty()
+            setValue(getString(R.string.detail_changes_aside, detail.changes.size))
+        }
+        findViewById<View>(R.id.detail_links_divider).isVisible = rowReports.isVisible && rowChanges.isVisible
+        findViewById<View>(R.id.detail_links).isVisible = rowReports.isVisible || rowChanges.isVisible
     }
 
     private fun renderComments(s: DetailUiState, incident: Incident, detail: IncidentDetail) {
-        findViewById<View>(R.id.detail_comments_head).bindSectionHead(getString(R.string.detail_comments), getString(R.string.detail_comments_aside, detail.comments.size))
+        findViewById<TextView>(R.id.detail_comments_rules).text =
+            getString(R.string.detail_comments_note) + " " + getString(R.string.detail_comment_rules)
+        findViewById<View>(R.id.detail_sort).isVisible = detail.comments.size > 1
         findViewById<View>(R.id.detail_sort_helpful).isSelected = byHelpful
         findViewById<View>(R.id.detail_sort_newest).isSelected = !byHelpful
         val helpfulOf = { cm: Comment -> cm.helpfulCount + (if (s.pending.helpful[cm.id] == true && cm.id !in detail.viewer.helpfulComments) 1 else 0) }
@@ -554,7 +705,8 @@ class DetailActivity : AppCompatActivity() {
         val box = findViewById<LinearLayout>(R.id.detail_comment_list)
         box.removeAllViews()
         sorted.forEachIndexed { i, cm ->
-            if (i > 0) box.addView(hairline(DsR.dimen.sigap_layout_comment_divider_inset))
+            // Komentar langsung di atas kertas: pembatas line-strong agar tiap komentar jelas terpisah (Keputusan #35).
+            if (i > 0) box.addView(box.hairline(DsR.dimen.sigap_layout_comment_divider_inset, DsR.color.sigap_divider_on_paper))
             val helpful = s.helpful(cm.id)
             val v = LayoutInflater.from(this).inflate(DsR.layout.sigap_item_comment, box, false)
             v.bindComment(
@@ -567,32 +719,55 @@ class DetailActivity : AppCompatActivity() {
                 helpful = helpful,
                 onHelpful = if (s.online) ({ vm.setHelpful(cm.id, !helpful) }) else null,
                 onReport = { openAbuseSheet(ContentTarget.COMMENT, cm.id) },
+                anonymous = cm.agency == null && isAnonymousName(cm.displayName),
+                nearby = cm.agency == null && cm.authorDistanceM?.let { it <= NEARBY_RADIUS_M } == true,
             )
             box.addView(v)
+        }
+        findViewById<EmptyInlineView>(R.id.detail_comments_empty).apply {
+            isVisible = detail.comments.isEmpty()
+            if (isVisible) bind("forum", getString(R.string.detail_comments_empty), null)
         }
         findViewById<View>(R.id.detail_comments_closed).apply {
             isVisible = !incident.commentsOpen
             if (!incident.commentsOpen) bindSystemNote(getString(R.string.detail_comments_closed_title), SystemNoteKind.Moderation, getString(R.string.detail_comments_closed_body))
         }
-        findViewById<View>(R.id.detail_composer).isVisible = incident.commentsOpen
         renderComposer(s)
-    }
-
-    private fun hairline(insetRes: Int): View = View(this).apply {
-        setBackgroundColor(sigapColor(DsR.color.sigap_line))
-        layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, resources.getDimensionPixelSize(DsR.dimen.sigap_layout_hairline)).apply {
-            marginStart = resources.getDimensionPixelSize(insetRes)
-        }
     }
 
     private fun openUrl(url: String) = runCatching { startActivity(Intent(Intent.ACTION_VIEW, url.toUri())) }
 
+    /** "a", "a atau b", "a, b, atau c". */
+    private fun joinOr(parts: List<String>): String {
+        val or = getString(R.string.detail_missing_or)
+        return when (parts.size) {
+            1 -> parts[0]
+            2 -> "${parts[0]} $or ${parts[1]}"
+            else -> parts.dropLast(1).joinToString(", ") + ", $or " + parts.last()
+        }
+    }
+
+    private fun TextView.isEllipsized(): Boolean = layout?.let { l -> l.lineCount > 0 && l.getEllipsisCount(l.lineCount - 1) > 0 } ?: false
+
+    /**
+     * Bilah bawah: tab Informasi = Ikuti / Saya lihat (petugas: status + update); tab Komentar = penulis komentar
+     * yang menempel. Bila komentar ditutup, tab Komentar tetap memakai bilah aksi.
+     */
+    private fun renderBottom(s: DetailUiState) {
+        val ready = s.phase == DetailPhase.Ready
+        val bar = findViewById<View>(R.id.detail_action_bar)
+        val composerBar = findViewById<View>(R.id.detail_composer_bar)
+        val showComposer = ready && tab == Tab.Comments && s.commentsEnabled && s.incident?.commentsOpen == true
+        val showBar = ready && !showComposer
+        val changed = bar.isVisible != showBar || composerBar.isVisible != showComposer
+        bar.isVisible = showBar
+        composerBar.isVisible = showComposer
+        if (showBar) renderActionBar(s)
+        if (changed) updateContentPadding()
+    }
+
     /** Bilah aksi: "Saya melihat ini" hanya dalam radius 500 m; di luar radius berganti "Ikuti". Petugas: status + update. */
     private fun renderActionBar(s: DetailUiState) {
-        val bar = findViewById<View>(R.id.detail_action_bar)
-        val ready = s.phase == DetailPhase.Ready
-        bar.isVisible = ready
-        if (!ready) return
         val note = findViewById<TextView>(R.id.detail_action_note)
         val full = findViewById<SigapButton>(R.id.detail_follow_full)
         val row = findViewById<View>(R.id.detail_action_row)
@@ -626,15 +801,16 @@ class DetailActivity : AppCompatActivity() {
             }
             return
         }
-        val dist = s.distanceM?.let(SigapFormat::distance)
-        note.isVisible = dist != null
-        if (dist != null) {
-            note.text = getString(if (s.inside) R.string.detail_distance_inside else R.string.detail_distance_outside, dist)
-            note.setNoteIcon("near_me")
-        }
         val following = s.following
         val onFollow = { vm.setFollowing(!following) }
         if (!s.inside) {
+            // Di luar radius: catatan tetap ada karena menjelaskan kenapa "Saya lihat" tidak tersedia.
+            val dist = s.distanceM?.let(SigapFormat::distance)
+            note.isVisible = dist != null
+            if (dist != null) {
+                note.text = getString(R.string.detail_distance_outside, dist)
+                note.setNoteIcon("near_me")
+            }
             full.isVisible = true
             row.isVisible = false
             full.apply {
@@ -645,6 +821,8 @@ class DetailActivity : AppCompatActivity() {
                 setOnClickListener { onFollow() }
             }
         } else {
+            // Dalam radius: jarak sudah di baris meta kepala, tidak diulang di sini.
+            note.isVisible = false
             full.isVisible = false
             row.isVisible = true
             val confirmed = s.corroborated
@@ -660,7 +838,13 @@ class DetailActivity : AppCompatActivity() {
                 setSymbol(if (confirmed) "check" else "visibility")
                 setVariant(if (confirmed) SigapButton.Variant.Tonal else SigapButton.Variant.Primary)
                 isEnabled = s.online
-                setOnClickListener { if (s.signedIn) vm.setCorroborated(!confirmed) else requireLogin() }
+                setOnClickListener {
+                    if (!s.signedIn) { requireLogin(); return@setOnClickListener }
+                    if (!confirmed) it.sigapHapticConfirm()
+                    vm.setCorroborated(!confirmed)
+                    // Salah ketuk saat panik wajar; 3 konfirmasi bisa menaikkan status → beri jalan kembali (Keputusan #34).
+                    if (!confirmed) toast(getString(R.string.detail_confirm_sent), getString(R.string.detail_confirm_undo)) { vm.setCorroborated(false) }
+                }
             }
         }
     }
@@ -673,19 +857,31 @@ class DetailActivity : AppCompatActivity() {
         const val EXTRA_FOCUS_COMMENTS = "focus_comments"
         const val EXTRA_CATEGORY_SHEET = "category_sheet"
         private const val KEY_SORT = "sort"
-        private const val KEY_ALL_CHANGES = "all_changes"
+        private const val KEY_OFFICIAL = "official_expanded"
+        private const val KEY_AI = "ai_expanded"
+        private const val KEY_TAB = "tab"
         private const val KEY_ANON = "anon"
         private const val REQ_MERGE = "merge"
         private const val REQ_CATEGORY = "category"
         private const val REQ_ABUSE = "abuse"
         private const val SCROLLED_PX = 4
 
+        /** Keputusan #32: isi Informasi Resmi dilipat 3 baris, Ringkasan AI 2 baris, laporan tampil langsung bila ≤ 2. */
+        private const val OFFICIAL_LINES = 3
+        private const val AI_LINES = 2
+        private const val INLINE_REPORTS = 2
+        private const val COMPOSER_MAX_LINES = 4
+
+        /** Ringkasan SIGAP AI muncul setelah 3 laporan (copy `detail_missing_ai_body`). */
+        private const val AI_MIN_REPORTS = 3
+
         /** Urutan pilihan sheet kategori (detail-screen.jsx): Banjir, Kebakaran, Jalan tertutup, Longsor, Lainnya. */
         private val CATEGORY_ORDER = listOf(Category.FLOOD, Category.FIRE, Category.ROAD, Category.LANDSLIDE, Category.OTHER)
-        private val ABUSE_ORDER = listOf(AbuseReason.MISLEADING, AbuseReason.SPAM, AbuseReason.VICTIM_FACE_OR_CHILD, AbuseReason.ABUSIVE)
-
-        /** Laporan dianggap "terlambat terkirim" bila diterima server ≥ 5 menit setelah dilaporkan → tampil dua waktu. */
-        private val LATE_SEND: Duration = Duration.ofMinutes(5)
+        /** Penghitung karakter komentar tampil setelah 80% batas (Keputusan #34). */
+        private const val COUNTER_FROM = 0.8f
+        /** Radius konfirmasi 500 m (daftar kesepakatan) — penanda "Di sekitar lokasi" di komentar. */
+        private const val NEARBY_RADIUS_M = 500
+        private val ABUSE_ORDER = listOf(AbuseReason.MISLEADING, AbuseReason.SPAM, AbuseReason.VICTIM_FACE_OR_CHILD, AbuseReason.ABUSIVE, AbuseReason.OTHER)
 
         fun intent(context: Context, id: String, focusComments: Boolean = false, categorySheet: Boolean = false): Intent =
             Intent(context, DetailActivity::class.java)

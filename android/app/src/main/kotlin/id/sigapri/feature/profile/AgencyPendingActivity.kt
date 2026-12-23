@@ -29,7 +29,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import id.sigapri.designsystem.R as DsR
 
-/** "Pengajuan sedang diperiksa" (agency-apply.jsx `AgencyPendingScreen`; padanan Compose). */
+/** "Pengajuan sedang diperiksa" (agency-apply.jsx `AgencyPendingScreen`). */
 @AndroidEntryPoint
 class AgencyPendingActivity : AppCompatActivity() {
     private val vm: AgencyPendingViewModel by viewModels()

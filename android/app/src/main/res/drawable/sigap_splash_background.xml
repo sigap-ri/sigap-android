@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Latar layar pembuka Android 10–11 (sebelum ada SplashScreen API): kertas + logo Stacked di tengah, ukuran sama dengan
+  ikon splash Android 12+ (sigap_splash_logo, 288 dp dengan logo 128 dp di tengahnya). Tagline di bawah seperti slot
+  branding Android 12+ (200×80 dp, 48 dp dari tepi bawah) — Keputusan #41.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/sigap_surface_app" />
+    <item
+        android:width="288dp"
+        android:height="288dp"
+        android:drawable="@drawable/sigap_splash_logo"
+        android:gravity="center" />
+    <item
+        android:width="200dp"
+        android:height="80dp"
+        android:bottom="48dp"
+        android:drawable="@drawable/sigap_splash_tagline"
+        android:gravity="bottom|center_horizontal" />
+</layer-list>

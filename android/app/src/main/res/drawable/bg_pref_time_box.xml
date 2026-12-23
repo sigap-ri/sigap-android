@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kotak waktu jam senyap (Keputusan #37): kertas, garis kartu 1 dp, radius-md. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/sigap_paper" />
+    <stroke android:width="@dimen/sigap_layout_hairline" android:color="@color/sigap_card_border" />
+    <corners android:radius="@dimen/sigap_radius_md" />
+</shape>

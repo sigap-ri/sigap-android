@@ -42,8 +42,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/sigap_space_1"
-                android:textAppearance="@style/TextAppearance.Sigap.BodyS"
-                android:textColor="@color/sigap_ink_3" />
+                android:textAppearance="@style/TextAppearance.Sigap.Meta"
+                android:textColor="@color/sigap_ink_2" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -64,8 +64,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/sigap_space_2"
-                    android:textAppearance="@style/TextAppearance.Sigap.BodyS"
-                    android:textColor="@color/sigap_ink_3" />
+                    android:textAppearance="@style/TextAppearance.Sigap.Meta"
+                    android:textColor="@color/sigap_ink_2" />
 
                 <TextView
                     android:id="@+id/hist_mine"

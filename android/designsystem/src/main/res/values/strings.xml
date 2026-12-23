@@ -22,13 +22,15 @@
 
     <!-- Umum -->
     <string name="sigap_meta_separator">" · "</string>
+    <string name="sigap_meta_pair">%1$s · %2$s</string>
     <string name="sigap_back">Kembali</string>
     <string name="sigap_retry">Coba lagi</string>
 
     <!-- IncidentCard / IncidentFeedCard -->
     <string name="sigap_reports_count">%1$d laporan</string>
-    <string name="sigap_confirmations_near_location">%1$d orang di sekitar mengonfirmasi</string>
     <string name="sigap_confirmations_near">%1$d orang di sekitar mengonfirmasi</string>
+    <!-- Kartu Feed ringkas (Keputusan #33); kalimat lengkap di atas untuk TalkBack. -->
+    <string name="sigap_confirmations_short">%1$d konfirmasi</string>
     <string name="sigap_official_info_from">Ada info resmi dari %1$s</string>
 
     <!-- OfficialBadge, AILabel, OfflineBanner, Fab, MapPin, ClusterPin -->
@@ -80,6 +82,7 @@
     <string name="sigap_feed_comment">Komentar</string>
     <string name="sigap_feed_comment_count">Komentar · %1$d</string>
     <string name="sigap_feed_more_media">+%1$d</string>
+    <string name="sigap_feed_media_sensitive">Konten sensitif</string> <!-- Keputusan #36 -->
 
     <!-- TextArea -->
     <string name="sigap_counter">%1$d/%2$d</string>
@@ -125,7 +128,6 @@
     <string name="sigap_outcome_new">Membentuk kejadian baru</string>
     <string name="sigap_outcome_merged">Tergabung ke</string>
     <string name="sigap_open_incident">Lihat kejadian</string>
-    <string name="sigap_media_section">Media</string>
 
     <!-- NotificationItem, WatchAreaItem -->
     <string name="sigap_unread">Belum dibaca</string>
@@ -151,9 +153,14 @@
     <string name="sigap_user_location">Lokasimu</string>
     <string name="sigap_cancel">Batal</string>
     <string name="sigap_reason_helper">Opsional.</string>
+    <!-- Keputusan #34 · bukan dari design -->
+    <string name="sigap_comment_near">Di sekitar lokasi</string>
+    <string name="sigap_reason_helper_required">Wajib untuk pilihan ini.</string>
+    <string name="sigap_reason_pick_first">Pilih alasan dulu.</string>
+    <string name="sigap_reason_note_first">Tulis keterangan dulu.</string>
+    <string name="sigap_reason_quote">“%1$s”</string>
 
     <!-- Logo -->
-    <string name="sigap_brand">SIGAP RI</string>
     <string name="sigap_tagline">Banyak laporan, satu gambaran.</string>
 
     <!-- Pemilih lokasi form Lapor (ui_kits/android/location-picker.jsx) -->

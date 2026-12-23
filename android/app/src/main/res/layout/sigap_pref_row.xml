@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Baris Pengaturan di dalam kartu (Keputusan #37, preview kanvas "Usulan · Pengaturan gaya kartu"): ubin ikon 36 dp
+  (brand-50, ikon 20 dp brand-800) + judul title-s ink-1 + keterangan meta ink-2 + widget (sakelar/chevron).
+  Latar kartu & garis pemisah digambar CardGroupDecoration (tag `card_row`). Id wajib Preference library:
+  icon_frame, android:id/icon, title, summary, widget_frame. [T2] S6 Preference.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:baselineAligned="false"
+    android:gravity="center_vertical"
+    android:minHeight="64dp"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="10dp"
+    android:tag="card_row">
+
+    <FrameLayout
+        android:id="@+id/icon_frame"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/sigap_space_3">
+
+        <ImageView
+            android:id="@android:id/icon"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_pref_icon_tile"
+            android:importantForAccessibility="no"
+            android:padding="@dimen/sigap_space_2"
+            android:scaleType="centerInside" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@android:id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAlignment="viewStart"
+            android:textAppearance="@style/TextAppearance.Sigap.TitleS"
+            android:textColor="@color/sigap_ink_1" />
+
+        <TextView
+            android:id="@android:id/summary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:maxLines="10"
+            android:textAlignment="viewStart"
+            android:textAppearance="@style/TextAppearance.Sigap.Meta"
+            android:textColor="@color/sigap_ink_2" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@android:id/widget_frame"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/sigap_space_3"
+        android:gravity="center_vertical"
+        android:orientation="vertical" />
+</LinearLayout>

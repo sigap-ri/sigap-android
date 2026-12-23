@@ -75,10 +75,6 @@
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">@dimen/sigap_radius_lg</item>
     </style>
-    <style name="ShapeAppearance.Sigap.Md" parent="">
-        <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">@dimen/sigap_radius_md</item>
-    </style>
     <style name="ShapeAppearance.Sigap.SheetTop" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSizeTopLeft">@dimen/sigap_radius_xl</item>

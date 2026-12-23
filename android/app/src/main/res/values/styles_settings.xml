@@ -35,15 +35,58 @@
         <item name="android:textColor">@color/sigap_ink_3</item>
     </style>
 
-    <!-- Preference library (S6): kategori dengan keterangan beberapa baris, sakelar MaterialSwitch. -->
+    <!--
+      Preference library (S6) bergaya kartu SIGAP (Keputusan #37): kepala bagian, baris dengan ubin ikon, sakelar
+      MaterialSwitch, slider jarak. Latar kartu digambar CardGroupDecoration.
+    -->
     <style name="ThemeOverlay.Sigap.Preference" parent="PreferenceThemeOverlay">
         <item name="preferenceCategoryStyle">@style/Preference.Sigap.Category</item>
+        <item name="preferenceStyle">@style/Preference.Sigap</item>
         <item name="switchPreferenceCompatStyle">@style/Preference.Sigap.Switch</item>
+        <item name="seekBarPreferenceStyle">@style/Preference.Sigap.SeekBar</item>
+    </style>
+    <style name="Preference.Sigap" parent="Preference.Material">
+        <item name="android:layout">@layout/sigap_pref_row</item>
     </style>
     <style name="Preference.Sigap.Category" parent="Preference.Category.Material">
         <item name="android:layout">@layout/sigap_pref_category</item>
     </style>
     <style name="Preference.Sigap.Switch" parent="Preference.SwitchPreferenceCompat.Material">
+        <item name="android:layout">@layout/sigap_pref_row</item>
         <item name="android:widgetLayout">@layout/sigap_pref_switch</item>
+    </style>
+    <style name="Preference.Sigap.SeekBar" parent="Preference.SeekBarPreference.Material">
+        <item name="android:layout">@layout/sigap_pref_seekbar</item>
+    </style>
+
+    <!-- Kotak waktu jam senyap (Keputusan #37): label body-s ink-2, jam title-l ink-1. -->
+    <style name="Widget.Sigap.PrefTimeBox" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:minHeight">@dimen/sigap_touch_min</item>
+        <item name="android:paddingStart">@dimen/sigap_space_3</item>
+        <item name="android:paddingEnd">@dimen/sigap_space_3</item>
+        <item name="android:paddingTop">@dimen/sigap_space_2</item>
+        <item name="android:paddingBottom">@dimen/sigap_space_2</item>
+        <item name="android:background">@drawable/bg_pref_time_box</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <style name="Widget.Sigap.PrefTimeBox.Label" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:textAppearance">@style/TextAppearance.Sigap.BodyS</item>
+        <item name="android:textColor">@color/sigap_ink_2</item>
+    </style>
+    <style name="Widget.Sigap.PrefTimeBox.Value" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:textAppearance">@style/TextAppearance.Sigap.TitleL</item>
+        <item name="android:textColor">@color/sigap_ink_1</item>
     </style>
 </resources>

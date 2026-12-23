@@ -7,7 +7,7 @@ import android.view.ViewGroup
 import androidx.core.view.isGone
 
 /**
- * Dua tombol dalam satu baris (padanan `ButtonRow` Compose): anak pertama = sekunder, anak kedua = utama. Bila lebar
+ * Dua tombol dalam satu baris (ButtonRow): anak pertama = sekunder, anak kedua = utama. Bila lebar
  * alami keduanya muat, berdampingan (sekunder selebar isinya, utama mengisi sisa); bila tidak, menumpuk penuh lebar
  * dengan utama di atas (Button.prompt.md). Label tidak pernah di-ellipsis (Keputusan #13). Jarak 8dp.
  * [T2] mirip: ViewGroup kustom (S4 View & ViewGroup).

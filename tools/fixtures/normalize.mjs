@@ -279,6 +279,80 @@ for (const h of T5.history.filter((x) => !incidents.some((i) => i.status === 're
   });
 }
 
+
+// 6) Data uji tambahan — BUKAN dari design (pemilik 2026-12-22: detail kejadian lebih lengkap untuk menguji layar
+//    Detail). Sumber: tools/fixtures/extra-details.json. Kejadian tanpa detail mendapat detail; yang sudah ada ditambah
+//    di belakang. Jumlah komentar/media di kartu ikut daftar agar konsisten; instansi utama = penerbit Informasi Resmi.
+{
+  const EXTRA = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'fixtures', 'extra-details.json'), 'utf8')).incidents;
+  const newestFirst = (k) => (a, b) => Date.parse(b[k]) - Date.parse(a[k]);
+  for (const [slug, x] of Object.entries(EXTRA)) {
+    const inc = incidents.find((i) => i.slug === slug);
+    if (!inc) throw new Error('extra-details: kejadian tak dikenal ' + slug);
+    const d = details[inc.id] ??= {
+      guidance: null, official_updates: [], ai_summary: inc.ai_summary, reports: [], comments: [], changes: [], media: [], merged_from: null,
+    };
+    const key = (kind, i) => uuid(`extra:${slug}:${kind}:${i}`);
+    if (x.guidance) d.guidance = { text: x.guidance.text, agency: x.guidance.agency, issued_at: time(x.guidance.time) };
+    for (const [i, o] of (x.official || []).entries()) {
+      if (!RELEASE_AGENCIES.has(o.agency)) throw new Error('extra-details: instansi di luar rilis 1 ' + o.agency);
+      d.official_updates.push({ id: key('official', i), agency: o.agency, title: o.title ?? null, body: o.body, published_at: time(o.time), source_url: null });
+    }
+    d.official_updates.sort(newestFirst('published_at'));
+    for (const [i, r] of (x.reports || []).entries()) {
+      d.reports.push({
+        id: key('report', i), display_name: r.name, distance_m: r.distance, text: r.text,
+        reported_at: time(r.time), received_at: time(r.sent ?? r.time), photo_count: r.photos ?? 0,
+      });
+    }
+    for (const [i, c] of (x.comments || []).entries()) {
+      d.comments.push({
+        id: key('comment', i), author_type: c.agency ? 'agency' : 'citizen', display_name: c.agency ? null : c.name,
+        agency: c.agency ?? null, text: c.text, created_at: time(c.time), helpful_count: c.helpful ?? 0,
+        author_distance_m: c.agency ? null : c.distance,
+      });
+    }
+    for (const [i, c] of (x.changes || []).entries()) {
+      d.changes.push({
+        id: key('change', i), occurred_at: time(c.time), actor_type: c.agency ? 'agency' : 'system', actor_display: c.actor,
+        official: !!c.agency, kind: c.kind, action: c.action, reason: c.reason ?? null,
+      });
+    }
+    d.changes.sort(newestFirst('occurred_at'));
+    for (const [i, m] of (x.media || []).entries()) {
+      d.media.push({ id: key('media', i), kind: 'photo', sensitive: !!m.sensitive, captured_at: m.time ? time(m.time) : null, reporter_name: m.reporter });
+    }
+    if (x.comments) inc.comment_count = d.comments.length;
+    // Laporan tambahan yang lebih baru menggeser waktu laporan terakhir (dan aktivitas terakhir) kejadian.
+    const lastReport = d.reports.map((r) => r.reported_at).reduce((a, b) => (Date.parse(b) > Date.parse(a) ? b : a), inc.last_report_at);
+    if (Date.parse(lastReport) > Date.parse(inc.last_report_at)) {
+      inc.last_report_at = lastReport;
+      if (inc.status !== 'resolved' && Date.parse(lastReport) > Date.parse(inc.last_activity_at)) inc.last_activity_at = lastReport;
+    }
+    if (x.media) {
+      inc.media_count = d.media.length;
+      inc.media_preview = d.media.map((m) => ({ kind: m.kind, sensitive: m.sensitive }));
+    }
+    if (d.official_updates.length && !inc.primary_agency) inc.primary_agency = d.official_updates[0].agency;
+  }
+  // Kejadian baru dari Laporan Saya: laporan pengguna sendiri tampil di Detail (anonim sesuai profil).
+  for (const r of REPORTS.done.filter((y) => y.outcome === 'new')) {
+    const inc = incidents.find((i) => i.slug === 'report-new:' + r.id);
+    const at = time(r.reportedAt);
+    details[inc.id] ??= {
+      guidance: null, official_updates: [], ai_summary: null, comments: [], media: [], merged_from: null,
+      reports: [{
+        id: uuid('report:' + r.id), display_name: T5.profile.anonDefault ? 'Warga (anonim)' : T5.profile.name, distance_m: 0,
+        text: r.text, reported_at: at, received_at: at, photo_count: 0,
+      }],
+      changes: [{
+        id: uuid('extra:report-new:' + r.id + ':change:0'), occurred_at: at, actor_type: 'system', actor_display: 'Sistem SIGAP',
+        official: false, kind: 'create', action: 'Kejadian dibuat dari 1 laporan warga', reason: null,
+      }],
+    };
+  }
+}
+
 const incidentId = (key) => incidents.find((i) => i.slug === key).id;
 
 // ---------- Laporan Saya ----------

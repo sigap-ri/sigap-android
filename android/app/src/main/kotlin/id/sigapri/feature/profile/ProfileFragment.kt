@@ -1,5 +1,6 @@
 package id.sigapri.feature.profile
 
+import id.sigapri.ui.main.tabBottomClearance
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
@@ -31,7 +32,7 @@ import javax.inject.Inject
 import id.sigapri.designsystem.R as DsR
 
 /**
- * Tab Profil (profile.jsx; padanan `ProfileScreen` Compose): semua baris punya layar atau aksi. Sheet (nama, instansi,
+ * Tab Profil (profile.jsx): semua baris punya layar atau aksi. Sheet (nama, instansi,
  * keluar, tampilan) = BottomSheetDialogFragment dengan Fragment Result API (S8 [T2]); layar lain dibuka dengan Intent
  * (S3). [FlavorNavigation.profileExtra] menambahkan menu debug pada varian mock.
  */
@@ -66,6 +67,7 @@ class ProfileFragment : Fragment(R.layout.fragment_profile), TabFragment {
         open(R.id.row_notifications) { startActivity(Screens.notifSettings(ctx)) }
         open(R.id.row_theme) { ThemeSheet.of(state?.themeMode ?: ThemeMode.SYSTEM).show(childFragmentManager, ThemeSheet.TAG) }
         open(R.id.row_privacy) { startActivity(Screens.privacySettings(ctx)) }
+        open(R.id.profile_anon) { startActivity(Screens.privacySettings(ctx)) }
         open(R.id.row_history) { startActivity(Screens.history(ctx)) }
         open(R.id.row_help) { startActivity(Screens.help(ctx)) }
         open(R.id.row_rules) { startActivity(Screens.rules(ctx)) }
@@ -109,7 +111,7 @@ class ProfileFragment : Fragment(R.layout.fragment_profile), TabFragment {
         v.findViewById<View>(R.id.profile_scroll).updatePadding(
             top = v.findViewById<View>(R.id.profile_top).height,
             // + space_6 seperti Laporan Saya/Feed: kapsul navigasi punya margin, item terakhir tidak boleh tertutup.
-            bottom = resources.getDimensionPixelSize(DsR.dimen.sigap_layout_bottom_nav_height) + navInset + resources.getDimensionPixelSize(DsR.dimen.sigap_space_6),
+            bottom = resources.tabBottomClearance(navInset),
         )
     }
 
@@ -143,7 +145,6 @@ class ProfileFragment : Fragment(R.layout.fragment_profile), TabFragment {
             getString(if (s.areasNotifying) R.string.profile_areas_value_on else R.string.profile_areas_value_off, s.areaCount),
         )
         v.findViewById<ProfileRowView>(R.id.row_theme).setValue(getString(themeLabel(s.themeMode)))
-        v.findViewById<TextView>(R.id.profile_version).text = getString(R.string.profile_version, s.version)
     }
 
     private fun themeLabel(mode: ThemeMode): Int = when (mode) {

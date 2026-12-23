@@ -15,6 +15,9 @@
     <string name="areas_notif_off">Notifikasi mati</string>
     <string name="areas_current_updated">Diperbarui %1$s</string>
     <string name="areas_add">Tambah area</string>
+    <!-- Keputusan #33; bukan dari design. -->
+    <string name="areas_add_full">Sudah %1$d area. Hapus satu untuk menambah.</string>
+    <string name="areas_name_required">Isi nama area untuk menyimpan.</string>
     <string name="areas_empty_title">Belum ada area yang dipantau</string>
     <string name="areas_empty_body">Pilih area seperti Rumah atau Kantor.</string>
     <string name="areas_empty_note">Lokasi tidak dilacak di latar belakang.</string>
@@ -125,7 +128,6 @@
     <string name="profile_logout">Keluar</string>
     <string name="profile_logout_title">Keluar dari SIGAP RI?</string>
     <string name="profile_logout_body">Laporan yang belum terkirim tetap tersimpan di HP.</string>
-    <string name="profile_version">SIGAP RI versi %1$s</string>
 
     <!-- Privasi & konten (settings.jsx PrivacySettingsScreen; foto saja, tinjauan 2×24 jam kerja) -->
     <string name="privacy_settings_title">Privasi &amp; konten</string>
@@ -136,6 +138,8 @@
     <string name="privacy_sensitive_ask_desc">Pilihan diingat per kejadian.</string>
     <string name="privacy_sensitive_show">Selalu tampilkan</string>
     <string name="privacy_sensitive_show_desc">Tidak disarankan.</string>
+    <!-- Bukan dari design (Keputusan #37, catatan bagian Foto sensitif). -->
+    <string name="privacy_sensitive_note">Foto luka atau korban di laporan warga.</string>
     <string name="privacy_identity">Identitas</string>
     <string name="privacy_identity_note">Hanya untuk laporan baru.</string>
     <string name="privacy_anon">Anonim sebagai default</string>
@@ -276,6 +280,7 @@
     <string name="officer_form_notify_desc">Warga sekitar &amp; pengikut kejadian.</string>
     <string name="officer_form_preview">Pratinjau untuk warga</string>
     <string name="officer_form_publish">Terbitkan update</string>
+    <string name="officer_form_min_hint">Tulis %1$d karakter lagi untuk menerbitkan.</string> <!-- Keputusan #34 · bukan dari design -->
     <string name="officer_form_footer">Tercatat atas nama %1$s · %2$s · masuk di Riwayat perubahan</string>
     <string name="officer_toast_update_notify">Update resmi terbit.</string>
     <string name="officer_toast_update">Update resmi terbit.</string>

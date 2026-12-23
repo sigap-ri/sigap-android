@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Kamera mode foto (capture.jsx CameraScreen, padanan CameraFrame Compose): pratinjau CameraX PreviewView penuh layar,
+  Kamera mode foto (capture.jsx CameraScreen): pratinjau CameraX PreviewView penuh layar,
   bar atas (tutup · chip "Lokasi & waktu ikut tersimpan" · lampu kilat), catatan privasi, "Foto N dari 3", galeri ·
   rana 72dp · ganti kamera.
 -->

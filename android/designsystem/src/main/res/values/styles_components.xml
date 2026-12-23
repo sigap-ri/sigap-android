@@ -13,25 +13,6 @@
         <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
     </style>
 
-    <!-- Snackbar (Snackbar.jsx): snackbar-bg, radius 8, teks body-m, aksi snackbar-action. -->
-    <style name="Widget.Sigap.Snackbar" parent="Widget.Material3.Snackbar">
-        <item name="backgroundTint">@color/sigap_snackbar_bg</item>
-        <item name="shapeAppearance">@style/ShapeAppearance.Sigap.Sm</item>
-        <item name="android:layout_marginStart">@dimen/sigap_space_3</item>
-        <item name="android:layout_marginEnd">@dimen/sigap_space_3</item>
-    </style>
-    <style name="Widget.Sigap.Snackbar.Text" parent="Widget.Material3.Snackbar.TextView">
-        <item name="android:textAppearance">@style/TextAppearance.Sigap.BodyM</item>
-        <item name="android:textColor">@color/sigap_snackbar_fg</item>
-    </style>
-    <style name="Widget.Sigap.Snackbar.Action" parent="Widget.Material3.Button.TextButton.Snackbar">
-        <item name="android:textAppearance">@style/TextAppearance.Sigap.TitleS</item>
-        <item name="android:textColor">@color/sigap_snackbar_action</item>
-    </style>
-    <style name="ShapeAppearance.Sigap.Sm" parent="">
-        <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">@dimen/sigap_radius_sm</item>
-    </style>
     <!-- Kotak OTP (OtpInput.jsx): 44×56, angka 22 berat 800 ink-1, tengah; tidak dibacakan (EditText di atasnya). -->
     <style name="Widget.Sigap.OtpBox" parent="">
         <item name="android:layout_width">44dp</item>

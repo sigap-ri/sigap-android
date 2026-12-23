@@ -57,7 +57,7 @@ fun View.bindMyReportCard(
     val sep = ctx.getString(R.string.sigap_meta_separator)
     background = ctx.roundedBg(
         ctx.sigapColor(R.color.sigap_white), ctx.resources.getDimension(R.dimen.sigap_radius_lg),
-        ctx.sigapColor(if (d.highlight) R.color.sigap_brand_200 else R.color.sigap_line),
+        ctx.sigapColor(if (d.highlight) R.color.sigap_brand_200 else R.color.sigap_card_border),
     )
     findViewById<CategoryGlyphView>(R.id.sigap_my_glyph).bind(d.category, StatusKey.Active)
     findViewById<TextView>(R.id.sigap_my_title).text = ctx.getString(d.category.labelRes) + sep + d.place

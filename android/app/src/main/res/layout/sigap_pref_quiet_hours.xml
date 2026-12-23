@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Jam senyap (Keputusan #37): dua kotak waktu "Mulai 22.00 → Selesai 05.00" berdampingan, di kartu yang sama dengan
+  sakelar jam senyap (tag `card_row_attached` = tanpa garis pemisah di atasnya). Ketuk kotak → pemilih jam 24 jam.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingTop="@dimen/sigap_space_1"
+    android:paddingEnd="14dp"
+    android:paddingBottom="14dp"
+    android:tag="card_row_attached">
+
+    <LinearLayout
+        android:id="@+id/pref_quiet_from"
+        style="@style/Widget.Sigap.PrefTimeBox">
+
+        <TextView
+            style="@style/Widget.Sigap.PrefTimeBox.Label"
+            android:text="@string/notif_quiet_from" />
+
+        <TextView
+            android:id="@+id/pref_quiet_from_value"
+            style="@style/Widget.Sigap.PrefTimeBox.Value" />
+    </LinearLayout>
+
+    <id.sigapri.designsystem.view.SigapIconView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/sigap_space_2"
+        android:layout_marginEnd="@dimen/sigap_space_2"
+        android:importantForAccessibility="no"
+        android:textColor="@color/sigap_ink_3"
+        app:symbol="arrow_forward"
+        app:symbolSize="20dp" />
+
+    <LinearLayout
+        android:id="@+id/pref_quiet_to"
+        style="@style/Widget.Sigap.PrefTimeBox">
+
+        <TextView
+            style="@style/Widget.Sigap.PrefTimeBox.Label"
+            android:text="@string/notif_quiet_to" />
+
+        <TextView
+            android:id="@+id/pref_quiet_to_value"
+            style="@style/Widget.Sigap.PrefTimeBox.Value" />
+    </LinearLayout>
+</LinearLayout>

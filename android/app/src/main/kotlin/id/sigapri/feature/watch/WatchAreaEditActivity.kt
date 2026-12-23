@@ -33,7 +33,7 @@ import kotlinx.coroutines.launch
 import id.sigapri.designsystem.R as DsR
 
 /**
- * Tambah / ubah Area Pantau (watch-areas.jsx; padanan `WatchAreaEditScreen` Compose): radius langsung terlihat di peta.
+ * Tambah / ubah Area Pantau (watch-areas.jsx): radius langsung terlihat di peta.
  * Selesai → `setResult` berisi pesan untuk Snackbar daftar (S3 [T2] Activity Result).
  */
 @AndroidEntryPoint
@@ -92,6 +92,8 @@ class WatchAreaEditActivity : AppCompatActivity() {
                         radius.setValue(a.radiusM.toFloat())
                         findViewById<View>(R.id.edit_delete).isVisible = !d.isNew && !current
                         findViewById<View>(R.id.edit_save).isEnabled = !saving && a.name.isNotBlank()
+                        // Alasan "Simpan area" nonaktif (Keputusan #33): nama wajib untuk area pilihan sendiri.
+                        name.setHelper(if (!current && a.name.isBlank()) getString(R.string.areas_name_required) else null)
                     }
                 }
                 launch {

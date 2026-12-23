@@ -53,7 +53,8 @@ class ProfileRowView @JvmOverloads constructor(context: Context, attrs: Attribut
         value.isVisible = text != null
     }
 
-    fun setLabel(text: CharSequence) { label.text = text }
+    /** Ganti ikon ujung (mis. expand_more/expand_less untuk baris yang membuka bagian di bawahnya). */
+    fun setTrailingSymbol(symbol: String) { chevron.icon = symbol }
 
     fun setDanger(danger: Boolean) {
         val c = context.sigapColor(if (danger) R.color.sigap_error else R.color.sigap_brand_800)
@@ -72,7 +73,7 @@ class StatCardView @JvmOverloads constructor(context: Context, attrs: AttributeS
     init {
         orientation = VERTICAL
         setPadding(dpi(10f), dpi(12f), dpi(10f), dpi(12f))
-        background = context.roundedBg(context.sigapColor(R.color.sigap_white), context.resources.getDimension(R.dimen.sigap_radius_lg), context.sigapColor(R.color.sigap_line))
+        background = context.roundedBg(context.sigapColor(R.color.sigap_white), context.resources.getDimension(R.dimen.sigap_radius_lg), context.sigapColor(R.color.sigap_card_border))
         addView(icon, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { gravity = Gravity.START })
         addView(value, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { topMargin = dpi(4f) })
         addView(label, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { topMargin = dpi(4f) })

@@ -15,7 +15,7 @@ import id.sigapri.designsystem.R
 import id.sigapri.designsystem.model.CategoryKey
 import id.sigapri.designsystem.model.StatusKey
 
-/* Helper bersama komponen View (padanan kecil SigapTheme.colors / .dp di Compose). */
+/* Helper bersama komponen View: warna tema, dp, tipografi. */
 
 internal fun Context.dp(v: Float): Float = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, resources.displayMetrics)
 internal fun Context.dpi(v: Float): Int = dp(v).toInt()
@@ -80,3 +80,16 @@ val CategoryKey.colorRes: CategoryColorRes
 /** Nilai enum dari atribut XML (`app:category`, `app:status`). */
 internal fun categoryFromAttr(i: Int): CategoryKey = CategoryKey.entries.getOrElse(i) { CategoryKey.Flood }
 internal fun statusFromAttr(i: Int): StatusKey = StatusKey.entries.getOrElse(i) { StatusKey.Active }
+
+/**
+ * Getar halus "aksi diterima" (Keputusan #36): Kirim Laporan, Saya lihat. Mengikuti setelan getar sentuh sistem
+ * (tanpa izin VIBRATE). CONFIRM baru ada di API 30; Android 10 memakai KEYBOARD_TAP yang paling ringan.
+ */
+fun View.sigapHapticConfirm() {
+    val effect = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+        android.view.HapticFeedbackConstants.CONFIRM
+    } else {
+        android.view.HapticFeedbackConstants.KEYBOARD_TAP
+    }
+    performHapticFeedback(effect)
+}

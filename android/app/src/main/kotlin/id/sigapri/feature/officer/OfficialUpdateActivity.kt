@@ -9,6 +9,7 @@ import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -84,11 +85,17 @@ class OfficialUpdateActivity : AppCompatActivity() {
         }
         if (o != null) {
             findViewById<View>(R.id.upd_officer).bindOfficerBar(o.agency, SigapFormat.shortName(o.officerName))
-            findViewById<View>(R.id.upd_preview).bindOfficialNotice(o.agency, d.body.ifBlank { "…" }, SigapFormat.clock(vm.now), null, null)
+            findViewById<View>(R.id.upd_preview_section).isVisible = d.body.isNotBlank()
+            if (d.body.isNotBlank()) findViewById<View>(R.id.upd_preview).bindOfficialNotice(o.agency, d.body, SigapFormat.clock(vm.now), null, null)
             findViewById<TextView>(R.id.upd_footer).text = getString(R.string.officer_form_footer, o.agency, SigapFormat.shortName(o.officerName))
         }
         findViewById<SwitchRowView>(R.id.upd_notify).isChecked = d.notify
-        findViewById<View>(R.id.upd_publish).isEnabled = !publishing && d.body.trim().length >= OfficerRules.UPDATE_MIN
+        val short = d.body.trim().length < OfficerRules.UPDATE_MIN
+        findViewById<View>(R.id.upd_publish).isEnabled = !publishing && !short
+        findViewById<TextView>(R.id.upd_publish_hint).apply {
+            isVisible = short && !publishing
+            text = getString(R.string.officer_form_min_hint, OfficerRules.UPDATE_MIN - d.body.trim().length)
+        }
     }
 
     companion object {

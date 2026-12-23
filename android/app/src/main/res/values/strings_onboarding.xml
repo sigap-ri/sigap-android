@@ -27,6 +27,8 @@
     <string name="login_body">Nomormu tidak ditampilkan ke warga lain.</string>
     <string name="login_helper">Kami kirim kode 6 digit lewat SMS.</string>
     <string name="login_send">Kirim kode</string>
+    <!-- Keputusan #33: sisa catatan tamu di bawah tombol "Lihat peta tanpa masuk". -->
+    <string name="login_guest_hint">Masuk untuk melapor &amp; mengonfirmasi.</string>
     <string name="login_guest_note">Lihat peta tanpa masuk. Masuk untuk melapor &amp; mengonfirmasi.</string>
     <string name="login_guest">Lihat peta tanpa masuk</string>
     <string name="login_agree_lead">Dengan melanjutkan, kamu menyetujui</string>

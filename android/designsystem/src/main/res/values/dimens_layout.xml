@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ukuran tata letak layar tanpa token (padanan theme/SigapLayout.kt; sumber tiap nilai disebut di sana). -->
+<!-- Ukuran tata letak layar tanpa token (nilai dari layar di design/ui_kits/android). -->
 <resources>
     <dimen name="sigap_layout_hairline">1dp</dimen>
-    <dimen name="sigap_layout_icon_14">14dp</dimen>
-    <dimen name="sigap_layout_icon_16">16dp</dimen>
-    <dimen name="sigap_layout_icon_18">18dp</dimen>
     <dimen name="sigap_layout_icon_20">20dp</dimen>
     <dimen name="sigap_layout_gap_6">6dp</dimen>
     <dimen name="sigap_layout_gap_10">10dp</dimen>
@@ -15,12 +12,8 @@
     <dimen name="sigap_layout_skeleton_chip_w">84dp</dimen>
     <dimen name="sigap_layout_skeleton_chip_h">20dp</dimen>
     <dimen name="sigap_layout_skeleton_title">24dp</dimen>
-    <dimen name="sigap_layout_skeleton_title_radius">6dp</dimen>
     <dimen name="sigap_layout_skeleton_status_w">92dp</dimen>
     <dimen name="sigap_layout_skeleton_cat_w">56dp</dimen>
-    <dimen name="sigap_layout_skeleton_head_w">128dp</dimen>
-    <dimen name="sigap_layout_skeleton_head_h">18dp</dimen>
-    <dimen name="sigap_layout_skeleton_button_w">96dp</dimen>
     <dimen name="sigap_layout_bottom_nav_height">80dp</dimen>
     <dimen name="sigap_layout_sheet_handle_zone">22dp</dimen>
     <dimen name="sigap_layout_sheet_peek">160dp</dimen>
@@ -34,25 +27,20 @@
     <dimen name="sigap_layout_view_3d_above_sheet">196dp</dimen>
     <dimen name="sigap_layout_fab_bottom_over_nav">96dp</dimen>
     <dimen name="sigap_layout_attribution_start">8dp</dimen>
-    <dimen name="sigap_layout_attribution_above_sheet">6dp</dimen>
     <dimen name="sigap_layout_sheet_divider_inset">68dp</dimen>
     <dimen name="sigap_layout_snackbar_above_nav">92dp</dimen>
     <dimen name="sigap_layout_search_bar_height">56dp</dimen>
-    <dimen name="sigap_layout_toggle_option_height">40dp</dimen>
     <dimen name="sigap_layout_search_field_start">14dp</dimen>
     <dimen name="sigap_layout_search_recent_row">56dp</dimen>
     <dimen name="sigap_layout_search_result_row">72dp</dimen>
     <dimen name="sigap_layout_search_result_icon">40dp</dimen>
     <dimen name="sigap_layout_search_row_gap">14dp</dimen>
     <dimen name="sigap_layout_detail_glyph">28dp</dimen>
-    <dimen name="sigap_layout_signal_note_inset">34dp</dimen>
     <dimen name="sigap_layout_signal_icon">22dp</dimen>
     <dimen name="sigap_layout_report_divider_inset">48dp</dimen>
     <dimen name="sigap_layout_comment_divider_inset">44dp</dimen>
-    <dimen name="sigap_layout_detail_snackbar_bottom">132dp</dimen>
     <dimen name="sigap_layout_action_bar_top">10dp</dimen>
     <dimen name="sigap_layout_still_glyph">44dp</dimen>
-    <dimen name="sigap_layout_skeleton_media">120dp</dimen>
     <dimen name="sigap_layout_skeleton_card_tall">112dp</dimen>
     <dimen name="sigap_layout_skeleton_card_ai">124dp</dimen>
     <dimen name="sigap_layout_viewer_thumb">52dp</dimen>
@@ -69,15 +57,11 @@
     <dimen name="sigap_layout_saved_icon">36dp</dimen>
     <dimen name="sigap_layout_header_height">64dp</dimen>
     <dimen name="sigap_layout_logo_small">24dp</dimen>
-    <dimen name="sigap_layout_logo_large">32dp</dimen>
-    <dimen name="sigap_layout_logo_hero">64dp</dimen>
     <dimen name="sigap_layout_onboarding_panel">280dp</dimen>
     <dimen name="sigap_layout_onboarding_panel_radius">24dp</dimen>
     <dimen name="sigap_layout_gap_28">28dp</dimen>
     <dimen name="sigap_layout_onboarding_indent">44dp</dimen>
-    <dimen name="sigap_layout_onboarding_card">296dp</dimen>
     <dimen name="sigap_layout_radius_14">14dp</dimen>
-    <dimen name="sigap_layout_gap_14">14dp</dimen>
     <dimen name="sigap_layout_badge_64">64dp</dimen>
     <dimen name="sigap_layout_badge_icon_32">32dp</dimen>
     <dimen name="sigap_layout_glyph_36">36dp</dimen>
@@ -89,11 +73,8 @@
     <dimen name="sigap_layout_area_empty_stroke">2dp</dimen>
     <dimen name="sigap_layout_area_sheet_overlap">24dp</dimen>
     <dimen name="sigap_layout_privacy_value_max">150dp</dimen>
-    <dimen name="sigap_layout_split_button_bottom">148dp</dimen>
-    <dimen name="sigap_layout_user_halo">44dp</dimen>
-    <dimen name="sigap_layout_user_dot">16dp</dimen>
-    <dimen name="sigap_layout_user_ring">3dp</dimen>
     <dimen name="sigap_layout_attribution_height">24dp</dimen>
     <dimen name="sigap_layout_attribution_padding">6dp</dimen>
-    <dimen name="sigap_layout_cluster_distance">48dp</dimen>
+    <!-- Keputusan #36: tinggi foto bukti di kartu Feed (±16:9 pada lebar kartu ~360 dp). -->
+    <dimen name="sigap_layout_feed_media_height">180dp</dimen>
 </resources>

@@ -8,13 +8,18 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import id.sigapri.R
+import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
+import id.sigapri.designsystem.model.CategoryKey
+import id.sigapri.designsystem.model.StatusKey
+import id.sigapri.designsystem.view.CategoryGlyphView
 import id.sigapri.designsystem.view.FeedCardData
-import id.sigapri.designsystem.view.IncidentRowData
 import id.sigapri.designsystem.view.InfoNoteView
 import id.sigapri.designsystem.view.NoteTone
+import id.sigapri.designsystem.view.OfficialBadgeView
 import id.sigapri.designsystem.view.SigapButton
+import id.sigapri.designsystem.view.StatusChipView
 import id.sigapri.designsystem.view.bindFeedCard
-import id.sigapri.designsystem.view.bindIncidentRow
 import id.sigapri.designsystem.R as DsR
 
 /*
@@ -22,42 +27,71 @@ import id.sigapri.designsystem.R as DsR
  * klik item lewat lambda (S5 [T2]). ListAdapter + DiffUtil agar pembaruan data dari Room tidak mengedipkan daftar.
  */
 
-/** Satu baris daftar sheet. */
-data class IncidentRow(val id: String, val data: IncidentRowData)
+/**
+ * Isi daftar sheet Beranda (Keputusan #39, opsi B): kejadian dikelompokkan per status (Berlangsung → Belum
+ * terkonfirmasi → Mereda), tiap kelompok satu kartu bergaris (CardGroupDecoration), jarak & umur di kanan.
+ */
+sealed interface NearbyItem {
+    data class Header(val status: StatusKey, val count: Int) : NearbyItem
+    data class Row(
+        val id: String,
+        val category: CategoryKey,
+        val status: StatusKey,
+        val title: String,
+        val meta: String?,
+        val official: String?,
+        val distance: String?,
+        val age: String?,
+        val description: String,
+    ) : NearbyItem
+}
 
-/** Daftar kejadian di sheet Beranda (item `sigap_item_incident_row.xml`, pemisah inset 68 di [IncidentDivider]). */
-class IncidentRowAdapter(private val onOpen: (String) -> Unit) : ListAdapter<IncidentRow, IncidentRowAdapter.Holder>(DIFF) {
+/** Adapter daftar sekitar (item `item_nearby_header.xml` + `item_nearby_row.xml`). */
+class NearbyAdapter(private val onOpen: (String) -> Unit) : ListAdapter<NearbyItem, NearbyAdapter.Holder>(DIFF) {
     class Holder(view: View) : RecyclerView.ViewHolder(view)
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
-        Holder(LayoutInflater.from(parent.context).inflate(DsR.layout.sigap_item_incident_row, parent, false))
+    override fun getItemViewType(position: Int) = if (getItem(position) is NearbyItem.Header) TYPE_HEADER else TYPE_ROW
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = Holder(
+        LayoutInflater.from(parent.context).inflate(if (viewType == TYPE_HEADER) R.layout.item_nearby_header else R.layout.item_nearby_row, parent, false),
+    )
 
     override fun onBindViewHolder(holder: Holder, position: Int) {
-        val row = getItem(position)
-        holder.itemView.bindIncidentRow(row.data) { onOpen(row.id) }
+        val v = holder.itemView
+        when (val item = getItem(position)) {
+            is NearbyItem.Header -> {
+                v.findViewById<StatusChipView>(R.id.nearby_group_status).bind(item.status)
+                v.findViewById<TextView>(R.id.nearby_group_count).text = v.context.getString(R.string.home_group_count, item.count)
+                v.contentDescription = v.context.getString(R.string.home_group_a11y, v.context.getString(item.status.labelRes), item.count)
+                // Kelompok pertama tidak butuh jarak atas penuh (langsung di bawah kepala sheet).
+                v.updatePadding(top = if (position == 0) v.resources.getDimensionPixelSize(DsR.dimen.sigap_space_1) else v.resources.getDimensionPixelSize(DsR.dimen.sigap_space_4))
+            }
+            is NearbyItem.Row -> {
+                v.findViewById<CategoryGlyphView>(R.id.nearby_glyph).bind(item.category, item.status)
+                v.findViewById<TextView>(R.id.nearby_title).text = item.title
+                v.findViewById<TextView>(R.id.nearby_meta).apply { text = item.meta; isVisible = item.meta != null }
+                v.findViewById<OfficialBadgeView>(R.id.nearby_official).apply {
+                    isVisible = item.official != null
+                    item.official?.let { bind(it, small = true) }
+                }
+                v.findViewById<TextView>(R.id.nearby_distance).apply { text = item.distance; isVisible = item.distance != null }
+                v.findViewById<TextView>(R.id.nearby_age).apply { text = item.age; isVisible = item.age != null }
+                v.contentDescription = item.description
+                v.setOnClickListener { onOpen(item.id) }
+            }
+        }
     }
 
     companion object {
-        private val DIFF = object : DiffUtil.ItemCallback<IncidentRow>() {
-            override fun areItemsTheSame(a: IncidentRow, b: IncidentRow) = a.id == b.id
-            override fun areContentsTheSame(a: IncidentRow, b: IncidentRow) = a == b
-        }
-    }
-}
-
-/** Pemisah daftar sheet: garis 1dp `line`, inset kiri 68 (home-screen.jsx), tidak di atas baris pertama. */
-class IncidentDivider(context: android.content.Context, private val insetPx: Int) : RecyclerView.ItemDecoration() {
-    private val paint = android.graphics.Paint().apply {
-        color = context.getColor(DsR.color.sigap_line)
-    }
-    private val h = context.resources.getDimensionPixelSize(DsR.dimen.sigap_layout_hairline)
-
-    override fun onDraw(c: android.graphics.Canvas, parent: RecyclerView, state: RecyclerView.State) {
-        for (i in 0 until parent.childCount) {
-            val child = parent.getChildAt(i)
-            if (parent.getChildAdapterPosition(child) <= 0) continue
-            val top = child.top + child.translationY
-            c.drawRect((parent.paddingLeft + insetPx).toFloat(), top, (parent.width - parent.paddingRight).toFloat(), top + h, paint)
+        const val TYPE_HEADER = 0
+        const val TYPE_ROW = 1
+        private val DIFF = object : DiffUtil.ItemCallback<NearbyItem>() {
+            override fun areItemsTheSame(a: NearbyItem, b: NearbyItem) = when {
+                a is NearbyItem.Row && b is NearbyItem.Row -> a.id == b.id
+                a is NearbyItem.Header && b is NearbyItem.Header -> a.status == b.status
+                else -> false
+            }
+            override fun areContentsTheSame(a: NearbyItem, b: NearbyItem) = a == b
         }
     }
 }

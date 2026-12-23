@@ -10,9 +10,9 @@ import androidx.core.content.res.ResourcesCompat
 import id.sigapri.designsystem.R
 
 /**
- * Ikon Material Symbols **Rounded** untuk layout XML — padanan `icon/Icon.kt` (design/readme.md » Iconography).
+ * Ikon Material Symbols **Rounded** untuk layout XML (design/readme.md » Iconography).
  * [T2] mirip: TextView + font (MATERI_MTS.md S4/S6) — ligatur font ikon, bukan vector drawable, agar glyph identik
- * dengan versi Compose.
+ * dengan design (Material Symbols Rounded).
  * - Ukuran glyph tetap `app:symbolSize` dp (default 24) — tidak ikut skala font pengguna (ikon bukan teks).
  * - Sumbu opsz = ukuran di-clamp 20–48, GRAD 0; `app:symbolFilled` hanya untuk state aktif.
  * - Tanpa `android:contentDescription` ikon dekoratif (tidak dibacakan TalkBack); nama ligatur tidak pernah dibacakan.
@@ -57,7 +57,7 @@ class SigapIconView @JvmOverloads constructor(
     }
 
     /**
-     * Ikon tidak ikut penyelarasan baseline LinearLayout (padanan Row Compose: rata atas). Tanpa ini teks di sebelah
+     * Ikon tidak ikut penyelarasan baseline LinearLayout (rata atas). Tanpa ini teks di sebelah
      * ikon terdorong turun dan baris terakhirnya terpotong (InfoNote di layar Masuk).
      */
     override fun getBaseline(): Int = -1

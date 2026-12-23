@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Daftar lengkap Laporan warga / Riwayat dari Detail (DetailListSheet, Keputusan #32). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/sigap_space_5"
+    android:paddingTop="@dimen/sigap_space_1"
+    android:paddingEnd="@dimen/sigap_space_5"
+    android:paddingBottom="@dimen/sigap_space_4">
+
+    <TextView
+        android:id="@+id/detail_list_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:textAppearance="@style/TextAppearance.Sigap.TitleL"
+        android:textColor="@color/sigap_ink_1" />
+
+    <TextView
+        android:id="@+id/detail_list_note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/sigap_space_1"
+        android:textAppearance="@style/TextAppearance.Sigap.BodyM"
+        android:textColor="@color/sigap_ink_2" />
+
+    <LinearLayout
+        android:id="@+id/detail_list_items"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/sigap_space_3"
+        android:orientation="vertical" />
+</LinearLayout>

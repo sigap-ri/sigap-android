@@ -66,6 +66,9 @@ class OtpActivity : AppCompatActivity() {
         })
         input.onComplete = { vm.confirm() }
         input.focusInput()
+        // Keputusan #36: kode dari SMS diisi otomatis setelah pengguna menyetujui dialog sistem (lalu langsung dikirim
+        // lewat onComplete, sama seperti mengetik 6 digit).
+        OtpSmsConsent(this) { code -> if (input.isEnabled) input.text = code }
         findViewById<View>(R.id.otp_submit).setOnClickListener { vm.confirm() }
         findViewById<View>(R.id.otp_resend_sms).setOnClickListener { vm.resend(OtpChannel.SMS) }
         findViewById<View>(R.id.otp_resend_wa).setOnClickListener { vm.resend(OtpChannel.WHATSAPP) }

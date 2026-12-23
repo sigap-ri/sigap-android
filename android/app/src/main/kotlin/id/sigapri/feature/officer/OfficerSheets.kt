@@ -13,7 +13,6 @@ import id.sigapri.core.data.remote.OfficerRules
 import id.sigapri.core.format.SigapFormat
 import id.sigapri.core.model.IncidentStatus
 import id.sigapri.designsystem.model.CategoryKey
-import id.sigapri.designsystem.model.StatusKey
 import id.sigapri.designsystem.view.CategoryChipView
 import id.sigapri.designsystem.view.CategoryGlyphView
 import id.sigapri.designsystem.view.CheckRowView

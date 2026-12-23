@@ -33,15 +33,6 @@ data class NotificationsUiState(
     val failed: Boolean = false,
 )
 
-/** Jenis notifikasi (data-4.js `notifSettings.types`): kunci server → label & deskripsi. */
-val NOTIFICATION_TYPES = listOf(
-    Triple("area", R.string.notif_type_area, R.string.notif_type_area_desc),
-    Triple("official", R.string.notif_type_official, R.string.notif_type_official_desc),
-    Triple("following", R.string.notif_type_following, R.string.notif_type_following_desc),
-    Triple("mine", R.string.notif_type_mine, R.string.notif_type_mine_desc),
-    Triple("ask", R.string.notif_type_ask, R.string.notif_type_ask_desc),
-)
-
 /** Jam "HH.MM" (24 jam, titik) dari nilai server "HH:MM". */
 fun displayTime(v: String): String = v.replace(':', '.')
 
@@ -106,8 +97,6 @@ class NotifSettingsViewModel @Inject constructor(private val users: UserBackend)
     val settings: StateFlow<NotificationSettings?> = _settings.asStateFlow()
     private val _quietFrom = MutableStateFlow("")
     private val _quietTo = MutableStateFlow("")
-    val quietFromFlow: StateFlow<String> = _quietFrom.asStateFlow()
-    val quietToFlow: StateFlow<String> = _quietTo.asStateFlow()
     val quietFrom: String get() = _quietFrom.value
     val quietTo: String get() = _quietTo.value
     private val _messages = Channel<UiMessage>(Channel.BUFFERED)

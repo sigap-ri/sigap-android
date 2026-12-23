@@ -139,6 +139,15 @@
                         android:layout_height="wrap_content"
                         android:text="@string/areas_add"
                         app:symbol="add" />
+
+                    <!-- Alasan "Tambah area" nonaktif (Keputusan #33). -->
+                    <TextView
+                        android:id="@+id/areas_add_hint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                        android:textColor="@color/sigap_ink_2"
+                        android:visibility="gone" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -173,11 +182,12 @@
         android:layout_gravity="center"
         android:visibility="gone" />
 
+    <!-- Top bar padat (Keputusan #34): kaca 94% membuat isi yang lewat di belakang status bar terbaca bertumpuk. -->
     <LinearLayout
         android:id="@+id/areas_top"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/sigap_glass_fallback"
+        android:background="@color/sigap_paper"
         android:orientation="vertical">
 
         <com.google.android.material.appbar.MaterialToolbar

@@ -50,8 +50,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:drawablePadding="4dp"
-            android:textAppearance="@style/TextAppearance.Sigap.BodyS"
-            android:textColor="@color/sigap_ink_3" />
+            android:textAppearance="@style/TextAppearance.Sigap.Meta"
+            android:textColor="@color/sigap_ink_2" />
     </LinearLayout>
 
     <id.sigapri.designsystem.view.SigapButton

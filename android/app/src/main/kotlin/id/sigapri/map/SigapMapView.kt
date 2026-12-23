@@ -27,7 +27,7 @@ import org.maplibre.android.maps.MapView
 import org.maplibre.android.maps.Style
 
 /**
- * Peta MapLibre + tile OpenFreeMap untuk layout XML (padanan `SigapMap` + `MapLibreRenderer` Compose).
+ * Peta MapLibre + tile OpenFreeMap untuk layout XML.
  * Google Maps tidak wajib (CLAUDE.md #31) — MapLibre `MapView` sudah berbasis View. [T2] mirip: S11 Maps (`MapView`,
  * `moveCamera`, marker) dengan pustaka peta terbuka.
  * - Style dari `assets/map/` (terang/gelap, versi pudar untuk offline/error). Rotasi, kompas, logo, atribusi bawaan mati;

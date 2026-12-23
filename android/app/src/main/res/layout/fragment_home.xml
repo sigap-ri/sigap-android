@@ -85,7 +85,10 @@
             android:layout_gravity="end|top"
             android:layout_marginEnd="@dimen/sigap_space_4"
             android:contentDescription="@string/sigap_fab_report"
-            android:text="@string/sigap_fab_report" />
+            android:text="@string/sigap_fab_report"
+            app:elevation="10dp" />
+        <!-- elevation 10 > sheet 8: saat offline/sheet penuh FAB turun ke atas navigasi dan harus tetap di atas sheet
+             (gaya Widget.Sigap.Fab 6dp membuatnya tertutup sheet — temuan galeri 2026-12-17). -->
 
         <!-- Sheet daftar kejadian: kaca tebal, sudut atas 28, pegangan 32×4 di zona 22. -->
         <LinearLayout

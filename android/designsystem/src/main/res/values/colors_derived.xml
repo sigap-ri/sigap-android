@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Warna turunan (bukan token CSS), padanan perhitungan di theme/SigapGlass.kt. Mode gelap: values-night/colors_derived.xml. -->
+<!-- Warna turunan (bukan token CSS). Mode gelap: values-night/colors_derived.xml. -->
 <resources>
     <!-- glassSelection: ink-1 7% (terang) — lensa pilihan BottomNav/HomeToggle. -->
     <color name="sigap_glass_selection">#12231C17</color>
+    <!-- Keputusan #34: latar chip "Belum terkonfirmasi" = white (terang) — sama dengan design. -->
+    <color name="sigap_status_single_bg">@color/sigap_white</color>
+    <!-- Keputusan #35: garis kartu = line-strong (line terlalu samar di atas kertas, ±1,26:1); pembatas DI DALAM kartu
+         tetap sigap_line. Imbauan/Informasi Resmi = brand-200 (brand-100 nyaris sama dengan latarnya). -->
+    <color name="sigap_card_border">@color/sigap_line_strong</color>
+    <color name="sigap_official_card_border">@color/sigap_brand_200</color>
+    <!-- Pembatas antar-item yang langsung di atas kertas (komentar Detail): line + sedikit lebih tegas. -->
+    <color name="sigap_divider_on_paper">@color/sigap_line_strong</color>
 </resources>

@@ -33,7 +33,9 @@ class SigapTextArea @JvmOverloads constructor(context: Context, attrs: Attribute
     val editText: EditText = EditText(context)
     private val helper = context.sigapText(R.style.TextAppearance_Sigap_BodyS, R.color.sigap_ink_3)
     private val counter = context.sigapText(R.style.TextAppearance_Sigap_BodyS, R.color.sigap_ink_3)
-    private var maxLength = 500
+    /** Batas karakter (XML `android:maxLength`, bawaan 500); bisa diubah dari kode, mis. komentar 280. */
+    var maxLength = 500
+        set(value) { field = value; editText.filters = arrayOf(InputFilter.LengthFilter(value)); updateCounter() }
 
     init {
         orientation = VERTICAL
@@ -76,11 +78,6 @@ class SigapTextArea @JvmOverloads constructor(context: Context, attrs: Attribute
 
     fun setHelper(text: CharSequence?) { helper.text = text }
     fun setHint(text: CharSequence?) { editText.hint = text }
-    fun setLabel(text: CharSequence?) {
-        label.text = text
-        label.isVisible = !text.isNullOrEmpty()
-        editText.contentDescription = text
-    }
 
     fun doAfterTextChanged(action: (String) -> Unit) = editText.doAfterTextChanged { action(it?.toString().orEmpty()) }
 
@@ -89,8 +86,17 @@ class SigapTextArea @JvmOverloads constructor(context: Context, attrs: Attribute
         editText.isEnabled = enabled
     }
 
+    /**
+     * Penghitung "n/maks" hanya tampil setelah isi mencapai bagian ini dari batas (0 = selalu tampil). Kolom komentar
+     * memakai 0,8 supaya "0/280" tidak memenuhi layar (Keputusan #34).
+     */
+    var counterThreshold: Float = 0f
+        set(value) { field = value; updateCounter() }
+
     private fun updateCounter() {
-        counter.text = context.getString(R.string.sigap_counter, editText.text?.length ?: 0, maxLength)
+        val n = editText.text?.length ?: 0
+        counter.text = context.getString(R.string.sigap_counter, n, maxLength)
+        counter.visibility = if (n >= maxLength * counterThreshold) View.VISIBLE else View.INVISIBLE
     }
 }
 
@@ -127,9 +133,12 @@ class SigapTextField @JvmOverloads constructor(context: Context, attrs: Attribut
             setTextColor(context.sigapColor(R.color.sigap_ink_1))
             setHintTextColor(context.sigapColor(R.color.sigap_ink_3))
             setBackgroundResource(R.drawable.sigap_bg_field)
-            minHeight = dpi(56f)
             maxLines = 1
             isSingleLine = true
+            // Tinggi 56 lewat minimumHeight (View), bukan TextView.minHeight: setSingleLine() memanggil setLines(1)
+            // yang menimpa minHeight sehingga field menipis (temuan galeri 2026-12-17).
+            minimumHeight = dpi(56f)
+            gravity = Gravity.CENTER_VERTICAL or Gravity.START
             setPaddingRelative(dpi(if (symbol != null) 12f else 14f), 0, dpi(14f), 0)
             if (!label.text.isNullOrEmpty()) contentDescription = label.text
             symbol?.let {

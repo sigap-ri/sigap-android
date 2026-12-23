@@ -269,8 +269,7 @@ class ReportFormViewModel @Inject constructor(
         const val MAX_TEXT = 500
         private val GEOCODE_DEBOUNCE = 400.milliseconds
 
-        /** Kunci hasil kamera di SavedStateHandle entri form (JSON daftar [FormPhoto]). */
-        const val PHOTOS_RESULT_KEY = "camera_photos"
+        /** Daftar [FormPhoto] sebagai JSON (hasil kamera → form). */
         val PhotoListSerializer = ListSerializer(FormPhoto.serializer())
     }
 }

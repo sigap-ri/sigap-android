@@ -32,19 +32,12 @@ interface ReportDefaults {
 }
 
 /**
- * Preferensi lokal di perangkat: petunjuk Detail sekali tampil, pencarian terakhir (tidak dikirim ke server).
+ * Preferensi lokal di perangkat: pencarian terakhir (tidak dikirim ke server), onboarding, dan pengaturan lain.
  */
 class AppPreferences(private val context: Context) : ReportDefaults {
-    private val tipSeen = booleanPreferencesKey("detail_tip_seen")
     private val recent = stringPreferencesKey("recent_searches")
     private val recentSeeded = booleanPreferencesKey("recent_searches_seeded")
     private val listSerializer = ListSerializer(String.serializer())
-
-    val detailTipSeen: Flow<Boolean> = context.sigapPrefs.data.map { it[tipSeen] ?: false }
-
-    suspend fun setDetailTipSeen(seen: Boolean) {
-        context.sigapPrefs.edit { it[tipSeen] = seen }
-    }
 
     // ---- Onboarding (onboarding.jsx): tampil sekali saat pertama dibuka. ----
     private val onboarding = booleanPreferencesKey("onboarding_done")

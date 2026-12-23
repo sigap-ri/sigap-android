@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Masuk dengan nomor HP (onboarding.jsx LoginPhone): logo Stacked 64 + tagline, judul, field +62, Kirim kode, catatan
-  tamu; bawah: "Lihat peta tanpa masuk" + persetujuan Aturan & Kebijakan privasi (tautan).
+  Masuk dengan nomor HP (onboarding.jsx LoginPhone): logo Stacked 64 + tagline, judul, field +62, Kirim kode,
+  "Lihat peta tanpa masuk" (tombol sekunder, Keputusan #33); bawah: persetujuan Aturan & Kebijakan privasi (tautan).
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -75,17 +75,38 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
 
-            <id.sigapri.designsystem.view.SigapButton
-                android:id="@+id/login_send"
-                style="@style/Widget.Sigap.Button.Large"
+            <!-- Kirim kode + "Lihat peta tanpa masuk" berdampingan (Keputusan #33): saat darurat banyak orang hanya
+                 ingin melihat peta, jadi jalan tamu tidak disembunyikan di dasar layar. -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/login_send" />
+                android:divider="@drawable/space_v12"
+                android:orientation="vertical"
+                android:showDividers="middle">
 
-            <id.sigapri.designsystem.view.InfoNoteView
-                android:id="@+id/login_note"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                <id.sigapri.designsystem.view.SigapButton
+                    android:id="@+id/login_send"
+                    style="@style/Widget.Sigap.Button.Large"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/login_send" />
+
+                <id.sigapri.designsystem.view.SigapButton
+                    android:id="@+id/login_guest"
+                    style="@style/Widget.Sigap.Button.Large.Secondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/login_guest"
+                    app:symbol="map" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="@string/login_guest_hint"
+                    android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                    android:textColor="@color/sigap_ink_3" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
 
@@ -99,18 +120,10 @@
         android:paddingEnd="@dimen/sigap_space_6"
         android:paddingBottom="@dimen/sigap_space_6">
 
-        <id.sigapri.designsystem.view.SigapButton
-            android:id="@+id/login_guest"
-            style="@style/Widget.Sigap.Button.Text"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/login_guest" />
-
         <TextView
             android:id="@+id/login_agree"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/sigap_space_1"
             android:gravity="center"
             android:textAppearance="@style/TextAppearance.Sigap.BodyS"
             android:textColor="@color/sigap_ink_3" />

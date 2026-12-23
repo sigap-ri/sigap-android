@@ -15,6 +15,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
+import id.sigapri.ui.CardGroupDecoration
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
@@ -30,7 +31,6 @@ import id.sigapri.designsystem.view.EmptyInlineView
 import id.sigapri.designsystem.view.EmptyStateView
 import id.sigapri.designsystem.view.FeedCardData
 import id.sigapri.designsystem.view.HomeToggleView
-import id.sigapri.designsystem.view.IncidentRowData
 import id.sigapri.designsystem.view.OfflineBannerView
 import id.sigapri.designsystem.view.SearchBarView
 import id.sigapri.designsystem.view.SigapButton
@@ -53,7 +53,7 @@ import javax.inject.Inject
 import id.sigapri.designsystem.R as DsR
 
 /**
- * Beranda (padanan `HomeRoute` + `HomeScreen` Compose). Data dari [HomeViewModel] (StateFlow, dikumpulkan dengan
+ * Beranda. Data dari [HomeViewModel] (StateFlow, dikumpulkan dengan
  * `repeatOnLifecycle` — MATERI_MTS.md S9 [T2] coroutine, tidak memblok main thread).
  * - Peta: satu pin per kejadian; sheet tiga tinggi (peek / setengah / penuh) lewat `BottomSheetBehavior`. FAB, "Lokasi
  *   saya", tombol 3D, dan atribusi OSM mengikuti tepi atas sheet (home-screen.jsx `sheetTop − 76/140/196`).
@@ -85,7 +85,7 @@ class HomeFragment : Fragment(R.layout.fragment_home), TabFragment {
     private lateinit var locate: SigapButton
     private lateinit var view3d: SigapButton
     private lateinit var attribution: View
-    private lateinit var listAdapter: IncidentRowAdapter
+    private lateinit var listAdapter: NearbyAdapter
     private lateinit var feedAdapter: FeedAdapter
 
     private val signedIn get() = auth.session.value != null
@@ -264,11 +264,14 @@ class HomeFragment : Fragment(R.layout.fragment_home), TabFragment {
     private fun openComments(id: String) = startActivity(Screens.incident(requireContext(), id, focusComments = true))
     private fun report() = startActivity(if (signedIn) Screens.report(requireContext()) else Screens.login(requireContext(), Screens.LOGIN_NEXT_REPORT))
     private fun setCorroborated(id: String, on: Boolean) {
-        if (signedIn) vm.setCorroborated(id, on) else startActivity(Screens.login(requireContext(), Screens.LOGIN_NEXT_BACK))
+        if (!signedIn) { startActivity(Screens.login(requireContext(), Screens.LOGIN_NEXT_BACK)); return }
+        vm.setCorroborated(id, on)
+        // Jalan kembali untuk salah ketuk (Keputusan #34), sama dengan Detail.
+        if (on) toast(getString(R.string.detail_confirm_sent), getString(R.string.detail_confirm_undo)) { vm.setCorroborated(id, false) }
     }
 
-    private fun toast(text: String) {
-        view?.sigapSnackbar(text, bottomMarginPx = dim(DsR.dimen.sigap_layout_snackbar_above_nav) + navInset)
+    private fun toast(text: String, actionLabel: String? = null, onAction: (() -> Unit)? = null) {
+        view?.sigapSnackbar(text, actionLabel, onAction, bottomMarginPx = dim(DsR.dimen.sigap_layout_snackbar_above_nav) + navInset)
     }
 
     // ---------------- Bagian atas ----------------
@@ -298,10 +301,12 @@ class HomeFragment : Fragment(R.layout.fragment_home), TabFragment {
 
     private fun setupSheet(v: View) {
         val list = v.findViewById<RecyclerView>(R.id.home_list)
-        listAdapter = IncidentRowAdapter(::openIncident)
+        listAdapter = NearbyAdapter(::openIncident)
         list.layoutManager = LinearLayoutManager(requireContext())
         list.adapter = listAdapter
-        list.addItemDecoration(IncidentDivider(requireContext(), dim(DsR.dimen.sigap_layout_sheet_divider_inset)))
+        // Kelompok status = kartu padat bergaris di atas lembar kaca: label peta tidak tembus ke teks (Keputusan #39).
+        list.updatePadding(left = dim(DsR.dimen.sigap_space_4), right = dim(DsR.dimen.sigap_space_4))
+        list.addItemDecoration(CardGroupDecoration(requireContext(), R.id.nearby_title))
 
         behavior.isFitToContents = false
         behavior.isHideable = false
@@ -332,7 +337,9 @@ class HomeFragment : Fragment(R.layout.fragment_home), TabFragment {
         val showToggle = s.online && s.phase == HomePhase.Ready
         val shift = if (showToggle) dim(DsR.dimen.sigap_layout_sheet_toggle_shift) else 0
         val head = root.findViewById<View>(R.id.home_sheet_head).height
-        val firstRow = root.findViewById<RecyclerView>(R.id.home_list).getChildAt(0)?.height ?: 0
+        // Baris pertama = kepala kelompok + kejadian pertama (keduanya harus terlihat utuh saat peek).
+        val list = root.findViewById<RecyclerView>(R.id.home_list)
+        val firstRow = (0 until minOf(2, list.childCount)).sumOf { list.getChildAt(it).height }
         // Peek menampilkan kepala sheet + baris pertama UTUH di atas kapsul navigasi (V88).
         val firstVisible = if (head > 0 && firstRow > 0) head + firstRow + dim(DsR.dimen.sigap_layout_sheet_handle_zone) else 0
         val peekVisible = if (loading) dim(DsR.dimen.sigap_layout_sheet_state_loading) else maxOf(dim(DsR.dimen.sigap_layout_sheet_peek) - shift, firstVisible)
@@ -397,13 +404,27 @@ class HomeFragment : Fragment(R.layout.fragment_home), TabFragment {
             feed.updatePadding(top = top)
             if (atTop) feed.post { feed.scrollToPosition(0) }
         }
-        val fabFeed = v.findViewById<View>(R.id.home_feed_fab)
+        val fabFeed = v.findViewById<ExtendedFloatingActionButton>(R.id.home_feed_fab)
+        // Keputusan #34: tombol Lapor tidak boleh menutupi kartu terakhir & tombol Komentar. Padding bawah daftar =
+        // posisi FAB + tingginya; FAB menyusut jadi ikon saat menggulir ke bawah dan melebar lagi saat ke atas.
+        fun padFeedBelowFab() {
+            val lp = fabFeed.layoutParams as android.widget.FrameLayout.LayoutParams
+            val bottom = lp.bottomMargin + fabFeed.height + dim(DsR.dimen.sigap_space_3)
+            if (bottom != feed.paddingBottom) feed.updatePadding(bottom = bottom)
+        }
         ViewCompat.setOnApplyWindowInsetsListener(fabFeed) { f, insets ->
             val nav = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
             f.updateLayoutParams<android.widget.FrameLayout.LayoutParams> { bottomMargin = dim(DsR.dimen.sigap_layout_fab_bottom_over_nav) + nav }
-            feed.updatePadding(bottom = dim(DsR.dimen.sigap_layout_bottom_nav_height) + nav + dim(DsR.dimen.sigap_space_6))
+            f.post { padFeedBelowFab() }
             insets
         }
+        fabFeed.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> padFeedBelowFab() }
+        feed.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(rv: RecyclerView, dx: Int, dy: Int) {
+                if (dy > FAB_SHRINK_DY && fabFeed.isExtended) fabFeed.shrink()
+                else if ((dy < -FAB_SHRINK_DY || !rv.canScrollVertically(-1)) && !fabFeed.isExtended) fabFeed.extend()
+            }
+        })
     }
 
     // ---------------- Render ----------------
@@ -494,24 +515,41 @@ class HomeFragment : Fragment(R.layout.fragment_home), TabFragment {
         }
         v.findViewById<View>(R.id.home_list).isVisible = (phase == HomePhase.Ready && !empty) || offline
         listAdapter.submitList(
-            nearby.map { item ->
-                val i = item.incident
-                val cat = ctx.categoryText(i.canonicalCategory)
-                val d = item.distanceM?.let(SigapFormat::distance)
-                val where = listOfNotNull(d, item.bearingDeg?.let(SigapFormat::direction)).joinToString(" ").ifEmpty { null }
-                IncidentRow(
-                    i.id,
-                    IncidentRowData(
+            // Kelompok: Berlangsung → Belum terkonfirmasi → Mereda; urutan di dalam kelompok = urutan jarak dari data.
+            listOf(IncidentStatus.ACTIVE, IncidentStatus.SINGLE_REPORT, IncidentStatus.MONITORING).flatMap { status ->
+                val group = nearby.filter { it.incident.status == status }
+                if (group.isEmpty()) return@flatMap emptyList()
+                listOf<NearbyItem>(NearbyItem.Header(status.key, group.size)) + group.map { item ->
+                    val i = item.incident
+                    val cat = ctx.categoryText(i.canonicalCategory)
+                    val d = item.distanceM?.let(SigapFormat::distance)
+                    // Offline: arah ikut di jarak ("800 m ke utara"); jumlah dari cache disembunyikan, area ditampilkan.
+                    val distance = if (offline) listOfNotNull(d, item.bearingDeg?.let(SigapFormat::direction)).joinToString(" ").ifEmpty { null } else d
+                    val age = if (i.status == IncidentStatus.MONITORING) statusMeta(i, now) else SigapFormat.ageShort(i.lastReportAt, now)
+                    val meta = if (offline) {
+                        i.areaShort
+                    } else {
+                        listOfNotNull(
+                            getString(DsR.string.sigap_reports_count, i.reportCount),
+                            i.corroborationCount.takeIf { it > 0 }?.let { getString(DsR.string.sigap_confirmations_short, it) },
+                        ).joinToString(sep)
+                    }
+                    val title = cat + sep + i.street
+                    NearbyItem.Row(
+                        id = i.id,
                         category = i.canonicalCategory.key,
                         status = i.status.key,
-                        statusMeta = statusMeta(i, now),
-                        // Offline: jarak, arah, dan umur di judul ("Banjir · 800 m ke utara · 2 jam lalu").
-                        title = if (offline) listOfNotNull(cat, where, SigapFormat.ageShort(i.lastReportAt, now)).joinToString(sep) else cat + sep + i.street,
-                        subtitle = if (offline) "${i.street}, ${i.areaShort}" else listOfNotNull(i.areaShort, d).joinToString(sep),
-                        reports = if (offline) null else i.reportCount,
+                        title = title,
+                        meta = meta,
                         official = if (offline) null else i.primaryAgency,
-                    ),
-                )
+                        distance = distance,
+                        age = age,
+                        description = listOfNotNull(
+                            title, getString(i.status.key.labelRes), distance, age, meta,
+                            i.primaryAgency?.takeIf { !offline }?.let { getString(DsR.string.sigap_official_info_from, it) },
+                        ).joinToString(", "),
+                    )
+                }
             },
         ) { v.post { updateSheetAnchors() } }
 
@@ -597,6 +635,8 @@ class HomeFragment : Fragment(R.layout.fragment_home), TabFragment {
         const val LIST_RADIUS_WIDE_M = 5_000.0
         /** "Saya melihat ini" hanya dalam radius 500 m (CLAUDE.md » Angka ambang). */
         const val CORROBORATION_RADIUS_M = 500.0
+        /** Ambang gulir (px) sebelum FAB Feed menyusut/melebar — mencegah berkedip saat jari bergetar. */
+        private const val FAB_SHRINK_DY = 8
         const val ARG_FOCUS_LAT = "focus_lat"
         const val ARG_FOCUS_LNG = "focus_lng"
         const val ARG_FOCUS_INCIDENT = "focus_incident"

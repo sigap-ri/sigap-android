@@ -37,7 +37,7 @@ import java.io.File
 import id.sigapri.designsystem.R as DsR
 
 /**
- * Kamera mode foto (capture.jsx; padanan `CameraRouteScreen` + `CameraFrame` Compose) dengan CameraX `PreviewView`
+ * Kamera mode foto (capture.jsx) dengan CameraX `PreviewView`
  * dan Photo Picker sistem (tanpa izin penyimpanan). Izin kamera diminta dengan `registerForActivityResult`
  * (MATERI_MTS.md S11 [T1] pola izin). Hasil = JSON daftar foto yang sudah diproses (EXIF terbuang) lewat
  * `setResult` (S3 [T2] Activity Result).

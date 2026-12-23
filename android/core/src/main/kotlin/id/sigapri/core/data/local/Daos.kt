@@ -138,9 +138,6 @@ interface IncidentCacheDao {
     @Query("UPDATE cached_incident SET detailJson = :detailJson, updatedAt = :updatedAt WHERE id = :id")
     suspend fun putDetail(id: String, detailJson: String, updatedAt: Long): Int
 
-    @Query("DELETE FROM cached_incident WHERE id NOT IN (:keep)")
-    suspend fun retainOnly(keep: List<String>)
-
     @Query("DELETE FROM cached_incident")
     suspend fun deleteAll()
 }

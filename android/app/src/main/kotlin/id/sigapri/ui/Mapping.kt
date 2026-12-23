@@ -6,7 +6,6 @@ import id.sigapri.core.model.ChangeKind
 import id.sigapri.core.model.Incident
 import id.sigapri.core.model.IncidentStatus
 import id.sigapri.core.model.MediaKind
-import id.sigapri.core.model.MediaPreview
 import id.sigapri.core.model.OtherSubtype
 import id.sigapri.designsystem.model.AuditKind
 import id.sigapri.designsystem.model.CategoryKey

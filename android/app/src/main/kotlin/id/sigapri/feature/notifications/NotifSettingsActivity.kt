@@ -6,7 +6,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
-import android.text.InputType
 import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -17,29 +16,31 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import androidx.preference.EditTextPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceDataStore
 import androidx.preference.PreferenceFragmentCompat
-import androidx.preference.SeekBarPreference
 import androidx.preference.SwitchPreferenceCompat
 import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.timepicker.MaterialTimePicker
+import com.google.android.material.timepicker.TimeFormat
 import dagger.hilt.android.AndroidEntryPoint
 import id.sigapri.R
 import id.sigapri.core.model.NotificationSettings
 import id.sigapri.designsystem.view.SigapNav
-import id.sigapri.designsystem.view.SymbolDrawable
-import id.sigapri.designsystem.view.sigapColor
 import id.sigapri.designsystem.view.setSigapNavigation
 import id.sigapri.designsystem.view.sigapSnackbar
 import id.sigapri.feature.watch.formatRadius
 import id.sigapri.ui.main.Screens
 import id.sigapri.ui.padSystemBars
+import id.sigapri.ui.settings.QuietHoursPreference
+import id.sigapri.ui.settings.RangeSeekBarPreference
+import id.sigapri.ui.settings.applySigapCards
+import id.sigapri.ui.settings.setSymbol
+import java.util.Locale
 import kotlinx.coroutines.launch
-import id.sigapri.designsystem.R as DsR
 
 /**
- * Pengaturan notifikasi (settings.jsx; padanan `NotifSettingsScreen` Compose). MATERI_MTS.md S6 [T1]: Activity dengan
+ * Pengaturan notifikasi (settings.jsx). MATERI_MTS.md S6 [T1]: Activity dengan
  * `setContentView` + container, berisi [NotifSettingsFragment] (`PreferenceFragmentCompat`).
  */
 @AndroidEntryPoint
@@ -99,17 +100,6 @@ class NotifSettingsFragment : PreferenceFragmentCompat() {
                 key.startsWith(TYPE_PREFIX) -> setType(key.removePrefix(TYPE_PREFIX), value)
             }
         }
-        override fun getString(key: String, defValue: String?): String? = when (key) {
-            KEY_FROM -> vm.quietFrom
-            KEY_TO -> vm.quietTo
-            else -> defValue
-        }
-        override fun putString(key: String, value: String?) {
-            when (key) {
-                KEY_FROM -> vm.updateQuietFrom(value.orEmpty())
-                KEY_TO -> vm.updateQuietTo(value.orEmpty())
-            }
-        }
         override fun getInt(key: String, defValue: Int): Int = if (key == KEY_RADIUS) s?.notifyRadiusM ?: defValue else defValue
         override fun putInt(key: String, value: Int) { if (key == KEY_RADIUS) vm.setRadius(value) }
     }
@@ -117,14 +107,19 @@ class NotifSettingsFragment : PreferenceFragmentCompat() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         preferenceManager.preferenceDataStore = store
         setPreferencesFromResource(R.xml.pref_notifications, rootKey)
-        listOf(KEY_FROM, KEY_TO).forEach { k ->
-            findPreference<EditTextPreference>(k)?.setOnBindEditTextListener { it.inputType = InputType.TYPE_CLASS_DATETIME or InputType.TYPE_DATETIME_VARIATION_TIME }
-        }
-        // Ikon Material Symbols (glyph font, bukan vektor buatan).
-        mapOf(KEY_FROM to "bedtime", KEY_TO to "wb_twilight", KEY_AREAS to "radar").forEach { (k, icon) ->
-            findPreference<Preference>(k)?.icon = SymbolDrawable(requireContext(), icon).apply { setTint(requireContext().sigapColor(DsR.color.sigap_brand_800)) }
-        }
-        findPreference<SeekBarPreference>(KEY_RADIUS)?.setOnPreferenceChangeListener { p, v -> p.summary = formatRadius(v as Int); true }
+        // Ikon Material Symbols (glyph font, bukan vektor buatan) di ubin baris (Keputusan #37).
+        mapOf(
+            TYPE_PREFIX + "area" to "my_location",
+            TYPE_PREFIX + "official" to "account_balance",
+            TYPE_PREFIX + "following" to "notifications_active",
+            TYPE_PREFIX + "mine" to "assignment",
+            TYPE_PREFIX + "ask" to "help",
+            KEY_QUIET to "bedtime",
+            KEY_AREAS to "my_location",
+        ).forEach { (k, icon) -> findPreference<Preference>(k)?.setSymbol(icon) }
+        findPreference<QuietHoursPreference>(KEY_HOURS)?.onPick = ::pickTime
+        findPreference<RangeSeekBarPreference>(KEY_RADIUS)?.format = ::formatRadius
+        findPreference<RangeSeekBarPreference>(KEY_RADIUS)?.setOnPreferenceChangeListener { p, v -> p.summary = formatRadius(v as Int); true }
         findPreference<Preference>(KEY_AREAS)?.setOnPreferenceClickListener {
             startActivity(Screens.tab(requireContext(), SigapNav.WATCH))
             activity?.finish()
@@ -139,10 +134,40 @@ class NotifSettingsFragment : PreferenceFragmentCompat() {
     private fun refresh(s: NotificationSettings) {
         s.types.forEach { (k, on) -> findPreference<SwitchPreferenceCompat>(TYPE_PREFIX + k)?.isChecked = on }
         findPreference<SwitchPreferenceCompat>(KEY_QUIET)?.isChecked = s.quietEnabled
-        findPreference<EditTextPreference>(KEY_FROM)?.text = vm.quietFrom
-        findPreference<EditTextPreference>(KEY_TO)?.text = vm.quietTo
-        findPreference<SeekBarPreference>(KEY_RADIUS)?.apply { value = s.notifyRadiusM; summary = formatRadius(s.notifyRadiusM) }
+        findPreference<QuietHoursPreference>(KEY_HOURS)?.apply { from = vm.quietFrom; to = vm.quietTo }
+        findPreference<RangeSeekBarPreference>(KEY_RADIUS)?.apply { value = s.notifyRadiusM; summary = formatRadius(s.notifyRadiusM) }
     }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        applySigapCards()
+        // Pemilih jam yang masih terbuka setelah rotasi: sambungkan lagi tombol OK-nya.
+        listOf(true, false).forEach { start ->
+            (childFragmentManager.findFragmentByTag(pickerTag(start)) as? MaterialTimePicker)?.let { listen(it, start) }
+        }
+    }
+
+    /** Jam senyap: pemilih jam 24 jam (bukan ketik "22.00"). Nilai awal = jam tersimpan, atau 00.00 bila belum ada. */
+    private fun pickTime(start: Boolean) {
+        if (childFragmentManager.findFragmentByTag(pickerTag(start)) != null) return
+        val (h, m) = parseTime(if (start) vm.quietFrom else vm.quietTo)?.split(':')?.map { it.toInt() } ?: listOf(0, 0)
+        MaterialTimePicker.Builder()
+            .setTimeFormat(TimeFormat.CLOCK_24H)
+            .setHour(h)
+            .setMinute(m)
+            .setTitleText(if (start) R.string.notif_quiet_from else R.string.notif_quiet_to)
+            .build()
+            .also { listen(it, start) }
+            .show(childFragmentManager, pickerTag(start))
+    }
+
+    private fun listen(picker: MaterialTimePicker, start: Boolean) = picker.addOnPositiveButtonClickListener {
+        val t = String.format(Locale.ROOT, "%02d.%02d", picker.hour, picker.minute)
+        if (start) vm.updateQuietFrom(t) else vm.updateQuietTo(t)
+        findPreference<QuietHoursPreference>(KEY_HOURS)?.apply { if (start) from = t else to = t }
+    }
+
+    private fun pickerTag(start: Boolean) = if (start) TAG_PICK_FROM else TAG_PICK_TO
 
     private fun setType(key: String, on: Boolean) {
         val needs = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
@@ -158,8 +183,9 @@ class NotifSettingsFragment : PreferenceFragmentCompat() {
     private companion object {
         const val TYPE_PREFIX = "type_"
         const val KEY_QUIET = "quiet"
-        const val KEY_FROM = "quiet_from"
-        const val KEY_TO = "quiet_to"
+        const val KEY_HOURS = "quiet_hours"
+        const val TAG_PICK_FROM = "pick_quiet_from"
+        const val TAG_PICK_TO = "pick_quiet_to"
         const val KEY_RADIUS = "radius"
         const val KEY_AREAS = "areas"
     }

@@ -11,7 +11,7 @@
     <item>
         <shape android:shape="rectangle">
             <solid android:color="@color/sigap_white" />
-            <stroke android:width="1dp" android:color="@color/sigap_line" />
+            <stroke android:width="1dp" android:color="@color/sigap_card_border" />
             <corners android:radius="@dimen/sigap_radius_md" />
         </shape>
     </item>

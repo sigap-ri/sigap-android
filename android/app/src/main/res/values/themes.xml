@@ -5,6 +5,15 @@
         <item name="preferenceTheme">@style/ThemeOverlay.Sigap.Preference</item>
     </style>
 
+    <!--
+      Tema peluncuran MainActivity (layar pembuka, permintaan pemilik 2026-12-22): logo sigapRI Stacked di tengah layar
+      kertas. Android 10–11 memakai windowBackground; Android 12+ memakai atribut SplashScreen di values-v31.
+      MainActivity kembali ke Theme.Sigap sebelum super.onCreate.
+    -->
+    <style name="Theme.Sigap.Launch" parent="Theme.Sigap">
+        <item name="android:windowBackground">@drawable/sigap_splash_background</item>
+    </style>
+
     <!-- Layar gelap kamera & penampil foto: ikon bilah sistem terang di atas latar camera-background. -->
     <style name="Theme.Sigap.Dark" parent="Theme.Sigap">
         <item name="android:windowBackground">@color/sigap_camera_background</item>

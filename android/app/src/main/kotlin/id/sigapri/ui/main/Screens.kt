@@ -33,7 +33,7 @@ object Screens {
     fun permission(context: Context, kind: id.sigapri.feature.onboarding.PermissionKind, step: Int = 0, onboarding: Boolean = false): Intent =
         id.sigapri.feature.onboarding.PermissionActivity.intent(context, kind, step, onboarding)
 
-    /** Tujuan setelah masuk (navigation/Routes.kt LoginNext). */
+    /** Tujuan setelah masuk (extra Intent layar Masuk). */
     const val LOGIN_NEXT_REPORT = "report"
     const val LOGIN_NEXT_BACK = "back"
     const val LOGIN_NEXT_ONBOARDING = "onboarding"
@@ -42,7 +42,7 @@ object Screens {
     const val EXTRA_MESSAGE = "message"
 
     /**
-     * Detail kejadian; [focusComments] menggulir ke Komentar; [categorySheet] membuka sheet "Kategori ini keliru"
+     * Detail kejadian; [focusComments] membuka tab Komentar (Keputusan #32); [categorySheet] membuka sheet "Kategori ini keliru"
      * (dari catatan penyesuaian kategori di Laporan Saya).
      */
     fun incident(context: Context, id: String, focusComments: Boolean = false, categorySheet: Boolean = false): Intent =

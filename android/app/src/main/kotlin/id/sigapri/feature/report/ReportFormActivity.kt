@@ -12,6 +12,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -29,11 +30,13 @@ import id.sigapri.designsystem.view.FormSectionHeadView
 import id.sigapri.designsystem.view.InfoNoteView
 import id.sigapri.designsystem.view.MediaTileView
 import id.sigapri.designsystem.view.OfflineBannerView
+import id.sigapri.designsystem.view.ProfileRowView
 import id.sigapri.designsystem.view.SigapTextArea
 import id.sigapri.designsystem.view.SwitchRowView
 import id.sigapri.designsystem.view.SymbolDrawable
 import id.sigapri.designsystem.view.TileGridLayout
 import id.sigapri.designsystem.view.setSigapNavigation
+import id.sigapri.designsystem.view.sigapHapticConfirm
 import id.sigapri.designsystem.view.sigapColor
 import id.sigapri.map.LocationPickerView
 import id.sigapri.ui.key
@@ -46,7 +49,7 @@ import java.util.Locale
 import id.sigapri.designsystem.R as DsR
 
 /**
- * Form Lapor (report-form.jsx; padanan `ReportFormRoute` + `ReportFormScreen` Compose). Data dari [ReportFormViewModel]
+ * Form Lapor (report-form.jsx). Data dari [ReportFormViewModel]
  * (isi draf bertahan lewat SavedStateHandle). "Kirim Laporan" menulis outbox Room dulu (offline-first) lalu membuka
  * "Laporan tersimpan" (Intent, S3). Kamera dibuka dengan `registerForActivityResult` dan mengembalikan foto (S3 [T2]).
  * Kategori = ubin ikon dalam kisi; pemilih lokasi = peta MapLibre ([LocationPickerView]).
@@ -59,6 +62,8 @@ class ReportFormActivity : AppCompatActivity() {
     private lateinit var story: SigapTextArea
     private lateinit var picker: LocationPickerView
     private var shownPhotos: List<FormPhoto>? = null
+    /** Baris "Pengaturan kiriman" terbuka (Keputusan #34); default tertutup. */
+    private var optionsOpen = false
 
     private val camera = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         val json = r.data?.getStringExtra(CameraActivity.EXTRA_PHOTOS)
@@ -70,6 +75,7 @@ class ReportFormActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        optionsOpen = savedInstanceState?.getBoolean(KEY_OPTIONS_OPEN) ?: false
         setContentView(R.layout.activity_report_form)
         findViewById<View>(R.id.form_root).padSystemBars(ime = true)
         findViewById<MaterialToolbar>(R.id.form_toolbar).setSigapNavigation("close") { close() }
@@ -105,7 +111,11 @@ class ReportFormActivity : AppCompatActivity() {
             bind(getString(R.string.form_anon_label), getString(R.string.form_anon_desc))
             onCheckedChange = vm::setAnonymous
         }
-        findViewById<View>(R.id.form_submit).setOnClickListener { vm.submit() }
+        findViewById<ProfileRowView>(R.id.form_options).setOnClickListener {
+            optionsOpen = !optionsOpen
+            vm.state.value.let(::render)
+        }
+        findViewById<View>(R.id.form_submit).setOnClickListener { it.sigapHapticConfirm(); vm.submit() }
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -125,6 +135,11 @@ class ReportFormActivity : AppCompatActivity() {
     private fun close() {
         vm.discardDraft()
         finish()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(KEY_OPTIONS_OPEN, optionsOpen)
     }
 
     private fun render(s: ReportFormUiState) {
@@ -186,10 +201,23 @@ class ReportFormActivity : AppCompatActivity() {
             isChecked = s.wifiOnly
         }
         findViewById<SwitchRowView>(R.id.form_anon).isChecked = s.anonymous
+        // Baris ringkas: nilai saat ini dalam satu kalimat; switch hanya terlihat bila dibuka (Keputusan #34).
+        findViewById<ProfileRowView>(R.id.form_options).apply {
+            setValue(listOf(
+                getString(if (s.anonymous) R.string.form_options_anon else R.string.form_options_named),
+                getString(if (s.wifiOnly) R.string.form_options_wifi else R.string.form_options_cellular),
+            ).joinToString(getString(DsR.string.sigap_meta_separator)))
+            setTrailingSymbol(if (optionsOpen) "expand_less" else "expand_more")
+            ViewCompat.setStateDescription(this, getString(if (optionsOpen) R.string.form_options_opened else R.string.form_options_closed))
+        }
+        findViewById<View>(R.id.form_options_body).isVisible = optionsOpen
         findViewById<View>(R.id.form_submit).isEnabled = s.canSubmit
+        // Satu-satunya alasan Kirim nonaktif (selain sedang mengirim): Lainnya tanpa jenis.
+        findViewById<View>(R.id.form_submit_hint).isVisible = !s.canSubmit && !s.submitting
     }
 
     companion object {
+        private const val KEY_OPTIONS_OPEN = "options_open"
         /** Urutan ubin kategori (report-form.jsx). */
         private val FORM_CATEGORIES = listOf(Category.FLOOD, Category.FIRE, Category.ROAD, Category.LANDSLIDE, Category.OTHER)
 

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Kartu kejadian Feed (IncidentFeedCard.jsx) — satu kartu per KEJADIAN: glyph 36 + judul title-m + meta, status/resmi/
-  "Belum sejalan", cuplikan ringkasan AI (maks 3 baris), thumbnail bukti (maks 3 + "+N"), angka laporan/konfirmasi,
+  Kartu kejadian Feed (IncidentFeedCard.jsx), diringkas Keputusan #33 — satu kartu per KEJADIAN: glyph 36 + judul
+  title-m + meta (area · jarak · umur) + foto bukti lebar penuh bila ada (Keputusan #36; "+N" bila lebih), baris status/resmi/"Belum sejalan" +
+  "23 laporan · 18 konfirmasi" (teks, bukan ikon), ringkasan AI 2 baris tanpa kotak (label + waktu + "bisa keliru"),
   dua aksi warga (Saya lihat · Komentar). Kartu di atas kertas: border 1dp, radius-lg, tanpa bayangan.
   [T1 S5] item layout RecyclerView; [T2] ConstraintLayout Flow untuk baris yang membungkus.
 -->
@@ -52,10 +53,59 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:textAppearance="@style/TextAppearance.Sigap.BodyS"
-                    android:textColor="@color/sigap_ink_3" />
+                    android:textAppearance="@style/TextAppearance.Sigap.Meta"
+                    android:textColor="@color/sigap_ink_2" />
             </LinearLayout>
+
         </LinearLayout>
+
+        <!-- Keputusan #36: foto bukti lebar penuh (Gen Z membaca lewat visual; foto = bukti paling meyakinkan). Hanya bila
+             kejadian punya media; kartu tanpa foto tetap ringkas. "+N" = media lain (galeri di Detail). -->
+        <FrameLayout
+            android:id="@+id/feed_thumb"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/sigap_layout_feed_media_height"
+            android:layout_marginTop="@dimen/sigap_space_3"
+            android:importantForAccessibility="no">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <id.sigapri.designsystem.view.SigapIconView
+                    android:id="@+id/feed_thumb_icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:symbolSize="28dp" />
+
+                <TextView
+                    android:id="@+id/feed_thumb_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/sigap_space_1"
+                    android:text="@string/sigap_feed_media_sensitive"
+                    android:textAppearance="@style/TextAppearance.Sigap.LabelM"
+                    android:textColor="@color/sigap_on_overlay"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/feed_thumb_more"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|end"
+                android:layout_margin="@dimen/sigap_space_2"
+                android:background="@drawable/sigap_bg_note_paper"
+                android:paddingStart="@dimen/sigap_space_2"
+                android:paddingTop="2dp"
+                android:paddingEnd="@dimen/sigap_space_2"
+                android:paddingBottom="2dp"
+                android:textAppearance="@style/TextAppearance.Sigap.LabelM.Bold"
+                android:textColor="@color/sigap_ink_1" />
+        </FrameLayout>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -101,10 +151,18 @@
                     android:textColor="@color/sigap_ink_2" />
             </LinearLayout>
 
+            <!-- "23 laporan · 18 konfirmasi": teks, bukan ikon + angka (Keputusan #33). -->
+            <TextView
+                android:id="@+id/feed_counts"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.Sigap.Meta"
+                android:textColor="@color/sigap_ink_2" />
+
             <androidx.constraintlayout.helper.widget.Flow
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                app:constraint_referenced_ids="feed_status,feed_official,feed_inconsistent"
+                app:constraint_referenced_ids="feed_status,feed_official,feed_inconsistent,feed_counts"
                 app:flow_horizontalBias="0"
                 app:flow_horizontalGap="@dimen/sigap_space_2"
                 app:flow_horizontalStyle="packed"
@@ -121,12 +179,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:background="@drawable/sigap_bg_note_paper"
-            android:orientation="vertical"
-            android:paddingStart="@dimen/sigap_space_3"
-            android:paddingTop="10dp"
-            android:paddingEnd="@dimen/sigap_space_3"
-            android:paddingBottom="10dp">
+            android:orientation="vertical">
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
@@ -141,8 +194,8 @@
                     android:id="@+id/feed_summary_updated"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textAppearance="@style/TextAppearance.Sigap.BodyS"
-                    android:textColor="@color/sigap_ink_3" />
+                    android:textAppearance="@style/TextAppearance.Sigap.Meta"
+                    android:textColor="@color/sigap_ink_2" />
 
                 <androidx.constraintlayout.helper.widget.Flow
                     android:layout_width="0dp"
@@ -159,69 +212,18 @@
                     app:layout_constraintTop_toTopOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- Klip 3 baris disengaja (sumber: line-clamp 3); ringkasan lengkap ada di Detail. -->
+            <!-- Klip 2 baris (Keputusan #33; sumber: line-clamp 3); ringkasan lengkap ada di Detail. -->
             <TextView
                 android:id="@+id/feed_summary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="4dp"
                 android:ellipsize="end"
-                android:maxLines="3"
+                android:maxLines="2"
                 android:textAppearance="@style/TextAppearance.Sigap.BodyM"
-                android:textColor="@color/sigap_ink_1" />
+                android:textColor="@color/sigap_ink_2" />
         </LinearLayout>
 
-        <LinearLayout
-            android:id="@+id/feed_media"
-            android:layout_width="match_parent"
-            android:layout_height="72dp"
-            android:layout_marginTop="10dp"
-            android:orientation="horizontal" />
-
-        <LinearLayout
-            android:id="@+id/feed_counts"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:gravity="center_vertical"
-            android:importantForAccessibility="yes"
-            android:orientation="horizontal">
-
-            <id.sigapri.designsystem.view.SigapIconView
-                android:id="@+id/feed_reports_icon"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="5dp"
-                android:textColor="@color/sigap_brand_800"
-                app:symbol="description"
-                app:symbolSize="16dp" />
-
-            <TextView
-                android:id="@+id/feed_reports"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:importantForAccessibility="no"
-                android:textAppearance="@style/TextAppearance.Sigap.LabelL"
-                android:textColor="@color/sigap_ink_1" />
-
-            <id.sigapri.designsystem.view.SigapIconView
-                android:id="@+id/feed_confirm_icon"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_marginEnd="5dp"
-                android:textColor="@color/sigap_brand_800"
-                app:symbol="groups"
-                app:symbolSize="16dp" />
-
-            <TextView
-                android:id="@+id/feed_confirmations"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:importantForAccessibility="no"
-                android:textAppearance="@style/TextAppearance.Sigap.LabelL"
-                android:textColor="@color/sigap_ink_1" />
-        </LinearLayout>
     </LinearLayout>
 
     <View

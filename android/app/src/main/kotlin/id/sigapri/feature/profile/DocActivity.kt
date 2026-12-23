@@ -32,7 +32,7 @@ import javax.inject.Inject
 import id.sigapri.designsystem.R as DsR
 
 /**
- * Dokumen statis (docs.jsx `HelpScreen`, rules.jsx `RulesScreen` & `PrivacyScreen`; padanan DocScreens.kt Compose).
+ * Dokumen statis (docs.jsx `HelpScreen`, rules.jsx `RulesScreen` & `PrivacyScreen`).
  * Satu Activity, jenis dokumen dari Intent extra [EXTRA_KIND] (S3 [T1]); isi dari `assets/content/` (JSON) ([AppContent]).
  */
 @AndroidEntryPoint

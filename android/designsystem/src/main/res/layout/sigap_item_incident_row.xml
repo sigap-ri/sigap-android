@@ -41,8 +41,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="3dp"
-            android:textAppearance="@style/TextAppearance.Sigap.BodyS"
-            android:textColor="@color/sigap_ink_3" />
+            android:textAppearance="@style/TextAppearance.Sigap.Meta"
+            android:textColor="@color/sigap_ink_2" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/incident_meta"
@@ -59,8 +59,8 @@
                 android:id="@+id/incident_reports"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.Sigap.BodyS"
-                android:textColor="@color/sigap_ink_3" />
+                android:textAppearance="@style/TextAppearance.Sigap.Meta"
+                android:textColor="@color/sigap_ink_2" />
 
             <id.sigapri.designsystem.view.SigapIconView
                 android:id="@+id/incident_official"

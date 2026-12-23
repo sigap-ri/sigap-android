@@ -21,10 +21,9 @@ import id.sigapri.designsystem.view.bindIncidentRow
 import id.sigapri.ui.main.Screens
 import id.sigapri.ui.padSystemBars
 import javax.inject.Inject
-import id.sigapri.designsystem.R as DsR
 
 /**
- * Onboarding pertama kali (onboarding.jsx; padanan `OnboardingScreen` Compose): tiga halaman, Lewati → Masuk.
+ * Onboarding pertama kali (onboarding.jsx): tiga halaman, Lewati → Masuk.
  * Halaman disimpan di `savedInstanceState` (S2 [T1] siklus hidup). Selesai → Masuk (`next = onboarding`).
  */
 @AndroidEntryPoint

@@ -1,17 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Warna literal komponen (padanan theme/SigapComponentColors.kt; sumber tiap nilai disebut di sana). Sama di kedua tema. -->
+<!-- Warna literal komponen (bukan token CSS). Sama di kedua tema. -->
 <resources>
-    <color name="sigap_glyph_highlight">#FFFFFFFF</color>
     <color name="sigap_glyph_sheen_top">#73FFFFFF</color>
     <color name="sigap_glyph_sheen_bottom">#00FFFFFF</color>
-    <color name="sigap_resolved_icon">#FFFFFFFF</color>
-    <color name="sigap_chip_dot_ring">#FFFFFFFF</color>
     <color name="sigap_cluster_dot_ring">#A6FFFFFF</color>
     <color name="sigap_slider_tick_on_track">#B3FFFFFF</color>
     <color name="sigap_sensitive_stripe_a">#FF2B3442</color>
     <color name="sigap_sensitive_stripe_b">#FF323C4B</color>
     <color name="sigap_on_overlay">#FFFFFFFF</color>
-    <color name="sigap_logo_pin_on_dark">#FFF9F7DC</color>
     <color name="sigap_camera_background">#FF0B0F15</color>
     <color name="sigap_camera_surface">#FF171E27</color>
     <color name="sigap_camera_surface_raised">#FF1C242F</color>

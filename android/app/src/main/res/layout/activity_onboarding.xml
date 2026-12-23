@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Onboarding tiga halaman (onboarding.jsx; padanan OnboardingScreen Compose): logo + Lewati, panel ilustrasi (gambar,
+  Onboarding tiga halaman (onboarding.jsx): logo + Lewati, panel ilustrasi (gambar,
   tidak ikut skala font, tidak dibacakan TalkBack), judul + isi, titik halaman + Lanjut / Mulai.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Sheet alasan (detail-screen.jsx ReasonSheet, padanan component/screen/ReasonSheet.kt): judul title-l, penjelasan,
-  pilihan radio, catatan opsional maks 200, Batal + konfirmasi (aktif setelah memilih).
+  cuplikan isi yang dilaporkan (opsional), pilihan radio, catatan maks 200 (wajib untuk pilihan "Lainnya"),
+  alasan bila tombol nonaktif, Batal + konfirmasi.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -29,6 +30,23 @@
         android:textAppearance="@style/TextAppearance.Sigap.BodyM"
         android:textColor="@color/sigap_ink_2" />
 
+    <!-- Cuplikan isi yang dilaporkan (Keputusan #34): pengguna yakin tidak salah menekan bendera. -->
+    <TextView
+        android:id="@+id/sigap_reason_quote"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/sigap_space_3"
+        android:background="@drawable/sigap_bg_note_paper"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:paddingStart="@dimen/sigap_space_3"
+        android:paddingTop="10dp"
+        android:paddingEnd="@dimen/sigap_space_3"
+        android:paddingBottom="10dp"
+        android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+        android:textColor="@color/sigap_ink_2"
+        android:visibility="gone" />
+
     <LinearLayout
         android:id="@+id/sigap_reason_options"
         android:layout_width="match_parent"
@@ -44,10 +62,21 @@
         android:minLines="2"
         app:fieldHelper="@string/sigap_reason_helper" />
 
+    <!-- Alasan tombol nonaktif (Keputusan #33/#34). -->
+    <TextView
+        android:id="@+id/sigap_reason_hint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/sigap_space_3"
+        android:accessibilityLiveRegion="polite"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+        android:textColor="@color/sigap_ink_2" />
+
     <id.sigapri.designsystem.view.ButtonRowLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/sigap_space_3">
+        android:layout_marginTop="@dimen/sigap_space_2">
 
         <id.sigapri.designsystem.view.SigapButton
             android:id="@+id/sigap_reason_cancel"

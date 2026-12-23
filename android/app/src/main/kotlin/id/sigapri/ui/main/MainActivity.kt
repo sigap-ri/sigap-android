@@ -35,6 +35,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var bottomNav: BottomNavigationView
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Layar pembuka (Theme.Sigap.Launch, logo di tengah) selesai begitu layar pertama siap: kembali ke tema biasa.
+        setTheme(R.style.Theme_Sigap)
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)

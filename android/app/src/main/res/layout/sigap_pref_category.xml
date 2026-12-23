@@ -1,46 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Kepala kategori Preference (salinan preference_category_material.xml, androidx.preference 1.2.1) dengan keterangan
-  boleh beberapa baris: versi library memakai singleLine sehingga "Berdasarkan Area Pantau, bukan pelacakan…" terpotong.
-  Teks memakai gaya token (title-s brand, body-s ink-3). [T2] S6 Preference.
+  Kepala bagian Pengaturan bergaya kartu (Keputusan #37): judul title-m ink-1 + catatan meta 14 sp ink-2, tanpa ruang
+  ikon dan tanpa ripple. Kategori tanpa judul = jarak saja (pemisah antar-kartu). Tag `pref_category` dibaca
+  CardGroupDecoration. [T2] S6 Preference: layout kustom lewat preferenceTheme.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="16dp"
-    android:background="?android:attr/selectableItemBackground"
-    android:baselineAligned="false"
-    android:gravity="center_vertical"
-    android:paddingStart="?android:attr/listPreferredItemPaddingStart"
-    android:paddingEnd="?android:attr/listPreferredItemPaddingEnd">
+    android:orientation="vertical"
+    android:paddingStart="@dimen/sigap_space_1"
+    android:paddingTop="@dimen/sigap_space_6"
+    android:paddingEnd="@dimen/sigap_space_1"
+    android:paddingBottom="@dimen/sigap_space_3"
+    android:tag="pref_category">
 
-    <include layout="@layout/image_frame" />
-
-    <LinearLayout
-        android:layout_width="0dp"
+    <TextView
+        android:id="@android:id/title"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:paddingTop="8dp"
-        android:paddingBottom="8dp">
+        android:accessibilityHeading="true"
+        android:textAlignment="viewStart"
+        android:textAppearance="@style/TextAppearance.Sigap.TitleM"
+        android:textColor="@color/sigap_ink_1" />
 
-        <TextView
-            android:id="@android:id/title"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:accessibilityHeading="true"
-            android:textAlignment="viewStart"
-            android:textAppearance="@style/TextAppearance.Sigap.TitleS"
-            android:textColor="@color/sigap_brand_800" />
-
-        <TextView
-            android:id="@android:id/summary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:maxLines="10"
-            android:textAlignment="viewStart"
-            android:textAppearance="@style/TextAppearance.Sigap.BodyS"
-            android:textColor="@color/sigap_ink_3" />
-    </LinearLayout>
+    <TextView
+        android:id="@android:id/summary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:maxLines="10"
+        android:textAlignment="viewStart"
+        android:textAppearance="@style/TextAppearance.Sigap.Meta"
+        android:textColor="@color/sigap_ink_2" />
 </LinearLayout>

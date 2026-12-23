@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Komentar (CommentItem.jsx): avatar 32 (instansi = brand-800 + account_balance), nama atau badge Resmi, isi,
-  tombol "Membantu" (thumb_up), waktu, bendera. Konteks, bukan laporan.
+  Komentar (CommentItem.jsx), diringkas Keputusan #34: avatar 32 (instansi = brand-800 + account_balance; anonim = ikon
+  orang, bukan inisial), baris kepala "Nama · jarak · waktu" (instansi: badge Resmi + waktu), penanda "Di sekitar
+  lokasi" bila penulis ≤ 500 m, isi, lalu baris aksi Membantu … bendera. Konteks, bukan laporan.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -9,7 +10,7 @@
     android:layout_height="wrap_content"
     android:orientation="horizontal"
     android:paddingTop="12dp"
-    android:paddingBottom="12dp">
+    android:paddingBottom="4dp">
 
     <FrameLayout
         android:id="@+id/sigap_comment_avatar"
@@ -34,6 +35,15 @@
             app:symbol="account_balance"
             app:symbolFilled="true"
             app:symbolSize="18dp" />
+
+        <id.sigapri.designsystem.view.SigapIconView
+            android:id="@+id/sigap_comment_anon_icon"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textColor="@color/sigap_ink_2"
+            android:visibility="gone"
+            app:symbol="person"
+            app:symbolSize="18dp" />
     </FrameLayout>
 
     <LinearLayout
@@ -42,17 +52,47 @@
         android:layout_weight="1"
         android:orientation="vertical">
 
-        <id.sigapri.designsystem.view.OfficialBadgeView
-            android:id="@+id/sigap_comment_badge"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+        <!-- Kepala instansi: badge Resmi + waktu -->
+        <LinearLayout
+            android:id="@+id/sigap_comment_agency_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
+            <id.sigapri.designsystem.view.OfficialBadgeView
+                android:id="@+id/sigap_comment_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/sigap_comment_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:textAppearance="@style/TextAppearance.Sigap.Meta"
+                android:textColor="@color/sigap_ink_2" />
+        </LinearLayout>
+
+        <!-- Kepala warga: "Nama · jarak · waktu" (satu teks, membungkus di skala font besar) -->
         <TextView
             android:id="@+id/sigap_comment_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textAppearance="@style/TextAppearance.Sigap.BodyM"
             android:textColor="@color/sigap_ink_1" />
+
+        <TextView
+            android:id="@+id/sigap_comment_near"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:drawablePadding="4dp"
+            android:gravity="center_vertical"
+            android:text="@string/sigap_comment_near"
+            android:textAppearance="@style/TextAppearance.Sigap.LabelM"
+            android:textColor="@color/sigap_ink_2"
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/sigap_comment_text"
@@ -95,14 +135,10 @@
                     android:textAppearance="@style/TextAppearance.Sigap.LabelM" />
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/sigap_comment_time"
+            <Space
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_weight="1"
-                android:textAppearance="@style/TextAppearance.Sigap.BodyS"
-                android:textColor="@color/sigap_ink_3" />
+                android:layout_height="1dp"
+                android:layout_weight="1" />
 
             <id.sigapri.designsystem.view.SigapButton
                 android:id="@+id/sigap_comment_flag"

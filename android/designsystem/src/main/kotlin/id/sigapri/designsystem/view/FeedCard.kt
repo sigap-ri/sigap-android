@@ -8,11 +8,9 @@ import android.graphics.Path
 import android.graphics.PixelFormat
 import android.graphics.drawable.Drawable
 import android.util.AttributeSet
-import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
-import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
@@ -68,45 +66,47 @@ fun View.bindFeedCard(d: FeedCardData, onOpen: () -> Unit, onConfirm: () -> Unit
     findViewById<TextView>(R.id.feed_summary).text = d.summary
     findViewById<TextView>(R.id.feed_summary_updated).apply { text = d.summaryUpdated; isVisible = d.summaryUpdated != null }
 
-    val mediaRow = findViewById<LinearLayout>(R.id.feed_media)
-    mediaRow.removeAllViews()
-    mediaRow.isVisible = d.media.isNotEmpty()
-    d.media.take(3).forEachIndexed { i, m ->
-        val tile = FrameLayout(c).apply {
+    // Foto bukti lebar penuh + "+N" (Keputusan #36, sebelumnya thumbnail 56 dp); galeri lengkap ada di Detail.
+    // Kontrak belum memuat URL foto di ringkasan kejadian (docs/api-gaps.md G32) → placeholder bergaris.
+    val first = d.media.firstOrNull()
+    findViewById<FrameLayout>(R.id.feed_thumb).apply {
+        isVisible = first != null
+        if (first != null) {
             background = StripeDrawable(
-                c.sigapColor(if (m.sensitive) R.color.sigap_sensitive_stripe_a else R.color.sigap_paper_2),
-                c.sigapColor(if (m.sensitive) R.color.sigap_sensitive_stripe_b else R.color.sigap_paper_3),
-                dp(8f), dp(8f),
+                c.sigapColor(if (first.sensitive) R.color.sigap_sensitive_stripe_a else R.color.sigap_paper_2),
+                c.sigapColor(if (first.sensitive) R.color.sigap_sensitive_stripe_b else R.color.sigap_paper_3),
+                dp(10f), c.resources.getDimension(R.dimen.sigap_radius_md),
             )
-            addView(SigapIconView(c).apply {
-                icon = when { m.sensitive -> "visibility_off"; m.video -> "play_circle"; else -> "image" }
-                setIconSizePx(dpi(20f))
-                setTextColor(c.sigapColor(if (m.sensitive) R.color.sigap_on_overlay else R.color.sigap_ink_3))
-            }, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER))
         }
-        mediaRow.addView(tile, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f).apply { if (i > 0) marginStart = dpi(6f) })
     }
-    if (d.media.size > 3) {
-        mediaRow.addView(
-            c.sigapText(R.style.TextAppearance_Sigap_LabelM_Bold, R.color.sigap_ink_2).apply {
-                text = c.getString(R.string.sigap_feed_more_media, d.media.size - 3)
-                gravity = Gravity.CENTER
-                background = c.roundedBg(c.sigapColor(R.color.sigap_paper_2), dp(8f))
-            },
-            LinearLayout.LayoutParams(dpi(52f), ViewGroup.LayoutParams.MATCH_PARENT).apply { marginStart = dpi(6f) },
-        )
+    if (first != null) {
+        findViewById<SigapIconView>(R.id.feed_thumb_icon).apply {
+            icon = when { first.sensitive -> "visibility_off"; first.video -> "play_circle"; else -> "image" }
+            setTextColor(c.sigapColor(if (first.sensitive) R.color.sigap_on_overlay else R.color.sigap_ink_3))
+        }
+        // Konten sensitif tidak pernah tampil di Feed; dibuka di Detail/penampil foto.
+        findViewById<TextView>(R.id.feed_thumb_label).isVisible = first.sensitive
+        findViewById<TextView>(R.id.feed_thumb_more).apply {
+            isVisible = d.media.size > 1
+            text = c.getString(R.string.sigap_feed_more_media, d.media.size - 1)
+        }
     }
 
-    // Angka + ikon menggantikan kalimat (2026-12-07); kalimat lengkap tetap dibacakan TalkBack.
+    // Angka sebagai teks ringkas "23 laporan · 18 konfirmasi" (Keputusan #33: ikon dokumen & orang mirip, sulit
+    // dibaca); kalimat lengkap tetap dibacakan TalkBack.
+    val countsShort = listOfNotNull(
+        d.reports?.let { c.getString(R.string.sigap_reports_count, it) },
+        d.confirmations?.let { c.getString(R.string.sigap_confirmations_short, it) },
+    ).joinToString(sep)
     val countsText = listOfNotNull(
         d.reports?.let { c.getString(R.string.sigap_reports_count, it) },
         d.confirmations?.let { c.getString(R.string.sigap_confirmations_near, it) },
     ).joinToString(sep)
-    findViewById<View>(R.id.feed_counts).apply { isVisible = countsText.isNotEmpty(); contentDescription = countsText }
-    findViewById<View>(R.id.feed_reports_icon).isVisible = d.reports != null
-    findViewById<TextView>(R.id.feed_reports).apply { isVisible = d.reports != null; text = d.reports?.toString() }
-    findViewById<View>(R.id.feed_confirm_icon).isVisible = d.confirmations != null
-    findViewById<TextView>(R.id.feed_confirmations).apply { isVisible = d.confirmations != null; text = d.confirmations?.toString() }
+    findViewById<TextView>(R.id.feed_counts).apply {
+        isVisible = countsShort.isNotEmpty()
+        text = countsShort
+        contentDescription = countsText
+    }
 
     val confirmFg = c.sigapColor(if (d.confirmed) R.color.sigap_brand_800 else R.color.sigap_ink_2)
     findViewById<View>(R.id.feed_confirm).apply {
@@ -115,7 +115,8 @@ fun View.bindFeedCard(d: FeedCardData, onOpen: () -> Unit, onConfirm: () -> Unit
         isActivated = d.confirmed
         // ViewCompat: View.stateDescription baru ada di API 30 (minSdk 29 — crash di Android 10).
         ViewCompat.setStateDescription(this, c.getString(if (d.confirmed) R.string.sigap_feed_confirmed else R.string.sigap_feed_confirm))
-        setOnClickListener { onConfirm() }
+        // Getar halus hanya saat menambah konfirmasi (Keputusan #36).
+        setOnClickListener { if (!d.confirmed && d.confirmEnabled) sigapHapticConfirm(); onConfirm() }
     }
     findViewById<SigapIconView>(R.id.feed_confirm_action_icon).apply { icon = if (d.confirmed) "check" else "visibility"; setTextColor(confirmFg) }
     findViewById<TextView>(R.id.feed_confirm_label).apply {

@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Detail kejadian (detail-screen.jsx + states.jsx; padanan feature/detail/DetailScreen.kt). Isi bergulir di belakang
-  top bar kaca (+ bar petugas / offline) dan bilah aksi bawah. Bagian kosong/bersyarat disembunyikan (GONE) sehingga
-  jarak 24dp antarbagian (divider LinearLayout) tetap rapi. [T1 S4] layout XML; daftar pendek diisi lewat inflate.
+  Detail kejadian (detail-screen.jsx + states.jsx), versi ringkas Keputusan #32 (2026-12-17):
+  - Kepala (kategori + status, judul, satu baris meta lokasi · jarak · waktu, imbauan) lalu pengalih Informasi | Komentar
+    (gaya sama dengan Peta | Feed). Saat digulir melewati pengalih, salinannya menempel di bawah top bar
+    (detail_sticky_tabs) dan top bar menampilkan judul + status · jarak.
+  - Tab Informasi: sinyal warga (2 angka + penafian), Informasi Resmi terbaru (3 baris, "Lihat semua"), Ringkasan AI
+    dilipat 2 baris, foto, satu baris "belum ada …", lalu baris navigasi Laporan warga & Riwayat (sheet sendiri).
+  - Tab Komentar: aturan, urutan, daftar; penulis komentar menempel di bawah menggantikan bilah Ikuti/Saya lihat.
+  Bagian kosong/bersyarat disembunyikan (GONE) sehingga jarak 24dp antarbagian (divider LinearLayout) tetap rapi.
+  [T1 S4] layout XML; daftar pendek diisi lewat inflate.
 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -21,7 +27,7 @@
             android:id="@+id/detail_content"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:divider="@drawable/space_v24"
+            android:divider="@drawable/space_v20"
             android:orientation="vertical"
             android:paddingStart="@dimen/sigap_space_4"
             android:paddingTop="@dimen/sigap_space_1"
@@ -75,8 +81,9 @@
                 android:id="@+id/detail_adjustment"
                 layout="@layout/sigap_view_system_note" />
 
-            <!-- Kepala: kategori + status, judul, lokasi, waktu -->
+            <!-- Kepala: kategori + status, judul, satu baris meta (lokasi · jarak · waktu) -->
             <LinearLayout
+                android:id="@+id/detail_header"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
@@ -140,36 +147,12 @@
                         app:symbolSize="18dp" />
 
                     <TextView
-                        android:id="@+id/detail_area"
+                        android:id="@+id/detail_meta"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:textAppearance="@style/TextAppearance.Sigap.BodyM"
                         android:textColor="@color/sigap_ink_2" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/sigap_space_2"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <id.sigapri.designsystem.view.SigapIconView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="@dimen/sigap_layout_gap_6"
-                        android:textColor="@color/sigap_ink_3"
-                        app:symbol="schedule"
-                        app:symbolSize="16dp" />
-
-                    <TextView
-                        android:id="@+id/detail_time"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:textAppearance="@style/TextAppearance.Sigap.BodyS"
-                        android:textColor="@color/sigap_ink_3" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -177,208 +160,214 @@
                 android:id="@+id/detail_guidance"
                 layout="@layout/sigap_view_guidance" />
 
-            <!-- Sinyal warga: laporan & konfirmasi (sinyal, bukan bukti) -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/sigap_bg_card_lg"
-                android:orientation="vertical"
-                android:paddingStart="@dimen/sigap_space_4"
-                android:paddingTop="@dimen/sigap_space_1"
-                android:paddingEnd="@dimen/sigap_space_4"
-                android:paddingBottom="@dimen/sigap_space_3">
-
-                <id.sigapri.designsystem.view.SignalRowView
-                    android:id="@+id/detail_signal_reports"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/sigap_layout_hairline"
-                    android:background="@color/sigap_line" />
-
-                <id.sigapri.designsystem.view.SignalRowView
-                    android:id="@+id/detail_signal_confirm"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:paddingStart="@dimen/sigap_layout_signal_note_inset"
-                    android:text="@string/detail_confirm_note"
-                    android:textAppearance="@style/TextAppearance.Sigap.BodyS"
-                    android:textColor="@color/sigap_ink_3" />
-            </LinearLayout>
-
-            <include
-                android:id="@+id/detail_inconsistency"
-                layout="@layout/sigap_view_system_note" />
-
-            <!-- Petunjuk pertama kali -->
-            <LinearLayout
-                android:id="@+id/detail_tip"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_note_brand_tight"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="@dimen/sigap_layout_note_padding"
-                android:paddingTop="@dimen/sigap_space_3"
-                android:paddingEnd="@dimen/sigap_space_1"
-                android:paddingBottom="@dimen/sigap_space_3">
-
-                <id.sigapri.designsystem.view.SigapIconView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="top"
-                    android:layout_marginEnd="10dp"
-                    android:textColor="@color/sigap_brand_800"
-                    app:symbol="lightbulb"
-                    app:symbolSize="20dp" />
-
-                <TextView
-                    android:id="@+id/detail_tip_text"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:textAppearance="@style/TextAppearance.Sigap.BodyS"
-                    android:textColor="@color/sigap_ink_1" />
-
-                <id.sigapri.designsystem.view.SigapButton
-                    android:id="@+id/detail_tip_close"
-                    style="@style/Widget.Sigap.IconButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:contentDescription="@string/detail_tip_close"
-                    app:symbol="close" />
-            </LinearLayout>
-
-            <!-- Informasi Resmi: bagian terpisah dengan badge Resmi -->
-            <LinearLayout
-                android:id="@+id/detail_official"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:divider="@drawable/space_v10"
-                android:orientation="vertical"
-                android:showDividers="middle">
-
-                <include
-                    android:id="@+id/detail_official_head"
-                    layout="@layout/sigap_view_section_head" />
-
-                <id.sigapri.designsystem.view.EmptyInlineView
-                    android:id="@+id/detail_official_empty"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
-
-            <include
-                android:id="@+id/detail_ai"
-                layout="@layout/sigap_view_ai_summary" />
-
-            <id.sigapri.designsystem.view.EmptyInlineView
-                android:id="@+id/detail_ai_empty"
+            <!-- Pengalih Informasi | Komentar (gaya Peta | Feed, tanpa bayangan di atas kertas) -->
+            <id.sigapri.designsystem.view.HomeToggleView
+                android:id="@+id/detail_tabs"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
 
-            <!-- Media -->
+            <!-- ============ Tab Informasi ============ -->
             <LinearLayout
-                android:id="@+id/detail_media"
+                android:id="@+id/detail_info_pane"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:divider="@drawable/space_v24"
+                android:orientation="vertical"
+                android:showDividers="middle">
 
-                <include
-                    android:id="@+id/detail_media_head"
-                    layout="@layout/sigap_view_section_head" />
-
-                <HorizontalScrollView
-                    android:id="@+id/detail_media_scroll"
+                <!-- Sinyal warga: 2 angka + penafian (sinyal, bukan bukti) -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="-16dp"
-                    android:layout_marginTop="@dimen/sigap_layout_gap_10"
-                    android:layout_marginEnd="-16dp"
-                    android:clipToPadding="false"
-                    android:paddingStart="@dimen/sigap_screen_margin"
-                    android:paddingEnd="@dimen/sigap_screen_margin"
-                    android:scrollbars="none">
+                    android:orientation="vertical">
+
+                    <id.sigapri.designsystem.view.StatRowLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <id.sigapri.designsystem.view.StatCardView
+                            android:id="@+id/detail_stat_reports"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+
+                        <id.sigapri.designsystem.view.StatCardView
+                            android:id="@+id/detail_stat_confirm"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </id.sigapri.designsystem.view.StatRowLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sigap_space_2"
+                        android:text="@string/detail_confirm_note"
+                        android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                        android:textColor="@color/sigap_ink_3" />
+                </LinearLayout>
+
+                <include
+                    android:id="@+id/detail_inconsistency"
+                    layout="@layout/sigap_view_system_note" />
+
+                <!-- Informasi Resmi: bagian terpisah dengan badge Resmi; update terbaru dulu -->
+                <LinearLayout
+                    android:id="@+id/detail_official"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <include
+                        android:id="@+id/detail_official_head"
+                        layout="@layout/sigap_view_section_head" />
 
                     <LinearLayout
-                        android:id="@+id/detail_media_list"
+                        android:id="@+id/detail_official_list"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sigap_layout_gap_10"
+                        android:divider="@drawable/space_v10"
+                        android:orientation="vertical"
+                        android:showDividers="middle" />
+
+                    <id.sigapri.designsystem.view.SigapButton
+                        android:id="@+id/detail_official_more"
+                        style="@style/Widget.Sigap.Button.Text"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:divider="@drawable/space_h8"
-                        android:orientation="horizontal"
-                        android:showDividers="middle" />
-                </HorizontalScrollView>
+                        android:layout_marginStart="-6dp"
+                        android:layout_marginTop="@dimen/sigap_space_1" />
+                </LinearLayout>
 
+                <include
+                    android:id="@+id/detail_ai"
+                    layout="@layout/sigap_view_ai_summary" />
+
+                <!-- Media -->
+                <LinearLayout
+                    android:id="@+id/detail_media"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <include
+                        android:id="@+id/detail_media_head"
+                        layout="@layout/sigap_view_section_head" />
+
+                    <HorizontalScrollView
+                        android:id="@+id/detail_media_scroll"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="-16dp"
+                        android:layout_marginTop="@dimen/sigap_layout_gap_10"
+                        android:layout_marginEnd="-16dp"
+                        android:clipToPadding="false"
+                        android:paddingStart="@dimen/sigap_screen_margin"
+                        android:paddingEnd="@dimen/sigap_screen_margin"
+                        android:scrollbars="none">
+
+                        <LinearLayout
+                            android:id="@+id/detail_media_list"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:divider="@drawable/space_h8"
+                            android:orientation="horizontal"
+                            android:showDividers="middle" />
+                    </HorizontalScrollView>
+                </LinearLayout>
+
+                <!-- Satu baris untuk semua yang belum ada (resmi, foto, AI), bukan tiga kotak kosong -->
                 <id.sigapri.designsystem.view.EmptyInlineView
-                    android:id="@+id/detail_media_empty"
+                    android:id="@+id/detail_missing"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <!-- Laporan warga langsung tampil bila masih sedikit (≤ 2) -->
+                <LinearLayout
+                    android:id="@+id/detail_reports_inline"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/sigap_layout_gap_10" />
+                    android:orientation="vertical">
+
+                    <include
+                        android:id="@+id/detail_reports_head"
+                        layout="@layout/sigap_view_section_head" />
+
+                    <LinearLayout
+                        android:id="@+id/detail_reports"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+
+                <!-- Baris navigasi: daftar lengkap dibuka di sheet sendiri -->
+                <LinearLayout
+                    android:id="@+id/detail_links"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/sigap_bg_card_lg"
+                    android:orientation="vertical"
+                    android:paddingStart="@dimen/sigap_space_4"
+                    android:paddingEnd="@dimen/sigap_space_3">
+
+                    <id.sigapri.designsystem.view.ProfileRowView
+                        android:id="@+id/detail_row_reports"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/detail_reports"
+                        app:symbol="description" />
+
+                    <View
+                        android:id="@+id/detail_links_divider"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/sigap_layout_hairline"
+                        android:background="@color/sigap_line" />
+
+                    <id.sigapri.designsystem.view.ProfileRowView
+                        android:id="@+id/detail_row_changes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/detail_changes"
+                        app:symbol="history" />
+                </LinearLayout>
             </LinearLayout>
 
-            <!-- Laporan warga -->
+            <!-- ============ Tab Komentar ============ -->
             <LinearLayout
+                android:id="@+id/detail_comments_pane"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <include
-                    android:id="@+id/detail_reports_head"
-                    layout="@layout/sigap_view_section_head" />
-
-                <LinearLayout
-                    android:id="@+id/detail_reports"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical" />
-            </LinearLayout>
-
-            <!-- Komentar -->
-            <LinearLayout
-                android:id="@+id/detail_comments"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <include
-                    android:id="@+id/detail_comments_head"
-                    layout="@layout/sigap_view_section_head" />
+                android:orientation="vertical"
+                android:visibility="gone">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:gravity="center_vertical"
                     android:orientation="horizontal">
 
                     <id.sigapri.designsystem.view.SigapIconView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="1dp"
                         android:layout_marginEnd="@dimen/sigap_layout_gap_6"
                         android:textColor="@color/sigap_ink_3"
-                        app:symbol="chat_bubble"
+                        app:symbol="gavel"
                         app:symbolSize="16dp" />
 
                     <TextView
+                        android:id="@+id/detail_comments_rules"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="@string/detail_comments_note"
                         android:textAppearance="@style/TextAppearance.Sigap.BodyS"
                         android:textColor="@color/sigap_ink_3" />
                 </LinearLayout>
 
                 <LinearLayout
+                    android:id="@+id/detail_sort"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="-8dp"
-                    android:layout_marginTop="@dimen/sigap_space_1"
+                    android:layout_marginTop="@dimen/sigap_space_2"
                     android:orientation="horizontal">
 
                     <TextView
@@ -399,173 +388,19 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical" />
 
+                <id.sigapri.designsystem.view.EmptyInlineView
+                    android:id="@+id/detail_comments_empty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/sigap_space_3" />
+
                 <include
                     android:id="@+id/detail_comments_closed"
                     layout="@layout/sigap_view_system_note"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/sigap_space_3" />
-
-                <!-- Penulis komentar -->
-                <LinearLayout
-                    android:id="@+id/detail_composer"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/sigap_space_3"
-                    android:background="@drawable/sigap_bg_card_lg"
-                    android:divider="@drawable/space_v10"
-                    android:orientation="vertical"
-                    android:padding="@dimen/sigap_space_3"
-                    android:showDividers="middle">
-
-                    <id.sigapri.designsystem.view.SigapTextArea
-                        android:id="@+id/detail_comment_input"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:hint="@string/detail_comment_placeholder"
-                        android:minLines="2"
-                        app:fieldHelper="@string/detail_comment_helper" />
-
-                    <LinearLayout
-                        android:id="@+id/detail_comment_problem"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:accessibilityLiveRegion="assertive"
-                        android:orientation="horizontal">
-
-                        <id.sigapri.designsystem.view.SigapIconView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginEnd="@dimen/sigap_layout_gap_6"
-                            android:textColor="@color/sigap_error"
-                            app:symbol="error"
-                            app:symbolSize="16dp" />
-
-                        <TextView
-                            android:id="@+id/detail_comment_problem_text"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:textAppearance="@style/TextAppearance.Sigap.BodyS"
-                            android:textColor="@color/sigap_error" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <LinearLayout
-                            android:id="@+id/detail_comment_anon"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginEnd="@dimen/sigap_space_2"
-                            android:layout_weight="1"
-                            android:background="@drawable/sigap_bg_tonal_pill"
-                            android:gravity="center_vertical"
-                            android:minHeight="@dimen/sigap_touch_min"
-                            android:orientation="horizontal">
-
-                            <id.sigapri.designsystem.view.SigapIconView
-                                android:id="@+id/detail_comment_anon_icon"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginEnd="@dimen/sigap_space_2"
-                                android:textColor="@color/sigap_brand_800"
-                                app:symbolSize="18dp" />
-
-                            <TextView
-                                android:id="@+id/detail_comment_anon_text"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:textAppearance="@style/TextAppearance.Sigap.BodyS"
-                                android:textColor="@color/sigap_ink_2" />
-                        </LinearLayout>
-
-                        <id.sigapri.designsystem.view.SigapButton
-                            android:id="@+id/detail_comment_send"
-                            style="@style/Widget.Sigap.Button"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/detail_comment_send"
-                            app:symbol="send" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="@dimen/sigap_layout_hairline"
-                            android:background="@color/sigap_line" />
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/sigap_layout_gap_10"
-                            android:orientation="horizontal">
-
-                            <id.sigapri.designsystem.view.SigapIconView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginEnd="@dimen/sigap_layout_gap_6"
-                                android:textColor="@color/sigap_ink_3"
-                                app:symbol="gavel"
-                                app:symbolSize="16dp" />
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="@string/detail_comment_rules"
-                                android:textAppearance="@style/TextAppearance.Sigap.BodyS"
-                                android:textColor="@color/sigap_ink_3" />
-                        </LinearLayout>
-                    </LinearLayout>
-                </LinearLayout>
             </LinearLayout>
-
-            <!-- Riwayat perubahan -->
-            <LinearLayout
-                android:id="@+id/detail_changes"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <include
-                    android:id="@+id/detail_changes_head"
-                    layout="@layout/sigap_view_section_head" />
-
-                <LinearLayout
-                    android:id="@+id/detail_change_list"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/sigap_space_3"
-                    android:background="@drawable/sigap_bg_card_lg"
-                    android:orientation="vertical"
-                    android:padding="@dimen/sigap_space_4" />
-
-                <id.sigapri.designsystem.view.SigapButton
-                    android:id="@+id/detail_changes_toggle"
-                    style="@style/Widget.Sigap.Button.Text"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="-12dp"
-                    android:layout_marginTop="@dimen/sigap_space_3" />
-            </LinearLayout>
-
-            <id.sigapri.designsystem.view.SigapButton
-                android:id="@+id/detail_mismatch"
-                style="@style/Widget.Sigap.Button.Text"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="-12dp"
-                android:text="@string/detail_mismatch"
-                app:symbol="call_split" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
@@ -614,12 +449,13 @@
     </ScrollView>
 
     <!-- Top bar kaca + bar petugas + banner offline -->
+    <!-- Top bar padat (Keputusan #34): kaca 94% membuat isi yang lewat di belakang status bar terbaca bertumpuk. -->
     <LinearLayout
         android:id="@+id/detail_top"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="top"
-        android:background="@color/sigap_glass_fallback"
+        android:background="@color/sigap_paper"
         android:orientation="vertical">
 
         <com.google.android.material.appbar.MaterialToolbar
@@ -649,7 +485,33 @@
             android:visibility="invisible" />
     </LinearLayout>
 
-    <!-- Bilah aksi bawah (warga / petugas) -->
+    <!-- Salinan pengalih yang menempel di bawah top bar saat pengalih asli tergulir keluar.
+         Terpisah dari detail_top agar tinggi top bar (padding isi) tidak berubah saat muncul. -->
+    <LinearLayout
+        android:id="@+id/detail_sticky_tabs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:background="@color/sigap_glass_fallback"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <id.sigapri.designsystem.view.HomeToggleView
+            android:id="@+id/detail_tabs_sticky"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/sigap_space_4"
+            android:layout_marginTop="@dimen/sigap_space_1"
+            android:layout_marginEnd="@dimen/sigap_space_4"
+            android:layout_marginBottom="@dimen/sigap_space_2" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/sigap_layout_hairline"
+            android:background="@color/sigap_glass_hairline" />
+    </LinearLayout>
+
+    <!-- Bilah aksi bawah tab Informasi (warga / petugas) -->
     <LinearLayout
         android:id="@+id/detail_action_bar"
         android:layout_width="match_parent"
@@ -698,16 +560,97 @@
         </id.sigapri.designsystem.view.ButtonRowLayout>
     </LinearLayout>
 
-    <!-- Petugas: "Pisahkan laporan" melayang (bayangan elev-2, visual-diff V72) -->
-    <id.sigapri.designsystem.view.SigapButton
-        android:id="@+id/detail_split"
-        style="@style/Widget.Sigap.Button.Tonal"
-        android:layout_width="wrap_content"
+    <!-- Penulis komentar menempel di bawah tab Komentar (menggantikan bilah aksi) -->
+    <LinearLayout
+        android:id="@+id/detail_composer_bar"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_marginEnd="@dimen/sigap_space_4"
-        android:elevation="3dp"
-        android:text="@string/officer_split_button"
-        android:visibility="gone"
-        app:symbol="call_split" />
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_glass_bar_bottom"
+        android:divider="@drawable/space_v8"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/sigap_space_4"
+        android:paddingTop="@dimen/sigap_layout_action_bar_top"
+        android:paddingEnd="@dimen/sigap_space_4"
+        android:paddingBottom="@dimen/sigap_space_3"
+        android:showDividers="middle"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/detail_comment_problem"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="assertive"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <id.sigapri.designsystem.view.SigapIconView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/sigap_layout_gap_6"
+                android:textColor="@color/sigap_error"
+                app:symbol="error"
+                app:symbolSize="16dp" />
+
+            <TextView
+                android:id="@+id/detail_comment_problem_text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                android:textColor="@color/sigap_error" />
+        </LinearLayout>
+
+        <id.sigapri.designsystem.view.SigapTextArea
+            android:id="@+id/detail_comment_input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/detail_comment_placeholder"
+            android:minLines="1"
+            app:fieldHelper="@string/detail_comment_helper" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/detail_comment_anon"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/sigap_space_2"
+                android:layout_weight="1"
+                android:background="@drawable/sigap_bg_tonal_pill"
+                android:gravity="center_vertical"
+                android:minHeight="@dimen/sigap_touch_min"
+                android:orientation="horizontal">
+
+                <id.sigapri.designsystem.view.SigapIconView
+                    android:id="@+id/detail_comment_anon_icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/sigap_space_2"
+                    android:textColor="@color/sigap_ink_2"
+                    app:symbolSize="18dp" />
+
+                <TextView
+                    android:id="@+id/detail_comment_anon_text"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                    android:textColor="@color/sigap_ink_2" />
+            </LinearLayout>
+
+            <id.sigapri.designsystem.view.SigapButton
+                android:id="@+id/detail_comment_send"
+                style="@style/Widget.Sigap.Button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/detail_comment_send"
+                app:symbol="send" />
+        </LinearLayout>
+    </LinearLayout>
+
 </FrameLayout>

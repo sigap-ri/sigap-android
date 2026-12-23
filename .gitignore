@@ -27,6 +27,8 @@ android/.idea/*
 *.iml
 
 # ---- Android / Gradle ----
+# Cache Gradle (juga yang terbuat di root bila Gradle pernah dijalankan dari folder repo)
+.gradle/
 android/.gradle/
 android/build/
 android/**/build/

@@ -39,7 +39,7 @@ import java.time.LocalDate
 import id.sigapri.designsystem.R as DsR
 
 /**
- * Notifikasi (notifications.jsx; padanan `NotificationsScreen` Compose): dikelompokkan per hari, ketuk = tandai dibaca
+ * Notifikasi (notifications.jsx): dikelompokkan per hari, ketuk = tandai dibaca
  * lalu buka kejadian / sheet "Masih terjadi?" di Beranda. Option menu = tandai semua dibaca + pengaturan (S6 [T1]).
  * Daftar = RecyclerView multi-tipe (S5).
  */

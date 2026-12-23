@@ -13,6 +13,14 @@
         "body": "Tinggi muka air Pos Manggarai berstatus Siaga 2. Warga bantaran Kali Ciliwung di Kampung Melayu dan Bukit Duri diimbau bersiap mengungsi. Posko pengungsian dibuka di GOR Jatinegara.",
         "published_at": "2026-09-26T08:20:00.000Z",
         "source_url": null
+      },
+      {
+        "id": "cc3c8b32-34f4-4c7d-bb58-16b1288fe97b",
+        "agency": "BPBD DKI Jakarta",
+        "title": null,
+        "body": "Tim BPBD sudah di lokasi dengan dua perahu karet. Evakuasi didahulukan untuk lansia, ibu hamil, dan anak-anak di RT 04 dan RT 05.",
+        "published_at": "2026-09-26T07:05:00.000Z",
+        "source_url": null
       }
     ],
     "ai_summary": {
@@ -46,6 +54,33 @@
         "text": "Kendaraan dialihkan petugas ke Jl. Otista Raya.",
         "reported_at": "2026-09-26T08:58:00.000Z",
         "received_at": "2026-09-26T08:58:00.000Z",
+        "photo_count": 0
+      },
+      {
+        "id": "3143cd70-af6b-4f3b-bd75-edfacb3d8cf9",
+        "display_name": "Bayu P.",
+        "distance_m": 180,
+        "text": "Air di depan Terminal Kampung Melayu sekitar 60 cm. Angkot berhenti beroperasi.",
+        "reported_at": "2026-09-26T08:40:00.000Z",
+        "received_at": "2026-09-26T08:40:00.000Z",
+        "photo_count": 1
+      },
+      {
+        "id": "1abc7ca7-d72c-42d4-80da-8ec1cc3ae62c",
+        "display_name": "Lestari N.",
+        "distance_m": 520,
+        "text": "Gang Kampung Pulo tergenang selutut. Lansia mulai dipindahkan ke masjid.",
+        "reported_at": "2026-09-26T09:10:00.000Z",
+        "received_at": "2026-09-26T09:25:00.000Z",
+        "photo_count": 2
+      },
+      {
+        "id": "8c878e9f-fb5c-49f7-a8b2-732d5b3154e8",
+        "display_name": "Warga (anonim)",
+        "distance_m": 300,
+        "text": "Listrik di RT 05 dipadamkan sementara demi keamanan.",
+        "reported_at": "2026-09-26T09:35:00.000Z",
+        "received_at": "2026-09-26T09:35:00.000Z",
         "photo_count": 0
       }
     ],
@@ -89,6 +124,26 @@
         "created_at": "2026-09-26T10:18:00.000Z",
         "helpful_count": 8,
         "author_distance_m": 300
+      },
+      {
+        "id": "b5841657-a856-4920-9a0c-dbb5c1d0d7fc",
+        "author_type": "citizen",
+        "display_name": "Rudi H.",
+        "agency": null,
+        "text": "Perahu karet sudah sampai di mulut gang Kampung Pulo. Yang perlu dievakuasi kumpul di sana.",
+        "created_at": "2026-09-26T09:55:00.000Z",
+        "helpful_count": 15,
+        "author_distance_m": 200
+      },
+      {
+        "id": "10962602-85fa-4ac1-b504-8651699da3c4",
+        "author_type": "citizen",
+        "display_name": "Warga (anonim)",
+        "agency": null,
+        "text": "Terima kasih infonya, saya putar lewat Jl. Otista.",
+        "created_at": "2026-09-26T10:12:00.000Z",
+        "helpful_count": 1,
+        "author_distance_m": 900
       }
     ],
     "changes": [
@@ -181,7 +236,18 @@
       }
     ],
     "comments": [],
-    "changes": [],
+    "changes": [
+      {
+        "id": "f94ce921-bf49-4348-9ff9-8af0b1662d8a",
+        "occurred_at": "2026-09-26T09:40:00.000Z",
+        "actor_type": "system",
+        "actor_display": "Sistem SIGAP",
+        "official": false,
+        "kind": "create",
+        "action": "Kejadian dibuat dari 1 laporan warga",
+        "reason": null
+      }
+    ],
     "media": [],
     "merged_from": null
   },
@@ -224,9 +290,58 @@
         "reported_at": "2026-09-26T09:45:00.000Z",
         "received_at": "2026-09-26T09:45:00.000Z",
         "photo_count": 0
+      },
+      {
+        "id": "11537b6b-9463-465d-b492-89dead66f1ff",
+        "display_name": "Yusuf R.",
+        "distance_m": 120,
+        "text": "Api merambat ke atap rumah sebelah. Warga menyiram dari luar sambil menunggu damkar.",
+        "reported_at": "2026-09-26T09:25:00.000Z",
+        "received_at": "2026-09-26T09:25:00.000Z",
+        "photo_count": 2
+      },
+      {
+        "id": "de727fb2-ff97-45a8-96fd-672aa4eb7208",
+        "display_name": "Nadia F.",
+        "distance_m": 400,
+        "text": "Asap hitam terlihat dari Jl. Matraman Raya.",
+        "reported_at": "2026-09-26T09:58:00.000Z",
+        "received_at": "2026-09-26T09:58:00.000Z",
+        "photo_count": 0
       }
     ],
-    "comments": [],
+    "comments": [
+      {
+        "id": "f9d5a1b7-82ff-495e-a0e1-73a4b638908d",
+        "author_type": "agency",
+        "display_name": null,
+        "agency": "Damkar Jakarta Timur",
+        "text": "Jl. Tegalan ditutup sementara untuk unit pemadam. Mohon tidak mendekat dan beri jalan untuk mobil damkar.",
+        "created_at": "2026-09-26T09:40:00.000Z",
+        "helpful_count": 21,
+        "author_distance_m": null
+      },
+      {
+        "id": "3d2eb328-324c-4d8e-b82c-4e3bb5d5f79a",
+        "author_type": "citizen",
+        "display_name": "Yusuf R.",
+        "agency": null,
+        "text": "Rumah di kiri-kanan sudah dikosongkan, semua penghuni sudah keluar.",
+        "created_at": "2026-09-26T09:45:00.000Z",
+        "helpful_count": 5,
+        "author_distance_m": 150
+      },
+      {
+        "id": "0903816b-dce2-4e1a-8a6f-283dc58bcf83",
+        "author_type": "citizen",
+        "display_name": "Warga (anonim)",
+        "agency": null,
+        "text": "Jl. Matraman arah Jatinegara macet karena mobil damkar lewat.",
+        "created_at": "2026-09-26T09:52:00.000Z",
+        "helpful_count": 3,
+        "author_distance_m": 700
+      }
+    ],
     "changes": [
       {
         "id": "e72d8973-0709-4ddb-9c00-19c45f7e34c0",
@@ -302,9 +417,48 @@
         "reported_at": "2026-09-26T09:48:00.000Z",
         "received_at": "2026-09-26T09:48:00.000Z",
         "photo_count": 0
+      },
+      {
+        "id": "da05736d-af5b-46b3-b0c6-34ca050897e6",
+        "display_name": "Teguh S.",
+        "distance_m": 140,
+        "text": "Air masuk ke halaman sekolah, murid dipulangkan lebih awal.",
+        "reported_at": "2026-09-26T08:20:00.000Z",
+        "received_at": "2026-09-26T08:20:00.000Z",
+        "photo_count": 1
+      },
+      {
+        "id": "1fe6f046-fb31-498a-9dea-fef241fbeea6",
+        "display_name": "Warga (anonim)",
+        "distance_m": 320,
+        "text": "Genangan mulai turun di ujung jalan, tapi tengah jalan masih dalam.",
+        "reported_at": "2026-09-26T09:40:00.000Z",
+        "received_at": "2026-09-26T10:02:00.000Z",
+        "photo_count": 0
       }
     ],
-    "comments": [],
+    "comments": [
+      {
+        "id": "64d1f152-8c30-44f6-aec4-a9bb895a069e",
+        "author_type": "agency",
+        "display_name": null,
+        "agency": "BPBD DKI Jakarta",
+        "text": "Pompa portabel dikirim ke Jl. Kemanggisan Raya. Hindari melintas sampai air turun.",
+        "created_at": "2026-09-26T09:20:00.000Z",
+        "helpful_count": 18,
+        "author_distance_m": null
+      },
+      {
+        "id": "7097961d-53cf-45cc-aecb-88f2f6d09668",
+        "author_type": "citizen",
+        "display_name": "Fitri A.",
+        "agency": null,
+        "text": "Musala di gang 3 dibuka untuk warga yang rumahnya kemasukan air.",
+        "created_at": "2026-09-26T09:48:00.000Z",
+        "helpful_count": 4,
+        "author_distance_m": 250
+      }
+    ],
     "changes": [],
     "media": [
       {
@@ -332,5 +486,709 @@
     "merged_from": {
       "title": "Genangan Jl. Kemanggisan Ilir"
     }
+  },
+  "a1a30798-f03e-40e1-b054-793fe8194d41": {
+    "guidance": {
+      "text": "Jauhi tepi tebing Kali Ciliwung · tanah masih labil",
+      "agency": "BPBD DKI Jakarta",
+      "issued_at": "2026-09-26T07:20:00.000Z"
+    },
+    "official_updates": [
+      {
+        "id": "41a67f4c-a8a8-48c7-9388-17710b1024ee",
+        "agency": "BPBD DKI Jakarta",
+        "title": null,
+        "body": "Garis pembatas dipasang di sepanjang tebing RW 02 Bali Mester. Tiga rumah di tepi tebing dikosongkan sementara; penghuninya menumpang di rumah kerabat.",
+        "published_at": "2026-09-26T07:20:00.000Z",
+        "source_url": null
+      }
+    ],
+    "ai_summary": {
+      "summary": "Tebing sepanjang sekitar 8 meter turun ke arah kali. Tidak ada rumah yang terdampak langsung. Warga diminta menjauh dari bibir tebing.",
+      "generated_at": "2026-09-26T09:30:00.000Z",
+      "basis_report_count": 4
+    },
+    "reports": [
+      {
+        "id": "04e41832-5fef-42bf-b85b-3e5c1b54807a",
+        "display_name": "Agus M.",
+        "distance_m": 300,
+        "text": "Tanah tebing di belakang rumah warga RW 02 runtuh sekitar 5 meter dan menimpa pagar.",
+        "reported_at": "2026-09-26T06:30:00.000Z",
+        "received_at": "2026-09-26T06:30:00.000Z",
+        "photo_count": 1
+      },
+      {
+        "id": "eb511605-81a1-4d17-8f23-40a2afb39d94",
+        "display_name": "Nur A.",
+        "distance_m": 450,
+        "text": "Ada retakan baru di jalan setapak dekat tebing.",
+        "reported_at": "2026-09-26T06:55:00.000Z",
+        "received_at": "2026-09-26T06:55:00.000Z",
+        "photo_count": 0
+      },
+      {
+        "id": "57b1409f-b76f-4963-840c-85246e0a9ad3",
+        "display_name": "Teguh S.",
+        "distance_m": 250,
+        "text": "Warga memasang terpal di bagian tebing yang terbuka supaya tidak terkena hujan.",
+        "reported_at": "2026-09-26T07:10:00.000Z",
+        "received_at": "2026-09-26T07:10:00.000Z",
+        "photo_count": 0
+      },
+      {
+        "id": "696cc52f-1069-4d68-bed8-d36da84180d0",
+        "display_name": "Warga (anonim)",
+        "distance_m": 600,
+        "text": "Tidak ada longsor susulan sejak siang, tapi tanahnya masih basah.",
+        "reported_at": "2026-09-26T07:30:00.000Z",
+        "received_at": "2026-09-26T07:30:00.000Z",
+        "photo_count": 0
+      }
+    ],
+    "comments": [
+      {
+        "id": "c296b4c6-5fd0-47c3-a3d4-ff5d083539f1",
+        "author_type": "citizen",
+        "display_name": "Dewi K.",
+        "agency": null,
+        "text": "Anak-anak tolong jangan main di dekat tebing dulu ya.",
+        "created_at": "2026-09-26T07:40:00.000Z",
+        "helpful_count": 6,
+        "author_distance_m": 400
+      },
+      {
+        "id": "cf528578-2f5c-4bfe-9f84-1d8dd416692b",
+        "author_type": "citizen",
+        "display_name": "Warga (anonim)",
+        "agency": null,
+        "text": "Jalan setapak ke Bukit Duri masih bisa dilewati?",
+        "created_at": "2026-09-26T08:05:00.000Z",
+        "helpful_count": 1,
+        "author_distance_m": 1100
+      }
+    ],
+    "changes": [
+      {
+        "id": "1e7fba3d-e5ae-4112-b942-41e4088a178e",
+        "occurred_at": "2026-09-26T07:30:00.000Z",
+        "actor_type": "system",
+        "actor_display": "Sistem SIGAP · aturan otomatis",
+        "official": false,
+        "kind": "status",
+        "action": "Status diubah Berlangsung → Mereda",
+        "reason": "3 pelapor menjawab sudah selesai"
+      },
+      {
+        "id": "3b701510-ea35-4aee-ae72-4c2c3dd54784",
+        "occurred_at": "2026-09-26T07:20:00.000Z",
+        "actor_type": "agency",
+        "actor_display": "BPBD DKI Jakarta · Andi P.",
+        "official": true,
+        "kind": "update",
+        "action": "Update resmi diterbitkan",
+        "reason": null
+      },
+      {
+        "id": "f5f8e41c-e725-426f-a881-d30043872cf2",
+        "occurred_at": "2026-09-26T06:58:00.000Z",
+        "actor_type": "system",
+        "actor_display": "Sistem SIGAP · aturan otomatis",
+        "official": false,
+        "kind": "status",
+        "action": "Status diubah Belum terkonfirmasi → Berlangsung",
+        "reason": "tiga akun berbeda melapor atau mengonfirmasi dalam radius 500 m"
+      },
+      {
+        "id": "3d5169a1-1f00-4250-94aa-9d1954521369",
+        "occurred_at": "2026-09-26T06:30:00.000Z",
+        "actor_type": "system",
+        "actor_display": "Sistem SIGAP",
+        "official": false,
+        "kind": "create",
+        "action": "Kejadian dibuat dari 1 laporan warga",
+        "reason": null
+      }
+    ],
+    "media": [
+      {
+        "id": "ce721a53-54b0-4de5-b526-ad3cb9802ffc",
+        "kind": "photo",
+        "sensitive": false,
+        "captured_at": "2026-09-26T06:32:00.000Z",
+        "reporter_name": "Agus M."
+      }
+    ],
+    "merged_from": null
+  },
+  "266fe069-71a6-4a58-8a56-475721e1e52d": {
+    "guidance": null,
+    "official_updates": [],
+    "ai_summary": null,
+    "reports": [
+      {
+        "id": "c2bfb526-80ca-4e55-a3a9-bb6ca7bbf402",
+        "display_name": "Siti R.",
+        "distance_m": 120,
+        "text": "Air setinggi mata kaki di depan Pasar Bidara Cina.",
+        "reported_at": "2026-09-26T07:30:00.000Z",
+        "received_at": "2026-09-26T07:30:00.000Z",
+        "photo_count": 0
+      },
+      {
+        "id": "bd227224-fc4e-4f0d-b49a-67bece02f21f",
+        "display_name": "Hadi W.",
+        "distance_m": 200,
+        "text": "Selokan meluap, genangan sekitar 30 cm di Jl. Bidara Raya.",
+        "reported_at": "2026-09-26T07:52:00.000Z",
+        "received_at": "2026-09-26T07:52:00.000Z",
+        "photo_count": 0
+      },
+      {
+        "id": "3c1f52f1-27a3-4f76-bfbd-c0a55cc734da",
+        "display_name": "Warga (anonim)",
+        "distance_m": 350,
+        "text": "Mobil masih bisa lewat pelan-pelan.",
+        "reported_at": "2026-09-26T08:10:00.000Z",
+        "received_at": "2026-09-26T08:34:00.000Z",
+        "photo_count": 0
+      },
+      {
+        "id": "66323e17-f21b-4782-917e-8d73a1d0bf8e",
+        "display_name": "Maya L.",
+        "distance_m": 90,
+        "text": "Air mulai surut, tinggal genangan kecil di dekat masjid.",
+        "reported_at": "2026-09-26T08:30:00.000Z",
+        "received_at": "2026-09-26T08:30:00.000Z",
+        "photo_count": 0
+      }
+    ],
+    "comments": [],
+    "changes": [
+      {
+        "id": "88fdd80d-5ed7-493f-b304-e7cf89a097d3",
+        "occurred_at": "2026-09-26T09:30:00.000Z",
+        "actor_type": "system",
+        "actor_display": "Sistem SIGAP · aturan otomatis",
+        "official": false,
+        "kind": "status",
+        "action": "Status diubah Berlangsung → Mereda",
+        "reason": "3 pelapor menjawab sudah selesai"
+      },
+      {
+        "id": "ba8ce7e9-2fba-4a82-b19a-e283034c9bdb",
+        "occurred_at": "2026-09-26T07:50:00.000Z",
+        "actor_type": "system",
+        "actor_display": "Sistem SIGAP",
+        "official": false,
+        "kind": "merge",
+        "action": "4 laporan baru digabung ke kejadian ini",
+        "reason": null
+      },
+      {
+        "id": "2bb8e77b-aeb1-4f87-8d8f-d7ee2c293bdf",
+        "occurred_at": "2026-09-26T07:45:00.000Z",
+        "actor_type": "system",
+        "actor_display": "Sistem SIGAP · aturan otomatis",
+        "official": false,
+        "kind": "status",
+        "action": "Status diubah Belum terkonfirmasi → Berlangsung",
+        "reason": "tiga akun berbeda melapor atau mengonfirmasi dalam radius 500 m"
+      },
+      {
+        "id": "7597948e-a13b-4005-a992-7e86076493c2",
+        "occurred_at": "2026-09-26T07:30:00.000Z",
+        "actor_type": "system",
+        "actor_display": "Sistem SIGAP",
+        "official": false,
+        "kind": "create",
+        "action": "Kejadian dibuat dari 1 laporan warga",
+        "reason": null
+      }
+    ],
+    "media": [],
+    "merged_from": null
+  },
+  "b16c81e8-5c7b-432a-9d49-fed8afa55963": {
+    "guidance": null,
+    "official_updates": [],
+    "ai_summary": {
+      "summary": "Pohon menutup satu lajur arah Salemba. Kendaraan dialihkan petugas. Belum ada petugas pemotong pohon di lokasi.",
+      "generated_at": "2026-09-26T10:12:00.000Z",
+      "basis_report_count": 3
+    },
+    "reports": [
+      {
+        "id": "863e8175-ca90-4870-85ff-334f0ff2ab1d",
+        "display_name": "Andre K.",
+        "distance_m": 60,
+        "text": "Pohon angsana tumbang menutup separuh jalur arah Jatinegara.",
+        "reported_at": "2026-09-26T08:30:00.000Z",
+        "received_at": "2026-09-26T08:30:00.000Z",
+        "photo_count": 2
+      },
+      {
+        "id": "94d36245-f247-421a-86c5-1230f160f41b",
+        "display_name": "Warga (anonim)",
+        "distance_m": 150,
+        "text": "Kabel listrik ikut tertarik, jangan mendekat.",
+        "reported_at": "2026-09-26T08:42:00.000Z",
+        "received_at": "2026-09-26T08:42:00.000Z",
+        "photo_count": 0
+      },
+      {
+        "id": "670470a1-6944-422c-8ef6-410a0160e11e",
+        "display_name": "Putri A.",
+        "distance_m": 300,
+        "text": "Petugas mulai memotong batang pohon.",
+        "reported_at": "2026-09-26T09:20:00.000Z",
+        "received_at": "2026-09-26T09:20:00.000Z",
+        "photo_count": 0
+      }
+    ],
+    "comments": [
+      {
+        "id": "1bf27781-7b34-40f5-bcef-1a20390aaeb6",
+        "author_type": "citizen",
+        "display_name": "Bagas Y.",
+        "agency": null,
+        "text": "Lajur kanan sudah bisa dilewati motor.",
+        "created_at": "2026-09-26T09:35:00.000Z",
+        "helpful_count": 7,
+        "author_distance_m": 500
+      }
+    ],
+    "changes": [
+      {
+        "id": "ac2991f4-69ea-4c4f-8bef-52e534848e19",
+        "occurred_at": "2026-09-26T08:48:00.000Z",
+        "actor_type": "system",
+        "actor_display": "Sistem SIGAP · aturan otomatis",
+        "official": false,
+        "kind": "status",
+        "action": "Status diubah Belum terkonfirmasi → Berlangsung",
+        "reason": "tiga akun berbeda melapor atau mengonfirmasi dalam radius 500 m"
+      },
+      {
+        "id": "258754af-f326-40dc-a717-c21a9ab08fb5",
+        "occurred_at": "2026-09-26T08:30:00.000Z",
+        "actor_type": "system",
+        "actor_display": "Sistem SIGAP",
+        "official": false,
+        "kind": "create",
+        "action": "Kejadian dibuat dari 1 laporan warga",
+        "reason": null
+      }
+    ],
+    "media": [
+      {
+        "id": "266251fb-b5fb-4493-9d45-2bc02c704a19",
+        "kind": "photo",
+        "sensitive": false,
+        "captured_at": "2026-09-26T08:31:00.000Z",
+        "reporter_name": "Andre K."
+      },
+      {
+        "id": "31fc42ba-af5e-4835-8f20-85176f7610df",
+        "kind": "photo",
+        "sensitive": false,
+        "captured_at": "2026-09-26T08:31:00.000Z",
+        "reporter_name": "Andre K."
+      }
+    ],
+    "merged_from": null
+  },
+  "8e46b2f5-0c5c-4e7e-82f6-996b4423a298": {
+    "guidance": null,
+    "official_updates": [
+      {
+        "id": "6abd0af7-a8b9-47ab-bef2-25216f4ba775",
+        "agency": "Damkar Jakarta Timur",
+        "title": null,
+        "body": "Api padam pukul 21.40 dan pendinginan selesai. Tidak ada korban jiwa; dua rumah rusak berat.",
+        "published_at": "2026-09-25T14:45:00.000Z",
+        "source_url": null
+      },
+      {
+        "id": "6263dc86-eb10-4f36-968c-21b3df651c78",
+        "agency": "Damkar Jakarta Timur",
+        "title": null,
+        "body": "Enam unit pemadam dikerahkan ke Jl. Kebon Pala. Warga diminta menjauh dari lokasi.",
+        "published_at": "2026-09-25T12:50:00.000Z",
+        "source_url": null
+      }
+    ],
+    "ai_summary": null,
+    "reports": [
+      {
+        "id": "a79a7d1f-d1c4-43e5-8aca-0ec93a5cb5ab",
+        "display_name": "Warga (anonim)",
+        "distance_m": 80,
+        "text": "Api besar dari rumah di gang belakang Jl. Kebon Pala.",
+        "reported_at": "2026-09-25T12:20:00.000Z",
+        "received_at": "2026-09-25T12:20:00.000Z",
+        "photo_count": 0
+      },
+      {
+        "id": "cee3fbcb-2f43-441c-9c75-dc48966b44d7",
+        "display_name": "Hendra T.",
+        "distance_m": 200,
+        "text": "Asap terlihat sampai Terminal Kampung Melayu.",
+        "reported_at": "2026-09-25T12:35:00.000Z",
+        "received_at": "2026-09-25T12:35:00.000Z",
+        "photo_count": 1
+      },
+      {
+        "id": "b1e1d894-a61b-41d3-b4b8-db2535403eb9",
+        "display_name": "Rina S.",
+        "distance_m": 350,
+        "text": "Api sudah padam, warga mulai kembali ke rumah.",
+        "reported_at": "2026-09-25T14:50:00.000Z",
+        "received_at": "2026-09-25T14:50:00.000Z",
+        "photo_count": 0
+      }
+    ],
+    "comments": [],
+    "changes": [
+      {
+        "id": "3defe28b-97bc-496e-8e1e-559ea5e85cdc",
+        "occurred_at": "2026-09-25T15:05:00.000Z",
+        "actor_type": "agency",
+        "actor_display": "Damkar Jakarta Timur · Rizal H.",
+        "official": true,
+        "kind": "status",
+        "action": "Status diubah Mereda → Selesai",
+        "reason": "pendinginan selesai"
+      },
+      {
+        "id": "ec63e322-46f3-436b-b1d1-906a2ac40700",
+        "occurred_at": "2026-09-25T14:45:00.000Z",
+        "actor_type": "agency",
+        "actor_display": "Damkar Jakarta Timur · Rizal H.",
+        "official": true,
+        "kind": "status",
+        "action": "Status diubah Berlangsung → Mereda",
+        "reason": "api padam"
+      },
+      {
+        "id": "a1a5d8a4-0114-4553-a02d-44275af31ff1",
+        "occurred_at": "2026-09-25T12:40:00.000Z",
+        "actor_type": "agency",
+        "actor_display": "Damkar Jakarta Timur · Rizal H.",
+        "official": true,
+        "kind": "status",
+        "action": "Status diubah Belum terkonfirmasi → Berlangsung",
+        "reason": "unit tiba di lokasi"
+      },
+      {
+        "id": "5deb6e4e-5a25-4bda-84f4-a86814738894",
+        "occurred_at": "2026-09-25T12:20:00.000Z",
+        "actor_type": "system",
+        "actor_display": "Sistem SIGAP",
+        "official": false,
+        "kind": "create",
+        "action": "Kejadian dibuat dari 1 laporan warga",
+        "reason": null
+      }
+    ],
+    "media": [
+      {
+        "id": "c805e0ee-0920-447c-9ce3-77c9c5cef8c7",
+        "kind": "photo",
+        "sensitive": false,
+        "captured_at": "2026-09-25T12:36:00.000Z",
+        "reporter_name": "Hendra T."
+      }
+    ],
+    "merged_from": null
+  },
+  "eb73ce12-76dc-4b06-8abf-fb5ae9fd6b1b": {
+    "guidance": null,
+    "official_updates": [
+      {
+        "id": "dd551b8c-f9dc-4292-a428-fab5888bb66b",
+        "agency": "BPBD DKI Jakarta",
+        "title": null,
+        "body": "Air di Jl. Jatinegara Barat sudah surut. Posko pengungsian GOR Jatinegara ditutup.",
+        "published_at": "2026-09-23T07:20:00.000Z",
+        "source_url": null
+      }
+    ],
+    "ai_summary": null,
+    "reports": [
+      {
+        "id": "73c8afe2-1d45-48d5-b23e-4d9927e5b34f",
+        "display_name": "Dimas A.",
+        "distance_m": 150,
+        "text": "Air naik cepat dari arah kali, sudah sebetis.",
+        "reported_at": "2026-09-22T22:10:00.000Z",
+        "received_at": "2026-09-22T22:10:00.000Z",
+        "photo_count": 0
+      },
+      {
+        "id": "43a94132-3651-42e4-a7f9-6b74cd30bc9b",
+        "display_name": "Rina S.",
+        "distance_m": 250,
+        "text": "Genangan di depan rumah sekitar 40 cm.",
+        "reported_at": "2026-09-22T23:30:00.000Z",
+        "received_at": "2026-09-22T23:30:00.000Z",
+        "photo_count": 0
+      },
+      {
+        "id": "33ed5668-b984-4abd-9354-ea9b97cd2a7b",
+        "display_name": "Warga (anonim)",
+        "distance_m": 400,
+        "text": "Jalan sudah kering, tinggal lumpur.",
+        "reported_at": "2026-09-23T06:50:00.000Z",
+        "received_at": "2026-09-23T06:50:00.000Z",
+        "photo_count": 0
+      }
+    ],
+    "comments": [],
+    "changes": [
+      {
+        "id": "ef8d423d-2596-4bcf-bec4-9941d58b1d22",
+        "occurred_at": "2026-09-23T07:30:00.000Z",
+        "actor_type": "agency",
+        "actor_display": "BPBD DKI Jakarta · Andi P.",
+        "official": true,
+        "kind": "status",
+        "action": "Status diubah Mereda → Selesai",
+        "reason": "air surut di semua titik pantau"
+      },
+      {
+        "id": "af33327b-2f53-4b8d-94c7-3e85caa7d527",
+        "occurred_at": "2026-09-22T22:10:00.000Z",
+        "actor_type": "system",
+        "actor_display": "Sistem SIGAP",
+        "official": false,
+        "kind": "create",
+        "action": "Kejadian dibuat dari 1 laporan warga",
+        "reason": null
+      }
+    ],
+    "media": [],
+    "merged_from": null
+  },
+  "c62cc01b-9f40-4637-a8ed-ff8f1cf6d0e9": {
+    "guidance": null,
+    "official_updates": [],
+    "ai_summary": null,
+    "reports": [
+      {
+        "id": "b0e27dcf-07cf-41b1-b630-fb98bfd3fc23",
+        "display_name": "Bayu P.",
+        "distance_m": 100,
+        "text": "Truk mogok melintang, satu lajur ditutup.",
+        "reported_at": "2026-09-22T00:40:00.000Z",
+        "received_at": "2026-09-22T00:40:00.000Z",
+        "photo_count": 0
+      },
+      {
+        "id": "e99de61c-7a1f-4bf8-b990-3b99fc938f7f",
+        "display_name": "Warga (anonim)",
+        "distance_m": 300,
+        "text": "Truk sudah diderek, jalan kembali normal.",
+        "reported_at": "2026-09-22T02:00:00.000Z",
+        "received_at": "2026-09-22T02:00:00.000Z",
+        "photo_count": 0
+      }
+    ],
+    "comments": [],
+    "changes": [
+      {
+        "id": "55c19b4e-ad97-4492-9650-1f511d1f0202",
+        "occurred_at": "2026-09-22T02:15:00.000Z",
+        "actor_type": "system",
+        "actor_display": "Sistem SIGAP · aturan otomatis",
+        "official": false,
+        "kind": "status",
+        "action": "Status diubah Mereda → Selesai",
+        "reason": "pelapor menjawab sudah selesai"
+      },
+      {
+        "id": "8a36e110-ca3c-4a58-883f-386c86c22b0a",
+        "occurred_at": "2026-09-22T00:40:00.000Z",
+        "actor_type": "system",
+        "actor_display": "Sistem SIGAP",
+        "official": false,
+        "kind": "create",
+        "action": "Kejadian dibuat dari 1 laporan warga",
+        "reason": null
+      }
+    ],
+    "media": [],
+    "merged_from": null
+  },
+  "81216e4e-4f4a-4733-ac49-c05cbcd8877c": {
+    "guidance": null,
+    "official_updates": [
+      {
+        "id": "05088f57-a21b-488b-94a3-122d1900e92a",
+        "agency": "BPBD DKI Jakarta",
+        "title": null,
+        "body": "Tebing sudah diperkuat karung pasir. Warga boleh kembali ke rumah, tetap waspada saat hujan deras.",
+        "published_at": "2026-09-21T01:20:00.000Z",
+        "source_url": null
+      }
+    ],
+    "ai_summary": null,
+    "reports": [
+      {
+        "id": "0b78cd74-6cf8-4cfb-9eec-e752712f97bd",
+        "display_name": "Agus M.",
+        "distance_m": 250,
+        "text": "Tebing longsor setelah hujan deras, menutup jalan setapak.",
+        "reported_at": "2026-09-20T09:00:00.000Z",
+        "received_at": "2026-09-20T09:00:00.000Z",
+        "photo_count": 0
+      },
+      {
+        "id": "0b7d0b55-4b34-440f-b33b-b34251d75536",
+        "display_name": "Warga (anonim)",
+        "distance_m": 500,
+        "text": "Warga gotong royong membersihkan tanah di jalan setapak.",
+        "reported_at": "2026-09-20T10:15:00.000Z",
+        "received_at": "2026-09-20T10:15:00.000Z",
+        "photo_count": 0
+      }
+    ],
+    "comments": [],
+    "changes": [
+      {
+        "id": "e47f1196-a68d-4000-b398-3003d4aa7e62",
+        "occurred_at": "2026-09-21T01:30:00.000Z",
+        "actor_type": "agency",
+        "actor_display": "BPBD DKI Jakarta · Andi P.",
+        "official": true,
+        "kind": "status",
+        "action": "Status diubah Mereda → Selesai",
+        "reason": "tebing sudah diperkuat"
+      },
+      {
+        "id": "5a98a4c3-f1cf-4484-9cdf-1b5e1c60e1c5",
+        "occurred_at": "2026-09-20T09:00:00.000Z",
+        "actor_type": "system",
+        "actor_display": "Sistem SIGAP",
+        "official": false,
+        "kind": "create",
+        "action": "Kejadian dibuat dari 1 laporan warga",
+        "reason": null
+      }
+    ],
+    "media": [],
+    "merged_from": null
+  },
+  "ee7c9bc7-9531-4ab1-b03e-7de706536c74": {
+    "guidance": null,
+    "official_updates": [],
+    "ai_summary": null,
+    "reports": [
+      {
+        "id": "7483afb1-55cf-4ec6-b363-041a5c193b40",
+        "display_name": "Putri A.",
+        "distance_m": 90,
+        "text": "Pohon tumbang menutup trotoar dan sebagian jalan.",
+        "reported_at": "2026-09-19T06:15:00.000Z",
+        "received_at": "2026-09-19T06:15:00.000Z",
+        "photo_count": 0
+      },
+      {
+        "id": "0a45da4c-305a-4844-baf2-7b1594601063",
+        "display_name": "Warga (anonim)",
+        "distance_m": 200,
+        "text": "Pohon sudah dipotong dan diangkut.",
+        "reported_at": "2026-09-19T08:30:00.000Z",
+        "received_at": "2026-09-19T08:30:00.000Z",
+        "photo_count": 0
+      }
+    ],
+    "comments": [],
+    "changes": [
+      {
+        "id": "2a602a5f-c6a3-4c05-930f-14891412e757",
+        "occurred_at": "2026-09-19T08:40:00.000Z",
+        "actor_type": "system",
+        "actor_display": "Sistem SIGAP · aturan otomatis",
+        "official": false,
+        "kind": "status",
+        "action": "Status diubah Mereda → Selesai",
+        "reason": "pelapor menjawab sudah selesai"
+      },
+      {
+        "id": "88dde9d5-fe7e-4633-b833-b913e0e553be",
+        "occurred_at": "2026-09-19T06:15:00.000Z",
+        "actor_type": "system",
+        "actor_display": "Sistem SIGAP",
+        "official": false,
+        "kind": "create",
+        "action": "Kejadian dibuat dari 1 laporan warga",
+        "reason": null
+      }
+    ],
+    "media": [],
+    "merged_from": null
+  },
+  "fddb228c-dbc2-4460-8e34-6af3e79f4e38": {
+    "guidance": null,
+    "official_updates": [],
+    "ai_summary": null,
+    "comments": [],
+    "media": [],
+    "merged_from": null,
+    "reports": [
+      {
+        "id": "93cddaf7-5b4c-40de-acbf-fd08936bdee9",
+        "display_name": "Warga (anonim)",
+        "distance_m": 0,
+        "text": "Ada galian kabel, satu lajur ditutup. Kendaraan antre sampai depan pasar.",
+        "reported_at": "2026-09-25T01:10:00.000Z",
+        "received_at": "2026-09-25T01:10:00.000Z",
+        "photo_count": 0
+      }
+    ],
+    "changes": [
+      {
+        "id": "3c0dd922-27c9-4dff-ab56-8a05439fb414",
+        "occurred_at": "2026-09-25T01:10:00.000Z",
+        "actor_type": "system",
+        "actor_display": "Sistem SIGAP",
+        "official": false,
+        "kind": "create",
+        "action": "Kejadian dibuat dari 1 laporan warga",
+        "reason": null
+      }
+    ]
+  },
+  "305ad142-8610-451b-9c71-d95a605e454f": {
+    "guidance": null,
+    "official_updates": [],
+    "ai_summary": null,
+    "comments": [],
+    "media": [],
+    "merged_from": null,
+    "reports": [
+      {
+        "id": "35f6814c-c038-4b9a-b4f8-8e3517359831",
+        "display_name": "Warga (anonim)",
+        "distance_m": 0,
+        "text": "Asap tebal dari deretan kios dekat pasar bunga.",
+        "reported_at": "2026-09-25T14:30:00.000Z",
+        "received_at": "2026-09-25T14:30:00.000Z",
+        "photo_count": 0
+      }
+    ],
+    "changes": [
+      {
+        "id": "145f1d74-99b2-4af2-bd04-2b828a76e625",
+        "occurred_at": "2026-09-25T14:30:00.000Z",
+        "actor_type": "system",
+        "actor_display": "Sistem SIGAP",
+        "official": false,
+        "kind": "create",
+        "action": "Kejadian dibuat dari 1 laporan warga",
+        "reason": null
+      }
+    ]
   }
 }

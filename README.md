@@ -6,7 +6,7 @@ Repo ini berisi dua frontend:
 - **Aplikasi Android** untuk warga dan petugas instansi (`android/`).
 - **Panel moderasi web** untuk moderator, petugas, dan admin (`admin/`).
 
-Branch kerja frontend: **`fe-dev`**.
+Branch kerja frontend: **`frontend_2`**.
 
 ---
 
@@ -21,9 +21,9 @@ Branch kerja frontend: **`fe-dev`**.
 
 ### Ambil kode
 ```bash
-git clone -b fe-dev https://github.com/MikailMuh/SigapRI.git
+git clone -b frontend_2 https://github.com/MikailMuh/SigapRI.git
 ```
-Atau di Android Studio: **File › New › Project from Version Control**, tempel URL di atas, lalu pindah ke branch `fe-dev` (klik nama branch di kiri atas).
+Atau di Android Studio: **File › New › Project from Version Control**, tempel URL di atas, lalu pindah ke branch `frontend_2` (klik nama branch di kiri atas).
 
 ### Jalankan aplikasi Android
 1. Android Studio › **File › Open…** › pilih folder **`SigapRI/android`** (bukan folder di atasnya).
@@ -36,6 +36,7 @@ Atau di Android Studio: **File › New › Project from Version Control**, tempe
 Varian `mockDebug` memakai data tiruan, jadi **tidak butuh backend atau kredensial apa pun**.
 - Masuk: nomor HP bebas, kode OTP apa saja kecuali `000000` (`000000` = contoh kode salah).
 - **Menu debug** ada di tab **Profil › Menu debug (mock)**: ganti jaringan (offline/lambat/putus-putus), peran (warga/BPBD/Damkar), lokasi, kirim notifikasi contoh, tampilkan "Masih terjadi?" dan pengingat pelapor.
+- Ke-14 kejadian contoh punya Detail lengkap (imbauan, Informasi Resmi, laporan warga, komentar, riwayat, foto) untuk menguji layar Detail. Data tambahannya ada di `tools/fixtures/extra-details.json`.
 
 Panduan lengkap dan masalah umum: [`docs/menjalankan-di-android-studio.md`](docs/menjalankan-di-android-studio.md).
 
@@ -58,8 +59,8 @@ Kedua file itu **tidak pernah di-commit** (sudah di `.gitignore`). Jangan pernah
 
 ## 2. Alur kerja harian
 
-1. Ambil perubahan terbaru dari `fe-dev`. Di Android Studio: **Git › Pull** (atau `git pull`).
-2. Buat branch dari `fe-dev` untuk pekerjaanmu, misalnya `fe/form-lapor`: klik nama branch › **New Branch**.
+1. Ambil perubahan terbaru dari `frontend_2`. Di Android Studio: **Git › Pull** (atau `git pull`).
+2. Buat branch dari `frontend_2` untuk pekerjaanmu, misalnya `fe/form-lapor`: klik nama branch › **New Branch**.
 3. Kerjakan, lalu **cek sebelum commit** dari folder repo (Terminal Android Studio, PowerShell):
    ```powershell
    .\scripts\gw.ps1 check
@@ -68,10 +69,10 @@ Kedua file itu **tidak pernah di-commit** (sudah di `.gitignore`). Jangan pernah
    npm --prefix admin run check
    ```
    Di macOS/Linux, ganti perintah pertama dengan `cd android && ./gradlew check`.
-4. Commit (**Ctrl+K**), push (**Ctrl+Shift+K**), lalu buat **Pull Request ke `fe-dev`** di GitHub.
+4. Commit (**Ctrl+K**), push (**Ctrl+Shift+K**), lalu buat **Pull Request ke `frontend_2`** di GitHub.
 5. CI GitHub (tab **Actions**) menjalankan cek yang sama untuk setiap push dan PR. Merge hanya kalau hijau.
 
-Mengubah tampilan dengan sengaja? Rekam ulang screenshot uji: `.\scripts\gw.ps1 :app:recordRoborazziMockDebug :designsystem:recordRoborazziDebug`, lalu ikut commit PNG yang berubah.
+Mengubah tampilan dengan sengaja? Catat perbedaannya dari design di `docs/visual-diff.md` dan keputusannya di `CLAUDE.md`. (Uji screenshot View dengan Roborazzi belum ada, lihat `docs/rencana-xml.md` X10.)
 
 Kalau `design/` berubah (token, data contoh, daftar layar): jalankan `node tools/generate.mjs`, lalu cek seperti di atas.
 
@@ -79,17 +80,32 @@ Kalau `design/` berubah (token, data contoh, daftar layar): jalankan `node tools
 
 ## 3. Progres
 
+Perkiraan progres frontend: **±78%**. Tampilan dan alur di varian mock hampir selesai; sambungan ke backend asli dan uji di HP sungguhan yang paling banyak tersisa.
+
 | Bagian | Status |
 |---|---|
-| Design system: tema + 46 komponen | Selesai |
+| Design system: tema + komponen (XML/View) | Selesai |
 | Data, offline (outbox), mock | Selesai |
-| 66 layar aplikasi | Selesai, diuji di emulator |
-| Panel moderasi web (7 bagian, 3 peran) | Selesai |
+| 66 layar aplikasi | Selesai, port ke layout XML (Keputusan #31), dicoba di emulator |
+| Panel moderasi web (7 bagian, 3 peran) | Selesai dengan data tiruan |
 | Audit akhir | Lulus, lihat [`docs/audit-akhir.md`](docs/audit-akhir.md) |
-| **Backend Supabase** | Skema berupa **usulan** di `supabase/`, sedang disiapkan. Aplikasi memakai data tiruan sampai siap |
+| Perbaikan UI/UX Desember 2026 | Selesai di kode, belum semuanya di-build (lihat di bawah) |
+| **Backend** | Kode prod (Retrofit + Gson ke Supabase) ada, belum pernah dicoba ke server asli. Skema masih **usulan** di `supabase/` |
 | Notifikasi push dari server | Belum, butuh proyek Firebase |
+| Uji screenshot View (Roborazzi) | Belum |
 | Uji di HP sungguhan | Belum |
 | Fitur "Saya aman" | Dibekukan (saklar `safetyCheck` di `core/.../settings/Settings.kt`) |
+
+Perubahan UI terbaru (rincian di `CLAUDE.md` Keputusan #32–#41 dan `docs/visual-diff.md` V93–V115):
+- **Detail** dipisah Informasi | Komentar dan dipangkas; komentar dengan penanda "Di sekitar lokasi", snackbar "Saya lihat" + Batalkan.
+- **Garis kartu lebih tegas** (`line-strong`), metadata 14 sp lebih gelap, foto bukti lebar penuh di Feed.
+- **OTP terisi otomatis** (SMS User Consent API) dan getar halus saat Kirim Laporan / "Saya lihat".
+- **Pengaturan notifikasi & Privasi** bergaya kartu SIGAP (tetap Preference library).
+- **Beranda**: daftar "Kejadian di sekitarmu" dikelompokkan per status dalam kartu padat; jarak dan waktu di kanan.
+- **Tag status** gaya "rona lembut": Berlangsung tidak lagi mirip tombol aksi, teks 13 sp.
+- **Layar pembuka**: logo sigapRI + tagline "Banyak laporan, satu gambaran." di tengah layar.
+- **Profil**: tanpa logo dan nomor versi di bagian bawah.
+- Dead code, resource, dan dependency yang tidak dipakai sudah dibersihkan.
 
 Riwayat kerja dan keputusan: [`docs/progress.md`](docs/progress.md) dan bagian "Keputusan tambahan" di [`CLAUDE.md`](CLAUDE.md).
 
@@ -98,7 +114,7 @@ Riwayat kerja dan keputusan: [`docs/progress.md`](docs/progress.md) dan bagian "
 ## 4. Isi folder
 
 ```
-android/      Aplikasi Android (Kotlin + Jetpack Compose)
+android/      Aplikasi Android (Kotlin + layout XML / View system)
 admin/        Panel moderasi web (React + TypeScript + Vite)
 design/       Design system & prototipe dari tim desain: sumber kebenaran, JANGAN diubah
 supabase/     Usulan skema database + data contoh
@@ -108,6 +124,7 @@ config/       Daftar kata terlarang (dicek otomatis)
 scripts/      gw.ps1: menjalankan Gradle dengan JDK bawaan Android Studio (Windows)
 .github/      CI GitHub Actions
 CLAUDE.md     Aturan proyek: visual, produk, bahasa, keputusan
+MATERI_MTS.md Materi mata kuliah MTS yang wajib dipakai di kode Android (Activity, XML, RecyclerView, Fragment, Preference, Retrofit)
 ```
 
 ## 5. Memahami kode Android
@@ -116,14 +133,14 @@ Tiga modul, ketergantungan satu arah `app → core → designsystem`:
 
 | Modul | Isi |
 |---|---|
-| `designsystem` | Tema (warna, huruf, ukuran dari `design/tokens`), ikon, 46 komponen (`component/<grup>/`) dengan nama yang sama seperti di design (`MapPin`, `IncidentCard`, …). Tidak tahu apa-apa soal domain |
-| `core` | Model data (`model/`), database HP Room (`data/local/`), akses server (`data/remote/`), backend tiruan (`data/fake/`), sinkronisasi latar WorkManager (`work/`), penghapus EXIF foto (`media/`) |
-| `app` | Navigasi (`navigation/`), layar per fitur (`feature/`), peta MapLibre (`map/`). Flavor `mock` = data tiruan, `prod` = Supabase |
+| `designsystem` | Tema (warna, huruf, ukuran dari `design/tokens` sebagai resource XML), ikon, logo, dan komponen View (`view/`) dengan nama yang sama seperti di design (`StatusChipView`, `CategoryGlyphView`, `FeedCard`, …) beserta layout `sigap_*.xml`. Tidak tahu apa-apa soal domain |
+| `core` | Model data (`model/`), database HP Room (`data/local/`), akses server Retrofit + Gson (`data/remote/`), backend tiruan (`data/fake/`), sinkronisasi latar WorkManager (`work/`), penghapus EXIF foto (`media/`) |
+| `app` | `MainActivity` + tab Fragment (`ui/main/`), layar per fitur (`feature/`), peta MapLibre (`map/`), helper bersama (`ui/`, mis. `CardGroupDecoration` untuk kartu bergrup). Flavor `mock` = data tiruan, `prod` = Supabase |
 
-Tiap fitur di `app/.../feature/<fitur>/`:
-- `XxxScreen` — tampilan saja, tanpa logika (bisa di-preview).
-- `XxxRoute` — menyambungkan tampilan ke ViewModel.
-- `XxxViewModel` — logika dan pengambilan data.
+Tiap fitur di `app/.../feature/<fitur>/` (pola MATERI_MTS):
+- `XxxActivity` / `XxxFragment` — layar dengan layout XML di `app/src/main/res/layout/`. Pindah layar lewat Intent (`navigation/Navigation.kt`).
+- `XxxViewModel` — logika dan pengambilan data (Hilt).
+- Adapter RecyclerView (`ListAdapter` + `DiffUtil`) untuk daftar, mis. `HomeAdapters.kt`.
 
 Fitur: `home` (peta + feed), `search`, `detail`, `viewer` (foto), `report` (form, kamera), `reports` (Laporan Saya), `watch` (Area Pantau), `notifications`, `onboarding` (masuk + izin), `profile` (dokumen, pengajuan instansi), `officer` (mode petugas).
 
@@ -136,7 +153,7 @@ Fitur: `home` (peta + feed), `search`, `detail`, `viewer` (foto), `report` (form
 
 Kodenya di `core/.../work/` dan `core/.../data/repository/`.
 
-**Uji:** `src/test*` per modul. Uji layar merekam screenshot (`app/src/test/screenshots/`: terang, gelap, huruf besar) dan memeriksa aksesibilitas (teks ≥ 12 sp, sentuh ≥ 48 dp). Helper uji yang dipakai lintas modul ada di `src/testFixtures/` (`core`: lingkungan outbox; `designsystem`: screenshot + audit aksesibilitas) dan dipakai lewat `testFixtures(project(...))`.
+**Uji:** `src/test*` per modul: domain & outbox offline (`core`), ViewModel dan alur layar mock (`app/src/testMock`, termasuk `FlowCoverageTest`), backend prod Retrofit terhadap MockWebServer (`app/src/testProd`), cakupan komponen & kesetaraan token XML (`designsystem`). Uji screenshot View belum ada. Helper uji lintas modul ada di `src/testFixtures/` dan dipakai lewat `testFixtures(project(...))`.
 
 **Inspeksi Android Studio:** profil bersama ada di `android/.idea/inspectionProfiles/` (pemeriksa ejaan/tata bahasa Inggris dan peringatan versi baru dimatikan karena tidak relevan). Jalankan **Code › Inspect Code…** sebelum PR besar; hasilnya seharusnya bersih.
 
@@ -160,10 +177,13 @@ Kodenya di `core/.../work/` dan `core/.../data/repository/`.
 | `docs/progress.md` | Log kerja per tahap |
 | `docs/audit-akhir.md` | Hasil pemeriksaan akhir + daftar layar ke rute |
 | `docs/frontend-plan.md` | Rencana awal + inventaris token/komponen/layar |
+| `docs/rencana-xml.md` | Rencana pemindahan UI dari Compose ke layout XML |
+| `docs/reference-screens/` | Screenshot acuan versi Compose (pembanding tampilan XML) |
+| `MATERI_MTS.md` | Materi kuliah yang wajib dipakai di kode Android |
 
 ## 8. Aturan singkat
 - Ambil warna, ukuran, dan teks dari `design/`. Jangan mengarang sendiri.
-- Merah bata logo sigapRI (`--brand-800` #C43C1E) satu-satunya warna aksi; latar krem #F9F7DC.
+- Merah bata logo sigapRI (`--brand-800` #C43C1E) satu-satunya warna aksi; latar krem `--paper` #F8F4E3, kartu gading #FFFCF2 bergaris `line-strong`.
 - Teks minimal 12 sp, target sentuh minimal 48 dp.
 - Kata "verified / verify / terverifikasi" dilarang; build gagal otomatis kalau muncul.
 - Kredensial (`android/local.properties`, `admin/.env.local`) tidak pernah di-commit.

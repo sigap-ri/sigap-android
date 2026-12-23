@@ -46,7 +46,7 @@ import java.time.ZoneOffset
 import id.sigapri.designsystem.R as DsR
 
 /**
- * Riwayat kejadian selesai 90 hari (history.jsx; padanan `HistoryScreen` Compose): filter "Laporan saya", kategori, dan
+ * Riwayat kejadian selesai 90 hari (history.jsx): filter "Laporan saya", kategori, dan
  * rentang tanggal (MaterialDatePicker, komponen Date picker M3 — MATERI_MTS.md §3.2 [T2]). Daftar = RecyclerView (S5).
  */
 @AndroidEntryPoint

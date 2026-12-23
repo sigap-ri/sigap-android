@@ -1,9 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Option menu Detail (MATERI_MTS.md S6 [T1] + errata: xmlns:app). Ikon dipasang di kode (Material Symbols). -->
+<!-- Option menu Detail (MATERI_MTS.md S6 [T1] + errata: xmlns:app). Ikon dipasang di kode (Material Symbols).
+     Aksi jarang dipakai masuk menu ⋮ (Keputusan #32): koreksi penggabungan, "Pisahkan laporan" (petugas, Keputusan #33) + "Cara SIGAP RI bekerja" (menggantikan kartu Tips). -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
         android:id="@+id/action_share"
         android:title="@string/detail_share"
         app:showAsAction="always" />
+    <item
+        android:id="@+id/action_mismatch"
+        android:title="@string/detail_mismatch"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_split"
+        android:title="@string/officer_split_button"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_guide"
+        android:title="@string/help_title"
+        app:showAsAction="never" />
 </menu>

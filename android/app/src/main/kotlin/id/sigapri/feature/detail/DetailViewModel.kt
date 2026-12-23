@@ -24,7 +24,6 @@ import id.sigapri.core.model.MergeFeedbackReason
 import id.sigapri.core.model.OfficerRole
 import id.sigapri.core.platform.ConnectivityStatus
 import id.sigapri.core.platform.SigapClock
-import id.sigapri.core.settings.AppPreferences
 import id.sigapri.core.settings.FeatureFlags
 import id.sigapri.feature.home.UiMessage
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -53,7 +52,6 @@ data class DetailUiState(
     val lastSync: Instant? = null,
     /** Jarak pengguna ke titik pusat (m); null = lokasi belum diketahui. */
     val distanceM: Double? = null,
-    val tipVisible: Boolean = false,
     /** Catatan "Kategori disesuaikan" untuk laporan MILIK pengguna di kejadian ini (data-7.js `adjustment`). */
     val adjustment: CategoryAdjustment? = null,
     val commentsEnabled: Boolean = true,
@@ -98,11 +96,10 @@ class DetailViewModel @Inject constructor(
     auth: AuthBackend,
     private val location: LocationProvider,
     connectivity: ConnectivityStatus,
-    private val prefs: AppPreferences,
     flags: FeatureFlags,
     private val clock: SigapClock,
 ) : ViewModel() {
-    // Activity: extra Intent "id" (S3); NavHost lama: route type-safe.
+    // Activity: extra Intent "id" (S3).
     val incidentId: String = requireNotNull(savedState.get<String>(ARG_ID))
 
     private data class Load(val loading: Boolean = true, val failed: Boolean = false)
@@ -121,9 +118,9 @@ class DetailViewModel @Inject constructor(
 
     val state: StateFlow<DetailUiState> = combine(
         combine(incidents.observeIncident(incidentId), location.current, load) { row, user, l -> Triple(row, user, l) },
-        combine(connectivity.isOnline, incidents.observeLastSync(), prefs.detailTipSeen) { online, sync, seen -> Triple(online, sync, seen) },
+        combine(connectivity.isOnline, incidents.observeLastSync()) { online, sync -> online to sync },
         combine(adjustment, me, commentTimes, pending, auth.session) { adj, m, times, p, s -> listOf(adj, m, times, p, s != null) },
-    ) { (row, user, l), (online, sync, seen), extra ->
+    ) { (row, user, l), (online, sync), extra ->
         val now = clock.now()
         @Suppress("UNCHECKED_CAST")
         DetailUiState(
@@ -135,7 +132,6 @@ class DetailViewModel @Inject constructor(
             online = online,
             lastSync = sync,
             distanceM = if (row != null && user != null) Geo.distanceM(user.point, row.incident.center) else null,
-            tipVisible = !seen,
             adjustment = extra[0] as CategoryAdjustment?,
             commentsEnabled = flags.citizenComments,
             myName = (extra[1] as Me).name,
@@ -161,8 +157,6 @@ class DetailViewModel @Inject constructor(
             load.value = Load(loading = false, failed = r.isFailure)
         }
     }
-
-    fun dismissTip() = viewModelScope.launch { prefs.setDetailTipSeen(true) }
 
     private fun report(result: Result<*>, @androidx.annotation.StringRes success: Int?) {
         if (result.isFailure) _messages.tryEmit(UiMessage(R.string.action_failed)) else success?.let { _messages.tryEmit(UiMessage(it)) }

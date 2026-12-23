@@ -22,8 +22,12 @@ import id.sigapri.core.model.SensitiveMediaMode
 import id.sigapri.designsystem.view.setSigapNavigation
 import id.sigapri.ui.main.Screens
 import id.sigapri.ui.padSystemBars
+import id.sigapri.ui.settings.ChoiceListPreference
+import id.sigapri.ui.settings.applySigapCards
+import id.sigapri.ui.settings.setSymbol
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import id.sigapri.designsystem.R as DsR
 
 /** Privasi & konten (settings.jsx). MATERI_MTS.md S6 [T1]: Activity + container + PreferenceFragmentCompat. */
 @AndroidEntryPoint
@@ -63,7 +67,14 @@ class PrivacySettingsFragment : PreferenceFragmentCompat() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         preferenceManager.preferenceDataStore = store
         setPreferencesFromResource(R.xml.pref_privacy, rootKey)
-        findPreference<Preference>(KEY_RULES)?.setOnPreferenceClickListener { startActivity(Screens.rules(requireContext())); true }
+        findPreference<Preference>(KEY_RULES)?.apply {
+            setSymbol("gavel", tint = DsR.color.sigap_ink_2)
+            setOnPreferenceClickListener { startActivity(Screens.rules(requireContext())); true }
+        }
+        // Gaya kartu (Keputusan #37): pilihan foto sensitif langsung di kartu + ikon baris.
+        findPreference<ChoiceListPreference>(KEY_SENSITIVE)?.descriptions = resources.getStringArray(R.array.privacy_sensitive_descs).toList()
+        findPreference<Preference>(KEY_ANON)?.setSymbol("person")
+        findPreference<Preference>(KEY_WIFI)?.setSymbol("cloud_upload")
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 combine(vm.sensitive, vm.anon, vm.wifi) { s, a, w -> Triple(s, a, w) }.collect { (s, a, w) ->
@@ -74,6 +85,11 @@ class PrivacySettingsFragment : PreferenceFragmentCompat() {
                 }
             }
         }
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        applySigapCards()
     }
 
     private companion object {

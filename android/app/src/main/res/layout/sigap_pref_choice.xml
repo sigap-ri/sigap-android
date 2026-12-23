@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Pilihan langsung di kartu (Keputusan #37, Foto sensitif): RadioOptionView diisi ChoiceListPreference; tanpa dialog.
+  Judul pilihan = judul bagian di atas kartu.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="@dimen/sigap_space_1"
+    android:tag="card_row" />

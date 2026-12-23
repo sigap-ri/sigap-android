@@ -9,11 +9,12 @@ import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
 import android.util.AttributeSet
 import android.view.Gravity
-import android.view.LayoutInflater
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.isVisible
 import id.sigapri.designsystem.R
 import id.sigapri.designsystem.model.AuditKind
@@ -36,14 +37,21 @@ fun initialsOf(name: String?): String =
     (name ?: "W").replace(Regex("[^A-Za-z ]"), "").split(' ').filter { it.isNotEmpty() }
         .joinToString("") { it.first().toString() }.take(2).uppercase().ifEmpty { "W" }
 
-/** Nama tebal ink-1 + " · jarak" ink-3 12sp (ReportItem/CommentItem). */
+/** Ukuran teks metadata (TextAppearance.Sigap.Meta). */
+private const val META_SP = 14
+
+/** Nama tebal ink-1 + " · jarak · waktu" ink-2 14sp (ReportItem/CommentItem; Keputusan #36: sebelumnya ink-3 12sp). */
+/** "a · b" lewat string resource (bukan penggabungan `+`, lint SetTextI18n); [second] null = [first] saja. */
+private fun Context.metaJoin(first: CharSequence, second: String?): String =
+    if (second == null) first.toString() else getString(R.string.sigap_meta_pair, first, second)
+
 private fun Context.nameWithDistance(name: String, distance: String?): CharSequence = SpannableStringBuilder().apply {
     append(name, StyleSpan(Typeface.BOLD), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
     if (distance != null) {
         val start = length
         append(getString(R.string.sigap_meta_separator) + distance)
-        setSpan(ForegroundColorSpan(sigapColor(R.color.sigap_ink_3)), start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-        setSpan(AbsoluteSizeSpan(12, true), start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        setSpan(ForegroundColorSpan(sigapColor(R.color.sigap_ink_2)), start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        setSpan(AbsoluteSizeSpan(META_SP, true), start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
     }
 }
 
@@ -86,10 +94,9 @@ fun View.bindSystemNote(
     actionLabel: String? = null,
     onAction: (() -> Unit)? = null,
 ) {
-    val sep = context.getString(R.string.sigap_meta_separator)
     findViewById<SigapIconView>(R.id.sigap_note_kind_icon).icon = kind.icon
     findViewById<TextView>(R.id.sigap_note_header).text =
-        context.getString(R.string.sigap_system_note_header, context.getString(kind.labelRes)) + (time?.let { sep + it } ?: "")
+        context.metaJoin(context.getString(R.string.sigap_system_note_header, context.getString(kind.labelRes)), time)
     findViewById<TextView>(R.id.sigap_note_title).text = title
     findViewById<TextView>(R.id.sigap_note_body).apply { text = body; isVisible = body != null }
     findViewById<SigapButton>(R.id.sigap_note_action).apply {
@@ -123,15 +130,19 @@ fun View.bindReportItem(
     sentAt: String? = null,
     media: String? = null,
     onReport: (() -> Unit)? = null,
+    anonymous: Boolean = false,
 ) {
     val delayed = sentAt != null && sentAt != reportedAt
-    val sep = context.getString(R.string.sigap_meta_separator)
-    findViewById<TextView>(R.id.sigap_report_avatar).text = initialsOf(name)
+    findViewById<TextView>(R.id.sigap_report_avatar).apply {
+        // Anonim = ikon orang, bukan inisial "WA" (Keputusan #34).
+        this.text = if (anonymous) "" else initialsOf(name)
+        foreground = if (anonymous) SymbolDrawable(context, "person", 18f).apply { setTint(context.sigapColor(R.color.sigap_ink_2)) } else null
+    }
     findViewById<TextView>(R.id.sigap_report_name).text = context.nameWithDistance(name, distance)
     findViewById<TextView>(R.id.sigap_report_text).text = text
     findViewById<TextView>(R.id.sigap_report_time).apply {
         val t = if (delayed) context.getString(R.string.sigap_reported_sent, reportedAt, sentAt) else context.getString(R.string.sigap_reported_at, reportedAt)
-        this.text = t + (media?.let { sep + it } ?: "")
+        this.text = context.metaJoin(t, media)
         setCompoundDrawablesRelativeWithIntrinsicBounds(
             if (delayed) SymbolDrawable(context, "schedule_send", 14f).apply { setTint(context.sigapColor(R.color.sigap_ink_3)) } else null,
             null, null, null,
@@ -144,7 +155,11 @@ fun View.bindReportItem(
     }
 }
 
-/** Isi `sigap_item_comment`. Komentar instansi: avatar brand-800 + badge Resmi. */
+/**
+ * Isi `sigap_item_comment`. Komentar instansi: avatar brand-800 + badge Resmi + waktu. Warga: "Nama · jarak · waktu",
+ * [anonymous] = avatar ikon orang (bukan inisial "WA"), [nearby] = penanda "Di sekitar lokasi" (≤ radius konfirmasi
+ * 500 m — sinyal yang sama dengan konfirmasi, bukan bukti). Keputusan #34.
+ */
 fun View.bindComment(
     text: String,
     time: String,
@@ -155,27 +170,35 @@ fun View.bindComment(
     helpful: Boolean,
     onHelpful: (() -> Unit)?,
     onReport: (() -> Unit)?,
+    anonymous: Boolean = false,
+    nearby: Boolean = false,
 ) {
     val ctx = context
+    val citizen = agency == null
     findViewById<View>(R.id.sigap_comment_avatar).setBackgroundResource(
-        if (agency != null) R.drawable.sigap_bg_circle_brand else R.drawable.sigap_bg_circle_paper_2,
+        if (!citizen) R.drawable.sigap_bg_circle_brand else R.drawable.sigap_bg_circle_paper_2,
     )
-    findViewById<TextView>(R.id.sigap_comment_initials).apply { isVisible = agency == null; this.text = initialsOf(name) }
-    findViewById<View>(R.id.sigap_comment_agency_icon).isVisible = agency != null
-    findViewById<OfficialBadgeView>(R.id.sigap_comment_badge).apply {
-        isVisible = agency != null
-        if (agency != null) bind(agency, small = true)
-    }
+    findViewById<TextView>(R.id.sigap_comment_initials).apply { isVisible = citizen && !anonymous; this.text = initialsOf(name) }
+    findViewById<View>(R.id.sigap_comment_anon_icon).isVisible = citizen && anonymous
+    findViewById<View>(R.id.sigap_comment_agency_icon).isVisible = !citizen
+    findViewById<View>(R.id.sigap_comment_agency_row).isVisible = !citizen
+    findViewById<OfficialBadgeView>(R.id.sigap_comment_badge).apply { if (agency != null) bind(agency, small = true) }
+    findViewById<TextView>(R.id.sigap_comment_time).text = time
     findViewById<TextView>(R.id.sigap_comment_name).apply {
-        isVisible = agency == null
-        this.text = ctx.nameWithDistance(name.orEmpty(), distance)
+        isVisible = citizen
+        this.text = ctx.nameWithDistance(name.orEmpty(), listOfNotNull(distance, time).joinToString(ctx.getString(R.string.sigap_meta_separator)))
+    }
+    findViewById<TextView>(R.id.sigap_comment_near).apply {
+        isVisible = citizen && nearby
+        setCompoundDrawablesRelativeWithIntrinsicBounds(
+            SymbolDrawable(ctx, "near_me", 14f).apply { setTint(ctx.sigapColor(R.color.sigap_ink_2)) }, null, null, null,
+        )
     }
     findViewById<TextView>(R.id.sigap_comment_text).text = text
     val fg = ctx.sigapColor(if (helpful) R.color.sigap_brand_800 else R.color.sigap_ink_3)
     findViewById<SigapIconView>(R.id.sigap_comment_helpful_icon).apply { filled = helpful; setTextColor(fg) }
     findViewById<TextView>(R.id.sigap_comment_helpful_text).apply {
         this.text = if (helpfulCount > 0) ctx.getString(R.string.sigap_helpful_count, helpfulCount) else ctx.getString(R.string.sigap_helpful)
-        setTextColor(fg)
         setTextAppearance(if (helpful) R.style.TextAppearance_Sigap_LabelM_Bold else R.style.TextAppearance_Sigap_LabelM)
         setTextColor(fg)
     }
@@ -185,7 +208,6 @@ fun View.bindComment(
         accessibilityDelegate = CheckableDelegate(helpful)
         setOnClickListener { onHelpful?.invoke() }
     }
-    findViewById<TextView>(R.id.sigap_comment_time).text = time
     findViewById<SigapButton>(R.id.sigap_comment_flag).apply {
         isVisible = onReport != null
         contentDescription = ctx.getString(R.string.sigap_report_abuse_on_comment, agency ?: name.orEmpty())
@@ -199,14 +221,15 @@ internal class CheckableDelegate(private val checked: Boolean) : View.Accessibil
         super.onInitializeAccessibilityNodeInfo(host, info)
         info.className = android.widget.CheckBox::class.java.name
         info.isCheckable = true
-        info.isChecked = checked
+        AccessibilityNodeInfoCompat.wrap(info).setChecked(
+            if (checked) AccessibilityNodeInfoCompat.CHECKED_STATE_TRUE else AccessibilityNodeInfoCompat.CHECKED_STATE_FALSE,
+        )
     }
 }
 
 /** Isi `sigap_item_audit`. [last] = tanpa garis waktu & jarak bawah. */
 fun View.bindAudit(actor: String, action: String, kind: AuditKind?, official: Boolean, reason: String?, time: String?, last: Boolean) {
     val ctx = context
-    val sep = ctx.getString(R.string.sigap_meta_separator)
     findViewById<SigapIconView>(R.id.sigap_audit_icon).apply {
         icon = kind?.icon ?: "history"
         background = ctx.roundedBg(ctx.sigapColor(if (official) R.color.sigap_brand_800 else R.color.sigap_paper_2))
@@ -219,29 +242,7 @@ fun View.bindAudit(actor: String, action: String, kind: AuditKind?, official: Bo
         isVisible = reason != null
         text = reason?.let { ctx.getString(R.string.sigap_audit_reason, it) }
     }
-    findViewById<TextView>(R.id.sigap_audit_actor).text = actor + (time?.let { sep + it } ?: "")
-}
-
-/**
- * Baris sinyal Detail (SignalRow): ikon 22 brand-800 + teks body-m dengan awalan tebal. Tinggi min 48.
- */
-class SignalRowView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : LinearLayout(context, attrs) {
-    private val icon = SigapIconView(context).apply { setIconSizePx(context.resources.getDimensionPixelSize(R.dimen.sigap_layout_signal_icon)) }
-    private val label = context.sigapText(R.style.TextAppearance_Sigap_BodyM, R.color.sigap_ink_1)
-
-    init {
-        orientation = HORIZONTAL
-        gravity = Gravity.CENTER_VERTICAL
-        minimumHeight = dpi(48f)
-        icon.setTextColor(context.sigapColor(R.color.sigap_brand_800))
-        addView(icon, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { marginEnd = dpi(12f) })
-        addView(label, LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f))
-    }
-
-    fun bind(symbol: String, strong: String, rest: String) {
-        icon.icon = symbol
-        label.text = boldLead(strong, rest)
-    }
+    findViewById<TextView>(R.id.sigap_audit_actor).text = ctx.metaJoin(actor, time)
 }
 
 /**
@@ -260,7 +261,7 @@ class MediaTileView @JvmOverloads constructor(context: Context, attrs: Attribute
     init {
         clipToOutline = true
         outlineProvider = RoundedOutline(dp(12f))
-        foreground = context.getDrawable(R.drawable.sigap_ripple_md)
+        foreground = AppCompatResources.getDrawable(context, R.drawable.sigap_ripple_md)
         addView(image, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
         addView(icon, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.CENTER))
         addView(caption, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT, Gravity.TOP).apply {
@@ -324,5 +325,3 @@ class RoundedOutline(private val radius: Float) : android.view.ViewOutlineProvid
     override fun getOutline(view: View, outline: android.graphics.Outline) = outline.setRoundRect(0, 0, view.width, view.height, radius)
 }
 
-/** Inflate layout design system ke [parent] dan kembalikan view-nya (tanpa attach). */
-fun LinearLayout.inflateBlock(layout: Int): View = LayoutInflater.from(context).inflate(layout, this, false)

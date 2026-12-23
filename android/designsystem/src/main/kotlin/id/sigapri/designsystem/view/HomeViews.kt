@@ -96,6 +96,18 @@ class HomeToggleView @JvmOverloads constructor(context: Context, attrs: Attribut
 
     fun setMode(m: Mode) { if (m != mode) { mode = m; render(animate = isLaidOut) } }
 
+    /**
+     * Ganti ikon + label kedua opsi (dipakai pengalih Informasi | Komentar di Detail, Keputusan #32). [Mode.Map] =
+     * opsi pertama, [Mode.Feed] = opsi kedua.
+     */
+    fun setOptions(firstSymbol: String, firstLabel: CharSequence, secondSymbol: String, secondLabel: CharSequence, description: CharSequence) {
+        findViewById<SigapIconView>(R.id.sigap_toggle_map_icon).icon = firstSymbol
+        findViewById<TextView>(R.id.sigap_toggle_map_label).text = firstLabel
+        findViewById<SigapIconView>(R.id.sigap_toggle_feed_icon).icon = secondSymbol
+        findViewById<TextView>(R.id.sigap_toggle_feed_label).text = secondLabel
+        contentDescription = description
+    }
+
     private fun select(m: Mode, user: Boolean) {
         if (m == mode) return
         mode = m

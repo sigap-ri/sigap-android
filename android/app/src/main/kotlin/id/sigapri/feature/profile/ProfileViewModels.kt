@@ -2,19 +2,15 @@ package id.sigapri.feature.profile
 
 import android.content.Intent
 import android.net.Uri
-import android.provider.OpenableColumns
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toUri
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import id.sigapri.BuildConfig
 import id.sigapri.R
 import id.sigapri.content.AppContent
 import id.sigapri.core.data.remote.AuthBackend
 import id.sigapri.core.data.remote.IncidentBackend
-import id.sigapri.core.data.remote.ProfileRules
 import id.sigapri.core.data.remote.UserBackend
 import id.sigapri.core.format.SigapFormat
 import id.sigapri.core.location.LocationProvider
@@ -28,23 +24,15 @@ import id.sigapri.core.model.ThemeMode
 import id.sigapri.core.model.UserProfile
 import id.sigapri.core.platform.SigapClock
 import id.sigapri.core.settings.AppPreferences
-import id.sigapri.designsystem.R as DsR
-import id.sigapri.designsystem.model.AuditKind
-import id.sigapri.designsystem.model.StatusKey
 import id.sigapri.feature.home.HomeViewModel
 import id.sigapri.feature.home.UiMessage
-import id.sigapri.ui.key
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
-import java.time.ZoneOffset
-import java.time.format.DateTimeFormatter
 import java.util.Locale
 import javax.inject.Inject
-import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -65,7 +53,7 @@ class ProfileViewModel @Inject constructor(
     private val auth: AuthBackend,
     private val prefs: AppPreferences,
 ) : ViewModel() {
-    private val loaded = MutableStateFlow(ProfileUiState(version = BuildConfig.VERSION_NAME))
+    private val loaded = MutableStateFlow(ProfileUiState())
     val state: StateFlow<ProfileUiState> = combine(loaded, prefs.anonDefault, auth.session, prefs.themeMode) { s, anon, session, theme ->
         s.copy(anonDefault = anon, signedIn = session != null, profile = s.profile.takeIf { session != null }, themeMode = theme)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), loaded.value.copy(signedIn = auth.session.value != null))
@@ -242,14 +230,10 @@ data class ProfileUiState(
     val areaCount: Int = 0,
     val areasNotifying: Boolean = true,
     val hasApplication: Boolean = false,
-    val version: String = "",
     /** Tamu ("Lihat peta tanpa masuk"): tanpa data akun, Area Pantau, notifikasi, dan tombol keluar. */
     val signedIn: Boolean = true,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
 )
-
-/** Lembar terbuka di Profil. */
-enum class ProfileSheet { Name, Agency, Logout, Theme }
 
 /** "RS" dari "Rina Saraswati". */
 fun initials(name: String): String = name.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }.let { p ->

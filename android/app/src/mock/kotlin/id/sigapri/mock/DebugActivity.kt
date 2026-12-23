@@ -28,7 +28,7 @@ import id.sigapri.ui.padSystemBars
 import id.sigapri.designsystem.R as DsR
 
 /**
- * Menu debug varian mock versi XML (padanan `DebugMenuScreen` Compose): simulator jaringan, preset lokasi, skenario,
+ * Menu debug varian mock: simulator jaringan, preset lokasi, skenario,
  * Laporan Saya, peran akun, notifikasi contoh. Bukan bagian design — alat pengembang (visual-diff V25).
  */
 @AndroidEntryPoint
@@ -59,7 +59,6 @@ class DebugActivity : AppCompatActivity() {
         })
         button("Tampilkan \"Masih terjadi?\"") { vm.stillHappeningId?.let { startActivity(Screens.stillHappening(this, it, reporter = false)) } }
         button("Tampilkan pengingat pelapor (tiap 3 jam)") { vm.stillHappeningId?.let { startActivity(Screens.stillHappening(this, it, reporter = true)) } }
-        button("Tampilkan lagi petunjuk Detail") { vm.showTipAgain() }
         button("Hapus cache kejadian") { vm.clearCache() }
         heading("Laporan Saya")
         button("Sembunyikan sementara satu laporan") { vm.hideOneReport() }

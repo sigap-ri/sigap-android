@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Kepala kelompok daftar "Kejadian di sekitarmu" (Keputusan #39, opsi B kanvas "Usulan · Kartu kejadian di sekitar"):
+  chip status (teks + gaya, bukan warna saja) + jumlah kejadian. Bukan bagian kartu (tanpa tag card_row).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:accessibilityHeading="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingTop="@dimen/sigap_space_4"
+    android:paddingBottom="@dimen/sigap_space_2">
+
+    <id.sigapri.designsystem.view.StatusChipView
+        android:id="@+id/nearby_group_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="no" />
+
+    <TextView
+        android:id="@+id/nearby_group_count"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/sigap_space_2"
+        android:importantForAccessibility="no"
+        android:textAppearance="@style/TextAppearance.Sigap.Meta"
+        android:textColor="@color/sigap_ink_2" />
+</LinearLayout>

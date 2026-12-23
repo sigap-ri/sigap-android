@@ -41,7 +41,7 @@ import kotlinx.coroutines.launch
 import id.sigapri.designsystem.R as DsR
 
 /**
- * Pengajuan akun instansi tiga langkah (agency-apply.jsx; padanan `AgencyApplyScreen` Compose). Surat tugas dipilih
+ * Pengajuan akun instansi tiga langkah (agency-apply.jsx). Surat tugas dipilih
  * lewat Storage Access Framework (`OpenDocument`, Activity Result API — S3 [T2]); dibaca di Dispatchers.IO di ViewModel.
  */
 @AndroidEntryPoint

@@ -58,6 +58,12 @@ object SigapFormat {
         return if (reportCount <= 1) "Dilaporkan ${at(startedAt)}" else "Mulai ${at(startedAt)} · laporan terakhir ${at(lastReportAt)}"
     }
 
+    /** Versi ringkas untuk baris meta kepala Detail (Keputusan #32): "Dilaporkan 11.24" / "terakhir 11.36". */
+    fun incidentTimeShort(startedAt: Instant, lastReportAt: Instant, reportCount: Int, now: Instant): String {
+        fun at(t: Instant) = if (isToday(t, now)) clock(t) else dayClock(t, now).replaceFirstChar { it.lowercase() }
+        return if (reportCount <= 1) "Dilaporkan ${at(startedAt)}" else "terakhir ${at(lastReportAt)}"
+    }
+
     /** "350 m" (dibulatkan 10 m), "1,4 km", "2 km" (tanpa ",0"), "12 km". */
     fun distance(meters: Double): String = when {
         meters < 995 -> "${((meters / 10).roundToInt() * 10).coerceAtLeast(10)} m"

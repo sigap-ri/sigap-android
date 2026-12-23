@@ -5,7 +5,9 @@ import android.content.Intent
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.LayerDrawable
 import android.os.Bundle
+import android.view.GestureDetector
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
@@ -37,7 +39,7 @@ import javax.inject.Inject
 import id.sigapri.designsystem.R as DsR
 
 /**
- * Penampil foto (capture.jsx `PhotoViewer`; padanan `PhotoViewerScreen` Compose). Konten sensitif tetap tertutup sampai
+ * Penampil foto (capture.jsx `PhotoViewer`). Konten sensitif tetap tertutup sampai
  * pengguna memilih menampilkannya. Gambar asli belum tersedia (bucket privat, api-gaps G15) — area foto memakai
  * placeholder bergaris; "Simpan ke galeri" nonaktif sampai URL foto tersedia.
  * Activity + Intent extra (S3 [T1]); strip thumbnail = RecyclerView horizontal (S5 [T1]).
@@ -66,6 +68,24 @@ class PhotoViewerActivity : AppCompatActivity() {
         findViewById<View>(R.id.viewer_next).setOnClickListener { index++; render() }
         findViewById<View>(R.id.viewer_reveal).setOnClickListener { revealed += index; render() }
         findViewById<View>(R.id.viewer_flag).setOnClickListener { openFlag() }
+        // Geser kiri/kanan untuk berpindah foto (Keputusan #34); tombol panah tetap ada untuk TalkBack & motorik halus.
+        val swipe = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
+            override fun onDown(e: MotionEvent) = true
+            override fun onFling(e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float): Boolean {
+                val dx = e2.x - (e1?.x ?: e2.x)
+                if (kotlin.math.abs(dx) < kotlin.math.abs(e2.y - (e1?.y ?: e2.y))) return false
+                val next = if (dx < 0) index + 1 else index - 1
+                if (next !in state.media.indices) return false
+                index = next
+                render()
+                return true
+            }
+        })
+        findViewById<View>(R.id.viewer_stage).setOnTouchListener { v, ev ->
+            val handled = swipe.onTouchEvent(ev)
+            if (ev.action == MotionEvent.ACTION_UP) v.performClick()
+            handled
+        }
         findViewById<RecyclerView>(R.id.viewer_thumbs).apply {
             layoutManager = LinearLayoutManager(this@PhotoViewerActivity, LinearLayoutManager.HORIZONTAL, false)
             adapter = thumbs
@@ -96,9 +116,10 @@ class PhotoViewerActivity : AppCompatActivity() {
             REQ_FLAG,
             getString(R.string.sheet_abuse_title),
             getString(R.string.sheet_abuse_body),
-            listOf(R.string.sheet_abuse_opt_misleading, R.string.sheet_abuse_opt_spam, R.string.sheet_abuse_opt_victim, R.string.sheet_abuse_opt_abusive).map(::getString),
+            listOf(R.string.sheet_abuse_opt_misleading, R.string.sheet_abuse_opt_spam, R.string.sheet_abuse_opt_victim, R.string.sheet_abuse_opt_abusive, R.string.sheet_abuse_opt_other).map(::getString),
             getString(R.string.sheet_abuse_placeholder),
             getString(R.string.sheet_abuse_confirm),
+            noteRequiredAt = ABUSE_ORDER.indexOf(AbuseReason.OTHER),
         ).show(supportFragmentManager, REQ_FLAG)
     }
 
@@ -181,7 +202,7 @@ class PhotoViewerActivity : AppCompatActivity() {
         private const val KEY_INDEX = "index"
         private const val KEY_REVEALED = "revealed"
         private const val REQ_FLAG = "flag"
-        private val ABUSE_ORDER = listOf(AbuseReason.MISLEADING, AbuseReason.SPAM, AbuseReason.VICTIM_FACE_OR_CHILD, AbuseReason.ABUSIVE)
+        private val ABUSE_ORDER = listOf(AbuseReason.MISLEADING, AbuseReason.SPAM, AbuseReason.VICTIM_FACE_OR_CHILD, AbuseReason.ABUSIVE, AbuseReason.OTHER)
 
         fun intent(context: Context, incidentId: String, index: Int): Intent = Intent(context, PhotoViewerActivity::class.java)
             .putExtra(PhotoViewerViewModel.ARG_ID, incidentId)

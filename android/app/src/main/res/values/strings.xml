@@ -10,9 +10,11 @@
     <string name="home_title">Kejadian di sekitarmu</string>
     <string name="home_sub">%1$d kejadian dalam %2$s</string>
     <string name="home_sub_area">%1$d kejadian dalam %2$s · %3$s</string>
+    <!-- Bukan dari design (Keputusan #39): kepala kelompok status di daftar sekitar & teks TalkBack baris. -->
+    <string name="home_group_count">%1$d kejadian</string>
+    <string name="home_group_a11y">%1$s, %2$d kejadian</string>
     <string name="home_offline_title">Kejadian terdekat · tersimpan</string>
     <string name="home_offline_sub">Urut jarak dari lokasi terakhir</string>
-    <string name="home_offline_note">Tetap bisa melapor — dikirim otomatis saat ada sinyal.</string>
     <string name="home_offline_pending">%1$d laporan menunggu dikirim</string>
     <string name="home_safety_note">Ada kejadian di areamu.</string>
     <string name="home_safety_action">Kabari keluarga</string>
@@ -40,7 +42,7 @@
     <string name="feed_confirmed_toast">Konfirmasi dicatat · sinyal, bukan verifikasi resmi.</string>
     <string name="feed_unconfirmed_toast">Konfirmasi dibatalkan.</string>
     <string name="feed_footer">Satu kartu = satu kejadian.</string>
-    <string name="feed_summary_updated">diperbarui %1$s</string>
+    <string name="feed_summary_updated">diperbarui %1$s · bisa keliru</string>
 
     <!-- Pencarian (search.jsx) -->
     <string name="search_clear">Hapus pencarian</string>
@@ -60,33 +62,16 @@
     <string name="detail_merged_into">“%1$s”</string>
     <string name="detail_merged_rest">" digabung ke kejadian ini."</string>
     <string name="detail_not_same">Bukan kejadian yang sama?</string>
-    <string name="detail_reports_strong">%1$d laporan</string>
-    <string name="detail_reports_rest">" digabung"</string>
-    <string name="detail_confirm_strong">%1$d orang</string>
-    <string name="detail_confirm_rest">" di sekitar mengonfirmasi"</string>
-    <string name="detail_confirm_none_strong">Belum ada konfirmasi</string>
-    <string name="detail_confirm_none_rest">""</string>
     <string name="detail_confirm_note">Sinyal warga, bukan verifikasi resmi.</string>
-    <string name="detail_tip_strong">Tips:</string>
-    <string name="detail_tip_rest">" Resmi = instansi. AI bisa keliru. Laporan warga = sinyal."</string>
-    <string name="detail_tip_close">Tutup petunjuk</string>
     <string name="detail_official">Informasi Resmi</string>
-    <string name="detail_official_aside">Dari instansi</string>
-    <string name="detail_official_empty_title">Belum ada informasi resmi</string>
-    <string name="detail_official_empty_body">Tampil saat instansi memberi update.</string>
     <string name="detail_ai_basis">%1$d laporan warga</string>
-    <string name="detail_ai_empty_title">Ringkasan SIGAP AI belum ada</string>
-    <string name="detail_ai_empty_body">Muncul setelah 3 laporan.</string>
     <!-- "Foto & video" → "Foto" (Keputusan tambahan, resolusi #2: foto saja di rilis pertama) -->
     <string name="detail_media">Foto</string>
     <string name="detail_media_aside">%1$d item</string>
-    <string name="detail_media_empty">Belum ada foto</string>
     <string name="detail_reports">Laporan warga</string>
     <string name="detail_reports_aside">%1$d laporan</string>
     <string name="detail_distance_from">%1$s dari lokasi</string>
     <string name="detail_photos_count">%1$d foto</string>
-    <string name="detail_comments">Komentar</string>
-    <string name="detail_comments_aside">%1$d komentar</string>
     <string name="detail_comments_note">Tidak menambah jumlah laporan.</string>
     <string name="detail_comments_helpful">Paling membantu</string>
     <string name="detail_comments_newest">Terbaru</string>
@@ -97,6 +82,7 @@
     <string name="detail_comment_link">Tautan tidak diizinkan di komentar.</string>
     <string name="detail_comment_phone">Nomor HP tidak diizinkan di komentar.</string>
     <string name="detail_comment_rate">Batas 5 komentar/jam tercapai.</string>
+    <string name="detail_comment_offline">Komentar butuh koneksi. Laporan tetap bisa dikirim offline.</string> <!-- Keputusan #34 · bukan dari design -->
     <string name="detail_comment_as_anon">Sebagai Anonim</string>
     <string name="detail_comment_as">Sebagai %1$s</string>
     <string name="detail_comment_send">Kirim</string>
@@ -104,16 +90,35 @@
     <string name="detail_comment_sent">Komentar terkirim.</string>
     <string name="detail_changes">Riwayat</string>
     <string name="detail_changes_aside">%1$d catatan</string>
-    <string name="detail_changes_all">Lihat semua %1$d catatan</string>
-    <string name="detail_changes_hide">Sembunyikan riwayat</string>
     <string name="detail_mismatch">Ada laporan yang tidak cocok?</string>
-    <string name="detail_distance_inside">%1$s dari lokasi</string>
     <string name="detail_distance_outside">%1$s dari lokasi · konfirmasi hanya dalam 500 m</string>
     <string name="detail_follow">Ikuti</string>
     <string name="detail_following">Diikuti</string>
     <string name="detail_following_outside">Mengikuti</string>
     <string name="detail_confirm">Saya lihat</string>
     <string name="detail_confirmed">Dikonfirmasi</string>
+    <!-- Keputusan #34 · bukan dari design -->
+    <string name="detail_confirm_sent">Konfirmasi terkirim.</string>
+    <string name="detail_confirm_undo">Batalkan</string>
+    <!-- Detail ringkas (Keputusan #32, 2026-12-17). Bukan dari design; kalimat baku, dipendekkan sesuai Keputusan #30. -->
+    <string name="detail_tabs">Informasi atau komentar</string>
+    <string name="detail_tab_info">Informasi</string>
+    <string name="detail_tab_comments">Komentar</string>
+    <string name="detail_tab_comments_count">Komentar · %1$d</string>
+    <string name="detail_stat_reports">laporan warga</string>
+    <string name="detail_stat_confirm">orang di sekitar mengonfirmasi</string>
+    <string name="detail_official_count">%1$d update</string>
+    <string name="detail_official_more">Selengkapnya</string>
+    <string name="detail_official_all">Lihat semua %1$d update</string>
+    <string name="detail_less">Sembunyikan</string>
+    <string name="detail_ai_more">Baca ringkasan</string>
+    <string name="detail_missing">Belum ada %1$s.</string>
+    <string name="detail_missing_official">informasi resmi</string>
+    <string name="detail_missing_media">foto</string>
+    <string name="detail_missing_ai">Ringkasan SIGAP AI</string>
+    <string name="detail_missing_or">atau</string>
+    <string name="detail_missing_ai_body">Ringkasan SIGAP AI muncul setelah 3 laporan.</string>
+    <string name="detail_comments_empty">Belum ada komentar</string>
     <!-- Sheet koreksi penggabungan -->
     <string name="sheet_merge_title">Laporan tidak cocok?</string>
     <string name="sheet_merge_body">Penggabungan otomatis bisa keliru. Petugas akan memeriksa.</string>
@@ -137,6 +142,7 @@
     <string name="sheet_abuse_opt_spam">Spam atau iklan</string>
     <string name="sheet_abuse_opt_victim">Wajah korban atau anak</string>
     <string name="sheet_abuse_opt_abusive">Kasar atau menyinggung</string>
+    <string name="sheet_abuse_opt_other">Lainnya</string> <!-- Keputusan #34; enum abuse_reason 'other' sudah ada di kontrak -->
     <string name="sheet_abuse_placeholder">Keterangan</string>
     <string name="sheet_abuse_confirm">Laporkan</string>
     <string name="sheet_abuse_done">Diterima · diperiksa maks 2×24 jam kerja.</string>
@@ -199,11 +205,11 @@
     <string name="form_title">Lapor</string>
     <string name="form_offline_detail">Disimpan &amp; dikirim otomatis</string>
     <string name="form_section_category">Jenis</string>
-    <string name="form_subtype_prompt">Pilih yang paling dekat</string>
+    <!-- Keputusan #33; bukan dari design. -->
+    <string name="form_submit_need_subtype">Pilih jenis Lainnya dulu untuk mengirim.</string>
     <string name="form_section_location">Lokasi</string>
     <string name="form_gps_coords">Lokasi GPS · %1$s</string>
     <string name="form_offline_location_note">Offline: pin terkunci di GPS. Alamat dilengkapi saat terkirim.</string>
-    <string name="form_pin_hint">Geser pin maks 150 m.</string>
     <string name="form_pin_moved">Pin digeser ± %1$d m</string>
     <!-- Tanpa lokasi (permissions.jsx, layar izin lokasi ditolak). -->
     <string name="form_manual_note">Tanpa izin lokasi — pilih titik di peta.</string>
@@ -219,6 +225,14 @@
     <string name="form_wifi_off">Foto lewat data seluler.</string>
     <string name="form_anon_label">Anonim</string>
     <string name="form_anon_desc">Namamu disembunyikan.</string>
+    <!-- Baris ringkas pengaturan kiriman (Keputusan #34) · bukan dari design -->
+    <string name="form_options_label">Pengaturan kiriman</string>
+    <string name="form_options_anon">Anonim</string>
+    <string name="form_options_named">Dengan nama</string>
+    <string name="form_options_wifi">Foto via Wi-Fi</string>
+    <string name="form_options_cellular">Foto via data seluler</string>
+    <string name="form_options_opened">Terbuka</string>
+    <string name="form_options_closed">Tertutup</string>
     <string name="form_submit">Kirim</string>
 
 
@@ -252,7 +266,4 @@
     <string name="appeal_helper">Patokan lokasi atau waktu.</string>
     <string name="appeal_submit">Kirim banding</string>
     <string name="appeal_sent">Banding terkirim.</string>
-    <!-- SEMENTARA selama porting XML (docs/rencana-xml.md). Bukan dari design. -->
-    <string name="port_pending_body">Layar ini sedang dipindah ke tampilan XML.</string>
-    <string name="port_pending_open">Buka versi lama</string>
 </resources>

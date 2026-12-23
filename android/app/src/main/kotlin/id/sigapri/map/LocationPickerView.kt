@@ -34,7 +34,7 @@ import kotlin.math.hypot
 import id.sigapri.designsystem.R as DsR
 
 /**
- * Pemilih titik kejadian (location-picker.jsx; padanan `LocationPicker` + `MapLocationPicker` Compose): kotak 208dp
+ * Pemilih titik kejadian (location-picker.jsx): kotak 208dp
  * radius-lg berisi peta MapLibre, lingkaran batas putus-putus 78dp = 150 m, titik pengguna, pin yang bisa digeser
  * (ujung dibatasi lingkaran), chip akurasi, chip petunjuk, atribusi OSM, dan tombol "Kembali ke lokasiku".
  * - Gps: kamera tetap di lokasi pengguna, peta tidak bisa digeser; pin digeser dengan sentuhan (OnTouchListener).

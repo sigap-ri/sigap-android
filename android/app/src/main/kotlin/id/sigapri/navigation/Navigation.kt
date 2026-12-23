@@ -15,14 +15,6 @@ interface FlavorNavigation {
     @get:StringRes val otpHint: Int? get() = null
 }
 
-/** Kunci tab navigasi bawah (BottomNav.jsx DEFAULT_NAV). */
-object Destinations {
-    const val HOME = "home"
-    const val REPORTS = "reports"
-    const val WATCH = "watch"
-    const val PROFILE = "profile"
-}
-
 /** Deep link aplikasi (notifikasi sistem, berbagi). */
 object DeepLinks {
     const val SCHEME = "sigapri"

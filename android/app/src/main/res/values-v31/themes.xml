@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Layar pembuka Android 12+ (SplashScreen bawaan sistem): latar kertas, ikon = logo sigapRI Stacked (ikon + wordmark)
+      tanpa latar ikon, tepat di tengah layar; tagline "Banyak laporan, satu gambaran." di slot branding bawah (Keputusan #41).
+      Lihat values/themes.xml Theme.Sigap.Launch.
+    -->
+    <style name="Theme.Sigap.Launch" parent="Theme.Sigap">
+        <item name="android:windowBackground">@color/sigap_surface_app</item>
+        <item name="android:windowSplashScreenBackground">@color/sigap_surface_app</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/sigap_splash_logo</item>
+        <item name="android:windowSplashScreenBrandingImage">@drawable/sigap_splash_tagline</item>
+    </style>
+</resources>

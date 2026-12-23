@@ -24,7 +24,7 @@
     "last_activity_at": "2026-09-26T10:05:00.000Z",
     "report_count": 23,
     "corroboration_count": 18,
-    "comment_count": 4,
+    "comment_count": 6,
     "media_count": 6,
     "primary_agency": "BPBD DKI Jakarta",
     "ai_summary": {
@@ -117,7 +117,7 @@
     "corroboration_count": 5,
     "comment_count": 2,
     "media_count": 1,
-    "primary_agency": null,
+    "primary_agency": "BPBD DKI Jakarta",
     "ai_summary": {
       "summary": "Tebing sepanjang sekitar 8 meter turun ke arah kali. Tidak ada rumah yang terdampak langsung. Warga diminta menjauh dari bibir tebing.",
       "generated_at": "2026-09-26T09:30:00.000Z",
@@ -230,15 +230,20 @@
     "area_short": "Kampung Melayu",
     "area_long": null,
     "started_at": "2026-09-25T12:20:00.000Z",
-    "last_report_at": "2026-09-25T10:30:00.000Z",
+    "last_report_at": "2026-09-25T14:50:00.000Z",
     "last_activity_at": "2026-09-25T10:30:00.000Z",
     "report_count": 14,
     "corroboration_count": 0,
     "comment_count": 0,
-    "media_count": 0,
-    "primary_agency": null,
+    "media_count": 1,
+    "primary_agency": "Damkar Jakarta Timur",
     "ai_summary": null,
-    "media_preview": [],
+    "media_preview": [
+      {
+        "kind": "photo",
+        "sensitive": false
+      }
+    ],
     "viewer_participated": true
   },
   {
@@ -262,8 +267,8 @@
     "area_short": "Palmeriam",
     "area_long": null,
     "started_at": "2026-09-26T08:30:00.000Z",
-    "last_report_at": "2026-09-26T08:30:00.000Z",
-    "last_activity_at": "2026-09-26T08:30:00.000Z",
+    "last_report_at": "2026-09-26T09:20:00.000Z",
+    "last_activity_at": "2026-09-26T09:20:00.000Z",
     "report_count": 3,
     "corroboration_count": 4,
     "comment_count": 1,
@@ -310,7 +315,7 @@
     "last_activity_at": "2026-09-26T10:05:00.000Z",
     "report_count": 15,
     "corroboration_count": 12,
-    "comment_count": 0,
+    "comment_count": 2,
     "media_count": 5,
     "primary_agency": "BPBD DKI Jakarta",
     "ai_summary": {
@@ -422,7 +427,7 @@
     "corroboration_count": 0,
     "comment_count": 0,
     "media_count": 0,
-    "primary_agency": null,
+    "primary_agency": "BPBD DKI Jakarta",
     "ai_summary": null,
     "media_preview": [],
     "viewer_participated": true
@@ -486,7 +491,7 @@
     "corroboration_count": 0,
     "comment_count": 0,
     "media_count": 0,
-    "primary_agency": null,
+    "primary_agency": "BPBD DKI Jakarta",
     "ai_summary": null,
     "media_preview": [],
     "viewer_participated": false
