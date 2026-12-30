@@ -194,14 +194,18 @@
         "kind": "photo",
         "sensitive": false,
         "captured_at": "2026-09-26T09:10:00.000Z",
-        "reporter_name": "Rina S."
+        "reporter_name": "Rina S.",
+        "thumb_url": "file:///android_asset/foto/banjir-1.jpg",
+        "url": "file:///android_asset/foto/banjir-1.jpg"
       },
       {
         "id": "22bad6b9-8269-45db-8e32-941c1e2d9cd0",
         "kind": "photo",
         "sensitive": false,
         "captured_at": "2026-09-26T08:58:00.000Z",
-        "reporter_name": "Dimas A."
+        "reporter_name": "Dimas A.",
+        "thumb_url": "file:///android_asset/foto/banjir-2.jpg",
+        "url": "file:///android_asset/foto/banjir-2.jpg"
       },
       {
         "id": "e4192a75-f0fb-41fa-920b-bec73edf6aab",
@@ -215,7 +219,9 @@
         "kind": "photo",
         "sensitive": false,
         "captured_at": "2026-09-26T08:42:00.000Z",
-        "reporter_name": "Bayu P."
+        "reporter_name": "Bayu P.",
+        "thumb_url": "file:///android_asset/foto/banjir-3.jpg",
+        "url": "file:///android_asset/foto/banjir-3.jpg"
       }
     ],
     "merged_from": null
@@ -370,7 +376,9 @@
         "kind": "photo",
         "sensitive": false,
         "captured_at": "2026-09-26T09:32:00.000Z",
-        "reporter_name": null
+        "reporter_name": null,
+        "thumb_url": "file:///android_asset/foto/kebakaran.jpg",
+        "url": "file:///android_asset/foto/kebakaran.jpg"
       },
       {
         "id": "41a893aa-79ed-401d-8bfa-bd6802937946",
@@ -466,21 +474,27 @@
         "kind": "photo",
         "sensitive": false,
         "captured_at": "2026-09-26T09:55:00.000Z",
-        "reporter_name": null
+        "reporter_name": null,
+        "thumb_url": "file:///android_asset/foto/banjir-2.jpg",
+        "url": "file:///android_asset/foto/banjir-2.jpg"
       },
       {
         "id": "3839d2c1-064b-4842-a08c-33a54acd49de",
         "kind": "photo",
         "sensitive": false,
         "captured_at": "2026-09-26T09:20:00.000Z",
-        "reporter_name": null
+        "reporter_name": null,
+        "thumb_url": "file:///android_asset/foto/banjir-3.jpg",
+        "url": "file:///android_asset/foto/banjir-3.jpg"
       },
       {
         "id": "1f0a60c8-2b3a-4642-95b8-486ec5ff347b",
         "kind": "photo",
         "sensitive": false,
         "captured_at": "2026-09-26T08:02:00.000Z",
-        "reporter_name": null
+        "reporter_name": null,
+        "thumb_url": "file:///android_asset/foto/banjir-1.jpg",
+        "url": "file:///android_asset/foto/banjir-1.jpg"
       }
     ],
     "merged_from": {
@@ -616,7 +630,9 @@
         "kind": "photo",
         "sensitive": false,
         "captured_at": "2026-09-26T06:32:00.000Z",
-        "reporter_name": "Agus M."
+        "reporter_name": "Agus M.",
+        "thumb_url": "file:///android_asset/foto/longsor.jpg",
+        "url": "file:///android_asset/foto/longsor.jpg"
       }
     ],
     "merged_from": null

@@ -538,3 +538,4 @@ Permintaan pemilik: sambungkan Android → sigap-be → sigap-ai. Supabase tidak
 - Perbaikan ikut: ikon bagikan/⋮ di toolbar Detail dan Notifikasi hitam di mode gelap (`SymbolDrawable`).
 - Rincian: visual-diff V121–V125. Aturan visual di CLAUDE.md belum diperbarui.
 - Lanjutan hari yang sama: mode terang dibuat terang, ikon Icons8 dikembalikan, foto pertama tampil di Feed (V126–V128). sigap-be menambah `thumb_url` di daftar kejadian; aplikasi tetap jalan dengan server lama (tanpa foto).
+- Foto contoh varian mock (`app/src/mock/assets/foto/`), semua domain publik dari Wikimedia Commons: banjir-1..3 = VOA Indonesian Service (Jakarta, 2013), longsor = BNPB (Sumedang), kebakaran = Pemerintah Kota (Pasar Atas Bukittinggi). Tidak ikut varian prod.
