@@ -19,7 +19,7 @@ import id.sigapri.designsystem.model.CategoryKey
 import id.sigapri.designsystem.model.StatusKey
 
 /** Thumbnail bukti di kartu feed. */
-data class FeedMediaItem(val video: Boolean = false, val sensitive: Boolean = false)
+data class FeedMediaItem(val video: Boolean = false, val sensitive: Boolean = false, val url: String? = null)
 
 /** Data kartu Feed (padanan parameter `IncidentFeedCard`). */
 data class FeedCardData(
@@ -37,6 +37,7 @@ data class FeedCardData(
     val summary: String?,
     val summaryUpdated: String?,
     val media: List<FeedMediaItem>,
+    val mediaCount: Int,
     val inconsistent: Boolean,
     val confirmed: Boolean,
     val confirmEnabled: Boolean,
@@ -68,15 +69,15 @@ fun View.bindFeedCard(d: FeedCardData, onOpen: () -> Unit, onConfirm: () -> Unit
     findViewById<TextView>(R.id.feed_summary_updated).apply { text = d.summaryUpdated; isVisible = d.summaryUpdated != null }
 
     // Foto bukti lebar penuh + "+N" (Keputusan #36, sebelumnya thumbnail 56 dp); galeri lengkap ada di Detail.
-    // Kontrak belum memuat URL foto di ringkasan kejadian (docs/api-gaps.md G32) → blok warna kejadian.
+    // Tanpa URL foto → blok rona kejadian; foto dimuat pemanggil ke R.id.feed_photo (HomeAdapters).
     val first = d.media.firstOrNull()
     findViewById<FrameLayout>(R.id.feed_thumb).apply {
         isVisible = first != null
         if (first != null) {
             background = if (first.sensitive) {
-                StripeDrawable(c.sigapColor(R.color.sigap_sensitive_stripe_a), c.sigapColor(R.color.sigap_sensitive_stripe_b), dp(10f))
+                StripeDrawable(c.sigapColor(R.color.sigap_sensitive_bg_a), c.sigapColor(R.color.sigap_sensitive_bg_b), dp(10f))
             } else {
-                c.categoryBlock(d.category, d.status, 132f)
+                c.categoryBlock(d.category, d.status, 116f)
             }
         }
     }
@@ -84,13 +85,13 @@ fun View.bindFeedCard(d: FeedCardData, onOpen: () -> Unit, onConfirm: () -> Unit
         findViewById<SigapIconView>(R.id.feed_thumb_icon).apply {
             isVisible = first.sensitive
             icon = "visibility_off"
-            setTextColor(c.sigapColor(R.color.sigap_on_overlay))
+            setTextColor(c.sigapColor(R.color.sigap_on_sensitive))
         }
         // Konten sensitif tidak pernah tampil di Feed; dibuka di Detail/penampil foto.
         findViewById<TextView>(R.id.feed_thumb_label).isVisible = first.sensitive
         findViewById<TextView>(R.id.feed_thumb_more).apply {
-            text = c.getString(R.string.sigap_feed_photos, d.media.size)
-            setTextColor(c.sigapColor(R.color.sigap_nav_bg))
+            text = c.getString(R.string.sigap_feed_photos, d.mediaCount)
+            setTextColor(c.sigapColor(R.color.sigap_block))
         }
     }
 

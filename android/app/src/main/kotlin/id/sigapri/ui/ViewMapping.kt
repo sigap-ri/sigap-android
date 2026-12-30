@@ -28,7 +28,7 @@ fun Context.pinLabelText(i: Incident, now: Instant): String? {
     }
 }
 
-fun Incident.feedMedia(): List<FeedMediaItem> = mediaPreview.map { FeedMediaItem(video = it.kind == MediaKind.VIDEO, sensitive = it.sensitive) }
+fun Incident.feedMedia(): List<FeedMediaItem> = mediaPreview.map { FeedMediaItem(video = it.kind == MediaKind.VIDEO, sensitive = it.sensitive, url = it.thumbUrl) }
 
 /** Pratinjau foto draf dari berkas lokal. [T3] di luar materi: Coil (memuat gambar, MATERI_MTS.md §2 "Load gambar"). */
 fun id.sigapri.designsystem.view.MediaTileView.showImage(file: java.io.File) {

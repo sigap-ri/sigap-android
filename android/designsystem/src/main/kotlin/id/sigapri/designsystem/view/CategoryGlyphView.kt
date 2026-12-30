@@ -2,6 +2,8 @@ package id.sigapri.designsystem.view
 
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
@@ -15,7 +17,7 @@ import id.sigapri.designsystem.model.StatusKey
 import kotlin.math.max
 
 /**
- * Ikon kategori bergaya status: ubin squircle warna penuh + ikon satu warna. Status dibedakan lewat GAYA, bukan warna:
+ * Ikon kategori bergaya status: gambar berwarna di ubin squircle rona kejadian. Status dibedakan lewat GAYA, bukan warna:
  * Berlangsung = penuh · Belum terkonfirmasi = garis · Mereda = pudar 50% · Selesai = abu.
  * Dekoratif — label kategori tetap ada di sebelahnya.
  * XML: `app:category="flood"`, `app:status="active"`, ukuran = lebar view (default 40dp).
@@ -32,13 +34,10 @@ class CategoryGlyphView @JvmOverloads constructor(
     var status: StatusKey = StatusKey.Active
         set(value) { field = value; alpha = if (value == StatusKey.Monitoring) 0.5f else 1f; invalidate() }
 
-    /** Di atas blok warna kategori (kepala Detail): ubin putih, ikon berwarna. */
-    var onBlock: Boolean = false
-        set(value) { field = value; invalidate() }
-
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val path = Path()
+    private val grayscale = ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0f) })
 
     init {
         context.withStyledAttributes(attrs, R.styleable.CategoryGlyphView, defStyleAttr, 0) {
@@ -70,30 +69,22 @@ class CategoryGlyphView @JvmOverloads constructor(
         squirclePath(path, RectF(borderW / 2, borderW / 2, size - borderW / 2, size - borderW / 2), (size - borderW) * GLYPH_RADIUS)
         fillPaint.color = context.sigapColor(
             when {
-                onBlock -> R.color.sigap_on_block
                 outline -> R.color.sigap_surface_card
                 resolved -> R.color.sigap_paper_2
-                else -> cc.color
+                else -> cc.soft
             },
         )
         canvas.drawPath(path, fillPaint)
-        if (outline && !onBlock) {
+        if (outline) {
             strokePaint.strokeWidth = borderW
             strokePaint.color = context.sigapColor(cc.color)
             canvas.drawPath(path, strokePaint)
         }
 
         val art = ContextCompat.getDrawable(context, category.art)?.mutate() ?: return
-        val half = size * 0.3f
+        val half = size * 0.36f
         art.setBounds((size / 2 - half).toInt(), (size / 2 - half).toInt(), (size / 2 + half).toInt(), (size / 2 + half).toInt())
-        art.setTint(
-            when {
-                onBlock -> ContextCompat.getColor(context, cc.color).takeIf { category != CategoryKey.Road } ?: context.sigapColor(cc.on)
-                outline -> context.sigapColor(cc.ink)
-                resolved -> context.sigapColor(R.color.sigap_ink_3)
-                else -> context.sigapColor(cc.on)
-            },
-        )
+        art.colorFilter = if (resolved) grayscale else null
         art.draw(canvas)
     }
 

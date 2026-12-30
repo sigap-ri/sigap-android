@@ -154,6 +154,8 @@ data class KejadianDto(
     @SerializedName("laporan_terakhir_at") val laporanTerakhirAt: String,
     @SerializedName("comment_count") val commentCount: Int,
     @SerializedName("media_count") val mediaCount: Int,
+    /** Foto pertama; null bila tanpa foto atau server belum mengirimnya. */
+    @SerializedName("thumb_url") val thumbUrl: String?,
     @SerializedName("konfirmasi_count") val konfirmasiCount: Int,
     @SerializedName("my_vote") val myVote: Int,
     val kronologi: List<KronologiDto>?,
@@ -171,6 +173,8 @@ data class ReportDto(
     val lng: Double,
     val wilayah: WilayahDto,
     @SerializedName("media_count") val mediaCount: Int,
+    /** Foto pertama; null bila tanpa foto atau server belum mengirimnya. */
+    @SerializedName("thumb_url") val thumbUrl: String?,
     @SerializedName("benar_count") val benarCount: Int,
     @SerializedName("my_vote") val myVote: Int,
     @SerializedName("comment_count") val commentCount: Int,

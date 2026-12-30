@@ -67,7 +67,7 @@
     <color name="sigap_surface_app">#F1F4FB</color>
     <color name="sigap_surface_card">#FFFFFF</color>
     <color name="sigap_surface_sunken">#E4E9F5</color>
-    <color name="sigap_surface_inverse">#0E1638</color>
+    <color name="sigap_surface_inverse">#1B3FD6</color>
     <color name="sigap_surface_official">#EFF3FF</color>
     <color name="sigap_border_official">#DFE7FE</color>
     <color name="sigap_surface_ai">#FFFFFF</color>
@@ -78,7 +78,7 @@
     <color name="sigap_text_on_primary">#FFFFFF</color>
     <color name="sigap_text_brand">#1B3FD6</color>
     <color name="sigap_text_on_inverse">#FFFFFF</color>
-    <color name="sigap_text_on_inverse_muted">#B4BEDD</color>
+    <color name="sigap_text_on_inverse_muted">#D5DEFF</color>
     <color name="sigap_action_primary">#1B3FD6</color>
     <color name="sigap_action_primary_pressed">#1530A8</color>
     <color name="sigap_action_tonal">#DFE7FE</color>

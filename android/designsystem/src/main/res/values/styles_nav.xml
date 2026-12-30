@@ -20,12 +20,12 @@
         <item name="android:background">@color/sigap_surface_app</item>
     </style>
 
-    <!-- Kapsul navigasi bawah: navy padat, melayang 16dp dari tepi. -->
+    <!-- Kapsul navigasi bawah: padat, melayang 16dp dari tepi. -->
     <style name="Widget.Sigap.BottomNavCapsule" parent="Widget.Material3.CardView.Elevated">
         <item name="cardBackgroundColor">@color/sigap_nav_bg</item>
         <item name="cardElevation">8dp</item>
         <item name="shapeAppearance">@style/ShapeAppearance.Sigap.Xl</item>
-        <item name="strokeColor">@color/sigap_nav_bg</item>
+        <item name="strokeColor">@color/sigap_card_border</item>
         <item name="strokeWidth">@dimen/sigap_layout_hairline</item>
         <item name="contentPadding">4dp</item>
     </style>
@@ -46,7 +46,7 @@
         <item name="itemPaddingBottom">4dp</item>
         <item name="itemActiveIndicatorStyle">@style/Widget.Sigap.BottomNav.Lens</item>
     </style>
-    <!-- Pil kobalt di belakang ikon tab aktif. -->
+    <!-- Pil di belakang ikon tab aktif. -->
     <style name="Widget.Sigap.BottomNav.Lens" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
         <item name="android:color">@color/sigap_nav_lens</item>
         <item name="android:width">56dp</item>

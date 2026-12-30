@@ -72,7 +72,7 @@ class SearchBarView @JvmOverloads constructor(context: Context, attrs: Attribute
     }
 }
 
-/** Pengalih Peta/Feed (HomeToggle): lensa navy meluncur + ikon terisi pada opsi aktif. */
+/** Pengalih Peta/Feed (HomeToggle): lensa meluncur + ikon terisi pada opsi aktif. */
 class HomeToggleView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : FrameLayout(context, attrs) {
     enum class Mode { Map, Feed }
 
@@ -153,11 +153,11 @@ class HomeToggleView @JvmOverloads constructor(context: Context, attrs: Attribut
     private fun option(iconId: Int, labelId: Int, rowId: Int, on: Boolean) {
         findViewById<SigapIconView>(iconId).apply {
             filled = on
-            setTextColor(context.sigapColor(if (on) R.color.sigap_text_on_inverse else R.color.sigap_ink_2))
+            setTextColor(context.sigapColor(if (on) R.color.sigap_lens_fg else R.color.sigap_ink_2))
         }
         findViewById<TextView>(labelId).apply {
             setTextAppearance(if (on) R.style.TextAppearance_Sigap_LabelL else R.style.TextAppearance_Sigap_BodyM)
-            setTextColor(context.sigapColor(if (on) R.color.sigap_text_on_inverse else R.color.sigap_ink_2))
+            setTextColor(context.sigapColor(if (on) R.color.sigap_lens_fg else R.color.sigap_ink_2))
         }
         findViewById<View>(rowId).isSelected = on
     }

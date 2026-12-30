@@ -16,7 +16,7 @@
     <!-- Status Berlangsung: rona sinyal. -->
     <color name="sigap_live_bg">#40210F</color>
     <color name="sigap_live_fg">#FFA670</color>
-    <!-- Kapsul navigasi bawah: navy di kedua tema. -->
+    <!-- Kapsul navigasi bawah: putih (terang), navy (gelap). -->
     <color name="sigap_nav_bg">#1E2748</color>
     <color name="sigap_nav_lens">#3F63F2</color>
     <color name="sigap_nav_fg">#B4BEDD</color>
@@ -25,4 +25,8 @@
     <color name="sigap_block">#1E3596</color>
     <color name="sigap_on_block">#FFFFFF</color>
     <color name="sigap_on_block_muted">#D5DEFF</color>
+    <color name="sigap_lens_fg">@color/sigap_ink_1</color>
+    <color name="sigap_sensitive_bg_a">@color/sigap_sensitive_stripe_a</color>
+    <color name="sigap_sensitive_bg_b">@color/sigap_sensitive_stripe_b</color>
+    <color name="sigap_on_sensitive">@color/sigap_on_overlay</color>
 </resources>

@@ -20,13 +20,20 @@
         android:background="?attr/selectableItemBackground"
         android:orientation="vertical">
 
-        <!-- Sampul selebar kartu bila kejadian punya foto: blok warna kejadian + jumlah foto (kontrak belum memuat URL foto
-             di ringkasan). Konten sensitif = garis gelap. Kartu tanpa foto tetap ringkas. -->
+        <!-- Sampul selebar kartu bila kejadian punya foto: foto pertama, atau blok rona kejadian selama foto belum
+             ada/termuat, + jumlah foto. Konten sensitif = garis gelap. Kartu tanpa foto tetap ringkas. -->
         <FrameLayout
             android:id="@+id/feed_thumb"
             android:layout_width="match_parent"
             android:layout_height="@dimen/sigap_layout_feed_media_height"
             android:importantForAccessibility="no">
+
+            <ImageView
+                android:id="@+id/feed_photo"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -48,7 +55,7 @@
                     android:layout_marginTop="@dimen/sigap_space_1"
                     android:text="@string/sigap_feed_media_sensitive"
                     android:textAppearance="@style/TextAppearance.Sigap.LabelM"
-                    android:textColor="@color/sigap_on_overlay"
+                    android:textColor="@color/sigap_on_sensitive"
                     android:visibility="gone" />
             </LinearLayout>
 

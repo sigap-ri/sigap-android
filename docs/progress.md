@@ -537,3 +537,4 @@ Permintaan pemilik: sambungkan Android → sigap-be → sigap-ai. Supabase tidak
 - Token di `design/tokens/` → `gen-tokens.mjs` dan `gen-styles.mjs` (peta). Warna tambahan (sinyal, navigasi, blok) di `colors_derived.xml`.
 - Perbaikan ikut: ikon bagikan/⋮ di toolbar Detail dan Notifikasi hitam di mode gelap (`SymbolDrawable`).
 - Rincian: visual-diff V121–V125. Aturan visual di CLAUDE.md belum diperbarui.
+- Lanjutan hari yang sama: mode terang dibuat terang, ikon Icons8 dikembalikan, foto pertama tampil di Feed (V126–V128). sigap-be menambah `thumb_url` di daftar kejadian; aplikasi tetap jalan dengan server lama (tanpa foto).

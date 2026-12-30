@@ -44,7 +44,7 @@ class CategoryTileView @JvmOverloads constructor(context: Context, attrs: Attrib
     }
 
     fun bind(category: CategoryKey) {
-        art.setImageDrawable(ContextCompat.getDrawable(context, category.art)?.mutate())
+        art.setImageDrawable(ContextCompat.getDrawable(context, category.art))
         art.layoutParams = LayoutParams(dpi(44f), dpi(44f))
         (label.layoutParams as LayoutParams).topMargin = dpi(8f)
         label.setText(category.labelRes)
@@ -53,7 +53,7 @@ class CategoryTileView @JvmOverloads constructor(context: Context, attrs: Attrib
     }
 
     fun bind(subtype: OtherSubtype) {
-        art.setImageDrawable(ContextCompat.getDrawable(context, subtype.art)?.mutate())
+        art.setImageDrawable(ContextCompat.getDrawable(context, subtype.art))
         art.layoutParams = LayoutParams(dpi(36f), dpi(36f))
         (label.layoutParams as LayoutParams).topMargin = dpi(6f)
         label.setText(subtype.labelRes)
@@ -73,17 +73,13 @@ class CategoryTileView @JvmOverloads constructor(context: Context, attrs: Attrib
 
     private fun render() {
         val r = context.resources.getDimension(R.dimen.sigap_radius_lg)
-        val fill = tone?.color ?: R.color.sigap_block
-        val on = tone?.on ?: R.color.sigap_on_block
-        // Terpilih = ubin penuh warna kejadian, ikon di kotak putih; lain = kartu putih, ikon di kotak berwarna.
+        val fill = tone?.color ?: R.color.sigap_brand_800
+        // Terpilih = rona + garis tebal warna kejadian; gambar tetap sama agar mudah dikenali.
         background = context.roundedBg(
-            context.sigapColor(if (checked) fill else R.color.sigap_surface_card), r,
-            context.sigapColor(if (checked) fill else R.color.sigap_card_border), dpi(1f),
+            context.sigapColor(if (checked) tone?.soft ?: R.color.sigap_brand_100 else R.color.sigap_surface_card), r,
+            context.sigapColor(if (checked) fill else R.color.sigap_card_border), dpi(if (checked) 2f else 1f),
         )
-        art.background = context.roundedBg(context.sigapColor(if (checked) on else fill), dp(14f))
-        art.setPadding(dpi(9f), dpi(9f), dpi(9f), dpi(9f))
-        art.drawable?.setTint(context.sigapColor(if (checked) fill else on))
-        label.setTextColor(context.sigapColor(if (checked) on else R.color.sigap_ink_1))
+        label.setTextColor(context.sigapColor(if (checked) tone?.ink ?: R.color.sigap_brand_800 else R.color.sigap_ink_1))
     }
 }
 

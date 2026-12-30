@@ -24,9 +24,9 @@
    PENTING: var() di dalam deklarasi custom property dihitung di tempat ia DIDEKLARASIKAN (:root),
    bukan di tempat dipakai. Karena itu setiap alias di bawah HARUS diulang di blok [data-theme="dark"],
    kalau tidak ia akan tetap memakai nilai mode terang. */
---surface-app:var(--paper);--surface-card:var(--white);--surface-sunken:var(--paper-2);--surface-inverse:#0E1638;
+--surface-app:var(--paper);--surface-card:var(--white);--surface-sunken:var(--paper-2);--surface-inverse:#1B3FD6;
 --surface-official:var(--brand-50);--border-official:var(--brand-100);--surface-ai:var(--white);--border-ai:var(--line-strong);
---text-primary:var(--ink-1);--text-secondary:var(--ink-2);--text-tertiary:var(--ink-3);--text-on-primary:#FFFFFF;--text-brand:var(--brand-800);--text-on-inverse:#FFFFFF;--text-on-inverse-muted:#B4BEDD;
+--text-primary:var(--ink-1);--text-secondary:var(--ink-2);--text-tertiary:var(--ink-3);--text-on-primary:#FFFFFF;--text-brand:var(--brand-800);--text-on-inverse:#FFFFFF;--text-on-inverse-muted:#D5DEFF;
 --action-primary:var(--brand-800);--action-primary-pressed:var(--brand-900);--action-tonal:var(--brand-100);
 --border-default:var(--line);--border-strong:var(--line-strong);
 /* Ink di atas permukaan biru aksi (tombol terisi, FAB, badge Resmi, chip Berlangsung).

@@ -594,6 +594,7 @@ class HomeFragment : Fragment(R.layout.fragment_home), TabFragment {
                                 summary = i.aiSummary?.summary,
                                 summaryUpdated = i.aiSummary?.let { getString(R.string.feed_summary_updated, SigapFormat.ageLong(it.generatedAt, now)) },
                                 media = i.feedMedia(),
+                                mediaCount = i.mediaCount,
                                 inconsistent = i.inconsistency != null,
                                 confirmed = item.corroborated,
                                 confirmEnabled = s.online && near,

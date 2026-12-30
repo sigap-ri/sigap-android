@@ -267,8 +267,8 @@ class MediaTileView @JvmOverloads constructor(context: Context, attrs: Attribute
         addView(caption, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT, Gravity.TOP).apply {
             setMargins(dpi(8f), dpi(6f), dpi(8f), 0)
         })
-        val eye = SigapIconView(context).apply { icon = "visibility_off"; setIconSizePx(dpi(22f)); setTextColor(context.sigapColor(R.color.sigap_on_overlay)) }
-        val note = context.sigapText(R.style.TextAppearance_Sigap_LabelM, R.color.sigap_on_overlay).apply {
+        val eye = SigapIconView(context).apply { icon = "visibility_off"; setIconSizePx(dpi(22f)); setTextColor(context.sigapColor(R.color.sigap_on_sensitive)) }
+        val note = context.sigapText(R.style.TextAppearance_Sigap_LabelM, R.color.sigap_on_sensitive).apply {
             setText(R.string.sigap_media_sensitive)
             gravity = Gravity.CENTER
             ellipsize = android.text.TextUtils.TruncateAt.END
@@ -277,7 +277,7 @@ class MediaTileView @JvmOverloads constructor(context: Context, attrs: Attribute
         sensitiveBox.addView(eye)
         sensitiveBox.addView(note, LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { topMargin = dpi(6f) })
         sensitiveBox.setPadding(dpi(10f), dpi(10f), dpi(10f), dpi(10f))
-        sensitiveBox.background = StripeDrawable(context.sigapColor(R.color.sigap_sensitive_stripe_a), context.sigapColor(R.color.sigap_sensitive_stripe_b), dp(10f))
+        sensitiveBox.background = StripeDrawable(context.sigapColor(R.color.sigap_sensitive_bg_a), context.sigapColor(R.color.sigap_sensitive_bg_b), dp(10f))
         addView(sensitiveBox, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
         background = context.roundedBg(context.sigapColor(R.color.sigap_paper_3), context.resources.getDimension(R.dimen.sigap_radius_md))
         icon.setTextColor(context.sigapColor(R.color.sigap_ink_3))

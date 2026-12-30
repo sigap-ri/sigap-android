@@ -12,6 +12,7 @@ import id.sigapri.core.model.GeoPoint
 import id.sigapri.core.model.Incident
 import id.sigapri.core.model.IncidentStatus
 import id.sigapri.core.model.MediaItem
+import id.sigapri.core.model.MediaPreview
 import id.sigapri.core.model.NotificationType
 import id.sigapri.core.model.OtherSubtype
 import id.sigapri.core.model.ProcessingState
@@ -107,6 +108,7 @@ internal fun KejadianDto.toIncident(): Incident {
         corroborationCount = konfirmasiCount,
         commentCount = commentCount,
         mediaCount = mediaCount,
+        mediaPreview = listOfNotNull(thumbUrl?.let { MediaPreview(thumbUrl = it) }),
         commentsOpen = !resolved,
         viewerParticipated = myVote != 0,
     )
@@ -133,6 +135,7 @@ internal fun ReportDto.toIncident(): Incident {
         corroborationCount = benarCount,
         commentCount = commentCount,
         mediaCount = mediaCount,
+        mediaPreview = listOfNotNull(thumbUrl?.let { MediaPreview(thumbUrl = it) }),
         viewerParticipated = myVote != 0,
     )
 }

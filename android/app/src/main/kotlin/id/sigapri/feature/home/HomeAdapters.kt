@@ -3,10 +3,12 @@ package id.sigapri.feature.home
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import coil3.load
 import id.sigapri.R
 import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
@@ -139,12 +141,16 @@ class FeedAdapter(
                     setOnClickListener { onSort() }
                 }
             }
-            is FeedRow.Card -> v.bindFeedCard(
-                row.data,
-                onOpen = { onOpen(row.id) },
-                onConfirm = { onConfirm(row.id, !row.corroborated) },
-                onComment = { onComment(row.id) },
-            )
+            is FeedRow.Card -> {
+                v.bindFeedCard(
+                    row.data,
+                    onOpen = { onOpen(row.id) },
+                    onConfirm = { onConfirm(row.id, !row.corroborated) },
+                    onComment = { onComment(row.id) },
+                )
+                // Foto sensitif tidak pernah dimuat di Feed. null mengosongkan foto kartu yang didaur ulang.
+                v.findViewById<ImageView>(DsR.id.feed_photo).load(row.data.media.firstOrNull()?.takeIf { !it.sensitive }?.url)
+            }
             FeedRow.Footer -> (v as InfoNoteView).bind("view_agenda", v.context.getString(R.string.feed_footer), NoteTone.Paper2)
         }
     }

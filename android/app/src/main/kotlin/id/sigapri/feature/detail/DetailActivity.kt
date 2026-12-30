@@ -46,7 +46,6 @@ import id.sigapri.core.settings.FeatureFlags
 import id.sigapri.designsystem.model.StatusKey
 import id.sigapri.designsystem.model.SystemNoteKind
 import id.sigapri.designsystem.view.sigapHapticConfirm
-import id.sigapri.designsystem.view.CategoryGlyphView
 import id.sigapri.designsystem.view.EmptyInlineView
 import id.sigapri.designsystem.view.EmptyStateView
 import id.sigapri.designsystem.view.HomeToggleView
@@ -539,18 +538,12 @@ class DetailActivity : AppCompatActivity() {
 
         // Kepala: satu baris meta "Kampung Melayu · 350 m · terakhir 11.36" (jarak pindah dari bilah bawah).
         val cat = incident.canonicalCategory.key
-        val resolved = incident.status.key == StatusKey.Resolved
-        val onBlock = sigapColor(if (resolved) DsR.color.sigap_on_block else cat.colorRes.on)
         findViewById<View>(R.id.detail_header).background =
-            roundedBg(sigapColor(if (resolved) DsR.color.sigap_cat_resolved else cat.colorRes.color), resources.getDimension(DsR.dimen.sigap_radius_xl))
-        findViewById<CategoryGlyphView>(R.id.detail_glyph).apply { this.onBlock = true; bind(cat, StatusKey.Active) }
+            roundedBg(sigapColor(if (incident.status.key == StatusKey.Resolved) DsR.color.sigap_paper_2 else cat.colorRes.soft), resources.getDimension(DsR.dimen.sigap_radius_xl))
         findViewById<TextView>(R.id.detail_category).apply {
             text = incidentCategoryText(incident)
-            setTextColor(onBlock)
+            setTextColor(sigapColor(cat.colorRes.ink))
         }
-        findViewById<TextView>(R.id.detail_headline).setTextColor(onBlock)
-        findViewById<TextView>(R.id.detail_meta).setTextColor(onBlock)
-        findViewById<TextView>(R.id.detail_meta_icon).setTextColor(onBlock)
         findViewById<StatusChipView>(R.id.detail_status).bind(incident.status.key)
         findViewById<TextView>(R.id.detail_headline).text = incident.title
         findViewById<TextView>(R.id.detail_meta).text = listOfNotNull(

@@ -35,7 +35,7 @@
     <dimen name="sigap_layout_search_result_row">72dp</dimen>
     <dimen name="sigap_layout_search_result_icon">40dp</dimen>
     <dimen name="sigap_layout_search_row_gap">14dp</dimen>
-    <dimen name="sigap_layout_detail_glyph">32dp</dimen>
+    <dimen name="sigap_layout_detail_glyph">44dp</dimen>
     <dimen name="sigap_layout_signal_icon">22dp</dimen>
     <dimen name="sigap_layout_report_divider_inset">48dp</dimen>
     <dimen name="sigap_layout_comment_divider_inset">44dp</dimen>

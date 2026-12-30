@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Ikon kejadian satu warna (diwarnai saat dipakai), Keputusan #42. -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24dp" android:height="24dp"
-    android:viewportWidth="24" android:viewportHeight="24">
-    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M5 11l1.6 -4.4A2.4 2.4 0 0 1 8.9 5h6.2a2.4 2.4 0 0 1 2.3 1.6L19 11a2 2 0 0 1 2 2v5a1 1 0 0 1 -1 1h-1.2a1 1 0 0 1 -1 -1v-1H6.2v1a1 1 0 0 1 -1 1H4a1 1 0 0 1 -1 -1v-5a2 2 0 0 1 2 -2zM7.3 10.8h9.4L15.5 7.4a0.7 0.7 0 0 0 -0.7 -0.5H9.2a0.7 0.7 0 0 0 -0.7 0.5zM5.6 13.9a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0zM16.0 13.9a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z" />
-</vector>

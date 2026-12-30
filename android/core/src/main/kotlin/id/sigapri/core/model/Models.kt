@@ -15,7 +15,7 @@ data class AiSummary(
 )
 
 @Serializable
-data class MediaPreview(val kind: MediaKind = MediaKind.PHOTO, val sensitive: Boolean = false)
+data class MediaPreview(val kind: MediaKind = MediaKind.PHOTO, val sensitive: Boolean = false, val thumbUrl: String? = null)
 
 /** Penanda inkonsistensi di level KEJADIAN (warna netral), tidak pernah per laporan. */
 @Serializable

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Imbauan instansi (GuidanceBar.jsx): dark tile, ikon 20, teks title-s + sumber body-s. Tidak pernah dari AI. -->
+<!-- Imbauan instansi (GuidanceBar.jsx): rona sinyal, ikon 20, teks title-s + sumber body-s. Tidak pernah dari AI. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -15,7 +15,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="10dp"
-        android:textColor="@color/sigap_snackbar_action"
+        android:textColor="@color/sigap_live_fg"
         app:symbol="campaign"
         app:symbolSize="20dp" />
 
@@ -30,7 +30,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textAppearance="@style/TextAppearance.Sigap.TitleS"
-            android:textColor="@color/sigap_text_on_inverse" />
+            android:textColor="@color/sigap_ink_1" />
 
         <TextView
             android:id="@+id/sigap_guidance_source"
@@ -38,6 +38,6 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:textAppearance="@style/TextAppearance.Sigap.BodyS"
-            android:textColor="@color/sigap_text_on_inverse_muted" />
+            android:textColor="@color/sigap_ink_2" />
     </LinearLayout>
 </LinearLayout>
