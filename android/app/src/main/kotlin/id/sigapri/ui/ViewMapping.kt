@@ -35,3 +35,9 @@ fun id.sigapri.designsystem.view.MediaTileView.showImage(file: java.io.File) {
     image.load(file)
     setImageShown(true)
 }
+
+/** Foto dari server; placeholder bergaris bertahan sampai berhasil dimuat. [T3] Coil. */
+fun id.sigapri.designsystem.view.MediaTileView.showImage(url: String) {
+    image.visibility = android.view.View.VISIBLE // Coil menunggu ukuran view; GONE tidak pernah diukur
+    image.load(url) { listener(onSuccess = { _, _ -> setImageShown(true) }) }
+}

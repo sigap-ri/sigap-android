@@ -13,7 +13,9 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import dagger.hilt.android.AndroidEntryPoint
 import id.sigapri.R
+import id.sigapri.core.data.remote.AuthBackend
 import id.sigapri.core.settings.AppPreferences
+import id.sigapri.core.settings.FeatureFlags
 import id.sigapri.designsystem.view.SigapNav
 import id.sigapri.designsystem.view.installSigapIcons
 import kotlinx.coroutines.flow.first
@@ -31,6 +33,8 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
     @Inject lateinit var prefs: AppPreferences
+    @Inject lateinit var auth: AuthBackend
+    @Inject lateinit var flags: FeatureFlags
 
     private lateinit var bottomNav: BottomNavigationView
 
@@ -62,7 +66,11 @@ class MainActivity : AppCompatActivity() {
             selectTab(intent.getStringExtra(EXTRA_TAB) ?: SigapNav.HOME)
             forwardHomeArgs(intent)
             lifecycleScope.launch {
-                if (!prefs.onboardingDone.first()) startActivity(Screens.onboarding(this@MainActivity))
+                when {
+                    !prefs.onboardingDone.first() -> startActivity(Screens.onboarding(this@MainActivity))
+                    // sigap-be mewajibkan akun untuk semua data, jadi tanpa sesi langsung ke layar Masuk.
+                    !flags.fullBackend && auth.session.value == null -> startActivity(Screens.login(this@MainActivity, Screens.LOGIN_NEXT_BACK))
+                }
             }
             Screens.handleDeepLink(this, intent)
         }

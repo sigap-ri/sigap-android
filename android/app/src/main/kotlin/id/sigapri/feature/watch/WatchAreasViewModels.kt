@@ -16,6 +16,7 @@ import id.sigapri.core.platform.IdGenerator
 import id.sigapri.core.platform.SigapClock
 import id.sigapri.feature.home.HomeViewModel
 import id.sigapri.feature.home.UiMessage
+import id.sigapri.feature.home.failureMessage
 import java.time.Instant
 import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel
@@ -154,7 +155,7 @@ class WatchAreaEditViewModel @Inject constructor(
         viewModelScope.launch {
             runCatching { users.saveWatchArea(d.area) }
                 .onSuccess { _done.send(UiMessage(R.string.areas_toast_saved, d.area.name.trim(), formatRadius(d.area.radiusM))) }
-                .onFailure { _messages.send(UiMessage(R.string.action_failed)) }
+                .onFailure { _messages.send(failureMessage(it)) }
             _saving.value = false
         }
     }
@@ -164,7 +165,7 @@ class WatchAreaEditViewModel @Inject constructor(
         viewModelScope.launch {
             runCatching { users.deleteWatchArea(d.area.id) }
                 .onSuccess { _done.send(UiMessage(R.string.areas_toast_deleted, d.area.name)) }
-                .onFailure { _messages.send(UiMessage(R.string.action_failed)) }
+                .onFailure { _messages.send(failureMessage(it)) }
         }
     }
 

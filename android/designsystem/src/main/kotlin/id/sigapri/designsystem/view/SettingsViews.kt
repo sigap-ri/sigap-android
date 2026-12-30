@@ -56,6 +56,9 @@ class ProfileRowView @JvmOverloads constructor(context: Context, attrs: Attribut
     /** Ganti ikon ujung (mis. expand_more/expand_less untuk baris yang membuka bagian di bawahnya). */
     fun setTrailingSymbol(symbol: String) { chevron.icon = symbol }
 
+    /** Baris info tanpa tujuan. */
+    fun hideChevron() { chevron.isVisible = false }
+
     fun setDanger(danger: Boolean) {
         val c = context.sigapColor(if (danger) R.color.sigap_error else R.color.sigap_brand_800)
         icon.setTextColor(c)

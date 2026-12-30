@@ -56,7 +56,7 @@ class DataLayerTest {
         assertFalse("EXIF GPS/merek/model/waktu terhapus", PhotoProcessor.hasSensitiveExif(out))
         val opts = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
         android.graphics.BitmapFactory.decodeFile(out.path, opts)
-        assertTrue("sisi terpanjang ≤ 2048", maxOf(opts.outWidth, opts.outHeight) <= 2048)
+        assertTrue("sisi terpanjang ≤ 1600", maxOf(opts.outWidth, opts.outHeight) <= 1600)
     }
 
     @Test

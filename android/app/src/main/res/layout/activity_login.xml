@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Masuk dengan nomor HP (onboarding.jsx LoginPhone): logo Stacked 64 + tagline, judul, field +62, Kirim kode,
-  "Lihat peta tanpa masuk" (tombol sekunder, Keputusan #33); bawah: persetujuan Aturan & Kebijakan privasi (tautan).
+  Masuk / daftar dengan email + kata sandi (susunan onboarding.jsx LoginPhone; docs/visual-diff.md): logo Stacked 64 +
+  tagline, judul, field, tombol, "Lihat peta tanpa masuk" (tombol sekunder, Keputusan #33); bawah: persetujuan Aturan & Kebijakan privasi (tautan).
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -54,6 +54,7 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/login_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:accessibilityHeading="true"
@@ -70,12 +71,49 @@
                     android:textColor="@color/sigap_ink_2" />
             </LinearLayout>
 
-            <id.sigapri.designsystem.view.PhoneFieldView
-                android:id="@+id/login_phone"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                android:divider="@drawable/space_v12"
+                android:orientation="vertical"
+                android:showDividers="middle">
 
-            <!-- Kirim kode + "Lihat peta tanpa masuk" berdampingan (Keputusan #33): saat darurat banyak orang hanya
+                <id.sigapri.designsystem.view.SigapTextField
+                    android:id="@+id/login_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPersonName|textCapWords"
+                    android:maxLength="40"
+                    android:visibility="gone"
+                    app:fieldLabel="@string/profile_name" />
+
+                <id.sigapri.designsystem.view.SigapTextField
+                    android:id="@+id/login_email"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textEmailAddress"
+                    android:maxLength="255"
+                    app:fieldLabel="@string/login_email" />
+
+                <id.sigapri.designsystem.view.SigapTextField
+                    android:id="@+id/login_password"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPassword"
+                    android:maxLength="128"
+                    app:fieldLabel="@string/login_password" />
+
+                <!-- Hanya varian mock. -->
+                <TextView
+                    android:id="@+id/login_hint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Sigap.BodyS"
+                    android:textColor="@color/sigap_ink_3"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- Masuk + "Lihat peta tanpa masuk" berdampingan (Keputusan #33): saat darurat banyak orang hanya
                  ingin melihat peta, jadi jalan tamu tidak disembunyikan di dasar layar. -->
             <LinearLayout
                 android:layout_width="match_parent"
@@ -85,11 +123,18 @@
                 android:showDividers="middle">
 
                 <id.sigapri.designsystem.view.SigapButton
-                    android:id="@+id/login_send"
+                    android:id="@+id/login_submit"
                     style="@style/Widget.Sigap.Button.Large"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/login_send" />
+                    android:text="@string/login_submit" />
+
+                <id.sigapri.designsystem.view.SigapButton
+                    android:id="@+id/login_switch"
+                    style="@style/Widget.Sigap.Button.Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/login_to_sign_up" />
 
                 <id.sigapri.designsystem.view.SigapButton
                     android:id="@+id/login_guest"
@@ -100,6 +145,7 @@
                     app:symbol="map" />
 
                 <TextView
+                    android:id="@+id/login_guest_hint"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"

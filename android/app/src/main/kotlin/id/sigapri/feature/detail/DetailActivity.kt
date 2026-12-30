@@ -42,6 +42,7 @@ import id.sigapri.core.model.MediaKind
 import id.sigapri.core.model.MergeFeedbackReason
 import id.sigapri.core.model.SensitiveMediaMode
 import id.sigapri.core.settings.AppPreferences
+import id.sigapri.core.settings.FeatureFlags
 import id.sigapri.designsystem.model.SystemNoteKind
 import id.sigapri.designsystem.view.sigapHapticConfirm
 import id.sigapri.designsystem.view.CategoryGlyphView
@@ -76,6 +77,7 @@ import id.sigapri.designsystem.view.sigapSnackbar
 import id.sigapri.designsystem.view.startSkeletonPulse
 import id.sigapri.feature.officer.SplitSheet
 import id.sigapri.feature.officer.StatusSheet
+import id.sigapri.ui.showImage
 import id.sigapri.ui.categoryText
 import id.sigapri.ui.incidentCategoryText
 import id.sigapri.ui.key
@@ -98,6 +100,7 @@ import id.sigapri.designsystem.R as DsR
 @AndroidEntryPoint
 class DetailActivity : AppCompatActivity() {
     @Inject lateinit var prefs: AppPreferences
+    @Inject lateinit var flags: FeatureFlags
 
     private enum class Tab { Info, Comments }
 
@@ -150,7 +153,7 @@ class DetailActivity : AppCompatActivity() {
         setupTabs()
         setupSheets()
         setupComments()
-        findViewById<View>(R.id.detail_not_same).setOnClickListener { openMergeSheet() }
+        findViewById<View>(R.id.detail_not_same).apply { isVisible = flags.fullBackend; setOnClickListener { openMergeSheet() } }
         findViewById<View>(R.id.detail_official_more).setOnClickListener { officialExpanded = !officialExpanded; state?.let(::render) }
         findViewById<View>(R.id.detail_ai).setOnClickListener { v ->
             if (v.findViewById<View>(DsR.id.sigap_ai_more).isVisible) { aiExpanded = !aiExpanded; state?.let(::render) }
@@ -462,7 +465,7 @@ class DetailActivity : AppCompatActivity() {
         findViewById<MaterialToolbar>(R.id.detail_toolbar).menu.apply {
             findItem(R.id.action_share)?.isVisible = ready
             // Koreksi penggabungan (dulu tautan di akhir halaman): bukan untuk kejadian hasil gabungan atau petugas.
-            findItem(R.id.action_mismatch)?.isVisible = ready && s.detail?.mergedFrom == null && s.officer == null
+            findItem(R.id.action_mismatch)?.isVisible = flags.fullBackend && ready && s.detail?.mergedFrom == null && s.officer == null
             // Petugas: "Pisahkan laporan" (dulu tombol melayang yang menutupi isi) — aksi jarang & berisiko → menu ⋮.
             findItem(R.id.action_split)?.isVisible = ready && s.canChangeStatus && s.detail?.reports?.isNotEmpty() == true
         }
@@ -654,6 +657,7 @@ class DetailActivity : AppCompatActivity() {
                     bind(m.kind == MediaKind.VIDEO, m.sensitive, m.capturedAt?.let(SigapFormat::clock), revealSensitive) {
                         startActivity(Screens.viewer(this@DetailActivity, incident.id, i))
                     }
+                    m.thumbUrl?.let(::showImage)
                 },
                 LinearLayout.LayoutParams(tile, tile),
             )
@@ -678,7 +682,7 @@ class DetailActivity : AppCompatActivity() {
         findViewById<View>(R.id.detail_reports_inline).isVisible = inline
         if (inline) {
             findViewById<View>(R.id.detail_reports_head).bindSectionHead(getString(R.string.detail_reports), getString(R.string.detail_reports_aside, incident.reportCount))
-            findViewById<LinearLayout>(R.id.detail_reports).renderReports(detail.reports) { r -> openAbuseSheet(ContentTarget.REPORT, r.id) }
+            findViewById<LinearLayout>(R.id.detail_reports).renderReports(detail.reports, onReport = if (flags.fullBackend) ({ r -> openAbuseSheet(ContentTarget.REPORT, r.id) }) else null)
         }
         val rowReports = findViewById<ProfileRowView>(R.id.detail_row_reports).apply {
             isVisible = !inline && detail.reports.isNotEmpty()
@@ -694,8 +698,8 @@ class DetailActivity : AppCompatActivity() {
 
     private fun renderComments(s: DetailUiState, incident: Incident, detail: IncidentDetail) {
         findViewById<TextView>(R.id.detail_comments_rules).text =
-            getString(R.string.detail_comments_note) + " " + getString(R.string.detail_comment_rules)
-        findViewById<View>(R.id.detail_sort).isVisible = detail.comments.size > 1
+            getString(R.string.detail_comments_note) + if (flags.fullBackend) " " + getString(R.string.detail_comment_rules) else ""
+        findViewById<View>(R.id.detail_sort).isVisible = flags.fullBackend && detail.comments.size > 1
         findViewById<View>(R.id.detail_sort_helpful).isSelected = byHelpful
         findViewById<View>(R.id.detail_sort_newest).isSelected = !byHelpful
         val helpfulOf = { cm: Comment -> cm.helpfulCount + (if (s.pending.helpful[cm.id] == true && cm.id !in detail.viewer.helpfulComments) 1 else 0) }
@@ -718,10 +722,11 @@ class DetailActivity : AppCompatActivity() {
                 helpfulCount = helpfulOf(cm),
                 helpful = helpful,
                 onHelpful = if (s.online) ({ vm.setHelpful(cm.id, !helpful) }) else null,
-                onReport = { openAbuseSheet(ContentTarget.COMMENT, cm.id) },
+                onReport = if (flags.fullBackend) ({ openAbuseSheet(ContentTarget.COMMENT, cm.id) }) else null,
                 anonymous = cm.agency == null && isAnonymousName(cm.displayName),
                 nearby = cm.agency == null && cm.authorDistanceM?.let { it <= NEARBY_RADIUS_M } == true,
             )
+            v.findViewById<View>(DsR.id.sigap_comment_helpful).isVisible = flags.fullBackend
             box.addView(v)
         }
         findViewById<EmptyInlineView>(R.id.detail_comments_empty).apply {
@@ -758,7 +763,8 @@ class DetailActivity : AppCompatActivity() {
         val bar = findViewById<View>(R.id.detail_action_bar)
         val composerBar = findViewById<View>(R.id.detail_composer_bar)
         val showComposer = ready && tab == Tab.Comments && s.commentsEnabled && s.incident?.commentsOpen == true
-        val showBar = ready && !showComposer
+        // Tanpa "Ikuti", bilah di luar radius hanya berisi catatan jarak; tanpa jarak tidak ada isinya.
+        val showBar = ready && !showComposer && (flags.fullBackend || s.officer != null || s.distanceM != null)
         val changed = bar.isVisible != showBar || composerBar.isVisible != showComposer
         bar.isVisible = showBar
         composerBar.isVisible = showComposer
@@ -811,7 +817,7 @@ class DetailActivity : AppCompatActivity() {
                 note.text = getString(R.string.detail_distance_outside, dist)
                 note.setNoteIcon("near_me")
             }
-            full.isVisible = true
+            full.isVisible = flags.fullBackend
             row.isVisible = false
             full.apply {
                 text = getString(if (following) R.string.detail_following_outside else R.string.detail_follow)
@@ -827,6 +833,7 @@ class DetailActivity : AppCompatActivity() {
             row.isVisible = true
             val confirmed = s.corroborated
             secondary.apply {
+                isVisible = flags.fullBackend
                 text = getString(if (following) R.string.detail_following else R.string.detail_follow)
                 setSymbol(if (following) "notifications_active" else "notifications")
                 setVariant(if (following) SigapButton.Variant.Tonal else SigapButton.Variant.Secondary)
@@ -837,7 +844,7 @@ class DetailActivity : AppCompatActivity() {
                 text = getString(if (confirmed) R.string.detail_confirmed else R.string.detail_confirm)
                 setSymbol(if (confirmed) "check" else "visibility")
                 setVariant(if (confirmed) SigapButton.Variant.Tonal else SigapButton.Variant.Primary)
-                isEnabled = s.online
+                isEnabled = s.online && incident.status != IncidentStatus.RESOLVED
                 setOnClickListener {
                     if (!s.signedIn) { requireLogin(); return@setOnClickListener }
                     if (!confirmed) it.sigapHapticConfirm()

@@ -36,3 +36,20 @@ Kebutuhan layar yang belum dijamin kontrak backend. Selama terbuka, frontend mem
 | G30 | Penanda anonim pada laporan & komentar publik (`is_anonymous`) tidak ada di kontrak | Detail (avatar komentar & laporan warga) | Klien menebak dari `display_name` kosong atau berakhiran "(anonim)" (`isAnonymousName` di `DetailLists.kt`); bila backend mengubah teks itu, avatar kembali ke inisial | Backend |
 | G31 | Balasan komentar dan memilih laporan tertentu di "Ada laporan yang tidak cocok?" | Detail | Ditunda (Keputusan #34): balasan butuh `parent_id` + aturan moderasi; pemilihan laporan butuh `report_ids` di RPC `report_mismatch` | Produk + Backend |
 | G32 | Ringkasan kejadian (`media_preview`) tanpa URL/thumbnail foto | Feed (foto lebar penuh, Keputusan #36) | Placeholder bergaris + ikon; foto asli tampil setelah kontrak memuat URL thumbnail bertanda tangan (Storage) | Backend |
+
+
+## Celah terhadap sigap-be — 2026-12-27
+
+Varian prod kini memakai sigap-be. Celah di atas yang menyebut Supabase tetap berlaku hanya untuk panel admin.
+
+| # | Celah | Perilaku aplikasi prod sekarang |
+|---|---|---|
+| B1 | Tidak ada endpoint ikuti, komentar "membantu", laporkan konten, "bukan kejadian yang sama", sengketa kategori, banding, akun instansi, mode petugas, pengaturan notifikasi | Tombol/layarnya disembunyikan (`FeatureFlags.fullBackend = false`); varian mock tetap lengkap |
+| B2 | Enum kategori lebih kasar dari aplikasi (banjir, kebakaran, longsor = `bencana`) | Jenis ditulis di awal deskripsi ("Banjir: …") dan dikenali kembali dari judul/deskripsi. Judul tanpa kata kunci tampil sebagai "Lain-lain" |
+| B3 | Laporan baru belum punya kejadian sampai siklus sigap-ai jalan | 50 laporan terbaru se-Jakarta yang belum dikelompokkan (≤ 3 hari) tampil di peta sebagai "Belum terkonfirmasi" |
+| B4 | Tidak ada waktu kejadian menurut HP | Laporan yang dikirim offline memakai waktu diterima server untuk pembaca lain; "Laporan Saya" di HP pelapor tetap menampilkan dua waktu |
+| B5 | Tidak ada penanda "titik dipilih di peta" | `accuracy_m` dikirim 100 bila tanpa GPS |
+| B6 | Area Pantau hanya per kota | Titik & radius disimpan di perangkat per akun; kotanya dikirim ke `PUT /api/me/wilayah-pantauan`. Minimal 1 kota, jadi mematikan semua area belum menghentikan ringkasan kota terakhir |
+| B7 | Komentar menempel di laporan, bukan kejadian | Detail menggabung komentar 10 laporan pertama yang berkomentar; komentar baru masuk ke laporan pertama |
+| B8 | FCM belum dipasang di aplikasi | Notifikasi dibaca saat layar Notifikasi/Beranda dibuka |
+| B9 | Tidak ada pencarian tempat | `Geocoder` perangkat, dibatasi DKI Jakarta |

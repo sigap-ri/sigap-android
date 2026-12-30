@@ -59,6 +59,7 @@ class SendReportWorker(context: Context, params: WorkerParameters, private val d
                 return Result.retry()
             } catch (e: BackendException) {
                 deps.dao.markAttemptFailed(id, e.code)
+                deps.dao.setAdjustment(id, SigapJson.encodeToString(CategoryAdjustment.serializer(), CategoryAdjustment(REJECTED_TITLE, e.message)))
                 return Result.failure()
             }
         }
@@ -158,6 +159,9 @@ internal fun OutboxReportEntity.toPayload(photoCount: Int) = SubmitReportPayload
     photoCount = photoCount,
     placeStreet = placeStreet,
 )
+
+/** Catatan di kartu "Laporan Saya" saat server menolak laporan; isinya alasan dari server. Bukan dari design. */
+const val REJECTED_TITLE = "Laporan tidak bisa dikirim"
 
 const val KEY_REPORT_ID = "report_id"
 const val KEY_PHOTO_ID = "photo_id"

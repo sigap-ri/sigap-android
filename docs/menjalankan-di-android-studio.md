@@ -25,9 +25,9 @@ Panel **Build Variants** (View › Tool Windows › Build Variants), baris modul
 | Varian | Isi | Kapan dipakai |
 |---|---|---|
 | **`mockDebug`** (disarankan) | Data contoh dari `android/app/src/mock/assets/fixtures`, lokasi contoh Kampung Melayu, **Menu debug** (simulator jaringan, preset lokasi, skenario) | Mencoba semua layar tanpa server |
-| `prodDebug` | Backend **Supabase** lewat Retrofit (kredensial dari `local.properties`, lihat `docs/setup-supabase.md`), lokasi perangkat asli | Setelah proyek Supabase siap |
+| `prodDebug` | Backend **sigap-be** lewat Retrofit (`sigap.api.url` di `local.properties` root repo atau folder `android`), lokasi perangkat asli | Setelah sigap-be jalan (laptop: `http://localhost:3000` + `adb reverse tcp:3000 tcp:3000`) |
 
-Tanpa kredensial Supabase, `prodDebug` tetap jalan tetapi semua panggilan server gagal secara aman ("Gagal mengirim…" saat masuk, laporan menunggu di outbox, Beranda menampilkan "Kejadian belum bisa dimuat").
+Tanpa `sigap.api.url`, `prodDebug` tetap jalan tetapi semua panggilan server gagal secara aman ("Gagal mengirim…" saat masuk, laporan menunggu di outbox, Beranda menampilkan "Kejadian belum bisa dimuat").
 
 ## 4. Menjalankan di emulator / HP
 1. **Device Manager** (ikon HP di kanan) › pilih/buat perangkat (mis. Pixel 9, API 35). Beri penyimpanan internal **≥ 8 GB** (Edit › Show Advanced Settings › Internal Storage): APK debug ±85 MB dan Android menolak memasang aplikasi bila ruang kosong di bawah ±500 MB. Atau pakai HP asli dengan **Opsi pengembang › USB debugging** aktif.

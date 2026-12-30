@@ -115,6 +115,9 @@ data class MediaItem(
     val sensitive: Boolean = false,
     @Serializable(InstantSerializer::class) val capturedAt: Instant? = null,
     val reporterName: String? = null,
+    /** Alamat foto di server; null = belum ada gambar (data contoh varian mock). */
+    val url: String? = null,
+    val thumbUrl: String? = null,
 )
 
 @Serializable
@@ -254,7 +257,7 @@ data class OfficerRole(
 @Serializable
 data class UserProfile(
     val displayName: String,
-    val phone: String,
+    val email: String,
     @Serializable(InstantSerializer::class) val joinedAt: Instant,
     val homeAreaLabel: String? = null,
     val anonDefault: Boolean = false,

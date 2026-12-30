@@ -34,7 +34,9 @@ import id.sigapri.designsystem.view.sigapSnackbar
 import id.sigapri.ui.key
 import id.sigapri.ui.main.Screens
 import id.sigapri.ui.padSystemBars
+import id.sigapri.core.settings.FeatureFlags
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 import java.time.LocalDate
 import id.sigapri.designsystem.R as DsR
 
@@ -45,6 +47,7 @@ import id.sigapri.designsystem.R as DsR
  */
 @AndroidEntryPoint
 class NotificationsActivity : AppCompatActivity() {
+    @Inject lateinit var flags: FeatureFlags
     private val vm: NotificationsViewModel by viewModels()
     private val adapter = NotifAdapter(onOpen = { vm.open(it) }, onAreas = { areas() })
 
@@ -57,6 +60,7 @@ class NotificationsActivity : AppCompatActivity() {
         toolbar.setSigapNavigation { finish() }
         toolbar.inflateMenu(R.menu.menu_notifications)
         toolbar.menu.applySymbols(this, mapOf(R.id.action_mark_all to "done_all", R.id.action_settings to "settings"))
+        toolbar.menu.findItem(R.id.action_settings).isVisible = flags.fullBackend
         toolbar.setOnMenuItemClickListener { item ->
             when (item.itemId) {
                 R.id.action_mark_all -> vm.markAllRead()

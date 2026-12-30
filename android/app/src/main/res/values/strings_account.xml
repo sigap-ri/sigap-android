@@ -86,7 +86,7 @@
     <string name="profile_joined">Bergabung %1$s</string>
     <string name="profile_anon_on">Kamu melapor sebagai Anonim</string>
     <string name="profile_anon_off">Namamu tampil di laporan</string>
-    <string name="profile_anon_body">Nama &amp; nomor HP tidak pernah ditampilkan.</string>
+    <string name="profile_anon_body">Nama &amp; email tidak pernah ditampilkan.</string>
     <string name="profile_contrib">Kontribusi kamu</string>
     <string name="profile_stat_reports">Laporan terkirim</string>
     <string name="profile_stat_merged">Tergabung ke kejadian</string>
@@ -96,9 +96,8 @@
     <string name="profile_name">Nama tampilan</string>
     <!-- Bukan dari design; kalimat baku (Keputusan tambahan 2026-10-11). -->
     <string name="profile_name_save">Simpan</string>
-    <string name="profile_phone">Nomor HP</string>
     <!-- Kata terlarang di profile.jsx:58 diganti "· terdaftar" (CLAUDE.md » Penggantian copy). -->
-    <string name="profile_phone_value">%1$s · terdaftar</string>
+    <string name="profile_email_value">%1$s · terdaftar</string>
     <string name="profile_agency">Ajukan akun instansi</string>
     <string name="profile_agency_value">Untuk petugas BPBD, Damkar, Dishub</string>
     <string name="profile_agency_badge">Nama Instansi</string>

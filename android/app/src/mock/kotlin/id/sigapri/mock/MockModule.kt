@@ -33,6 +33,7 @@ import id.sigapri.core.platform.IdGenerator
 import id.sigapri.core.platform.NetworkCondition
 import id.sigapri.core.platform.NetworkSimulator
 import id.sigapri.core.platform.SigapClock
+import id.sigapri.core.settings.FeatureFlags
 import id.sigapri.core.work.OutboxScheduler
 import id.sigapri.navigation.FlavorNavigation
 import id.sigapri.platform.AppStartup
@@ -66,7 +67,7 @@ object MockModule {
     @Provides fun userBackend(fake: FakeBackend, auth: AuthBackend): UserBackend = SessionGatedUserBackend(fake, auth)
     @Provides fun officerBackend(fake: FakeBackend): OfficerBackend = fake
 
-    /** Masuk OTP palsu: kode apa pun kecuali 000000; sesi disimpan agar tetap masuk setelah aplikasi ditutup. */
+    /** Masuk palsu: kata sandi apa pun kecuali 00000000; sesi disimpan agar tetap masuk setelah aplikasi ditutup. */
     @Provides @Singleton
     fun auth(@ApplicationContext context: Context, simulator: NetworkSimulator, ids: IdGenerator): AuthBackend =
         FakeAuth(simulator, PrefsSessionStore(context), ids)
@@ -84,6 +85,8 @@ object MockModule {
 
     /** Geocoder palsu: jalan & wilayah kejadian fixture terdekat. */
     @Provides fun placeResolver(fake: FakeBackend): PlaceResolver = PlaceResolver { fake.placeAt(it) }
+
+    @Provides @Singleton fun featureFlags(): FeatureFlags = FeatureFlags()
 
     @Provides @Singleton
     fun flavorNavigation(): FlavorNavigation = MockFlavorNavigation
@@ -125,11 +128,11 @@ class PrefsSessionStore(context: Context) : SessionStore {
     private val prefs = context.getSharedPreferences("mock_auth", Context.MODE_PRIVATE)
     override fun load(): AuthSession? {
         val id = prefs.getString("user_id", null) ?: return null
-        return AuthSession(id, prefs.getString("phone", null).orEmpty())
+        return AuthSession(id, prefs.getString("email", null).orEmpty())
     }
     override fun save(session: AuthSession?) {
         prefs.edit().apply {
-            if (session == null) clear() else putString("user_id", session.userId).putString("phone", session.phone)
+            if (session == null) clear() else putString("user_id", session.userId).putString("email", session.email)
         }.apply()
     }
 }

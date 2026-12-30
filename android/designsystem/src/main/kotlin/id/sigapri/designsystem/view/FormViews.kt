@@ -3,6 +3,7 @@ package id.sigapri.designsystem.view
 import android.content.Context
 import android.text.InputFilter
 import android.text.InputType
+import android.text.method.PasswordTransformationMethod
 import android.util.AttributeSet
 import android.view.Gravity
 import android.view.View
@@ -135,6 +136,10 @@ class SigapTextField @JvmOverloads constructor(context: Context, attrs: Attribut
             setBackgroundResource(R.drawable.sigap_bg_field)
             maxLines = 1
             isSingleLine = true
+            // isSingleLine mengganti transformationMethod, jadi penyamaran kata sandi dipasang ulang setelahnya.
+            if (inputType and InputType.TYPE_MASK_VARIATION == InputType.TYPE_TEXT_VARIATION_PASSWORD) {
+                transformationMethod = PasswordTransformationMethod.getInstance()
+            }
             // Tinggi 56 lewat minimumHeight (View), bukan TextView.minHeight: setSingleLine() memanggil setLines(1)
             // yang menimpa minHeight sehingga field menipis (temuan galeri 2026-12-17).
             minimumHeight = dpi(56f)

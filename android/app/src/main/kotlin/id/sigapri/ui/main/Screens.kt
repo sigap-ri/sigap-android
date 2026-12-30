@@ -108,7 +108,7 @@ object Screens {
     /** Status pengajuan akun instansi. */
     fun agencyPending(context: Context): Intent = AgencyPendingActivity.intent(context)
 
-    /** Masuk (nomor HP); [next] = tujuan setelah masuk. */
+    /** Masuk / daftar; [next] = tujuan setelah masuk. */
     fun login(context: Context, next: String): Intent = id.sigapri.feature.onboarding.LoginActivity.intent(context, next)
 
     /**

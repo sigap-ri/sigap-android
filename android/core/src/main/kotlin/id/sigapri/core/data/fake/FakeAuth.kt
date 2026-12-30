@@ -2,8 +2,9 @@ package id.sigapri.core.data.fake
 
 import id.sigapri.core.data.remote.AuthBackend
 import id.sigapri.core.data.remote.AuthSession
+import id.sigapri.core.data.remote.AuthErrors
+import id.sigapri.core.data.remote.AuthRules
 import id.sigapri.core.data.remote.BackendException
-import id.sigapri.core.data.remote.OtpChannel
 import id.sigapri.core.platform.IdGenerator
 import id.sigapri.core.platform.NetworkCondition
 import id.sigapri.core.platform.NetworkSimulator
@@ -19,15 +20,12 @@ interface SessionStore {
 }
 
 /**
- * Masuk OTP palsu (varian mock, onboarding.jsx `LoginOtp`): kode apa pun diterima kecuali [WRONG_CODE] ("Ketik 000000
- * untuk melihat kondisi kode salah"). Setiap panggilan melewati simulator jaringan.
+ * Masuk palsu (varian mock): kata sandi apa pun diterima kecuali [WRONG_PASSWORD], dan [TAKEN_EMAIL] selalu "sudah
+ * terdaftar" saat mendaftar. Setiap panggilan melewati simulator jaringan.
  */
 class FakeAuth(private val network: NetworkSimulator, private val store: SessionStore, private val ids: IdGenerator) : AuthBackend {
     private val state = MutableStateFlow(store.load())
     override val session: StateFlow<AuthSession?> = state.asStateFlow()
-
-    /** Kode OTP yang dikirim terakhir per nomor (uji). */
-    val requested: MutableList<Pair<String, OtpChannel>> = mutableListOf()
 
     private fun gate() {
         when (network.condition.value) {
@@ -37,18 +35,23 @@ class FakeAuth(private val network: NetworkSimulator, private val store: Session
         }
     }
 
-    override suspend fun requestOtp(phone: String, channel: OtpChannel) {
+    override suspend fun signIn(email: String, password: String): AuthSession {
         gate()
-        requested += phone to channel
+        if (password == WRONG_PASSWORD || password.length < AuthRules.PASSWORD_MIN) {
+            throw BackendException(AuthErrors.INVALID_CREDENTIALS, "Email atau kata sandi salah")
+        }
+        return start(email)
     }
 
-    override suspend fun confirmOtp(phone: String, code: String): AuthSession {
+    override suspend fun signUp(name: String, email: String, password: String): AuthSession {
         gate()
-        if (code == WRONG_CODE || code.length != CODE_LENGTH) throw BackendException("otp_invalid", "Kode salah")
-        return AuthSession(state.value?.userId ?: ids.newId(), phone).also {
-            state.value = it
-            store.save(it)
-        }
+        if (email == TAKEN_EMAIL) throw BackendException(AuthErrors.EMAIL_TAKEN, "Email sudah terdaftar")
+        return start(email)
+    }
+
+    private fun start(email: String) = AuthSession(state.value?.userId ?: ids.newId(), email).also {
+        state.value = it
+        store.save(it)
     }
 
     override suspend fun signOut() {
@@ -57,8 +60,8 @@ class FakeAuth(private val network: NetworkSimulator, private val store: Session
     }
 
     companion object {
-        const val WRONG_CODE = "000000"
-        const val CODE_LENGTH = 6
+        const val WRONG_PASSWORD = "00000000"
+        const val TAKEN_EMAIL = "terdaftar@contoh.id"
     }
 }
 

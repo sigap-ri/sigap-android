@@ -20,7 +20,6 @@ import id.sigapri.core.platform.ConnectivityStatus
 import id.sigapri.core.platform.IdGenerator
 import id.sigapri.core.platform.SigapClock
 import id.sigapri.core.settings.AppPreferences
-import id.sigapri.core.settings.FeatureFlags
 import id.sigapri.core.settings.ReportDefaults
 import id.sigapri.core.work.OutboxScheduler
 import id.sigapri.core.work.OutboxWorkerDeps
@@ -31,7 +30,7 @@ import javax.inject.Singleton
 /**
  * DI lapisan data. Backend ([IncidentBackend], [ReportBackend], UserBackend), [ConnectivityStatus], dan
  * `LocationProvider` diikat oleh modul flavor di :app (mock = FakeBackend + simulator + lokasi fixture;
- * prod = Supabase + ConnectivityManager + LocationManager).
+ * prod = sigap-be + ConnectivityManager + LocationManager).
  */
 @Module
 @InstallIn(SingletonComponent::class)
@@ -68,8 +67,6 @@ object CoreModule {
     @Provides @Singleton
     fun incidentRepository(backend: IncidentBackend, cache: IncidentCacheDao, meta: SyncMetaDao, clock: SigapClock): IncidentRepository =
         IncidentRepository(backend, cache, meta, clock)
-
-    @Provides @Singleton fun featureFlags(): FeatureFlags = FeatureFlags()
 
     /** Foto draf & outbox di penyimpanan privat (tidak ikut backup, tidak terlihat aplikasi lain). */
     @Provides @Singleton

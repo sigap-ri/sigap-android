@@ -9,7 +9,7 @@
     {
       "icon": "visibility_off",
       "title": "Namamu bisa disembunyikan",
-      "body": "Mode Anonim aktif secara default. Nomor HP tidak pernah ditampilkan ke warga lain."
+      "body": "Mode Anonim aktif secara default. Email tidak pernah ditampilkan ke warga lain."
     },
     {
       "icon": "radar",
@@ -24,7 +24,7 @@
   ],
   "collected": [
     {
-      "title": "Nomor HP",
+      "title": "Email",
       "why": "Untuk masuk dan mencegah akun palsu.",
       "shown": "Tidak pernah ditampilkan ke warga lain."
     },

@@ -1,5 +1,7 @@
 # Kontrak data SIGAP RI — usulan frontend untuk Supabase
 
+> **Sejak 2026-12-27 aplikasi Android tidak memakai Supabase langsung.** Varian prod memanggil sigap-be (`sigap-be/openapi.yaml`). Dokumen ini tersisa untuk panel admin dan catatan rancangan.
+
 > **Status: USULAN.** Ditulis tim frontend dari kebutuhan layar di `design/` karena `api/openapi.yaml` dan proyek Supabase belum ada. Backend memiliki skema final; bila berbeda, skema backend menang dan fixture/klien disesuaikan (CLAUDE.md » Sumber kebenaran). SQL rujukan: `supabase/migrations/0001_proposal.sql`.
 
 Prinsip yang dikunci keputusan produk (`design/daftar-kesepakatan.md` A, `keputusan-produk.md` §2–§9):

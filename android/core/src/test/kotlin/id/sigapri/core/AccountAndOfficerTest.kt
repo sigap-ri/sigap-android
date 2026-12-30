@@ -3,8 +3,8 @@ package id.sigapri.core
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import id.sigapri.core.data.fake.FakeAuth
 import id.sigapri.core.data.fake.FakeBackend
+import id.sigapri.core.data.remote.AuthErrors
 import id.sigapri.core.data.remote.BackendException
-import id.sigapri.core.data.remote.OtpChannel
 import id.sigapri.core.data.remote.WatchAreaRules
 import id.sigapri.core.model.ActorType
 import id.sigapri.core.model.AgencyApplication
@@ -30,7 +30,7 @@ import org.junit.runner.RunWith
 import java.io.IOException
 
 /**
- * Aturan Tahap 6 di server palsu: masuk OTP (000000 = kode salah), batas Area Pantau (maks 5, 500 m–3 km), email
+ * Aturan Tahap 6 di server palsu: masuk (00000000 = kata sandi salah), batas Area Pantau (maks 5, 500 m–3 km), email
  * instansi `.go.id`, dan mode petugas (kewenangan kategori + wilayah, alasan wajib, setiap aksi masuk Riwayat perubahan).
  */
 @RunWith(AndroidJUnit4::class)
@@ -49,18 +49,17 @@ class AccountAndOfficerTest {
         }
     }
 
-    // ---------------- Masuk OTP ----------------
+    // ---------------- Masuk & daftar ----------------
 
     @Test
-    fun otp000000DitolakKodeLainMasuk() = runTest {
+    fun kataSandiSalahDitolakYangBenarMasuk() = runTest {
         val store = MemorySessionStore()
         val auth = FakeAuth(network, store, SequentialIds())
-        auth.requestOtp("+6281234567890", OtpChannel.WHATSAPP)
-        assertEquals(listOf("+6281234567890" to OtpChannel.WHATSAPP), auth.requested)
-        expectCode("otp_invalid") { auth.confirmOtp("+6281234567890", FakeAuth.WRONG_CODE) }
-        expectCode("otp_invalid") { auth.confirmOtp("+6281234567890", "4821") }
+        expectCode(AuthErrors.INVALID_CREDENTIALS) { auth.signIn("rina@contoh.id", FakeAuth.WRONG_PASSWORD) }
+        expectCode(AuthErrors.EMAIL_TAKEN) { auth.signUp("Rina", FakeAuth.TAKEN_EMAIL, "rahasia123") }
         assertNull(auth.session.value)
-        val s = auth.confirmOtp("+6281234567890", "482193")
+        val s = auth.signIn("rina@contoh.id", "rahasia123")
+        assertEquals("rina@contoh.id", s.email)
         assertEquals(s, auth.session.value)
         assertEquals(s, store.load())
         auth.signOut()
@@ -69,11 +68,11 @@ class AccountAndOfficerTest {
     }
 
     @Test
-    fun otpTanpaJaringanGagalSebagaiJaringan() = runTest {
+    fun masukTanpaJaringanGagalSebagaiJaringan() = runTest {
         val auth = FakeAuth(network, MemorySessionStore(), SequentialIds())
         network.set(NetworkCondition.OFFLINE)
         try {
-            auth.requestOtp("+6281234567890")
+            auth.signIn("rina@contoh.id", "rahasia123")
             fail("harus gagal jaringan")
         } catch (_: IOException) {
         }

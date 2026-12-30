@@ -44,7 +44,7 @@ object MockFlavorNavigation : FlavorNavigation {
         )
     }
 
-    override val otpHint: Int get() = id.sigapri.R.string.otp_mock_hint
+    override val loginHint: Int get() = id.sigapri.R.string.login_mock_hint
 }
 
 /** Preset lokasi pengguna (mock). */

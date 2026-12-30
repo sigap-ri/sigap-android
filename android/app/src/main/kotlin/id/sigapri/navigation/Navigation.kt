@@ -6,13 +6,13 @@ import androidx.annotation.StringRes
  * Navigasi View system: Activity + Intent (MATERI_MTS.md S3) dan Fragment tab (S8). Pintu varian & konstanta deep link.
  */
 
-/** Pintu khusus varian (mock: menu debug & petunjuk OTP; prod: kosong). */
+/** Pintu khusus varian (mock: menu debug & petunjuk masuk; prod: kosong). */
 interface FlavorNavigation {
     /** Isi tambahan tab Profil (mock: tombol "Menu debug"). */
     fun profileExtra(container: android.view.ViewGroup) {}
 
-    /** Petunjuk di layar kode OTP (mock: "Ketik 000000 …"). */
-    @get:StringRes val otpHint: Int? get() = null
+    /** Petunjuk di layar Masuk (mock: "Ketik 00000000 …"). */
+    @get:StringRes val loginHint: Int? get() = null
 }
 
 /** Deep link aplikasi (notifikasi sistem, berbagi). */

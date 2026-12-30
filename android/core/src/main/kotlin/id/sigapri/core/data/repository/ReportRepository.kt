@@ -41,6 +41,7 @@ data class ReportDraft(
 object ReportLimits {
     const val MAX_PHOTOS = 3
     const val MAX_PIN_SHIFT_M = 150
+    const val MAX_ACCURACY_M = 100
 }
 
 class ReportRepository(

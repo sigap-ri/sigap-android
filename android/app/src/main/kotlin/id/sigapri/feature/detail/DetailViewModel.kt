@@ -26,6 +26,7 @@ import id.sigapri.core.platform.ConnectivityStatus
 import id.sigapri.core.platform.SigapClock
 import id.sigapri.core.settings.FeatureFlags
 import id.sigapri.feature.home.UiMessage
+import id.sigapri.feature.home.failureMessage
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -159,7 +160,7 @@ class DetailViewModel @Inject constructor(
     }
 
     private fun report(result: Result<*>, @androidx.annotation.StringRes success: Int?) {
-        if (result.isFailure) _messages.tryEmit(UiMessage(R.string.action_failed)) else success?.let { _messages.tryEmit(UiMessage(it)) }
+        if (result.isFailure) _messages.tryEmit(failureMessage(result.exceptionOrNull())) else success?.let { _messages.tryEmit(UiMessage(it)) }
     }
 
     fun setCorroborated(on: Boolean) = viewModelScope.launch {

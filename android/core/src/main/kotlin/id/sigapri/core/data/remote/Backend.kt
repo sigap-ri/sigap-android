@@ -30,7 +30,7 @@ import java.time.Instant
 
 /*
  * Kontrak backend sisi klien (docs/data-contract.md §3). Diimplementasikan oleh FakeBackend (varian mock) dan
- * backend Supabase (varian prod, :app/src/prod). Aturan kesalahan:
+ * klien sigap-be (varian prod, :app/src/prod). Aturan kesalahan:
  *  - kegagalan jaringan / timeout → java.io.IOException  (worker mencoba ulang dengan backoff)
  *  - penolakan server (validasi, izin) → [BackendException] (teks laporan: permanen, tidak dicoba ulang;
  *    foto & cek status tetap dicoba ulang dengan backoff — CLAUDE.md » Keputusan tambahan #12)
@@ -96,7 +96,7 @@ interface IncidentBackend {
     suspend fun uncorroborate(incidentId: String)
     suspend fun setFollowing(incidentId: String, following: Boolean)
 
-    /** Komentar warga (flag `citizenComments`): nomor HP wajib, 5/jam, tanpa tautan/nomor HP — ditegakkan server juga. */
+    /** Komentar warga (flag `citizenComments`): masuk wajib, 5/jam, tanpa tautan/nomor HP — ditegakkan server juga. */
     suspend fun postComment(incidentId: String, body: String, anonymous: Boolean, at: GeoPoint?): Comment
     suspend fun setHelpful(commentId: String, helpful: Boolean)
 
@@ -109,7 +109,7 @@ interface IncidentBackend {
 interface ReportBackend {
     suspend fun submitReport(payload: SubmitReportPayload): SubmitReportResult
 
-    /** Unggah satu foto (resumable di prod). Idempoten per (reportId, position); [photoId] = kunci unggahan TUS di prod. */
+    /** Unggah satu foto. Idempoten per (reportId, position); [photoId] = `media_id` di sigap-be. */
     suspend fun uploadPhoto(reportId: String, photoId: String, position: Int, bytes: ByteArray, onProgress: suspend (Float) -> Unit)
 
     suspend fun reportStatus(ids: List<String>): List<ReportStatusResult>
@@ -150,21 +150,31 @@ interface UserBackend {
     suspend fun submitAgencyApplication(application: AgencyApplication, document: ByteArray? = null): AgencyApplicationStatus
 }
 
-/** Sesi masuk dengan nomor HP (OTP). Nomor tidak pernah ditampilkan ke warga lain. */
+/** Sesi masuk. Email tidak pernah ditampilkan ke warga lain. */
 @Serializable
-data class AuthSession(val userId: String, val phone: String)
-
-enum class OtpChannel { SMS, WHATSAPP }
+data class AuthSession(val userId: String, val email: String)
 
 /**
- * Masuk dengan nomor HP + kode OTP 6 digit (onboarding.jsx). Prod: Supabase Auth (penyedia SMS diatur pemilik
- * proyek); mock: kode apa pun kecuali `000000` diterima. Kode salah → [BackendException] `otp_invalid`.
+ * Masuk / daftar dengan email + kata sandi (sigap-be `/api/auth`). Ditolak server → [BackendException]
+ * ([AuthErrors]); jaringan → IOException.
  */
 interface AuthBackend {
     val session: StateFlow<AuthSession?>
-    suspend fun requestOtp(phone: String, channel: OtpChannel = OtpChannel.SMS)
-    suspend fun confirmOtp(phone: String, code: String): AuthSession
+    suspend fun signIn(email: String, password: String): AuthSession
+    suspend fun signUp(name: String, email: String, password: String): AuthSession
     suspend fun signOut()
+}
+
+object AuthErrors {
+    const val INVALID_CREDENTIALS = "invalid_credentials"
+    const val EMAIL_TAKEN = "email_taken"
+}
+
+/** Batas akun di sigap-be (`auth.controller.ts`). */
+object AuthRules {
+    const val PASSWORD_MIN = 8
+    private val EMAIL = Regex("""[^\s@]+@[^\s@]+\.[^\s@]+""")
+    fun isEmail(value: String): Boolean = EMAIL.matches(value.trim())
 }
 
 /**
@@ -187,9 +197,9 @@ object WatchAreaRules {
     const val DEFAULT_RADIUS_M = 1_000
 }
 
-/** Nama tampilan profil (profiles.display_name check 2–40; save_display_name). */
+/** Nama tampilan profil (minimal 3 = aturan `nama` sigap-be). */
 object ProfileRules {
-    const val NAME_MIN = 2
+    const val NAME_MIN = 3
     const val NAME_MAX = 40
 }
 

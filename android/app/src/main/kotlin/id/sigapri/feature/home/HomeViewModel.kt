@@ -6,6 +6,8 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.sigapri.R
 import id.sigapri.core.data.geo.Geo
+import id.sigapri.core.data.remote.AuthBackend
+import id.sigapri.core.data.remote.BackendException
 import id.sigapri.core.data.remote.UserBackend
 import id.sigapri.core.data.repository.IncidentRepository
 import id.sigapri.core.data.repository.ReportRepository
@@ -87,6 +89,10 @@ data class UiMessage(@StringRes val res: Int, val arg: Any? = null, val arg2: An
     }
 }
 
+/** Penolakan server menampilkan alasannya ("Kamu tidak bisa vote laporanmu sendiri"); selain itu pesan jaringan umum. */
+fun failureMessage(e: Throwable?): UiMessage =
+    if (e is BackendException) UiMessage(R.string.action_rejected, e.message) else UiMessage(R.string.action_failed)
+
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val incidents: IncidentRepository,
@@ -96,6 +102,7 @@ class HomeViewModel @Inject constructor(
     connectivity: ConnectivityStatus,
     private val clock: SigapClock,
     private val flags: FeatureFlags,
+    auth: AuthBackend,
 ) : ViewModel() {
     private data class Refresh(val running: Boolean = false, val failed: Boolean = false)
 
@@ -147,6 +154,10 @@ class HomeViewModel @Inject constructor(
         viewModelScope.launch {
             location.current.map { it?.point }.distinctUntilChanged().collect { refresh() }
         }
+        // Masuk setelah Beranda terbuka (varian prod: semua data butuh akun).
+        viewModelScope.launch {
+            auth.session.map { it != null }.distinctUntilChanged().drop(1).filter { it }.collect { refresh() }
+        }
         viewModelScope.launch {
             connectivity.isOnline.drop(1).filter { it }.collect { refresh() }
         }
@@ -177,7 +188,7 @@ class HomeViewModel @Inject constructor(
             val r = incidents.setCorroborated(incidentId, corroborated, location.current.value?.point)
             _messages.tryEmit(
                 when {
-                    r.isFailure -> UiMessage(R.string.action_failed)
+                    r.isFailure -> failureMessage(r.exceptionOrNull())
                     corroborated -> UiMessage(R.string.feed_confirmed_toast)
                     else -> UiMessage(R.string.feed_unconfirmed_toast)
                 },

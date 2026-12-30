@@ -15,4 +15,12 @@
         android:alpha="0.6"
         android:textColor="@color/sigap_camera_foreground"
         app:symbolSize="18dp" />
+
+    <ImageView
+        android:id="@+id/thumb_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="@dimen/sigap_layout_viewer_thumb_border"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop" />
 </FrameLayout>

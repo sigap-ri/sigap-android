@@ -2,7 +2,13 @@ package id.sigapri.core
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.work.ListenableWorker.Result
+import androidx.work.testing.TestListenableWorkerBuilder
+import androidx.work.workDataOf
 import id.sigapri.core.data.fake.FakeBackend
+import id.sigapri.core.data.remote.BackendException
+import id.sigapri.core.data.remote.ReportBackend
+import id.sigapri.core.data.remote.SubmitReportPayload
+import id.sigapri.core.data.remote.SubmitReportResult
 import id.sigapri.core.data.repository.ReportDraft
 import id.sigapri.core.model.Category
 import id.sigapri.core.model.GeoPoint
@@ -11,6 +17,10 @@ import id.sigapri.core.model.PhotoUploadState
 import id.sigapri.core.model.ReportSyncState
 import id.sigapri.core.platform.NetworkCondition
 import id.sigapri.core.testing.OutboxEnv
+import id.sigapri.core.work.KEY_REPORT_ID
+import id.sigapri.core.work.OutboxWorkerDeps
+import id.sigapri.core.work.SendReportWorker
+import id.sigapri.core.work.SigapWorkerFactory
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.After
@@ -208,5 +218,22 @@ class OutboxTest {
         assertTrue(own.receivedAt!! > own.reportedAt)
         assertEquals(PhotoUploadState.WAITING, own.photos.single().state)
         assertEquals("Foto 1", own.photos.single().name)
+    }
+
+    @Test
+    fun laporanDitolakServer_alasannyaTampilDiLaporanSaya() = runTest {
+        val id = env.repository.submit(draft())
+        val rejecting = object : ReportBackend by env.backend {
+            override suspend fun submitReport(payload: SubmitReportPayload): SubmitReportResult =
+                throw BackendException("OUTSIDE_JAKARTA", "Sigap RI baru tersedia untuk DKI Jakarta")
+        }
+        val factory = SigapWorkerFactory { OutboxWorkerDeps(env.dao, rejecting, env.scheduler) }
+        val worker = TestListenableWorkerBuilder<SendReportWorker>(env.context).setWorkerFactory(factory).setInputData(workDataOf(KEY_REPORT_ID to id)).build()
+
+        assertEquals(Result.failure(), worker.doWork())
+
+        val own = env.repository.observeOwnReports().first().single()
+        assertEquals("Sigap RI baru tersedia untuk DKI Jakarta", own.adjustment?.body)
+        assertNull(own.receivedAt)
     }
 }

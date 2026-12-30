@@ -3,8 +3,10 @@ package id.sigapri.core
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import id.sigapri.core.data.geo.Geo
 import id.sigapri.core.data.remote.BackendException
+import id.sigapri.core.data.remote.IncidentBackend
 import id.sigapri.core.model.AbuseReason
 import id.sigapri.core.model.ContentTarget
+import id.sigapri.core.model.GeoPoint
 import id.sigapri.core.platform.NetworkCondition
 import id.sigapri.core.testing.OutboxEnv
 import kotlinx.coroutines.flow.first
@@ -80,5 +82,21 @@ class EngagementTest {
         env.network.set(NetworkCondition.ONLINE)
         repo.refreshDetail(flood)
         assertFalse(repo.observeIncident(flood).first()!!.detail!!.viewer.following)
+    }
+
+    @Test
+    fun kejadianYangHilangDariServer_dibuangDariCache_kecualiYangSelesai() = runTest {
+        val center = env.backend.userLocation
+        repo.refresh(center, 5_000)
+        val before = repo.observeIncidents().first()
+        val gone = object : IncidentBackend by env.backend {
+            override suspend fun nearbyIncidents(center: GeoPoint, radiusM: Int, includeResolved: Boolean) =
+                env.backend.nearbyIncidents(center, radiusM, includeResolved).filter { it.id == flood }
+        }
+        id.sigapri.core.data.repository.IncidentRepository(gone, env.db.incidentCache(), env.db.syncMeta(), env.clock).refresh(center, 5_000)
+
+        val after = repo.observeIncidents().first()
+        assertTrue(before.any { it.status != id.sigapri.core.model.IncidentStatus.RESOLVED && it.id != flood })
+        assertEquals(before.filter { it.id == flood || it.status == id.sigapri.core.model.IncidentStatus.RESOLVED }.map { it.id }.toSet(), after.map { it.id }.toSet())
     }
 }

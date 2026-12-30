@@ -147,6 +147,8 @@
     <string name="sheet_abuse_confirm">Laporkan</string>
     <string name="sheet_abuse_done">Diterima · diperiksa maks 2×24 jam kerja.</string>
     <!-- Bukan dari design; kalimat baku (Keputusan tambahan 2026-10-11). -->
+    <!-- Alasan penolakan dari server, sudah berbahasa Indonesia. -->
+    <string name="action_rejected" translatable="false">%1$s</string>
     <string name="action_failed">Gagal mengirim. Periksa koneksi lalu coba lagi.</string>
     <!-- states.jsx (DetailStateScreen) -->
     <string name="detail_loading">Memuat detail kejadian</string>
@@ -212,7 +214,7 @@
     <string name="form_offline_location_note">Offline: pin terkunci di GPS. Alamat dilengkapi saat terkirim.</string>
     <string name="form_pin_moved">Pin digeser ± %1$d m</string>
     <!-- Tanpa lokasi (permissions.jsx, layar izin lokasi ditolak). -->
-    <string name="form_manual_note">Tanpa izin lokasi — pilih titik di peta.</string>
+    <string name="form_manual_note">Lokasi HP belum pasti — pilih titik di peta.</string>
     <string name="form_section_story">Cerita</string>
     <string name="form_story_placeholder">Contoh: air selutut di depan pasar</string>
     <string name="form_story_helper">Yang kamu lihat langsung.</string>

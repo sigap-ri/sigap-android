@@ -20,8 +20,10 @@ import kotlinx.serialization.builtins.serializer
  * Feature flag aplikasi. `citizenComments` default ON (CLAUDE.md » Keputusan tambahan 2026-10-03 #2): komentar warga
  * dirilis; bila OFF, Detail hanya menampilkan laporan dan update resmi. `safetyCheck` default OFF (Keputusan tambahan
  * #23, 2026-10-11): "Kabari orang terdekat" dibekukan — baris "Kabari keluarga" di Beranda disembunyikan, kode tetap ada.
+ * `fullBackend` OFF = fitur yang belum punya endpoint di sigap-be (ikuti, "membantu", laporkan konten, koreksi
+ * gabungan/kategori, banding, akun instansi, tamu tanpa akun) disembunyikan, bukan tampil lalu selalu gagal (docs/api-gaps.md).
  */
-data class FeatureFlags(val citizenComments: Boolean = true, val safetyCheck: Boolean = false)
+data class FeatureFlags(val citizenComments: Boolean = true, val safetyCheck: Boolean = false, val fullBackend: Boolean = true)
 
 private val Context.sigapPrefs: DataStore<Preferences> by preferencesDataStore(name = "sigap_prefs")
 

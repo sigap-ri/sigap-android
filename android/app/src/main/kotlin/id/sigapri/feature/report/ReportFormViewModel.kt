@@ -82,7 +82,8 @@ data class ReportFormUiState(
 ) {
     val mode: LocationPickerMode
         get() = when {
-            user == null -> LocationPickerMode.Manual
+            // sigap-be menolak laporan dengan akurasi GPS > 100 m, jadi titiknya dipilih sendiri di peta.
+            user == null || (user.accuracyM ?: 0) > ReportLimits.MAX_ACCURACY_M -> LocationPickerMode.Manual
             !online -> LocationPickerMode.Offline
             else -> LocationPickerMode.Gps
         }
@@ -138,7 +139,7 @@ class ReportFormViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val draft = MutableStateFlow(savedState.get<String>(KEY_DRAFT)?.let { decodeOrNull(it, FormDraft.serializer()) } ?: FormDraft())
-    private val manualCenter = MutableStateFlow(savedState.get<DoubleArray>(KEY_MANUAL)?.let { GeoPoint(it[0], it[1]) } ?: HomeViewModel.DEFAULT_CENTER)
+    private val manualCenter = MutableStateFlow(savedState.get<DoubleArray>(KEY_MANUAL)?.let { GeoPoint(it[0], it[1]) })
     private val submitting = MutableStateFlow(false)
     private val place = MutableStateFlow<PlaceName?>(null)
     private val lastSync = incidents.observeLastSync().stateIn(viewModelScope, SharingStarted.Eagerly, null)
@@ -154,7 +155,7 @@ class ReportFormViewModel @Inject constructor(
     ) { b, e -> build(b, e) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), snapshot())
 
     private data class Base(val draft: FormDraft, val user: UserLocation?, val online: Boolean, val lastSync: Instant?, val place: PlaceName?)
-    private data class Extra(val manual: GeoPoint, val anon: Boolean, val wifi: Boolean, val submitting: Boolean)
+    private data class Extra(val manual: GeoPoint?, val anon: Boolean, val wifi: Boolean, val submitting: Boolean)
 
     private fun build(b: Base, e: Extra) = ReportFormUiState(
         now = clock.now(),
@@ -163,7 +164,7 @@ class ReportFormViewModel @Inject constructor(
         online = b.online,
         lastSync = b.lastSync,
         place = b.place,
-        manualCenter = e.manual,
+        manualCenter = e.manual ?: b.user?.point ?: HomeViewModel.DEFAULT_CENTER,
         anonymous = b.draft.anonymous ?: e.anon,
         wifiOnly = b.draft.wifiOnly ?: e.wifi,
         submitting = e.submitting,

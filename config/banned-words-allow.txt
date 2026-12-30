@@ -1,8 +1,5 @@
 # Pengecualian sempit untuk pola kata terlarang: HANYA nama API pihak ketiga yang tidak bisa diganti.
 # Satu identifier persis per baris; dibuang dari baris sebelum pola di banned-words.txt dicocokkan.
 # Nama milik proyek (fungsi, field, string, ikon) tetap dilarang. Lihat CLAUDE.md » Keputusan tambahan #16.
-# Supabase Auth (GoTrue) REST: endpoint konfirmasi kode OTP telepon, dipanggil lewat Retrofit
-# (android/app/src/prod/.../SupabaseApi.kt, X9 2026-12-13; menggantikan fungsi supabase-kt yang dihapus).
-auth/v1/verify
 # supabase-js Auth MFA: konfirmasi kode TOTP panel moderasi (admin/src/api/supabaseApi.ts).
 challengeAndVerify

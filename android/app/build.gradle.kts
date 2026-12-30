@@ -8,14 +8,13 @@ plugins {
     alias(libs.plugins.roborazzi)
 }
 
-// Kredensial Supabase diisi pemilik proyek di android/local.properties (tidak di-commit, tidak pernah ditulis Claude):
-//   sigap.supabase.url=https://<proyek>.supabase.co
-//   sigap.supabase.anonKey=<anon key>
+// Konfigurasi varian prod diisi pemilik proyek di android/local.properties atau local.properties di root repo (tidak di-commit, tidak pernah ditulis Claude):
+//   sigap.api.url=https://<sigap-be>        # backend di laptop: http://localhost:3000 + adb reverse tcp:3000 tcp:3000. sigap-ai dipanggil sigap-be, bukan aplikasi.
 val localProps = Properties().apply {
-    val f = rootProject.file("local.properties")
-    if (f.exists()) f.inputStream().use { load(it) }
+    listOf("../local.properties", "local.properties").map(rootProject::file).filter { it.exists() }
+        .forEach { f -> f.inputStream().use { load(it) } }
 }
-fun localProp(key: String): String = localProps.getProperty(key, "")
+fun localProp(key: String): String = localProps.getProperty(key, "").trim()
 
 android {
     namespace = "id.sigapri"
@@ -39,8 +38,7 @@ android {
         }
         create("prod") {
             dimension = "env"
-            buildConfigField("String", "SUPABASE_URL", "\"${localProp("sigap.supabase.url")}\"")
-            buildConfigField("String", "SUPABASE_ANON_KEY", "\"${localProp("sigap.supabase.anonKey")}\"")
+            buildConfigField("String", "SIGAP_API_URL", "\"${localProp("sigap.api.url")}\"")
         }
     }
 
@@ -84,7 +82,6 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.camera.view)
     implementation(libs.coil.core)
-    implementation(libs.play.services.auth.api.phone) // [T3] OTP otomatis (SMS User Consent)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.kotlinx.serialization.json)
     // Peta: MapLibre + tile OpenFreeMap (style dari tools/map-style/gen-styles.mjs). Atribusi © OpenStreetMap wajib.
@@ -95,10 +92,11 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
 
-    // Varian prod: REST Supabase (Auth OTP, PostgREST RPC, Storage) lewat Retrofit + Gson di atas OkHttp (MATERI S10).
+    // Varian prod: REST sigap-be lewat Retrofit + Gson di atas OkHttp (MATERI S10).
     "prodImplementation"(libs.retrofit)
     "prodImplementation"(libs.retrofit.converter.gson)
     "prodImplementation"(libs.okhttp)
+    "prodImplementation"(libs.coil.network.okhttp) // [T3] foto dari server
     "testProdImplementation"(libs.okhttp.mockwebserver)
 
     // Helper uji bersama: lingkungan outbox (:core).

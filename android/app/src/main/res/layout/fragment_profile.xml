@@ -52,6 +52,7 @@
                     android:textColor="@color/sigap_ink_2" />
 
                 <TextView
+                    android:id="@+id/profile_guest_note"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/login_guest_note"
@@ -63,7 +64,7 @@
                     style="@style/Widget.Sigap.Button"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/otp_submit" />
+                    android:text="@string/login_submit" />
             </LinearLayout>
 
             <!-- Identitas -->
@@ -100,7 +101,7 @@
                         android:textColor="@color/sigap_ink_1" />
 
                     <TextView
-                        android:id="@+id/profile_phone"
+                        android:id="@+id/profile_email"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/sigap_layout_gap_2"
@@ -238,11 +239,11 @@
                         app:symbol="badge" />
 
                     <id.sigapri.designsystem.view.ProfileRowView
-                        android:id="@+id/row_phone"
+                        android:id="@+id/row_email"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/profile_phone"
-                        app:symbol="smartphone" />
+                        android:text="@string/login_email"
+                        app:symbol="mail" />
 
                     <id.sigapri.designsystem.view.ProfileRowView
                         android:id="@+id/row_agency"

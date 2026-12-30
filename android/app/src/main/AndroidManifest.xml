@@ -99,10 +99,6 @@
             android:name=".feature.onboarding.LoginActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".feature.onboarding.OtpActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize|stateVisible" />
         <activity android:name=".feature.onboarding.PermissionActivity" android:exported="false" />
 
         <activity

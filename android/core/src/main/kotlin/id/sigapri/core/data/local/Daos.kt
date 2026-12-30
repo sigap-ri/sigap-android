@@ -49,6 +49,9 @@ interface OutboxDao {
     @Query("UPDATE outbox_report SET moderationJson = :moderationJson WHERE id = :id")
     suspend fun setModeration(id: String, moderationJson: String?)
 
+    @Query("UPDATE outbox_report SET adjustmentJson = :adjustmentJson WHERE id = :id")
+    suspend fun setAdjustment(id: String, adjustmentJson: String?)
+
     @Query("DELETE FROM outbox_report")
     suspend fun deleteAllReports()
 
@@ -68,14 +71,14 @@ interface OutboxDao {
     @Query("SELECT COUNT(*) FROM outbox_report")
     suspend fun count(): Int
 
-    /** Laporan yang belum diterima server ("1 laporan menunggu dikirim" di banner offline Beranda). */
-    @Query("SELECT COUNT(*) FROM outbox_report WHERE receivedAt IS NULL")
+    /** Laporan yang belum diterima server ("1 laporan menunggu dikirim" di banner offline Beranda); yang ditolak tidak dihitung. */
+    @Query("SELECT COUNT(*) FROM outbox_report WHERE receivedAt IS NULL AND adjustmentJson IS NULL")
     fun observePendingCount(): Flow<Int>
 
     /** Tandai terkirim — hanya sekali (receivedAt pertama dari server dipertahankan). */
     @Query(
         "UPDATE outbox_report SET receivedAt = :receivedAt, syncState = :state, attemptCount = attemptCount + 1, " +
-            "lastError = NULL WHERE id = :id AND receivedAt IS NULL",
+            "lastError = NULL, adjustmentJson = NULL WHERE id = :id AND receivedAt IS NULL",
     )
     suspend fun markSent(id: String, receivedAt: Long, state: ReportSyncState): Int
 
@@ -129,6 +132,9 @@ interface IncidentCacheDao {
     @Query("SELECT * FROM cached_incident")
     fun observeAll(): Flow<List<CachedIncidentEntity>>
 
+    @Query("SELECT * FROM cached_incident")
+    suspend fun all(): List<CachedIncidentEntity>
+
     @Query("SELECT * FROM cached_incident WHERE id = :id")
     suspend fun get(id: String): CachedIncidentEntity?
 
@@ -137,6 +143,9 @@ interface IncidentCacheDao {
 
     @Query("UPDATE cached_incident SET detailJson = :detailJson, updatedAt = :updatedAt WHERE id = :id")
     suspend fun putDetail(id: String, detailJson: String, updatedAt: Long): Int
+
+    @Query("DELETE FROM cached_incident WHERE id IN (:ids)")
+    suspend fun delete(ids: List<String>)
 
     @Query("DELETE FROM cached_incident")
     suspend fun deleteAll()

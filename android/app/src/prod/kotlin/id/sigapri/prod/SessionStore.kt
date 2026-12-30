@@ -5,13 +5,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/** Sesi Supabase Auth (token GoTrue). [expiresAt] = epoch detik. */
+/** Sesi sigap-be (access token + refresh token sekali pakai). [expiresAt] = epoch detik. */
 data class StoredSession(
     val accessToken: String,
     val refreshToken: String,
     val expiresAt: Long,
     val userId: String,
-    val phone: String,
+    val email: String,
 )
 
 /**
@@ -41,7 +41,7 @@ class PrefsSessionStore(context: Context) : SessionStore {
             refreshToken = prefs.getString(KEY_REFRESH, null).orEmpty(),
             expiresAt = prefs.getLong(KEY_EXPIRES, 0L),
             userId = prefs.getString(KEY_USER, null).orEmpty(),
-            phone = prefs.getString(KEY_PHONE, null).orEmpty(),
+            email = prefs.getString(KEY_EMAIL, null).orEmpty(),
         )
     }
 
@@ -54,18 +54,18 @@ class PrefsSessionStore(context: Context) : SessionStore {
                 putString(KEY_REFRESH, session.refreshToken)
                 putLong(KEY_EXPIRES, session.expiresAt)
                 putString(KEY_USER, session.userId)
-                putString(KEY_PHONE, session.phone)
+                putString(KEY_EMAIL, session.email)
             }
         }.apply()
         state.value = session
     }
 
     private companion object {
-        const val PREFS = "sigap_auth"
+        const val PREFS = "sigap_be_auth"
         const val KEY_ACCESS = "access_token"
         const val KEY_REFRESH = "refresh_token"
         const val KEY_EXPIRES = "expires_at"
         const val KEY_USER = "user_id"
-        const val KEY_PHONE = "phone"
+        const val KEY_EMAIL = "email"
     }
 }

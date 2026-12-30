@@ -45,7 +45,7 @@ class SessionGateTest {
 
     @Test
     fun setelahMasukDataAkunTersedia() = runTest {
-        auth.confirmOtp("+6281234567890", "482193")
+        auth.signIn("rina@contoh.id", "rahasia123")
         assertEquals(fake.watchAreas().size, users.watchAreas().size)
         assertTrue(users.notifications().isNotEmpty())
         assertEquals("Rina Saraswati", users.profile().displayName)

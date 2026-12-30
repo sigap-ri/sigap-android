@@ -48,7 +48,8 @@ val ScreenCases: Map<String, String> = linkedMapOf(
     "onboard-2" to "id.sigapri.feature.onboarding.OnboardingActivity",
     "onboard-3" to "id.sigapri.feature.onboarding.OnboardingActivity",
     "login" to "id.sigapri.feature.onboarding.LoginActivity",
-    "otp" to "id.sigapri.feature.onboarding.OtpActivity",
+    // Kode OTP di design diganti kata sandi di layar yang sama (docs/visual-diff.md).
+    "otp" to "id.sigapri.feature.onboarding.LoginActivity",
     "perm-location" to "id.sigapri.feature.onboarding.PermissionActivity",
     "perm-camera" to "id.sigapri.feature.onboarding.PermissionActivity",
     "denied-location" to "id.sigapri.feature.onboarding.PermissionActivity",

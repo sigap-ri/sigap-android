@@ -424,7 +424,7 @@ const watchAreas = T3.areas.map((a) => ({
   updated_at: a.note ? time(a.note.match(/(\d{1,2}\.\d{2})/)[1]) : null,
 }));
 const profile = {
-  display_name: T5.profile.name, phone: T5.profile.phone.replace(/\s/g, ''), joined_at: '2026-03-01T00:00:00Z',
+  display_name: T5.profile.name, email: 'rina@contoh.id' /* akun = email, bukan nomor HP di design */, joined_at: '2026-03-01T00:00:00Z',
   home_area_label: T5.profile.area, anon_default: T5.profile.anonDefault,
   stats: Object.fromEntries(T5.profile.stats.map((s) => [{ reports: 'reports_sent', merged: 'reports_merged', confirm: 'confirmations_given' }[s.key], +s.value])),
   roles: ['citizen'],
@@ -480,7 +480,7 @@ const rules = structuredClone(T6.rules);
 rules.enforcement = rules.enforcement.map((e) => e.body.startsWith('Target pemeriksaan 1×24 jam')
   ? { ...e, body: 'Target pemeriksaan 2×24 jam kerja.' } // resolusi #1 & #10
   : e);
-const privacy = structuredClone(T6.privacy);
+const privacy = JSON.parse(JSON.stringify(T6.privacy).replaceAll('Nomor HP', 'Email')); // akun = email (sigap-be)
 privacy.collected = privacy.collected.map((c) => c.title === 'Isi laporan, foto, dan video' ? { ...c, title: 'Isi laporan dan foto' } : c); // resolusi #2
 privacy.retention = privacy.retention.map((r) => r.label === 'Foto & video' ? { ...r, label: 'Foto' } : r); // resolusi #2 ("Foto & video")
 const agencyForm = { agencies: T6.agency.agencies, scopes: T6.agency.scopes.map((s) => s.key) };

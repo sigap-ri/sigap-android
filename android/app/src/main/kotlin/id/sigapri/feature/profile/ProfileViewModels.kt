@@ -240,13 +240,6 @@ fun initials(name: String): String = name.trim().split(Regex("\\s+")).filter { i
     (p.firstOrNull()?.take(1).orEmpty() + if (p.size > 1) p.last().take(1) else "").uppercase()
 }
 
-/** "+62 812 3456 7890" (profile.jsx) dari "+6281234567890". */
-fun formatPhoneSpaced(phone: String): String {
-    val d = phone.removePrefix("+62").filter { it.isDigit() }
-    val parts = listOf(d.take(3), d.drop(3).take(4), d.drop(7)).filter { it.isNotEmpty() }
-    return "+62 " + parts.joinToString(" ")
-}
-
 /** Lampiran terpilih (nama + ukuran). */
 data class AgencyDocument(val name: String, val bytes: Long)
 

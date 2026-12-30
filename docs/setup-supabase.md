@@ -1,5 +1,7 @@
 # Menyiapkan Supabase untuk SIGAP RI (varian `prod`)
 
+> **Sejak 2026-12-27 aplikasi Android tidak memakai Supabase langsung.** Varian prod memanggil sigap-be (`sigap-be/openapi.yaml`). Dokumen ini tersisa untuk panel admin dan catatan rancangan.
+
 Panduan untuk pemilik proyek. Kredensial **tidak pernah** ditulis oleh Claude dan **tidak pernah** di-commit.
 
 > **Status skema:** `supabase/migrations/0001_proposal.sql` adalah **usulan** frontend yang belum pernah dijalankan di

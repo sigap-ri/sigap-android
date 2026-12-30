@@ -1,5 +1,6 @@
 package id.sigapri.core.data.repository
 
+import id.sigapri.core.data.geo.Geo
 import id.sigapri.core.data.local.CachedIncidentEntity
 import id.sigapri.core.data.local.IncidentCacheDao
 import id.sigapri.core.data.local.SyncKeys
@@ -14,6 +15,7 @@ import id.sigapri.core.model.ContentTarget
 import id.sigapri.core.model.GeoPoint
 import id.sigapri.core.model.Incident
 import id.sigapri.core.model.IncidentDetail
+import id.sigapri.core.model.IncidentStatus
 import id.sigapri.core.model.MergeFeedbackReason
 import id.sigapri.core.model.SigapJson
 import id.sigapri.core.model.StillHappeningAnswer
@@ -70,10 +72,25 @@ class IncidentRepository(
         val items = backend.nearbyIncidents(center, radiusM, includeResolved)
         val now = clock.now().toEpochMilli()
         cache.upsertAll(items.map { inc -> row(inc, cache.get(inc.id)?.detailJson, now) })
+        pruneMissing(items, center, radiusM)
         meta.put(SyncMetaEntity(SyncKeys.INCIDENTS_LAST_SYNC, now.toString()))
         Result.success(items.size)
     } catch (e: IOException) {
         Result.failure(e)
+    } catch (e: BackendException) {
+        Result.failure(e)
+    }
+
+    /**
+     * Kejadian berlangsung dalam radius yang tidak lagi dikirim server (mis. laporan tunggal yang sudah bergabung ke
+     * kejadian lain) dibuang dari cache supaya pinnya tidak ganda. Yang selesai dibiarkan untuk Riwayat.
+     */
+    private suspend fun pruneMissing(items: List<Incident>, center: GeoPoint, radiusM: Int) {
+        val kept = items.mapTo(HashSet()) { it.id }
+        val gone = cache.all().filter { it.id !in kept }
+            .map { SigapJson.decodeFromString(Incident.serializer(), it.json) }
+            .filter { it.status != IncidentStatus.RESOLVED && Geo.distanceM(center, it.center) <= radiusM }
+        if (gone.isNotEmpty()) cache.delete(gone.map { it.id })
     }
 
     /**
@@ -82,11 +99,16 @@ class IncidentRepository(
      */
     suspend fun refreshDetail(id: String): Result<IncidentDetail> = try {
         val now = clock.now().toEpochMilli()
-        backend.incident(id)?.let { inc -> cache.upsertAll(listOf(row(inc, cache.get(inc.id)?.detailJson, now))) }
+        val latest = backend.incident(id)
+        // Laporan/kejadian sudah dihapus di server: tanpa ini Detail memuat selamanya.
+        if (latest == null && cache.get(id) == null) throw BackendException("not_found", "Kejadian tidak ditemukan")
+        latest?.let { inc -> cache.upsertAll(listOf(row(inc, cache.get(inc.id)?.detailJson, now))) }
         val detail = backend.incidentDetail(id) ?: IncidentDetail()
         cache.putDetail(id, SigapJson.encodeToString(IncidentDetail.serializer(), detail), now)
         Result.success(detail)
     } catch (e: IOException) {
+        Result.failure(e)
+    } catch (e: BackendException) {
         Result.failure(e)
     }
 

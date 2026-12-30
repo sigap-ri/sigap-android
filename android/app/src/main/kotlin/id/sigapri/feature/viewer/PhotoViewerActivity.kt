@@ -10,6 +10,7 @@ import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -20,6 +21,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import coil3.load
 import dagger.hilt.android.AndroidEntryPoint
 import id.sigapri.R
 import id.sigapri.core.format.SigapFormat
@@ -27,6 +29,7 @@ import id.sigapri.core.model.AbuseReason
 import id.sigapri.core.model.MediaItem
 import id.sigapri.core.model.SensitiveMediaMode
 import id.sigapri.core.settings.AppPreferences
+import id.sigapri.core.settings.FeatureFlags
 import id.sigapri.designsystem.view.ReasonSheetFragment
 import id.sigapri.designsystem.view.RoundedOutline
 import id.sigapri.designsystem.view.SigapIconView
@@ -40,13 +43,14 @@ import id.sigapri.designsystem.R as DsR
 
 /**
  * Penampil foto (capture.jsx `PhotoViewer`). Konten sensitif tetap tertutup sampai
- * pengguna memilih menampilkannya. Gambar asli belum tersedia (bucket privat, api-gaps G15) — area foto memakai
- * placeholder bergaris; "Simpan ke galeri" nonaktif sampai URL foto tersedia.
+ * pengguna memilih menampilkannya. Foto dari server dimuat Coil; tanpa URL (varian mock) atau gagal dimuat, placeholder
+ * bergaris tetap terlihat di belakangnya. "Simpan ke galeri" belum dibuat.
  * Activity + Intent extra (S3 [T1]); strip thumbnail = RecyclerView horizontal (S5 [T1]).
  */
 @AndroidEntryPoint
 class PhotoViewerActivity : AppCompatActivity() {
     @Inject lateinit var prefs: AppPreferences
+    @Inject lateinit var flags: FeatureFlags
 
     private val vm: PhotoViewerViewModel by viewModels()
     private var index = 0
@@ -67,7 +71,7 @@ class PhotoViewerActivity : AppCompatActivity() {
         findViewById<View>(R.id.viewer_prev).setOnClickListener { index--; render() }
         findViewById<View>(R.id.viewer_next).setOnClickListener { index++; render() }
         findViewById<View>(R.id.viewer_reveal).setOnClickListener { revealed += index; render() }
-        findViewById<View>(R.id.viewer_flag).setOnClickListener { openFlag() }
+        findViewById<View>(R.id.viewer_flag).apply { isVisible = flags.fullBackend; setOnClickListener { openFlag() } }
         // Geser kiri/kanan untuk berpindah foto (Keputusan #34); tombol panah tetap ada untuk TalkBack & motorik halus.
         val swipe = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
             override fun onDown(e: MotionEvent) = true
@@ -139,6 +143,15 @@ class PhotoViewerActivity : AppCompatActivity() {
         }
         findViewById<View>(R.id.viewer_sensitive).isVisible = hidden
         findViewById<View>(R.id.viewer_placeholder).isVisible = !hidden && item != null
+        findViewById<ImageView>(R.id.viewer_image).apply {
+            val url = item?.url.takeIf { !hidden }
+            if (tag != url) {
+                tag = url
+                load(url) // null mengosongkan gambar foto sebelumnya
+            }
+            contentDescription = getString(R.string.viewer_photo)
+            isVisible = url != null
+        }
         findViewById<View>(R.id.viewer_prev).isVisible = index > 0
         findViewById<View>(R.id.viewer_next).isVisible = index < items.lastIndex
         findViewById<TextView>(R.id.viewer_caption).apply {
@@ -193,6 +206,7 @@ class PhotoViewerActivity : AppCompatActivity() {
             v.clipToOutline = true
             v.outlineProvider = RoundedOutline(radius)
             v.findViewById<SigapIconView>(R.id.thumb_icon).icon = if (m.sensitive) "visibility_off" else "image"
+            v.findViewById<ImageView>(R.id.thumb_image).load(m.thumbUrl.takeIf { !m.sensitive })
             v.contentDescription = ctx.getString(R.string.viewer_item, position + 1)
             v.setOnClickListener { onPick(holder.bindingAdapterPosition) }
         }

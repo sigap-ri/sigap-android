@@ -525,7 +525,7 @@ class FakeBackend(
     override suspend fun saveDisplayName(name: String) {
         gate(Phase.BEFORE)
         val n = name.trim()
-        if (n.length !in ProfileRules.NAME_MIN..ProfileRules.NAME_MAX) throw BackendException("name_invalid", "Nama tampilan 2–40 karakter")
+        if (n.length !in ProfileRules.NAME_MIN..ProfileRules.NAME_MAX) throw BackendException("name_invalid", "Nama tampilan 3–40 karakter")
         mutex.withLock { displayName = n }
     }
 

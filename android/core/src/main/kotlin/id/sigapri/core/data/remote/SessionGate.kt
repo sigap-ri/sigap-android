@@ -20,7 +20,7 @@ class SessionGatedUserBackend(private val users: UserBackend, private val auth: 
     private val signedIn: Boolean get() = auth.session.value != null
 
     private fun requireSession() {
-        if (!signedIn) throw BackendException(UNAUTHENTICATED, "Masuk dulu dengan nomor HP")
+        if (!signedIn) throw BackendException(UNAUTHENTICATED, "Masuk dulu ke akunmu")
     }
 
     override suspend fun profile(): UserProfile = requireSession().let { users.profile() }

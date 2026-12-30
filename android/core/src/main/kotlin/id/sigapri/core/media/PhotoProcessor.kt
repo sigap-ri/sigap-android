@@ -11,9 +11,9 @@ import kotlin.math.max
 /**
  * Menyiapkan foto laporan sebelum disimpan ke outbox (CLAUDE.md: "EXIF foto dihapus di HP sebelum upload").
  * Foto di-decode, diputar sesuai orientasi EXIF, diperkecil ke sisi terpanjang [maxEdgePx], lalu di-encode ulang
- * sebagai JPEG [quality]. Encoding ulang membuang SELURUH metadata EXIF (GPS, merek/model, waktu).
+ * sebagai JPEG [quality] (1600 px supaya hasilnya di bawah batas 2 MB sigap-be). Encoding ulang membuang SELURUH metadata EXIF (GPS, merek/model, waktu).
  */
-class PhotoProcessor(private val maxEdgePx: Int = 2048, private val quality: Int = 80) {
+class PhotoProcessor(private val maxEdgePx: Int = 1600, private val quality: Int = 80) {
 
     /** Memproses [input] ke [output]; mengembalikan ukuran byte hasil. */
     fun process(input: File, output: File): Long {

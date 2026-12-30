@@ -48,9 +48,9 @@ npm run dev
 ```
 Buka alamat yang tampil (biasanya http://localhost:5173). Tanpa file `admin/.env.local`, panel memakai data tiruan. Akun uji tiap peran ada di [`admin/README.md`](admin/README.md).
 
-### Memakai backend asli (Supabase) — opsional
-Hanya kalau proyek Supabase sudah dibuat (langkahnya di [`docs/setup-supabase.md`](docs/setup-supabase.md)). Minta URL dan **anon key** ke pemilik proyek, lalu isi:
-- Android: `android/local.properties` → `sigap.supabase.url=…` dan `sigap.supabase.anonKey=…`, lalu pilih varian **`prodDebug`**.
+### Memakai backend asli (sigap-be) — opsional
+- Android: `local.properties` di root repo → `sigap.api.url=https://<alamat sigap-be>` (backend di laptop: `http://localhost:3000` + `adb reverse tcp:3000 tcp:3000`), lalu pilih varian **`prodDebug`**.
+- Panel admin masih memakai rancangan Supabase lama di [`docs/setup-supabase.md`](docs/setup-supabase.md).
 - Panel: salin `admin/.env.example` menjadi `admin/.env.local`, lalu isi kedua nilainya.
 
 Kedua file itu **tidak pernah di-commit** (sudah di `.gitignore`). Jangan pernah memakai `service_role` / secret key.
@@ -90,7 +90,7 @@ Perkiraan progres frontend: **±78%**. Tampilan dan alur di varian mock hampir s
 | Panel moderasi web (7 bagian, 3 peran) | Selesai dengan data tiruan |
 | Audit akhir | Lulus, lihat [`docs/audit-akhir.md`](docs/audit-akhir.md) |
 | Perbaikan UI/UX Desember 2026 | Selesai di kode, belum semuanya di-build (lihat di bawah) |
-| **Backend** | Kode prod (Retrofit + Gson ke Supabase) ada, belum pernah dicoba ke server asli. Skema masih **usulan** di `supabase/` |
+| **Backend** | Varian prod memanggil **sigap-be** (Retrofit + Gson); sigap-ai dipanggil sigap-be. `supabase/` = usulan lama, hanya untuk panel admin |
 | Notifikasi push dari server | Belum, butuh proyek Firebase |
 | Uji screenshot View (Roborazzi) | Belum |
 | Uji di HP sungguhan | Belum |
@@ -135,7 +135,7 @@ Tiga modul, ketergantungan satu arah `app → core → designsystem`:
 |---|---|
 | `designsystem` | Tema (warna, huruf, ukuran dari `design/tokens` sebagai resource XML), ikon, logo, dan komponen View (`view/`) dengan nama yang sama seperti di design (`StatusChipView`, `CategoryGlyphView`, `FeedCard`, …) beserta layout `sigap_*.xml`. Tidak tahu apa-apa soal domain |
 | `core` | Model data (`model/`), database HP Room (`data/local/`), akses server Retrofit + Gson (`data/remote/`), backend tiruan (`data/fake/`), sinkronisasi latar WorkManager (`work/`), penghapus EXIF foto (`media/`) |
-| `app` | `MainActivity` + tab Fragment (`ui/main/`), layar per fitur (`feature/`), peta MapLibre (`map/`), helper bersama (`ui/`, mis. `CardGroupDecoration` untuk kartu bergrup). Flavor `mock` = data tiruan, `prod` = Supabase |
+| `app` | `MainActivity` + tab Fragment (`ui/main/`), layar per fitur (`feature/`), peta MapLibre (`map/`), helper bersama (`ui/`, mis. `CardGroupDecoration` untuk kartu bergrup). Flavor `mock` = data tiruan, `prod` = sigap-be |
 
 Tiap fitur di `app/.../feature/<fitur>/` (pola MATERI_MTS):
 - `XxxActivity` / `XxxFragment` — layar dengan layout XML di `app/src/main/res/layout/`. Pindah layar lewat Intent (`navigation/Navigation.kt`).

@@ -46,7 +46,7 @@ internal fun LinearLayout.hairline(insetRes: Int, colorRes: Int = DsR.color.siga
 internal fun isAnonymousName(name: String?): Boolean = name.isNullOrBlank() || name.trim().endsWith("(anonim)", ignoreCase = true)
 
 /** Isi [this] dengan laporan warga (item `sigap_item_report`, garis pemisah ber-inset). */
-internal fun LinearLayout.renderReports(reports: List<PublicReport>, onReport: (PublicReport) -> Unit) {
+internal fun LinearLayout.renderReports(reports: List<PublicReport>, onReport: ((PublicReport) -> Unit)?) {
     removeAllViews()
     val inflater = LayoutInflater.from(context)
     reports.forEachIndexed { i, r ->
@@ -60,7 +60,7 @@ internal fun LinearLayout.renderReports(reports: List<PublicReport>, onReport: (
             distance = r.distanceM?.let { context.getString(R.string.detail_distance_from, SigapFormat.distance(it.toDouble())) },
             sentAt = if (late) SigapFormat.clock(r.receivedAt) else null,
             media = r.photoCount.takeIf { it > 0 }?.let { context.getString(R.string.detail_photos_count, it) },
-            onReport = { onReport(r) },
+            onReport = onReport?.let { { it(r) } },
             anonymous = isAnonymousName(r.displayName),
         )
         addView(v)
@@ -108,7 +108,8 @@ class DetailListSheet : SigapSheetFragment() {
                     when (kind) {
                         Kind.Reports -> {
                             note.text = getString(R.string.detail_reports_aside, s.incident?.reportCount ?: detail.reports.size)
-                            list.renderReports(detail.reports) { r -> (activity as? DetailActivity)?.openAbuseSheet(ContentTarget.REPORT, r.id) }
+                            val host = (activity as? DetailActivity)?.takeIf { it.flags.fullBackend }
+                            list.renderReports(detail.reports, onReport = host?.let { h -> { r -> h.openAbuseSheet(ContentTarget.REPORT, r.id) } })
                         }
                         Kind.Changes -> {
                             note.text = getString(R.string.detail_changes_aside, detail.changes.size)
