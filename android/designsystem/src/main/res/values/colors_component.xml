@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Warna literal komponen (bukan token CSS). Sama di kedua tema. -->
 <resources>
-    <color name="sigap_glyph_sheen_top">#73FFFFFF</color>
-    <color name="sigap_glyph_sheen_bottom">#00FFFFFF</color>
     <color name="sigap_cluster_dot_ring">#A6FFFFFF</color>
     <color name="sigap_slider_tick_on_track">#B3FFFFFF</color>
     <color name="sigap_sensitive_stripe_a">#FF2B3442</color>

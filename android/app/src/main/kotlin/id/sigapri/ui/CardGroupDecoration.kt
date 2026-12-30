@@ -25,9 +25,13 @@ const val TAG_CARD_ROW_ATTACHED = "card_row_attached"
  * Kartu gading bergaris `sigap_card_border` radius-lg di belakang baris berurutan (tag `card_row`/`card_row_attached`),
  * dipisah item lain (kepala bagian, kotak info). Garis antarbaris `sigap_line` mulai sejajar judul baris ([titleId]),
  * bukan di bawah ikon.
- * Tanpa bayangan (kartu di atas kertas).
+ * Tanpa bayangan (kartu di atas kertas). [flat] = hanya garis antarbaris (daftar di lembar putih).
  */
-class CardGroupDecoration(context: Context, @IdRes private val titleId: Int = android.R.id.title) : RecyclerView.ItemDecoration() {
+class CardGroupDecoration(
+    context: Context,
+    @IdRes private val titleId: Int = android.R.id.title,
+    private val flat: Boolean = false,
+) : RecyclerView.ItemDecoration() {
     private val radius = context.resources.getDimension(DsR.dimen.sigap_radius_lg)
     private val hairline = context.resources.getDimension(DsR.dimen.sigap_layout_hairline)
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = context.sigapColor(DsR.color.sigap_white) }
@@ -68,8 +72,10 @@ class CardGroupDecoration(context: Context, @IdRes private val titleId: Int = an
                 last.right - half,
                 last.bottom + last.translationY - half + if (openBottom) radius * 2 else 0f,
             )
-            c.drawRoundRect(rect, radius, radius, fill)
-            c.drawRoundRect(rect, radius, radius, border)
+            if (!flat) {
+                c.drawRoundRect(rect, radius, radius, fill)
+                c.drawRoundRect(rect, radius, radius, border)
+            }
             for (k in i + 1..j) {
                 val v = rows[k].second
                 if (v.tag == TAG_CARD_ROW_ATTACHED) continue

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Warna ikon aplikasi dari logo sigapRI: latar krem #F9F7DC (token logo-tile), ikon merah bata #C43C1E (logo-tile-ink). -->
+<!-- Ikon aplikasi: kobalt (token logo-tile) + putih (logo-tile-ink). -->
 <resources>
-    <color name="ic_launcher_background">#F9F7DC</color>
-    <color name="ic_launcher_mark">#C43C1E</color>
+    <color name="ic_launcher_background">#1B3FD6</color>
+    <color name="ic_launcher_mark">#FFFFFF</color>
 </resources>

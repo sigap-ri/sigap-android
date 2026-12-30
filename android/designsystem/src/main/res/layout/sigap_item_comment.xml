@@ -31,7 +31,7 @@
             android:id="@+id/sigap_comment_agency_icon"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:textColor="@color/sigap_on_action"
+            android:textColor="@color/sigap_text_on_inverse"
             app:symbol="account_balance"
             app:symbolFilled="true"
             app:symbolSize="18dp" />

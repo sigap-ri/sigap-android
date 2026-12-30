@@ -15,12 +15,12 @@
         android:paddingStart="@dimen/sigap_space_3"
         android:paddingEnd="@dimen/sigap_space_3">
 
-        <id.sigapri.designsystem.view.SigapIconView
+        <ImageView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/sigap_space_3"
-            android:textColor="@color/sigap_ink_2"
-            app:symbol="search" />
+            android:importantForAccessibility="no"
+            android:src="@drawable/sigap_logo_mark" />
 
         <TextView
             android:layout_width="0dp"

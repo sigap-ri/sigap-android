@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Ubin ikon baris Pengaturan (Keputusan #37): rona brand-50, radius 10. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="@color/sigap_brand_50" />
+    <solid android:color="@color/sigap_paper_2" />
     <corners android:radius="10dp" />
 </shape>

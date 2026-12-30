@@ -15,8 +15,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="10dp"
-        android:textColor="@color/sigap_text_on_inverse"
-        app:symbol="priority_high"
+        android:textColor="@color/sigap_snackbar_action"
+        app:symbol="campaign"
         app:symbolSize="20dp" />
 
     <LinearLayout

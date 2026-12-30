@@ -163,7 +163,7 @@ fun View.bindUpload(item: UploadItem) {
         UploadState.Done -> Triple("check_circle", R.color.sigap_success, ctx.getString(R.string.sigap_upload_done))
     }
     findViewById<View>(R.id.sigap_upload_thumb).apply {
-        background = StripeDrawable(ctx.sigapColor(R.color.sigap_paper_2), ctx.sigapColor(R.color.sigap_paper_3), dp(6f), dp(8f))
+        background = ctx.roundedBg(ctx.sigapColor(R.color.sigap_paper_2), dp(8f))
         clipToOutline = true
         outlineProvider = RoundedOutline(dp(8f))
     }

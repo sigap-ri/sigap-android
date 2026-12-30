@@ -46,7 +46,7 @@
                     android:layout_width="@dimen/sigap_layout_saved_badge"
                     android:layout_height="@dimen/sigap_layout_saved_badge"
                     android:background="@drawable/bg_circle_brand_100"
-                    android:textColor="@color/sigap_brand_800"
+                    android:textColor="@color/sigap_ink_2"
                     app:symbol="download_done"
                     app:symbolSize="@dimen/sigap_layout_saved_icon"
                     app:symbolWeight="500" />

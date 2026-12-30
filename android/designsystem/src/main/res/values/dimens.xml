@@ -16,8 +16,8 @@
     <dimen name="sigap_frame_h">800dp</dimen>
     <dimen name="sigap_radius_xs">5dp</dimen>
     <dimen name="sigap_radius_sm">8dp</dimen>
-    <dimen name="sigap_radius_md">12dp</dimen>
-    <dimen name="sigap_radius_lg">18dp</dimen>
+    <dimen name="sigap_radius_md">14dp</dimen>
+    <dimen name="sigap_radius_lg">22dp</dimen>
     <dimen name="sigap_radius_xl">28dp</dimen>
     <dimen name="sigap_radius_full">999dp</dimen>
     <!-- Ukuran font & tinggi baris (sp). -->

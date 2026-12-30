@@ -30,8 +30,8 @@
             android:id="@+id/sigap_notif_icon"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@drawable/sigap_bg_circle_brand_100"
-            android:textColor="@color/sigap_brand_800"
+            android:background="@drawable/sigap_bg_circle_paper_2"
+            android:textColor="@color/sigap_ink_2"
             app:symbolSize="22dp" />
     </FrameLayout>
 

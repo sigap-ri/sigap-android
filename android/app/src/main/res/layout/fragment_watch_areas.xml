@@ -31,7 +31,7 @@
                 android:layout_height="@dimen/sigap_layout_area_empty_circle"
                 android:layout_gravity="center"
                 android:background="@drawable/bg_area_empty_circle"
-                android:textColor="@color/sigap_brand_800"
+                android:textColor="@color/sigap_ink_2"
                 android:visibility="gone"
                 app:symbol="add_circle"
                 app:symbolSize="@dimen/sigap_layout_area_empty_icon" />
@@ -75,7 +75,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="@dimen/sigap_space_3"
-                            android:textColor="@color/sigap_brand_800"
+                            android:textColor="@color/sigap_ink_2"
                             app:symbol="radar"
                             app:symbolSize="20dp" />
 
@@ -191,7 +191,7 @@
         android:orientation="vertical">
 
         <com.google.android.material.appbar.MaterialToolbar
-            style="@style/Widget.Sigap.Toolbar"
+            style="@style/Widget.Sigap.Toolbar.Tab"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@android:color/transparent"

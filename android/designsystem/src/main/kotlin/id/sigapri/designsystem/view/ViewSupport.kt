@@ -2,9 +2,12 @@ package id.sigapri.designsystem.view
 
 import android.content.Context
 import android.content.res.ColorStateList
+import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.LayerDrawable
 import android.text.style.TypefaceSpan
 import android.util.TypedValue
+import android.view.Gravity
 import android.view.View
 import android.widget.TextView
 import androidx.annotation.ColorRes
@@ -76,6 +79,24 @@ val CategoryKey.colorRes: CategoryColorRes
         CategoryKey.Landslide -> CategoryColorRes(R.color.sigap_cat_slide, R.color.sigap_cat_slide_ink, R.color.sigap_cat_slide_soft, R.color.sigap_cat_slide_on)
         CategoryKey.Other -> CategoryColorRes(R.color.sigap_cat_other, R.color.sigap_cat_other_ink, R.color.sigap_cat_other_soft, R.color.sigap_cat_other_on)
     }
+
+/**
+ * Blok warna kejadian (sampul kartu Feed): warna penuh + ikon besar samar di pojok kanan bawah.
+ * Selesai = abu. Sudutnya dipotong kartu.
+ */
+fun Context.categoryBlock(category: CategoryKey, status: StatusKey, artDp: Float): Drawable {
+    val fill = if (status == StatusKey.Resolved) R.color.sigap_cat_resolved else category.colorRes.color
+    val art = ContextCompat.getDrawable(this, category.art)!!.mutate().apply {
+        setTint(sigapColor(category.colorRes.on))
+        alpha = 41
+    }
+    return LayerDrawable(arrayOf(roundedBg(sigapColor(fill), 0f), art)).apply {
+        setLayerGravity(1, Gravity.END or Gravity.BOTTOM)
+        setLayerSize(1, dpi(artDp), dpi(artDp))
+        setLayerInsetEnd(1, dpi(12f))
+        setLayerInsetBottom(1, dpi(4f))
+    }
+}
 
 /** Nilai enum dari atribut XML (`app:category`, `app:status`). */
 internal fun categoryFromAttr(i: Int): CategoryKey = CategoryKey.entries.getOrElse(i) { CategoryKey.Flood }

@@ -50,7 +50,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="6dp"
-            android:textColor="@color/sigap_brand_800"
+            android:textColor="@color/sigap_on_block"
             app:symbol="schedule_send"
             app:symbolSize="16dp" />
 
@@ -59,6 +59,6 @@
             android:layout_height="wrap_content"
             android:text="@string/onboarding_v0_note"
             android:textAppearance="@style/TextAppearance.Sigap.LabelM"
-            android:textColor="@color/sigap_ink_2" />
+            android:textColor="@color/sigap_on_block" />
     </LinearLayout>
 </LinearLayout>

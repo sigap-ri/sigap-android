@@ -19,7 +19,7 @@ private fun LinearLayout.add(v: View, topDp: Float = 0f): View {
 }
 
 /** Butir berikon (DocPoint). [gapDp] = jarak ikon–teks (izin: 14). */
-fun LinearLayout.docPoint(icon: String, title: String, body: String? = null, tint: Int = R.color.sigap_brand_800, gapDp: Float = 12f, topDp: Float = 0f): View {
+fun LinearLayout.docPoint(icon: String, title: String, body: String? = null, tint: Int = R.color.sigap_ink_2, gapDp: Float = 12f, topDp: Float = 0f): View {
     val v = LayoutInflater.from(context).inflate(R.layout.sigap_item_doc_point, this, false)
     v.findViewById<SigapIconView>(R.id.sigap_doc_icon).apply {
         this.icon = icon
@@ -37,7 +37,7 @@ fun LinearLayout.docNote(text: CharSequence, icon: String = "info"): View {
         orientation = LinearLayout.HORIZONTAL
         setPaddingRelative(dpi(14f), dpi(12f), dpi(14f), dpi(12f))
         setBackgroundResource(R.drawable.sigap_bg_note_paper_2)
-        addView(SigapIconView(context).apply { this.icon = icon; setIconSizePx(dpi(18f)); setTextColor(context.sigapColor(R.color.sigap_brand_800)) },
+        addView(SigapIconView(context).apply { this.icon = icon; setIconSizePx(dpi(18f)); setTextColor(context.sigapColor(R.color.sigap_ink_2)) },
             LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginEnd = dpi(10f) })
         addView(context.sigapText(R.style.TextAppearance_Sigap_BodyS, R.color.sigap_ink_1).apply { this.text = text }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
     }

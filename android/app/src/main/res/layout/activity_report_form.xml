@@ -53,8 +53,7 @@
                 <id.sigapri.designsystem.view.FormSectionHeadView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/form_section_category"
-                    app:symbol="category" />
+                    android:text="@string/form_section_category" />
 
                 <id.sigapri.designsystem.view.TileGridLayout
                     android:id="@+id/form_categories"
@@ -79,8 +78,7 @@
                 <id.sigapri.designsystem.view.FormSectionHeadView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/form_section_location"
-                    app:symbol="location_on" />
+                    android:text="@string/form_section_location" />
 
                 <id.sigapri.map.LocationPickerView
                     android:id="@+id/form_picker"
@@ -96,7 +94,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="@dimen/sigap_space_2"
-                        android:textColor="@color/sigap_brand_800"
+                        android:textColor="@color/sigap_ink_2"
                         app:symbol="location_on"
                         app:symbolSize="20dp" />
 
@@ -143,8 +141,7 @@
                 <id.sigapri.designsystem.view.FormSectionHeadView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/form_section_story"
-                    app:symbol="edit_note" />
+                    android:text="@string/form_section_story" />
 
                 <id.sigapri.designsystem.view.SigapTextArea
                     android:id="@+id/form_story"
@@ -168,8 +165,7 @@
                     android:id="@+id/form_photo_head"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/form_section_photo"
-                    app:symbol="photo_camera" />
+                    android:text="@string/form_section_photo" />
 
                 <HorizontalScrollView
                     android:layout_width="match_parent"
@@ -283,6 +279,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/form_submit"
+            android:textColor="@color/sigap_btn_signal_fg"
+            app:backgroundTint="@color/sigap_btn_signal_bg"
+            app:iconTint="@color/sigap_btn_signal_fg"
+            app:strokeColor="@color/sigap_btn_signal_bg"
             app:symbol="send" />
 
         <id.sigapri.designsystem.view.EmergencyCalloutView

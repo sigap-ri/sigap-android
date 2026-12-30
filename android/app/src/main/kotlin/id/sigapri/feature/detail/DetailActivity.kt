@@ -43,6 +43,7 @@ import id.sigapri.core.model.MergeFeedbackReason
 import id.sigapri.core.model.SensitiveMediaMode
 import id.sigapri.core.settings.AppPreferences
 import id.sigapri.core.settings.FeatureFlags
+import id.sigapri.designsystem.model.StatusKey
 import id.sigapri.designsystem.model.SystemNoteKind
 import id.sigapri.designsystem.view.sigapHapticConfirm
 import id.sigapri.designsystem.view.CategoryGlyphView
@@ -72,6 +73,7 @@ import id.sigapri.designsystem.view.bindSystemNote
 import id.sigapri.designsystem.view.boldLead
 import id.sigapri.designsystem.view.colorRes
 import id.sigapri.designsystem.view.setSigapNavigation
+import id.sigapri.designsystem.view.roundedBg
 import id.sigapri.designsystem.view.sigapColor
 import id.sigapri.designsystem.view.sigapSnackbar
 import id.sigapri.designsystem.view.startSkeletonPulse
@@ -537,11 +539,18 @@ class DetailActivity : AppCompatActivity() {
 
         // Kepala: satu baris meta "Kampung Melayu · 350 m · terakhir 11.36" (jarak pindah dari bilah bawah).
         val cat = incident.canonicalCategory.key
-        findViewById<CategoryGlyphView>(R.id.detail_glyph).bind(cat, incident.status.key)
+        val resolved = incident.status.key == StatusKey.Resolved
+        val onBlock = sigapColor(if (resolved) DsR.color.sigap_on_block else cat.colorRes.on)
+        findViewById<View>(R.id.detail_header).background =
+            roundedBg(sigapColor(if (resolved) DsR.color.sigap_cat_resolved else cat.colorRes.color), resources.getDimension(DsR.dimen.sigap_radius_xl))
+        findViewById<CategoryGlyphView>(R.id.detail_glyph).apply { this.onBlock = true; bind(cat, StatusKey.Active) }
         findViewById<TextView>(R.id.detail_category).apply {
             text = incidentCategoryText(incident)
-            setTextColor(sigapColor(cat.colorRes.ink))
+            setTextColor(onBlock)
         }
+        findViewById<TextView>(R.id.detail_headline).setTextColor(onBlock)
+        findViewById<TextView>(R.id.detail_meta).setTextColor(onBlock)
+        findViewById<TextView>(R.id.detail_meta_icon).setTextColor(onBlock)
         findViewById<StatusChipView>(R.id.detail_status).bind(incident.status.key)
         findViewById<TextView>(R.id.detail_headline).text = incident.title
         findViewById<TextView>(R.id.detail_meta).text = listOfNotNull(

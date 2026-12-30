@@ -531,3 +531,9 @@ Permintaan pemilik: sambungkan Android → sigap-be → sigap-ai. Supabase tidak
 - **Konfigurasi** — `app/build.gradle.kts` (`sigap.api.url`; `sigap.supabase.*` tidak dipakai), `libs.versions.toml`, `config/banned-words-allow.txt`, `README.md`, `docs/{api-gaps,visual-diff,menjalankan-di-android-studio,setup-supabase,data-contract}.md`.
 - **Uji** — `AccountAndOfficerTest`, `SessionGateTest`, `DataLayerTest`, `EngagementTest`, `OutboxTest`, `ScreenCases`.
 - **Dicoba di emulator** (API 37) terhadap sigap-be lokal + sigap-ai live: daftar, peta, kirim laporan + foto, siklus AI, Detail + Ringkasan AI, penampil foto, "Saya lihat", komentar, Laporan Saya, Area Pantau, Notifikasi, Profil.
+
+### Desain ulang kobalt — 2026-12-30 (Keputusan #42)
+- Pemilik membebaskan aturan visual CLAUDE.md dan MATERI_MTS.md untuk desain ulang ini. Yang tetap: kata terlarang, label AI, lencana Resmi terpisah, 112, atribusi OSM, kontras ≥ 4,5:1, sentuh ≥ 48 dp.
+- Token di `design/tokens/` → `gen-tokens.mjs` dan `gen-styles.mjs` (peta). Warna tambahan (sinyal, navigasi, blok) di `colors_derived.xml`.
+- Perbaikan ikut: ikon bagikan/⋮ di toolbar Detail dan Notifikasi hitam di mode gelap (`SymbolDrawable`).
+- Rincian: visual-diff V121–V125. Aturan visual di CLAUDE.md belum diperbarui.

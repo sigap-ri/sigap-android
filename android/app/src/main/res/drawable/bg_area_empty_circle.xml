@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Lingkaran kosong Area Pantau: isi brand 8% + garis putus-putus brand-600. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
-    <solid android:color="#14C43C1E" />
+    <solid android:color="@color/sigap_brand_100" />
     <stroke android:width="@dimen/sigap_layout_area_empty_stroke" android:color="@color/sigap_brand_600" android:dashWidth="@dimen/sigap_layout_gap_6" android:dashGap="@dimen/sigap_space_1" />
 </shape>

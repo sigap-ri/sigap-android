@@ -27,6 +27,7 @@ class CategoryTileView @JvmOverloads constructor(context: Context, attrs: Attrib
     private val art = ImageView(context)
     private val label = context.sigapText(R.style.TextAppearance_Sigap_LabelM, R.color.sigap_ink_1).apply { gravity = Gravity.CENTER }
     private var checked = false
+    private var tone: CategoryColorRes? = null
 
     init {
         orientation = VERTICAL
@@ -36,24 +37,27 @@ class CategoryTileView @JvmOverloads constructor(context: Context, attrs: Attrib
         isClickable = true
         isFocusable = true
         foreground = context.getDrawable(R.drawable.sigap_ripple_md)
-        addView(art, LayoutParams(dpi(36f), dpi(36f)))
+        addView(art, LayoutParams(dpi(44f), dpi(44f)))
         addView(label, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { topMargin = dpi(6f) })
         art.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         render()
     }
 
     fun bind(category: CategoryKey) {
-        art.setImageDrawable(ContextCompat.getDrawable(context, category.art))
-        art.layoutParams = LayoutParams(dpi(36f), dpi(36f))
-        (label.layoutParams as LayoutParams).topMargin = dpi(6f)
+        art.setImageDrawable(ContextCompat.getDrawable(context, category.art)?.mutate())
+        art.layoutParams = LayoutParams(dpi(44f), dpi(44f))
+        (label.layoutParams as LayoutParams).topMargin = dpi(8f)
         label.setText(category.labelRes)
+        tone = category.colorRes
+        render()
     }
 
     fun bind(subtype: OtherSubtype) {
-        art.setImageDrawable(ContextCompat.getDrawable(context, subtype.art))
-        art.layoutParams = LayoutParams(dpi(28f), dpi(28f))
-        (label.layoutParams as LayoutParams).topMargin = dpi(4f)
+        art.setImageDrawable(ContextCompat.getDrawable(context, subtype.art)?.mutate())
+        art.layoutParams = LayoutParams(dpi(36f), dpi(36f))
+        (label.layoutParams as LayoutParams).topMargin = dpi(6f)
         label.setText(subtype.labelRes)
+        render()
     }
 
     override fun setChecked(checked: Boolean) { this.checked = checked; render() }
@@ -69,12 +73,17 @@ class CategoryTileView @JvmOverloads constructor(context: Context, attrs: Attrib
 
     private fun render() {
         val r = context.resources.getDimension(R.dimen.sigap_radius_lg)
-        background = if (checked) {
-            context.roundedBg(context.sigapColor(R.color.sigap_brand_50), r, context.sigapColor(R.color.sigap_brand_800), dpi(2f))
-        } else {
-            context.roundedBg(context.sigapColor(R.color.sigap_surface_card), r, context.sigapColor(R.color.sigap_card_border), dpi(1f))
-        }
-        label.setTextColor(context.sigapColor(if (checked) R.color.sigap_brand_800 else R.color.sigap_ink_1))
+        val fill = tone?.color ?: R.color.sigap_block
+        val on = tone?.on ?: R.color.sigap_on_block
+        // Terpilih = ubin penuh warna kejadian, ikon di kotak putih; lain = kartu putih, ikon di kotak berwarna.
+        background = context.roundedBg(
+            context.sigapColor(if (checked) fill else R.color.sigap_surface_card), r,
+            context.sigapColor(if (checked) fill else R.color.sigap_card_border), dpi(1f),
+        )
+        art.background = context.roundedBg(context.sigapColor(if (checked) on else fill), dp(14f))
+        art.setPadding(dpi(9f), dpi(9f), dpi(9f), dpi(9f))
+        art.drawable?.setTint(context.sigapColor(if (checked) fill else on))
+        label.setTextColor(context.sigapColor(if (checked) on else R.color.sigap_ink_1))
     }
 }
 
@@ -214,7 +223,7 @@ class MediaAddTileView @JvmOverloads constructor(context: Context, attrs: Attrib
 class FormSectionHeadView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : LinearLayout(context, attrs) {
     private val icon = SigapIconView(context).apply {
         setIconSizePx(context.resources.getDimensionPixelSize(R.dimen.sigap_layout_icon_20)); filled = true
-        setTextColor(context.sigapColor(R.color.sigap_brand_800))
+        setTextColor(context.sigapColor(R.color.sigap_ink_2))
     }
     private val title = context.sigapText(R.style.TextAppearance_Sigap_TitleS, R.color.sigap_ink_1).apply { isAccessibilityHeading = true }
     private val hint = context.sigapText(R.style.TextAppearance_Sigap_BodyS, R.color.sigap_ink_3)

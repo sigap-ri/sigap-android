@@ -47,6 +47,7 @@ data class FeedCardData(
 fun View.bindFeedCard(d: FeedCardData, onOpen: () -> Unit, onConfirm: () -> Unit, onComment: () -> Unit) {
     val c = context
     val sep = c.getString(R.string.sigap_meta_separator)
+    clipToOutline = true
     findViewById<CategoryGlyphView>(R.id.feed_glyph).apply {
         bind(d.category, d.status)
         // Label kategori dibacakan dari ikon (judul sudah memuatnya, 2026-12-07).
@@ -67,28 +68,29 @@ fun View.bindFeedCard(d: FeedCardData, onOpen: () -> Unit, onConfirm: () -> Unit
     findViewById<TextView>(R.id.feed_summary_updated).apply { text = d.summaryUpdated; isVisible = d.summaryUpdated != null }
 
     // Foto bukti lebar penuh + "+N" (Keputusan #36, sebelumnya thumbnail 56 dp); galeri lengkap ada di Detail.
-    // Kontrak belum memuat URL foto di ringkasan kejadian (docs/api-gaps.md G32) → placeholder bergaris.
+    // Kontrak belum memuat URL foto di ringkasan kejadian (docs/api-gaps.md G32) → blok warna kejadian.
     val first = d.media.firstOrNull()
     findViewById<FrameLayout>(R.id.feed_thumb).apply {
         isVisible = first != null
         if (first != null) {
-            background = StripeDrawable(
-                c.sigapColor(if (first.sensitive) R.color.sigap_sensitive_stripe_a else R.color.sigap_paper_2),
-                c.sigapColor(if (first.sensitive) R.color.sigap_sensitive_stripe_b else R.color.sigap_paper_3),
-                dp(10f), c.resources.getDimension(R.dimen.sigap_radius_md),
-            )
+            background = if (first.sensitive) {
+                StripeDrawable(c.sigapColor(R.color.sigap_sensitive_stripe_a), c.sigapColor(R.color.sigap_sensitive_stripe_b), dp(10f))
+            } else {
+                c.categoryBlock(d.category, d.status, 132f)
+            }
         }
     }
     if (first != null) {
         findViewById<SigapIconView>(R.id.feed_thumb_icon).apply {
-            icon = when { first.sensitive -> "visibility_off"; first.video -> "play_circle"; else -> "image" }
-            setTextColor(c.sigapColor(if (first.sensitive) R.color.sigap_on_overlay else R.color.sigap_ink_3))
+            isVisible = first.sensitive
+            icon = "visibility_off"
+            setTextColor(c.sigapColor(R.color.sigap_on_overlay))
         }
         // Konten sensitif tidak pernah tampil di Feed; dibuka di Detail/penampil foto.
         findViewById<TextView>(R.id.feed_thumb_label).isVisible = first.sensitive
         findViewById<TextView>(R.id.feed_thumb_more).apply {
-            isVisible = d.media.size > 1
-            text = c.getString(R.string.sigap_feed_more_media, d.media.size - 1)
+            text = c.getString(R.string.sigap_feed_photos, d.media.size)
+            setTextColor(c.sigapColor(R.color.sigap_nav_bg))
         }
     }
 
@@ -108,9 +110,10 @@ fun View.bindFeedCard(d: FeedCardData, onOpen: () -> Unit, onConfirm: () -> Unit
         contentDescription = countsText
     }
 
-    val confirmFg = c.sigapColor(if (d.confirmed) R.color.sigap_brand_800 else R.color.sigap_ink_2)
+    val confirmFg = c.sigapColor(if (d.confirmed) R.color.sigap_on_action else R.color.sigap_brand_800)
     findViewById<View>(R.id.feed_confirm).apply {
-        setBackgroundColor(if (d.confirmed) c.sigapColor(R.color.sigap_brand_50) else 0)
+        background = c.roundedBg(c.sigapColor(if (d.confirmed) R.color.sigap_brand_800 else R.color.sigap_brand_100))
+        clipToOutline = true
         isEnabled = d.confirmEnabled
         isActivated = d.confirmed
         // ViewCompat: View.stateDescription baru ada di API 30 (minSdk 29 — crash di Android 10).
@@ -135,7 +138,7 @@ fun View.bindFeedCard(d: FeedCardData, onOpen: () -> Unit, onConfirm: () -> Unit
 
 /**
  * Dua aksi kartu feed: berdampingan sama lebar bila kedua label muat; menumpuk penuh lebar bila tidak (skala font besar),
- * dengan garis pemisah vertikal/horizontal. Anak: [aksi 1, garis, aksi 2] (padanan `FeedActions`).
+ * berjarak 8 dp. Anak: [aksi 1, jarak, aksi 2] (padanan `FeedActions`).
  */
 class FeedActionsLayout @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : ViewGroup(context, attrs) {
     private var stacked = false
@@ -145,7 +148,7 @@ class FeedActionsLayout @JvmOverloads constructor(context: Context, attrs: Attri
         val a = getChildAt(0)
         val rule = getChildAt(1)
         val b = getChildAt(2)
-        val line = dpi(1f)
+        val line = dpi(8f)
         if (b == null || b.visibility == GONE) {
             a.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED))
             stacked = false

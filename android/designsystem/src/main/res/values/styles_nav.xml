@@ -4,7 +4,7 @@
     <!-- Top app bar 64dp: judul title-l ink-1, ikon ink-1, latar kaca (fallback padat, CLAUDE.md #31). -->
     <style name="Widget.Sigap.Toolbar" parent="Widget.Material3.Toolbar">
         <item name="android:minHeight">64dp</item>
-        <item name="android:background">@color/sigap_glass_fallback</item>
+        <item name="android:background">@color/sigap_surface_app</item>
         <item name="titleTextAppearance">@style/TextAppearance.Sigap.TitleL</item>
         <item name="titleTextColor">@color/sigap_ink_1</item>
         <item name="navigationIconTint">@color/sigap_ink_1</item>
@@ -20,12 +20,12 @@
         <item name="android:background">@color/sigap_surface_app</item>
     </style>
 
-    <!-- Kapsul kaca navigasi bawah: melayang 16dp dari tepi, bayangan, latar kaca tebal (fallback). -->
+    <!-- Kapsul navigasi bawah: navy padat, melayang 16dp dari tepi. -->
     <style name="Widget.Sigap.BottomNavCapsule" parent="Widget.Material3.CardView.Elevated">
-        <item name="cardBackgroundColor">@color/sigap_glass_fallback</item>
-        <item name="cardElevation">4dp</item>
-        <item name="shapeAppearance">@style/ShapeAppearance.Sigap.Full</item>
-        <item name="strokeColor">@color/sigap_glass_hairline</item>
+        <item name="cardBackgroundColor">@color/sigap_nav_bg</item>
+        <item name="cardElevation">8dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Sigap.Xl</item>
+        <item name="strokeColor">@color/sigap_nav_bg</item>
         <item name="strokeWidth">@dimen/sigap_layout_hairline</item>
         <item name="contentPadding">4dp</item>
     </style>
@@ -38,38 +38,46 @@
         <item name="itemIconTint">@color/sigap_nav_item</item>
         <item name="itemTextColor">@color/sigap_nav_item</item>
         <item name="itemTextAppearanceActive">@style/TextAppearance.Sigap.LabelM.Bold</item>
-        <item name="itemTextAppearanceInactive">@style/TextAppearance.Sigap.LabelM.Bold</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.Sigap.LabelM</item>
         <item name="itemTextAppearanceActiveBoldEnabled">false</item>
-        <item name="labelVisibilityMode">selected</item>
+        <item name="labelVisibilityMode">labeled</item>
         <item name="itemRippleColor">@color/sigap_ripple_ink</item>
-        <item name="itemPaddingTop">6dp</item>
-        <item name="itemPaddingBottom">6dp</item>
+        <item name="itemPaddingTop">4dp</item>
+        <item name="itemPaddingBottom">4dp</item>
         <item name="itemActiveIndicatorStyle">@style/Widget.Sigap.BottomNav.Lens</item>
     </style>
-    <!-- Lensa pilihan transparan (glassSelection), bukan blok aksi padat. -->
+    <!-- Pil kobalt di belakang ikon tab aktif. -->
     <style name="Widget.Sigap.BottomNav.Lens" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-        <item name="android:color">@color/sigap_glass_selection</item>
-        <item name="android:width">72dp</item>
-        <item name="android:height">48dp</item>
+        <item name="android:color">@color/sigap_nav_lens</item>
+        <item name="android:width">56dp</item>
+        <item name="android:height">32dp</item>
         <item name="shapeAppearance">@style/ShapeAppearance.Sigap.Full</item>
         <item name="marginHorizontal">2dp</item>
     </style>
 
-    <!-- FAB "Lapor" 56dp, radius-lg, aksi, elev-3 (Fab.jsx). -->
+    <!-- FAB "Lapor" 56dp, pil, oranye sinyal, elev-3 (Fab.jsx). -->
     <style name="Widget.Sigap.Fab" parent="Widget.Material3.ExtendedFloatingActionButton.Icon.Primary">
         <item name="android:minHeight">56dp</item>
         <item name="android:minWidth">56dp</item>
-        <item name="backgroundTint">@color/sigap_brand_800</item>
-        <item name="android:textColor">@color/sigap_on_action</item>
-        <item name="iconTint">@color/sigap_on_action</item>
+        <item name="backgroundTint">@color/sigap_signal</item>
+        <item name="android:textColor">@color/sigap_on_signal</item>
+        <item name="iconTint">@color/sigap_on_signal</item>
         <item name="iconSize">24dp</item>
         <item name="iconPadding">10dp</item>
         <item name="android:paddingStart">18dp</item>
         <item name="android:paddingEnd">22dp</item>
         <item name="android:textAppearance">@style/TextAppearance.Sigap.Button.Large</item>
-        <item name="shapeAppearance">@style/ShapeAppearance.Sigap.Lg</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Sigap.Full</item>
         <item name="elevation">6dp</item>
         <item name="rippleColor">@color/sigap_ripple_on_action</item>
+    </style>
+    <!-- Judul besar layar tab (Laporan Saya, Area Pantau, Profil). -->
+    <style name="Widget.Sigap.Toolbar.Tab">
+        <item name="titleTextAppearance">@style/TextAppearance.Sigap.Display</item>
+    </style>
+    <style name="ShapeAppearance.Sigap.Xl" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/sigap_radius_xl</item>
     </style>
     <style name="ShapeAppearance.Sigap.Lg" parent="">
         <item name="cornerFamily">rounded</item>

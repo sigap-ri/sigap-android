@@ -21,7 +21,7 @@ import id.sigapri.designsystem.model.StatusKey
 
 /**
  * Label status kejadian (opsi A "Rona lembut", Keputusan #40) dengan glyph yang mencerminkan gaya pin:
- * Berlangsung (rona merah muda, teks & glyph live merah bata — bukan blok padat agar tidak mirip tombol aksi) ·
+ * Berlangsung (rona sinyal, teks & glyph live) ·
  * Belum terkonfirmasi (garis utuh ink-3, cincin kosong) · Mereda (kertas, titik setengah) · Selesai (hijau, centang).
  * Teks status selalu tertulis. Tinggi minimum 28dp — boleh membungkus pada skala font besar (Keputusan #13).
  * XML: `app:status="active"`.
@@ -63,14 +63,14 @@ class StatusChipView @JvmOverloads constructor(
         val c = context
         val (bg, fg) = when (status) {
             StatusKey.SingleReport -> R.color.sigap_status_single_bg to R.color.sigap_ink_1
-            StatusKey.Active -> R.color.sigap_brand_50 to R.color.sigap_brand_800
+            StatusKey.Active -> R.color.sigap_live_bg to R.color.sigap_live_fg
             StatusKey.Monitoring -> R.color.sigap_paper_2 to R.color.sigap_ink_1
             StatusKey.Resolved -> R.color.sigap_success_soft to R.color.sigap_success
         }
         background = when (status) {
-            StatusKey.SingleReport -> c.roundedBg(c.sigapColor(bg), stroke = c.sigapColor(R.color.sigap_ink_3))
-            StatusKey.Active -> c.roundedBg(c.sigapColor(bg), stroke = c.sigapColor(R.color.sigap_brand_200))
-            StatusKey.Monitoring -> c.roundedBg(c.sigapColor(bg), stroke = c.sigapColor(R.color.sigap_paper_3))
+            StatusKey.SingleReport -> c.roundedBg(c.sigapColor(bg), stroke = c.sigapColor(R.color.sigap_line_strong))
+            StatusKey.Active -> c.roundedBg(c.sigapColor(bg))
+            StatusKey.Monitoring -> c.roundedBg(c.sigapColor(bg))
             StatusKey.Resolved -> c.roundedBg(c.sigapColor(bg), stroke = c.sigapColor(R.color.sigap_success_soft))
         }
         val fgColor = c.sigapColor(fg)
@@ -120,13 +120,13 @@ class OfficialBadgeView @JvmOverloads constructor(
 ) : LinearLayout(context, attrs, defStyleAttr) {
 
     private val icon = SigapIconView(context).apply { icon = "account_balance"; filled = true }
-    private val label: TextView = context.sigapText(R.style.TextAppearance_Sigap_LabelM_Bold, R.color.sigap_on_action)
+    private val label: TextView = context.sigapText(R.style.TextAppearance_Sigap_LabelM_Bold, R.color.sigap_text_on_inverse)
 
     init {
         orientation = HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        background = context.roundedBg(context.sigapColor(R.color.sigap_brand_800))
-        icon.setTextColor(context.sigapColor(R.color.sigap_on_action))
+        background = context.roundedBg(context.sigapColor(R.color.sigap_surface_inverse))
+        icon.setTextColor(context.sigapColor(R.color.sigap_text_on_inverse))
         addView(icon, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { marginEnd = dpi(4f) })
         addView(label)
         var agency = ""
@@ -158,9 +158,9 @@ class AILabelView @JvmOverloads constructor(
         gravity = Gravity.CENTER_VERTICAL
         minimumHeight = dpi(26f)
         setPaddingRelative(dpi(8f), dpi(2f), dpi(10f), dpi(2f))
-        background = context.roundedBg(context.sigapColor(R.color.sigap_paper), stroke = context.sigapColor(R.color.sigap_line_strong))
+        background = context.roundedBg(context.sigapColor(R.color.sigap_paper_2))
         val icon = SigapIconView(context).apply {
-            icon = "auto_awesome"; setIconSizePx(dpi(16f)); setTextColor(context.sigapColor(R.color.sigap_brand_700))
+            icon = "description"; setIconSizePx(dpi(16f)); setTextColor(context.sigapColor(R.color.sigap_ink_2))
         }
         addView(icon, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { marginEnd = dpi(5f) })
         addView(context.sigapText(R.style.TextAppearance_Sigap_LabelM_Bold, R.color.sigap_ink_1).apply { setText(R.string.sigap_ai_label) })

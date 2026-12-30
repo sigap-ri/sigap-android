@@ -41,7 +41,7 @@
                     android:layout_width="@dimen/sigap_layout_badge_64"
                     android:layout_height="@dimen/sigap_layout_badge_64"
                     android:background="@drawable/bg_circle_brand_100"
-                    android:textColor="@color/sigap_brand_800"
+                    android:textColor="@color/sigap_ink_2"
                     app:symbol="hourglass_top"
                     app:symbolSize="@dimen/sigap_layout_badge_icon_32" />
 

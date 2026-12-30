@@ -56,7 +56,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="10dp"
-                        android:textColor="@color/sigap_brand_800"
+                        android:textColor="@color/sigap_ink_2"
                         app:symbol="call_merge"
                         app:symbolSize="20dp" />
 
@@ -86,7 +86,8 @@
                 android:id="@+id/detail_header"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:padding="@dimen/sigap_space_5">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
@@ -129,7 +130,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/sigap_space_3"
                     android:accessibilityHeading="true"
-                    android:textAppearance="@style/TextAppearance.Sigap.HeadlineM"
+                    android:textAppearance="@style/TextAppearance.Sigap.HeadlineL"
                     android:textColor="@color/sigap_ink_1" />
 
                 <LinearLayout
@@ -139,6 +140,7 @@
                     android:orientation="horizontal">
 
                     <id.sigapri.designsystem.view.SigapIconView
+                        android:id="@+id/detail_meta_icon"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="@dimen/sigap_layout_gap_6"
@@ -492,7 +494,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="top"
-        android:background="@color/sigap_glass_fallback"
+        android:background="@color/sigap_surface_app"
         android:orientation="vertical"
         android:visibility="gone">
 

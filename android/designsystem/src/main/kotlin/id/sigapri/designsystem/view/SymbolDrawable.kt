@@ -30,7 +30,7 @@ class SymbolDrawable(
         textAlign = Paint.Align.CENTER
         fontFeatureSettings = "liga"
         fontVariationSettings = "'FILL' ${if (filled) 1 else 0}, 'wght' $weight, 'GRAD' 0, 'opsz' ${sizeDp.coerceIn(20f, 48f)}"
-        color = android.graphics.Color.BLACK
+        color = context.sigapColor(R.color.sigap_ink_1)
     }
     private var tint: ColorStateList? = null
 

@@ -15,7 +15,7 @@ import id.sigapri.designsystem.R
  */
 
 /**
- * Baris profil (ProfileRow): ikon 22 brand-800 (error bila `danger`), label title-s + nilai body-s ink-3, chevron.
+ * Baris profil (ProfileRow): ikon 22 ink-2 (error bila `danger`), label title-s + nilai body-s ink-3, chevron.
  * Tinggi min 56; seluruh baris bisa diketuk. XML: `app:symbol`, `android:text` (label), `app:rowValue`, `app:rowDanger`.
  */
 class ProfileRowView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : LinearLayout(context, attrs) {
@@ -60,7 +60,7 @@ class ProfileRowView @JvmOverloads constructor(context: Context, attrs: Attribut
     fun hideChevron() { chevron.isVisible = false }
 
     fun setDanger(danger: Boolean) {
-        val c = context.sigapColor(if (danger) R.color.sigap_error else R.color.sigap_brand_800)
+        val c = context.sigapColor(if (danger) R.color.sigap_error else R.color.sigap_ink_2)
         icon.setTextColor(c)
         label.setTextColor(context.sigapColor(if (danger) R.color.sigap_error else R.color.sigap_ink_1))
         chevron.isVisible = !danger
@@ -69,8 +69,8 @@ class ProfileRowView @JvmOverloads constructor(context: Context, attrs: Attribut
 
 /** Kartu angka kontribusi (StatCard): ikon 20, angka title-l, label body-s ink-2; putih, garis 1dp, radius-lg. */
 class StatCardView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : LinearLayout(context, attrs) {
-    private val icon = SigapIconView(context).apply { setIconSizePx(dpi(20f)); setTextColor(context.sigapColor(R.color.sigap_brand_800)) }
-    private val value = context.sigapText(R.style.TextAppearance_Sigap_TitleL, R.color.sigap_ink_1)
+    private val icon = SigapIconView(context).apply { setIconSizePx(dpi(20f)); setTextColor(context.sigapColor(R.color.sigap_ink_3)) }
+    private val value = context.sigapText(R.style.TextAppearance_Sigap_HeadlineL, R.color.sigap_ink_1)
     private val label = context.sigapText(R.style.TextAppearance_Sigap_BodyS, R.color.sigap_ink_2)
 
     init {

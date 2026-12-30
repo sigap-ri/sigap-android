@@ -64,7 +64,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/sigap_space_1"
-                    android:textColor="@color/sigap_brand_800"
+                    android:textColor="@color/sigap_ink_2"
                     app:symbol="warning"
                     app:symbolSize="14dp" />
 

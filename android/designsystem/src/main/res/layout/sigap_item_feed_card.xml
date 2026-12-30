@@ -18,54 +18,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="?attr/selectableItemBackground"
-        android:orientation="vertical"
-        android:paddingStart="14dp"
-        android:paddingTop="14dp"
-        android:paddingEnd="14dp"
-        android:paddingBottom="@dimen/sigap_space_3">
+        android:orientation="vertical">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-
-            <id.sigapri.designsystem.view.CategoryGlyphView
-                android:id="@+id/feed_glyph"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:layout_marginEnd="10dp" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/feed_title"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textAppearance="@style/TextAppearance.Sigap.TitleM"
-                    android:textColor="@color/sigap_ink_1" />
-
-                <TextView
-                    android:id="@+id/feed_meta"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:textAppearance="@style/TextAppearance.Sigap.Meta"
-                    android:textColor="@color/sigap_ink_2" />
-            </LinearLayout>
-
-        </LinearLayout>
-
-        <!-- Keputusan #36: foto bukti lebar penuh (Gen Z membaca lewat visual; foto = bukti paling meyakinkan). Hanya bila
-             kejadian punya media; kartu tanpa foto tetap ringkas. "+N" = media lain (galeri di Detail). -->
+        <!-- Sampul selebar kartu bila kejadian punya foto: blok warna kejadian + jumlah foto (kontrak belum memuat URL foto
+             di ringkasan). Konten sensitif = garis gelap. Kartu tanpa foto tetap ringkas. -->
         <FrameLayout
             android:id="@+id/feed_thumb"
             android:layout_width="match_parent"
             android:layout_height="@dimen/sigap_layout_feed_media_height"
-            android:layout_marginTop="@dimen/sigap_space_3"
             android:importantForAccessibility="no">
 
             <LinearLayout
@@ -96,16 +56,57 @@
                 android:id="@+id/feed_thumb_more"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="bottom|end"
-                android:layout_margin="@dimen/sigap_space_2"
-                android:background="@drawable/sigap_bg_note_paper"
-                android:paddingStart="@dimen/sigap_space_2"
-                android:paddingTop="2dp"
-                android:paddingEnd="@dimen/sigap_space_2"
-                android:paddingBottom="2dp"
+                android:layout_gravity="bottom|start"
+                android:layout_margin="@dimen/sigap_space_4"
+                android:background="@drawable/sigap_bg_pill_white"
+                android:paddingStart="10dp"
+                android:paddingTop="@dimen/sigap_space_1"
+                android:paddingEnd="10dp"
+                android:paddingBottom="@dimen/sigap_space_1"
                 android:textAppearance="@style/TextAppearance.Sigap.LabelM.Bold"
                 android:textColor="@color/sigap_ink_1" />
         </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/sigap_space_4">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <id.sigapri.designsystem.view.CategoryGlyphView
+                android:id="@+id/feed_glyph"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="@dimen/sigap_space_3" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/feed_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Sigap.TitleL"
+                    android:textColor="@color/sigap_ink_1" />
+
+                <TextView
+                    android:id="@+id/feed_meta"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:textAppearance="@style/TextAppearance.Sigap.Meta"
+                    android:textColor="@color/sigap_ink_2" />
+            </LinearLayout>
+
+        </LinearLayout>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -223,25 +224,23 @@
                 android:textAppearance="@style/TextAppearance.Sigap.BodyM"
                 android:textColor="@color/sigap_ink_2" />
         </LinearLayout>
-
+        </LinearLayout>
     </LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/sigap_layout_hairline"
-        android:background="@color/sigap_line" />
 
     <!-- Dua aksi berdampingan sama lebar; menumpuk bila label tidak muat (FeedActionsLayout). -->
     <id.sigapri.designsystem.view.FeedActionsLayout
         android:id="@+id/feed_actions"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/sigap_space_4"
+        android:layout_marginEnd="@dimen/sigap_space_4"
+        android:layout_marginBottom="@dimen/sigap_space_4">
 
         <LinearLayout
             android:id="@+id/feed_confirm"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?attr/selectableItemBackground"
+            android:foreground="?attr/selectableItemBackground"
             android:gravity="center"
             android:minHeight="@dimen/sigap_touch_min"
             android:orientation="horizontal"
@@ -267,14 +266,14 @@
         <View
             android:id="@+id/feed_actions_rule"
             android:layout_width="@dimen/sigap_layout_hairline"
-            android:layout_height="match_parent"
-            android:background="@color/sigap_line" />
+            android:layout_height="match_parent" />
 
         <LinearLayout
             android:id="@+id/feed_comment"
+            android:background="@drawable/sigap_bg_pill_paper_2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?attr/selectableItemBackground"
+            android:foreground="?attr/selectableItemBackground"
             android:gravity="center"
             android:minHeight="@dimen/sigap_touch_min"
             android:orientation="horizontal"

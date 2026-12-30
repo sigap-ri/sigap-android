@@ -1,8 +1,8 @@
-/** Logo sigapRI (2026-12-06): ikon peta + pin dan wordmark "sigapRI", merah bata #C43C1E di atas krem #F9F7DC. */
+/** Logo sigapRI (2026-12-30): huruf S + titik sinyal oranye dan wordmark "sigapRI", kobalt #1B3FD6. */
 export interface LogoProps {
-  /** full = ikon + wordmark berdampingan; stacked = ikon di atas wordmark (komposisi asli); appIcon = ikon merah di tile krem */
+  /** full = ikon + wordmark berdampingan; stacked = ikon di atas wordmark ; appIcon = ikon putih di tile kobalt */
   variant?: 'full' | 'stacked' | 'mark' | 'wordmark' | 'appIcon';
-  /** Krem #F9F7DC di atas latar gelap */
+  /** Putih di atas latar gelap */
   onDark?: boolean;
   /** Tinggi ikon dalam px (wordmark: tinggi huruf kapital; appIcon: ukuran tile). Default 32 */
   height?: number;

@@ -14,7 +14,7 @@
     <dimen name="sigap_layout_skeleton_title">24dp</dimen>
     <dimen name="sigap_layout_skeleton_status_w">92dp</dimen>
     <dimen name="sigap_layout_skeleton_cat_w">56dp</dimen>
-    <dimen name="sigap_layout_bottom_nav_height">80dp</dimen>
+    <dimen name="sigap_layout_bottom_nav_height">84dp</dimen>
     <dimen name="sigap_layout_sheet_handle_zone">22dp</dimen>
     <dimen name="sigap_layout_sheet_peek">160dp</dimen>
     <dimen name="sigap_layout_sheet_half">316dp</dimen>
@@ -25,17 +25,17 @@
     <dimen name="sigap_layout_locate_above_sheet">140dp</dimen>
     <dimen name="sigap_layout_locate_end">20dp</dimen>
     <dimen name="sigap_layout_view_3d_above_sheet">196dp</dimen>
-    <dimen name="sigap_layout_fab_bottom_over_nav">96dp</dimen>
+    <dimen name="sigap_layout_fab_bottom_over_nav">100dp</dimen>
     <dimen name="sigap_layout_attribution_start">8dp</dimen>
     <dimen name="sigap_layout_sheet_divider_inset">68dp</dimen>
-    <dimen name="sigap_layout_snackbar_above_nav">92dp</dimen>
+    <dimen name="sigap_layout_snackbar_above_nav">96dp</dimen>
     <dimen name="sigap_layout_search_bar_height">56dp</dimen>
     <dimen name="sigap_layout_search_field_start">14dp</dimen>
     <dimen name="sigap_layout_search_recent_row">56dp</dimen>
     <dimen name="sigap_layout_search_result_row">72dp</dimen>
     <dimen name="sigap_layout_search_result_icon">40dp</dimen>
     <dimen name="sigap_layout_search_row_gap">14dp</dimen>
-    <dimen name="sigap_layout_detail_glyph">28dp</dimen>
+    <dimen name="sigap_layout_detail_glyph">32dp</dimen>
     <dimen name="sigap_layout_signal_icon">22dp</dimen>
     <dimen name="sigap_layout_report_divider_inset">48dp</dimen>
     <dimen name="sigap_layout_comment_divider_inset">44dp</dimen>
@@ -76,5 +76,6 @@
     <dimen name="sigap_layout_attribution_height">24dp</dimen>
     <dimen name="sigap_layout_attribution_padding">6dp</dimen>
     <!-- Keputusan #36: tinggi foto bukti di kartu Feed (±16:9 pada lebar kartu ~360 dp). -->
-    <dimen name="sigap_layout_feed_media_height">180dp</dimen>
+    <dimen name="sigap_layout_feed_media_height">148dp</dimen>
+    <dimen name="sigap_layout_nav_scrim">96dp</dimen>
 </resources>

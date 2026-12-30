@@ -42,7 +42,7 @@ fun PreferenceFragmentCompat.applySigapCards() {
 }
 
 /** Ikon Material Symbols (glyph font) di ubin baris Pengaturan. */
-fun Preference.setSymbol(name: String, sizeDp: Float = 20f, @ColorRes tint: Int = DsR.color.sigap_brand_800) {
+fun Preference.setSymbol(name: String, sizeDp: Float = 20f, @ColorRes tint: Int = DsR.color.sigap_ink_2) {
     icon = SymbolDrawable(context, name, sizeDp).apply { setTint(context.sigapColor(tint)) }
 }
 

@@ -2,13 +2,9 @@ package id.sigapri.designsystem.view
 
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.ColorMatrix
-import android.graphics.ColorMatrixColorFilter
-import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
-import android.graphics.Shader
 import android.graphics.Typeface
 import android.util.AttributeSet
 import android.view.View
@@ -68,12 +64,10 @@ class MapPinView @JvmOverloads constructor(context: Context, attrs: AttributeSet
 
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
-    private val disc = Paint(Paint.ANTI_ALIAS_FLAG)
     private val badgeBg = Paint(Paint.ANTI_ALIAS_FLAG)
     private val badgeRing = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val badgeText = context.interPaint(700, 12f)
     private val caption = Caption(this)
-    private val grayscale = ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0f) })
     private val drop = Path()
 
     init {
@@ -125,13 +119,7 @@ class MapPinView @JvmOverloads constructor(context: Context, attrs: AttributeSet
             resolved -> c.sigapColor(R.color.sigap_cat_resolved)
             else -> c.sigapColor(cc.color)
         }
-        if (outline) {
-            fill.shader = null
-            fill.color = base
-        } else {
-            // Rona tunggal 18% lebih terang di puncak (V85), dari sudut kanan-atas ke kiri-bawah kotak (sebelum rotasi).
-            fill.shader = LinearGradient(ox + s, oy, ox, oy + s, ColorUtils.blendARGB(base, 0xFFFFFFFF.toInt(), 0.18f), base, Shader.TileMode.CLAMP)
-        }
+        fill.color = base
         fill.setShadowLayer(dp(if (pinSelected) 8f else 3f), 0f, dp(if (pinSelected) 6f else 2f), if (pinSelected) 0x2E000000 else 0x29000000)
         canvas.drawPath(drop, fill)
         stroke.strokeWidth = dp(if (outline) 3f else 2f)
@@ -139,17 +127,13 @@ class MapPinView @JvmOverloads constructor(context: Context, attrs: AttributeSet
         canvas.drawPath(drop, stroke)
         canvas.restore()
 
-        // Cakram kartu 30 di (9, 7) berisi ilustrasi 22.
-        val dcx = dp(9f) + dp(15f)
-        val dcy = dp(7f) + dp(15f)
-        if (!outline) {
-            disc.color = c.sigapColor(R.color.sigap_surface_card)
-            canvas.drawCircle(dcx, dcy, dp(15f), disc)
-        }
-        ContextCompat.getDrawable(c, category.art)?.let { art ->
+        // Ikon 22 langsung di badan pin.
+        ContextCompat.getDrawable(c, category.art)?.mutate()?.let { art ->
+            val cx = ox + r
+            val cy = oy + r
             val half = dp(11f)
-            art.setBounds((dcx - half).toInt(), (dcy - half).toInt(), (dcx + half).toInt(), (dcy + half).toInt())
-            art.colorFilter = if (resolved) grayscale else null
+            art.setBounds((cx - half).toInt(), (cy - half).toInt(), (cx + half).toInt(), (cy + half).toInt())
+            art.setTint(c.sigapColor(when { outline -> cc.ink; resolved -> R.color.sigap_on_block; else -> cc.on }))
             art.draw(canvas)
         }
         canvas.restore()
@@ -160,12 +144,12 @@ class MapPinView @JvmOverloads constructor(context: Context, attrs: AttributeSet
             val h = dp(24f)
             val right = width + dp(6f)
             val rect = RectF(right - w, -dp(6f), right, -dp(6f) + h)
-            badgeBg.color = c.sigapColor(R.color.sigap_brand_800)
+            badgeBg.color = c.sigapColor(R.color.sigap_nav_bg)
             canvas.drawRoundRect(rect, h / 2, h / 2, badgeBg)
             badgeRing.strokeWidth = dp(2f)
             badgeRing.color = c.sigapColor(R.color.sigap_pin_ring)
             canvas.drawRoundRect(rect, h / 2, h / 2, badgeRing)
-            badgeText.color = c.sigapColor(R.color.sigap_on_action)
+            badgeText.color = c.sigapColor(R.color.sigap_nav_fg_active)
             val fm = badgeText.fontMetrics
             canvas.drawText(txt, rect.centerX(), rect.centerY() - (fm.ascent + fm.descent) / 2, badgeText)
         }
@@ -198,13 +182,13 @@ class ClusterPinView(context: Context) : View(context) {
         val c = context
         val cx = width / 2f
         val cy = height / 2f
-        circle.color = c.sigapColor(R.color.sigap_brand_800)
+        circle.color = c.sigapColor(R.color.sigap_nav_bg)
         circle.setShadowLayer(dp(3f), 0f, dp(2f), 0x29000000)
         canvas.drawCircle(cx, cy, dp(24f), circle)
         ring.strokeWidth = dp(2.5f)
         ring.color = c.sigapColor(R.color.sigap_pin_ring)
         canvas.drawCircle(cx, cy, dp(24f) - dp(1.25f), ring)
-        text.color = c.sigapColor(R.color.sigap_on_action)
+        text.color = c.sigapColor(R.color.sigap_nav_fg_active)
         val dotsH = if (categories.isEmpty()) 0f else dp(7f)
         val fm = text.fontMetrics
         val textH = dp(18f)

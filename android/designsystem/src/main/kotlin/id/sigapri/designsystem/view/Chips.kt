@@ -33,8 +33,8 @@ class CategoryChipView @JvmOverloads constructor(
 
     fun setCategory(category: CategoryKey) {
         symbol = null
-        chipIconSize = dp(24f)
-        chipIcon = ContextCompat.getDrawable(context, category.art)
+        chipIconSize = dp(20f)
+        chipIcon = ContextCompat.getDrawable(context, category.art)?.mutate()?.apply { setTint(context.sigapColor(category.colorRes.ink)) }
         isChipIconVisible = true
         chipIconTint = null
         chipStartPadding = dp(6f)

@@ -304,9 +304,7 @@ class HomeFragment : Fragment(R.layout.fragment_home), TabFragment {
         listAdapter = NearbyAdapter(::openIncident)
         list.layoutManager = LinearLayoutManager(requireContext())
         list.adapter = listAdapter
-        // Kelompok status = kartu padat bergaris di atas lembar kaca: label peta tidak tembus ke teks (Keputusan #39).
-        list.updatePadding(left = dim(DsR.dimen.sigap_space_4), right = dim(DsR.dimen.sigap_space_4))
-        list.addItemDecoration(CardGroupDecoration(requireContext(), R.id.nearby_title))
+        list.addItemDecoration(CardGroupDecoration(requireContext(), R.id.nearby_title, flat = true))
 
         behavior.isFitToContents = false
         behavior.isHideable = false

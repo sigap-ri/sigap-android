@@ -61,10 +61,10 @@ class SearchBarView @JvmOverloads constructor(context: Context, attrs: Attribute
             // Badge 16dp brand-800 + cincin 1,5dp putih, angka 12sp tebal (IconButton.kt; 10px sumber dinaikkan ke 12sp).
             val b = BadgeDrawable.create(context).apply {
                 number = unread
-                backgroundColor = context.sigapColor(R.color.sigap_brand_800)
-                badgeTextColor = context.sigapColor(R.color.sigap_on_action)
-                horizontalOffset = dpi(10f)
-                verticalOffset = dpi(10f)
+                backgroundColor = context.sigapColor(R.color.sigap_signal)
+                badgeTextColor = context.sigapColor(R.color.sigap_on_signal)
+                horizontalOffset = dpi(14f)
+                verticalOffset = dpi(14f)
             }
             bell.post { BadgeUtils.attachBadgeDrawable(b, bell, frame) }
             badge = b
@@ -72,7 +72,7 @@ class SearchBarView @JvmOverloads constructor(context: Context, attrs: Attribute
     }
 }
 
-/** Pengalih Peta/Feed (HomeToggle): lensa transparan meluncur + ikon terisi berwarna aksi pada opsi aktif. */
+/** Pengalih Peta/Feed (HomeToggle): lensa navy meluncur + ikon terisi pada opsi aktif. */
 class HomeToggleView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : FrameLayout(context, attrs) {
     enum class Mode { Map, Feed }
 
@@ -153,11 +153,11 @@ class HomeToggleView @JvmOverloads constructor(context: Context, attrs: Attribut
     private fun option(iconId: Int, labelId: Int, rowId: Int, on: Boolean) {
         findViewById<SigapIconView>(iconId).apply {
             filled = on
-            setTextColor(context.sigapColor(if (on) R.color.sigap_brand_800 else R.color.sigap_ink_2))
+            setTextColor(context.sigapColor(if (on) R.color.sigap_text_on_inverse else R.color.sigap_ink_2))
         }
         findViewById<TextView>(labelId).apply {
             setTextAppearance(if (on) R.style.TextAppearance_Sigap_LabelL else R.style.TextAppearance_Sigap_BodyM)
-            setTextColor(context.sigapColor(if (on) R.color.sigap_ink_1 else R.color.sigap_ink_2))
+            setTextColor(context.sigapColor(if (on) R.color.sigap_text_on_inverse else R.color.sigap_ink_2))
         }
         findViewById<View>(rowId).isSelected = on
     }

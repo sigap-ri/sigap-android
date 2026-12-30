@@ -176,7 +176,7 @@ fun View.bindComment(
     val ctx = context
     val citizen = agency == null
     findViewById<View>(R.id.sigap_comment_avatar).setBackgroundResource(
-        if (!citizen) R.drawable.sigap_bg_circle_brand else R.drawable.sigap_bg_circle_paper_2,
+        if (!citizen) R.drawable.sigap_bg_circle_inverse else R.drawable.sigap_bg_circle_paper_2,
     )
     findViewById<TextView>(R.id.sigap_comment_initials).apply { isVisible = citizen && !anonymous; this.text = initialsOf(name) }
     findViewById<View>(R.id.sigap_comment_anon_icon).isVisible = citizen && anonymous
@@ -279,7 +279,7 @@ class MediaTileView @JvmOverloads constructor(context: Context, attrs: Attribute
         sensitiveBox.setPadding(dpi(10f), dpi(10f), dpi(10f), dpi(10f))
         sensitiveBox.background = StripeDrawable(context.sigapColor(R.color.sigap_sensitive_stripe_a), context.sigapColor(R.color.sigap_sensitive_stripe_b), dp(10f))
         addView(sensitiveBox, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
-        background = StripeDrawable(context.sigapColor(R.color.sigap_paper_2), context.sigapColor(R.color.sigap_paper_3), dp(10f))
+        background = context.roundedBg(context.sigapColor(R.color.sigap_paper_3), context.resources.getDimension(R.dimen.sigap_radius_md))
         icon.setTextColor(context.sigapColor(R.color.sigap_ink_3))
         setOnClickListener {
             if (sensitiveBox.isVisible) { revealed = true; render(true) } else onOpen?.invoke()

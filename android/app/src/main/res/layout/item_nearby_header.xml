@@ -10,7 +10,9 @@
     android:focusable="true"
     android:gravity="center_vertical"
     android:orientation="horizontal"
+    android:paddingStart="@dimen/sigap_space_4"
     android:paddingTop="@dimen/sigap_space_4"
+    android:paddingEnd="@dimen/sigap_space_4"
     android:paddingBottom="@dimen/sigap_space_2">
 
     <id.sigapri.designsystem.view.StatusChipView

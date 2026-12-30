@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ikon & label tab: aktif = warna aksi, lain = ink-2 (BottomNav.kt). -->
+<!-- Ikon & label tab: aktif = putih, lain = biru pucat, di atas kapsul navy (BottomNav.kt). -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:color="@color/sigap_brand_800" android:state_checked="true" />
-    <item android:color="@color/sigap_ink_2" />
+    <item android:color="@color/sigap_nav_fg_active" android:state_checked="true" />
+    <item android:color="@color/sigap_nav_fg" />
 </selector>

@@ -81,7 +81,7 @@
     <string name="sigap_feed_confirmed">Dikonfirmasi</string>
     <string name="sigap_feed_comment">Komentar</string>
     <string name="sigap_feed_comment_count">Komentar · %1$d</string>
-    <string name="sigap_feed_more_media">+%1$d</string>
+    <string name="sigap_feed_photos">%1$d foto</string>
     <string name="sigap_feed_media_sensitive">Konten sensitif</string> <!-- Keputusan #36 -->
 
     <!-- TextArea -->
