@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Tambah / ubah Area Pantau (watch-areas.jsx bagian draft): peta (ketuk = pindah titik pusat), sheet berisi nama,
-  alamat, slider radius (langsung terlihat di peta), catatan notifikasi; bilah Hapus + Simpan.
+  Tambah / ubah Area Pantau (watch-areas.jsx bagian draft): peta (geser atau ketuk = pindah titik pusat), sheet berisi
+  nama, alamat (mengetik = peta pindah + saran), slider radius (langsung terlihat di peta), catatan notifikasi; bilah Hapus + Simpan.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -111,6 +111,14 @@
                     android:inputType="textPostalAddress"
                     app:fieldLabel="@string/areas_address"
                     app:symbol="search" />
+
+                <!-- Saran alamat (item_search_result), maks 3. -->
+                <LinearLayout
+                    android:id="@+id/edit_suggestions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
 
                 <id.sigapri.designsystem.view.SigapSliderView
                     android:id="@+id/edit_radius"

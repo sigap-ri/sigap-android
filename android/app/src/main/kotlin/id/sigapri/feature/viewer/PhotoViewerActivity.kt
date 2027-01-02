@@ -36,6 +36,7 @@ import id.sigapri.designsystem.view.SigapIconView
 import id.sigapri.designsystem.view.StripeDrawable
 import id.sigapri.designsystem.view.sigapColor
 import id.sigapri.designsystem.view.sigapSnackbar
+import id.sigapri.ui.confirmDeletePhoto
 import id.sigapri.ui.padSystemBars
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -72,6 +73,15 @@ class PhotoViewerActivity : AppCompatActivity() {
         findViewById<View>(R.id.viewer_next).setOnClickListener { index++; render() }
         findViewById<View>(R.id.viewer_reveal).setOnClickListener { revealed += index; render() }
         findViewById<View>(R.id.viewer_flag).apply { isVisible = flags.fullBackend; setOnClickListener { openFlag() } }
+        findViewById<View>(R.id.viewer_delete).setOnClickListener {
+            val photo = state.media.getOrNull(index) ?: return@setOnClickListener
+            confirmDeletePhoto {
+                vm.delete(photo.id) { ok ->
+                    if (ok && state.media.none { it.id != photo.id }) finish()
+                    else findViewById<View>(R.id.viewer_root).sigapSnackbar(getString(if (ok) R.string.photo_deleted else R.string.photo_delete_failed))
+                }
+            }
+        }
         // Geser kiri/kanan untuk berpindah foto (Keputusan #34); tombol panah tetap ada untuk TalkBack & motorik halus.
         val swipe = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
             override fun onDown(e: MotionEvent) = true
@@ -134,6 +144,7 @@ class PhotoViewerActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.viewer_position).text = if (items.isEmpty()) "" else getString(R.string.viewer_position, index + 1, items.size)
         findViewById<View>(R.id.viewer_flag).isEnabled = items.isNotEmpty()
         val item = items.getOrNull(index)
+        findViewById<View>(R.id.viewer_delete).isVisible = item != null && item.id in state.own
         val hidden = item?.sensitive == true && index !in revealed && !revealAll
         val d = resources.displayMetrics.density
         findViewById<View>(R.id.viewer_stage).background = if (hidden) {

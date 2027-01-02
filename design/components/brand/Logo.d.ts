@@ -1,6 +1,6 @@
-/** Logo sigapRI (2026-12-30): huruf S + titik sinyal oranye dan wordmark "sigapRI", kobalt #1B3FD6. */
+/** Logo sigapRI (2026-12-30): huruf S + titik dan wordmark "sigapRI", biru #0B5CE6. */
 export interface LogoProps {
-  /** full = ikon + wordmark berdampingan; stacked = ikon di atas wordmark ; appIcon = ikon putih di tile kobalt */
+  /** full = ikon + wordmark berdampingan; stacked = ikon di atas wordmark ; appIcon = ikon putih di tile biru */
   variant?: 'full' | 'stacked' | 'mark' | 'wordmark' | 'appIcon';
   /** Putih di atas latar gelap */
   onDark?: boolean;

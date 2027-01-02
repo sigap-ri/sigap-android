@@ -23,7 +23,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
-        <!-- Bagian atas: banner offline atau bilah cari, lalu pengalih Peta/Feed. -->
+        <!-- Bagian atas: banner offline atau pengalih Peta/Feed + lonceng. Bilah cari ada di sheet. -->
         <LinearLayout
             android:id="@+id/home_top"
             android:layout_width="match_parent"
@@ -36,21 +36,29 @@
                 android:layout_height="wrap_content"
                 android:visibility="gone" />
 
-            <id.sigapri.designsystem.view.SearchBarView
-                android:id="@+id/home_search"
+            <LinearLayout
+                android:id="@+id/home_top_row"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/sigap_space_3"
                 android:layout_marginTop="@dimen/sigap_space_2"
-                android:layout_marginEnd="@dimen/sigap_space_3" />
+                android:layout_marginEnd="@dimen/sigap_space_3"
+                android:clipToPadding="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <id.sigapri.designsystem.view.HomeToggleView
-                android:id="@+id/home_toggle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/sigap_space_3"
-                android:layout_marginTop="@dimen/sigap_space_2"
-                android:layout_marginEnd="@dimen/sigap_space_3" />
+                <id.sigapri.designsystem.view.HomeToggleView
+                    android:id="@+id/home_toggle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+
+                <id.sigapri.designsystem.view.BellView
+                    android:id="@+id/home_bell"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/sigap_space_2" />
+            </LinearLayout>
         </LinearLayout>
 
         <!-- Kontrol yang mengikuti tepi atas sheet (posisi diatur HomeFragment.onSheetMoved). -->
@@ -86,7 +94,7 @@
             android:layout_marginEnd="@dimen/sigap_space_4"
             android:contentDescription="@string/sigap_fab_report"
             android:text="@string/sigap_fab_report"
-            app:elevation="10dp" />
+            android:elevation="10dp" />
         <!-- elevation 10 > sheet 8: saat offline/sheet penuh FAB turun ke atas navigasi dan harus tetap di atas sheet
              (gaya Widget.Sigap.Fab 6dp membuatnya tertutup sheet — temuan galeri 2026-12-17). -->
 
@@ -114,6 +122,14 @@
                     android:layout_gravity="center"
                     android:background="@drawable/sigap_sheet_handle" />
             </FrameLayout>
+
+            <id.sigapri.designsystem.view.SearchBarView
+                android:id="@+id/home_search"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/sigap_space_3"
+                android:layout_marginBottom="@dimen/sigap_space_3"
+                android:layout_marginEnd="@dimen/sigap_space_3" />
 
             <include
                 android:id="@+id/home_sheet_head"
@@ -234,7 +250,7 @@
             android:paddingStart="@dimen/sigap_space_3"
             android:paddingEnd="@dimen/sigap_space_3" />
 
-        <!-- Kepala Feed: bilah cari + pengalih melayang; tepi gulir kertas memudar di belakang status bar. -->
+        <!-- Kepala Feed: pengalih + lonceng, lalu bilah cari; tepi gulir kertas memudar di belakang status bar. -->
         <LinearLayout
             android:id="@+id/home_feed_top"
             android:layout_width="match_parent"
@@ -243,16 +259,32 @@
             android:orientation="vertical"
             android:paddingBottom="@dimen/sigap_space_2">
 
-            <id.sigapri.designsystem.view.SearchBarView
-                android:id="@+id/home_feed_search"
+            <LinearLayout
+                android:id="@+id/home_feed_top_row"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/sigap_space_3"
                 android:layout_marginTop="@dimen/sigap_space_2"
-                android:layout_marginEnd="@dimen/sigap_space_3" />
+                android:layout_marginEnd="@dimen/sigap_space_3"
+                android:clipToPadding="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <id.sigapri.designsystem.view.HomeToggleView
-                android:id="@+id/home_feed_toggle"
+                <id.sigapri.designsystem.view.HomeToggleView
+                    android:id="@+id/home_feed_toggle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+
+                <id.sigapri.designsystem.view.BellView
+                    android:id="@+id/home_feed_bell"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/sigap_space_2" />
+            </LinearLayout>
+
+            <id.sigapri.designsystem.view.SearchBarView
+                android:id="@+id/home_feed_search"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/sigap_space_3"

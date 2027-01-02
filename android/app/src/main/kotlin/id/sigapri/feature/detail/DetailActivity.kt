@@ -70,7 +70,6 @@ import id.sigapri.designsystem.view.bindOfficialNotice
 import id.sigapri.designsystem.view.bindSectionHead
 import id.sigapri.designsystem.view.bindSystemNote
 import id.sigapri.designsystem.view.boldLead
-import id.sigapri.designsystem.view.colorRes
 import id.sigapri.designsystem.view.setSigapNavigation
 import id.sigapri.designsystem.view.roundedBg
 import id.sigapri.designsystem.view.sigapColor
@@ -537,13 +536,9 @@ class DetailActivity : AppCompatActivity() {
         }
 
         // Kepala: satu baris meta "Kampung Melayu · 350 m · terakhir 11.36" (jarak pindah dari bilah bawah).
-        val cat = incident.canonicalCategory.key
         findViewById<View>(R.id.detail_header).background =
-            roundedBg(sigapColor(if (incident.status.key == StatusKey.Resolved) DsR.color.sigap_paper_2 else cat.colorRes.soft), resources.getDimension(DsR.dimen.sigap_radius_xl))
-        findViewById<TextView>(R.id.detail_category).apply {
-            text = incidentCategoryText(incident)
-            setTextColor(sigapColor(cat.colorRes.ink))
-        }
+            roundedBg(sigapColor(if (incident.status.key == StatusKey.Resolved) DsR.color.sigap_paper_2 else DsR.color.sigap_surface_card), resources.getDimension(DsR.dimen.sigap_radius_xl))
+        findViewById<TextView>(R.id.detail_category).text = incidentCategoryText(incident)
         findViewById<StatusChipView>(R.id.detail_status).bind(incident.status.key)
         findViewById<TextView>(R.id.detail_headline).text = incident.title
         findViewById<TextView>(R.id.detail_meta).text = listOfNotNull(

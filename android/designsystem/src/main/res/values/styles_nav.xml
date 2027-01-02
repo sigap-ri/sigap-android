@@ -55,20 +55,28 @@
         <item name="marginHorizontal">2dp</item>
     </style>
 
-    <!-- FAB "Lapor" 56dp, pil, oranye sinyal, elev-3 (Fab.jsx). -->
+    <!-- FAB "Lapor" bulat 76dp: ikon di atas, tulisan di bawahnya, biru dengan cincin permukaan. -->
     <style name="Widget.Sigap.Fab" parent="Widget.Material3.ExtendedFloatingActionButton.Icon.Primary">
-        <item name="android:minHeight">56dp</item>
-        <item name="android:minWidth">56dp</item>
+        <item name="android:minHeight">76dp</item>
+        <item name="android:minWidth">76dp</item>
+        <item name="android:gravity">center</item>
+        <item name="iconGravity">top</item>
+        <item name="strokeColor">@color/sigap_glass_fallback</item>
+        <item name="strokeWidth">4dp</item>
         <item name="backgroundTint">@color/sigap_signal</item>
         <item name="android:textColor">@color/sigap_on_signal</item>
         <item name="iconTint">@color/sigap_on_signal</item>
         <item name="iconSize">24dp</item>
-        <item name="iconPadding">10dp</item>
-        <item name="android:paddingStart">18dp</item>
-        <item name="android:paddingEnd">22dp</item>
+        <item name="iconPadding">1dp</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
         <item name="android:textAppearance">@style/TextAppearance.Sigap.Button.Large</item>
         <item name="shapeAppearance">@style/ShapeAppearance.Sigap.Full</item>
-        <item name="elevation">6dp</item>
+        <!-- Animator bawaan Material menimpa elevation → FAB Beranda tertutup sheet saat offline/penuh. -->
+        <item name="android:elevation">6dp</item>
+        <item name="android:stateListAnimator">@null</item>
         <item name="rippleColor">@color/sigap_ripple_on_action</item>
     </style>
     <!-- Judul besar layar tab (Laporan Saya, Area Pantau, Profil). -->

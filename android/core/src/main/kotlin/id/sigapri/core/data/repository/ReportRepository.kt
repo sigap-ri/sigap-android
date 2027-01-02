@@ -4,6 +4,7 @@ import id.sigapri.core.data.local.OutboxDao
 import id.sigapri.core.data.local.OutboxPhotoEntity
 import id.sigapri.core.data.local.OutboxReportEntity
 import id.sigapri.core.data.local.OutboxReportWithPhotos
+import id.sigapri.core.data.remote.BackendException
 import id.sigapri.core.data.remote.ReportBackend
 import id.sigapri.core.model.Category
 import id.sigapri.core.model.CategoryAdjustment
@@ -11,6 +12,7 @@ import id.sigapri.core.model.GeoPoint
 import id.sigapri.core.model.OtherSubtype
 import id.sigapri.core.model.OwnPhoto
 import id.sigapri.core.model.OwnReport
+import id.sigapri.core.model.PhotoUploadState
 import id.sigapri.core.model.ReportModeration
 import id.sigapri.core.model.SigapJson
 import id.sigapri.core.platform.IdGenerator
@@ -121,6 +123,25 @@ class ReportRepository(
         val row = dao.get(reportId)?.report ?: return@runCatching
         val current = row.moderationJson?.let { SigapJson.decodeFromString(ReportModeration.serializer(), it) } ?: return@runCatching
         dao.setModeration(reportId, SigapJson.encodeToString(ReportModeration.serializer(), current.copy(appealed = true)))
+    }
+
+    /**
+     * Hapus satu foto laporan sendiri, di mana pun posisinya: masih antre (cukup lokal), sedang/sudah terunggah (server
+     * dulu, baru lokal, supaya foto tidak hilang dari daftar padahal masih tampil ke warga lain).
+     */
+    suspend fun deletePhoto(photoId: String): Result<Unit> = runCatching {
+        val photo = dao.photo(photoId) ?: return@runCatching
+        scheduler.cancelPhoto(photoId)
+        if (photo.state != PhotoUploadState.WAITING) {
+            try {
+                reportBackend.deletePhoto(photo.reportId, photoId)
+            } catch (e: BackendException) {
+                // Unggahannya memang belum sampai, atau sudah dihapus dari perangkat lain.
+                if (!e.code.equals("NOT_FOUND", ignoreCase = true)) throw e
+            }
+        }
+        dao.deletePhoto(photoId)
+        File(photo.localPath).delete()
     }
 
     /** Menu debug (mock) & uji: mengganti catatan moderasi laporan lokal. */

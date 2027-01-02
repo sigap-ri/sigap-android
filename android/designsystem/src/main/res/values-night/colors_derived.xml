@@ -3,28 +3,28 @@
     <!-- glassSelection: paper-3. -->
     <color name="sigap_glass_selection">@color/sigap_paper_3</color>
     <!-- Keputusan #34: latar chip "Belum terkonfirmasi" = paper-2 (gelap) — white gelap #1C1C1E sama dengan kartu sehingga chip hilang. -->
-    <color name="sigap_status_single_bg">#1E2748</color>
+    <color name="sigap_status_single_bg">@color/sigap_paper_2</color>
     <!-- Keputusan #35: garis kartu = line-strong (line terlalu samar di atas kertas, ±1,26:1); pembatas DI DALAM kartu
          tetap sigap_line. Imbauan/Informasi Resmi = brand-200 (brand-100 nyaris sama dengan latarnya). -->
     <color name="sigap_card_border">@color/sigap_line</color>
     <color name="sigap_official_card_border">@color/sigap_brand_200</color>
     <!-- Pembatas antar-item yang langsung di atas kertas (komentar Detail): line + sedikit lebih tegas. -->
     <color name="sigap_divider_on_paper">@color/sigap_line_strong</color>
-    <!-- Oranye sinyal: HANYA untuk Lapor/Kirim laporan (aksi paling penting) dan titik logo. Teks di atasnya gelap. -->
-    <color name="sigap_signal">#FF6A13</color>
-    <color name="sigap_on_signal">#1A0E00</color>
-    <!-- Status Berlangsung: rona sinyal. -->
-    <color name="sigap_live_bg">#40210F</color>
-    <color name="sigap_live_fg">#FFA670</color>
-    <!-- Kapsul navigasi bawah: putih (terang), navy (gelap). -->
-    <color name="sigap_nav_bg">#1E2748</color>
-    <color name="sigap_nav_lens">#3F63F2</color>
-    <color name="sigap_nav_fg">#B4BEDD</color>
-    <color name="sigap_nav_fg_active">#FFFFFF</color>
-    <!-- Kartu blok berwarna (identitas Profil, kepala Masuk, onboarding): kobalt di kedua tema. -->
-    <color name="sigap_block">#1E3596</color>
+    <!-- Lapor/Kirim laporan: biru aksi yang sama dengan tombol lain (Keputusan #43). -->
+    <color name="sigap_signal">@color/sigap_brand_800</color>
+    <color name="sigap_on_signal">@color/sigap_on_action</color>
+    <!-- Status Berlangsung: rona biru aksi. -->
+    <color name="sigap_live_bg">@color/sigap_brand_100</color>
+    <color name="sigap_live_fg">@color/sigap_brand_700</color>
+    <!-- Kapsul navigasi bawah: putih (terang), abu gelap (gelap). -->
+    <color name="sigap_nav_bg">#1D1F22</color>
+    <color name="sigap_nav_lens">@color/sigap_brand_100</color>
+    <color name="sigap_nav_fg">@color/sigap_ink_2</color>
+    <color name="sigap_nav_fg_active">@color/sigap_brand_800</color>
+    <!-- Kartu blok berwarna (identitas Profil, kepala Masuk, onboarding): biru (terang), abu gelap (gelap). -->
+    <color name="sigap_block">#16181B</color>
     <color name="sigap_on_block">#FFFFFF</color>
-    <color name="sigap_on_block_muted">#D5DEFF</color>
+    <color name="sigap_on_block_muted">#C9CBD0</color>
     <color name="sigap_lens_fg">@color/sigap_ink_1</color>
     <color name="sigap_sensitive_bg_a">@color/sigap_sensitive_stripe_a</color>
     <color name="sigap_sensitive_bg_b">@color/sigap_sensitive_stripe_b</color>

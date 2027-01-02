@@ -539,3 +539,11 @@ Permintaan pemilik: sambungkan Android → sigap-be → sigap-ai. Supabase tidak
 - Rincian: visual-diff V121–V125. Aturan visual di CLAUDE.md belum diperbarui.
 - Lanjutan hari yang sama: mode terang dibuat terang, ikon Icons8 dikembalikan, foto pertama tampil di Feed (V126–V128). sigap-be menambah `thumb_url` di daftar kejadian; aplikasi tetap jalan dengan server lama (tanpa foto).
 - Foto contoh varian mock (`app/src/mock/assets/foto/`), semua domain publik dari Wikimedia Commons: banjir-1..3 = VOA Indonesian Service (Jakarta, 2013), longsor = BNPB (Sumedang), kebakaran = Pemerintah Kota (Pasar Atas Bukittinggi). Tidak ikut varian prod.
+
+### Satu biru, hitam penuh, perbaikan area & foto — 2027-01-02 (Keputusan #43)
+- **Warna** — masukan kelompok: terlalu banyak warna. Token `design/tokens/colors.css` → `gen-tokens.mjs` + `gen-styles.mjs`; tambahan di `colors_derived.xml`. Rincian: visual-diff V129–V132.
+- **Area Pantau** — peta digeser, bukan pin; peta pindah begitu alamat ditemukan; alamat isian aplikasi dikosongkan bila titik baru tidak punya alamat (`SigapMapView`, `AreaMapView`, `WatchAreasViewModels`, `WatchAreaEditActivity`).
+- **Hapus foto** — `Backend`, `FakeBackend`, `SigapBeApi`, `SigapBeBackend`, `ReportRepository`, `OutboxWork`, Laporan Saya, penampil foto, `ui/Dialogs.kt`. Memakai `DELETE /api/reports/:id/media/:media_id` yang sudah ada di sigap-be; tidak perlu deploy ulang.
+- **Bug lama ikut diperbaiki** — tombol Lapor tertutup sheet saat offline (`app:elevation` bukan elevasi View); peta form kosong saat offline (gaya peta ditandai terpasang sebelum peta siap).
+- **Uji** — `check` + `assembleMockDebug` + `assembleProdDebug` lulus; uji baru `hapusFoto_memanggilEndpointMedia_danPenolakanDiteruskan`. Dicoba di emulator (mock): geser peta area, ketik alamat, hapus foto draf, hapus foto terkirim, lapor saat offline, huruf 1,5×, kedua mode.
+- **Belum dicoba langsung** — hapus foto dari penampil foto, simpan area baru, cubit untuk zoom, varian prod ke server live, huruf 2,0×.

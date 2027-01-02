@@ -5,10 +5,14 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.view.inputmethod.EditorInfo
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -17,8 +21,10 @@ import com.google.android.material.appbar.MaterialToolbar
 import dagger.hilt.android.AndroidEntryPoint
 import id.sigapri.R
 import id.sigapri.core.data.remote.WatchAreaRules
+import id.sigapri.core.model.SearchResult
 import id.sigapri.core.model.WatchAreaKind
 import id.sigapri.designsystem.model.SliderMark
+import id.sigapri.designsystem.view.SigapIconView
 import id.sigapri.designsystem.view.SigapSliderView
 import id.sigapri.designsystem.view.SigapTextField
 import id.sigapri.designsystem.view.SymbolDrawable
@@ -55,6 +61,13 @@ class WatchAreaEditActivity : AppCompatActivity() {
         val address = findViewById<SigapTextField>(R.id.edit_address)
         name.doAfterTextChanged(vm::setName)
         address.doAfterTextChanged(vm::setAddress)
+        address.editText.imeOptions = EditorInfo.IME_ACTION_SEARCH
+        address.editText.setOnEditorActionListener { v, action, _ ->
+            if (action != EditorInfo.IME_ACTION_SEARCH) return@setOnEditorActionListener false
+            vm.suggestions.value.firstOrNull()?.let(vm::choose)
+            WindowCompat.getInsetsController(window, v).hide(WindowInsetsCompat.Type.ime())
+            true
+        }
         val radius = findViewById<SigapSliderView>(R.id.edit_radius)
         radius.configure(
             getString(R.string.areas_radius),
@@ -79,7 +92,7 @@ class WatchAreaEditActivity : AppCompatActivity() {
                         map.onPick = if (current) null else vm::pick
                         map.bind(
                             others.filterNot { it.id == a.id } + a, a.center, selectedId = a.id, showFar = false,
-                            hintSymbol = if (current) "my_location" else "touch_app",
+                            hintSymbol = if (current) "my_location" else "open_with",
                             hintText = getString(if (current) R.string.areas_hint_current else R.string.areas_hint_pick),
                             sheetOverlap = resources.getDimensionPixelSize(DsR.dimen.sigap_layout_area_sheet_overlap),
                         )
@@ -102,8 +115,27 @@ class WatchAreaEditActivity : AppCompatActivity() {
                         finish()
                     }
                 }
+                launch { vm.suggestions.collect(::showSuggestions) }
                 launch { vm.messages.collect { m -> findViewById<View>(R.id.edit_root).sigapSnackbar(m.format(resources)) } }
             }
+        }
+    }
+
+    private fun showSuggestions(list: List<SearchResult>) {
+        val box = findViewById<LinearLayout>(R.id.edit_suggestions)
+        box.isVisible = list.isNotEmpty()
+        box.removeAllViews()
+        list.forEach { r ->
+            val row = layoutInflater.inflate(R.layout.item_search_result, box, false)
+            row.findViewById<SigapIconView>(R.id.result_icon).icon = "place"
+            row.findViewById<TextView>(R.id.result_name).text = r.name
+            row.findViewById<TextView>(R.id.result_meta).text = r.adminHierarchy
+            row.findViewById<View>(R.id.result_active).isVisible = false
+            row.findViewById<View>(R.id.result_row).setOnClickListener {
+                vm.choose(r)
+                WindowCompat.getInsetsController(window, it).hide(WindowInsetsCompat.Type.ime())
+            }
+            box.addView(row)
         }
     }
 

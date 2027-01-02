@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Warna turunan (bukan token CSS). Mode gelap: values-night/colors_derived.xml. -->
 <resources>
-    <!-- glassSelection: lensa pilihan HomeToggle: rona kobalt. -->
+    <!-- glassSelection: lensa pilihan HomeToggle. -->
     <color name="sigap_glass_selection">@color/sigap_brand_100</color>
     <!-- Keputusan #34: latar chip "Belum terkonfirmasi" = white (terang) — sama dengan design. -->
     <color name="sigap_status_single_bg">@color/sigap_white</color>
@@ -11,21 +11,21 @@
     <color name="sigap_official_card_border">@color/sigap_brand_200</color>
     <!-- Pembatas antar-item yang langsung di atas kertas (komentar Detail): line + sedikit lebih tegas. -->
     <color name="sigap_divider_on_paper">@color/sigap_line_strong</color>
-    <!-- Oranye sinyal: HANYA untuk Lapor/Kirim laporan (aksi paling penting) dan titik logo. Teks di atasnya gelap. -->
-    <color name="sigap_signal">#FF6A13</color>
-    <color name="sigap_on_signal">#1A0E00</color>
-    <!-- Status Berlangsung: rona sinyal. -->
-    <color name="sigap_live_bg">#FFE7D8</color>
-    <color name="sigap_live_fg">#A33A00</color>
-    <!-- Kapsul navigasi bawah: putih (terang), navy (gelap). -->
+    <!-- Lapor/Kirim laporan: biru aksi yang sama dengan tombol lain (Keputusan #43). -->
+    <color name="sigap_signal">@color/sigap_brand_800</color>
+    <color name="sigap_on_signal">@color/sigap_on_action</color>
+    <!-- Status Berlangsung: rona biru aksi. -->
+    <color name="sigap_live_bg">@color/sigap_brand_100</color>
+    <color name="sigap_live_fg">@color/sigap_brand_900</color>
+    <!-- Kapsul navigasi bawah: putih (terang), abu gelap (gelap). -->
     <color name="sigap_nav_bg">#FFFFFF</color>
     <color name="sigap_nav_lens">@color/sigap_brand_100</color>
     <color name="sigap_nav_fg">@color/sigap_ink_2</color>
     <color name="sigap_nav_fg_active">@color/sigap_brand_800</color>
-    <!-- Kartu blok berwarna (identitas Profil, kepala Masuk, onboarding): kobalt di kedua tema. -->
-    <color name="sigap_block">#1B3FD6</color>
+    <!-- Kartu blok berwarna (identitas Profil, kepala Masuk, onboarding): biru (terang), abu gelap (gelap). -->
+    <color name="sigap_block">@color/sigap_brand_800</color>
     <color name="sigap_on_block">#FFFFFF</color>
-    <color name="sigap_on_block_muted">#D5DEFF</color>
+    <color name="sigap_on_block_muted">#E1ECFF</color>
     <color name="sigap_lens_fg">@color/sigap_brand_800</color>
     <!-- Tirai foto sensitif di Feed/Detail (penampil foto tetap gelap). -->
     <color name="sigap_sensitive_bg_a">@color/sigap_paper_2</color>

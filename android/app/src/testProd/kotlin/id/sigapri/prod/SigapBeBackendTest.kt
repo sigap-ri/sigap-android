@@ -69,6 +69,18 @@ class SigapBeBackendTest {
     private fun error(status: Int, code: String, msg: String = "Ditolak") = MockResponse().setResponseCode(status).setBody("""{"msg":"$msg","code":"$code"}""")
     private fun Captured.field(name: String): String? = Regex("name=\"$name\"(?:\r\n[^\r\n]+)*\r\n\r\n([^\r]*)\r\n").find(body)?.groupValues?.get(1)
 
+    @Test
+    fun hapusFoto_memanggilEndpointMedia_danPenolakanDiteruskan() = runBlocking {
+        backend { ok("null") }.deletePhoto("r1", "m1")
+        assertEquals("DELETE /api/reports/r1/media/m1", requests.single().call)
+        try {
+            backend { error(403, "forbidden") }.deletePhoto("r1", "m2")
+            fail("harus ditolak")
+        } catch (e: BackendException) {
+            assertEquals("forbidden", e.code)
+        }
+    }
+
     private val payload = SubmitReportPayload(
         id = "8f14e45f-ceea-4e7a-9d3c-1b2a3c4d5e6f",
         reporterCategory = Category.FLOOD,

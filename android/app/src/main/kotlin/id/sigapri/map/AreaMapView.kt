@@ -1,12 +1,9 @@
 package id.sigapri.map
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.util.AttributeSet
-import android.view.GestureDetector
 import android.view.Gravity
 import android.view.LayoutInflater
-import android.view.MotionEvent
 import android.widget.FrameLayout
 import androidx.core.view.isVisible
 import androidx.lifecycle.LifecycleOwner
@@ -22,15 +19,13 @@ import id.sigapri.designsystem.view.AreaOverlayView
 import id.sigapri.designsystem.view.MapHintView
 import id.sigapri.feature.watch.AREA_METERS_PER_DP
 import id.sigapri.feature.watch.ds
-import kotlin.math.PI
-import kotlin.math.abs
-import kotlin.math.cos
 import id.sigapri.designsystem.R as DsR
 
 /**
- * Peta Area Pantau (watch-areas.jsx `AreaMap`): peta tidak bisa digeser, berpusat di fokus
- * dengan skala 15 m/dp, lingkaran semua area ([AreaOverlayView]), chip area di luar peta ("Kantor · 6,8 km dari sini").
- * [onPick] (ubah area) = ketuk peta untuk memindahkan titik pusat. [T2] mirip: S11 peta.
+ * Peta Area Pantau (watch-areas.jsx `AreaMap`): berpusat di fokus dengan skala awal 15 m/dp, lingkaran semua area
+ * ([AreaOverlayView]), chip area di luar peta ("Kantor · 6,8 km dari sini").
+ * [onPick] (ubah area) = peta bisa digeser dan dicubit; titik area selalu di tengah peta, ketuk = lompat ke titik itu.
+ * Tanpa [onPick] peta diam (daftar area). [T2] mirip: S11 peta.
  */
 class AreaMapView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : FrameLayout(context, attrs) {
     private val density = resources.displayMetrics.density
@@ -44,15 +39,7 @@ class AreaMapView @JvmOverloads constructor(context: Context, attrs: AttributeSe
     private var selectedId: String? = null
     private var showFar = true
     var onPick: ((GeoPoint) -> Unit)? = null
-
-    private val tap = GestureDetector(context, object : GestureDetector.SimpleOnGestureListener() {
-        override fun onDown(e: MotionEvent) = onPick != null
-        override fun onSingleTapUp(e: MotionEvent): Boolean {
-            val f = focus ?: return false
-            onPick?.invoke(pointAt(f, e.x - width / 2f, e.y - height / 2f))
-            return true
-        }
-    })
+        set(value) { field = value; map.setInteractive(value != null) }
 
     init {
         setBackgroundColor(context.getColor(DsR.color.sigap_map_land))
@@ -66,6 +53,15 @@ class AreaMapView @JvmOverloads constructor(context: Context, attrs: AttributeSe
         }
         addView(attribution, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.BOTTOM or Gravity.END))
         map.setInteractive(false)
+        map.onCameraMoved = { _, _ -> render() }
+        map.onCameraIdle = { cam ->
+            val center = GeoPoint(cam.lat, cam.lng)
+            if (onPick != null && focus?.let { Geo.distanceM(it, center) >= MIN_SHIFT_M } == true) {
+                focus = center
+                onPick?.invoke(center)
+            }
+        }
+        map.onTap = { p -> if (onPick != null) map.moveTo(map.camera.copy(lat = p.lat, lng = p.lng)) }
         hint.isVisible = false
     }
 
@@ -77,8 +73,11 @@ class AreaMapView @JvmOverloads constructor(context: Context, attrs: AttributeSe
         this.selectedId = selectedId
         this.showFar = showFar
         if (focus != this.focus) {
+            val first = this.focus == null
             this.focus = focus
-            map.setCamera(MapCamera(focus.lat, focus.lng, MapProjection.zoomFor(focus.lat, AREA_METERS_PER_DP)))
+            // Ubah area: pindah ke hasil pencarian alamat dengan animasi dan zoom yang sedang dipakai.
+            if (first || onPick == null) map.setCamera(MapCamera(focus.lat, focus.lng, MapProjection.zoomFor(focus.lat, AREA_METERS_PER_DP)))
+            else map.moveTo(map.camera.copy(lat = focus.lat, lng = focus.lng))
         }
         hint.isVisible = hintText != null
         if (hintSymbol != null && hintText != null) hint.bind(hintSymbol, hintText)
@@ -97,16 +96,16 @@ class AreaMapView @JvmOverloads constructor(context: Context, attrs: AttributeSe
     }
 
     private fun render() {
-        val f = focus ?: return
-        if (width == 0) return
-        val pxPerM = density / AREA_METERS_PER_DP
+        if (focus == null || width == 0) return
+        val cam = map.camera
+        val f = GeoPoint(cam.lat, cam.lng)
+        val proj = MapProjection(cam, (width / density).toDouble(), (height / density).toDouble())
         val all = areas.map { a ->
-            val dyM = (a.center.lat - f.lat) * M_PER_DEG
-            val dxM = (a.center.lng - f.lng) * M_PER_DEG * cos(f.lat * PI / 180.0)
+            // Area yang sedang diubah menempel di tengah selama peta digeser.
+            val p = if (onPick != null && a.id == selectedId) proj.toScreen(f.lat, f.lng) else proj.toScreen(a.center.lat, a.center.lng)
             AreaCircleData(
-                a.id, a.kind.ds, a.name,
-                (width / 2f + dxM * pxPerM).toFloat(), (height / 2f - dyM * pxPerM).toFloat(),
-                (a.radiusM * pxPerM).toFloat(), a.enabled, a.id == selectedId,
+                a.id, a.kind.ds, a.name, (p.x * density).toFloat(), (p.y * density).toFloat(),
+                (a.radiusM / proj.metersPerDp * density).toFloat(), a.enabled, a.id == selectedId,
             )
         }
         val visible = all.filter { it.x in 0f..width.toFloat() && it.y in 0f..height.toFloat() }
@@ -119,24 +118,12 @@ class AreaMapView @JvmOverloads constructor(context: Context, attrs: AttributeSe
         }
     }
 
-    @SuppressLint("ClickableViewAccessibility")
-    override fun onInterceptTouchEvent(ev: MotionEvent): Boolean = onPick != null
-
-    @SuppressLint("ClickableViewAccessibility")
-    override fun onTouchEvent(event: MotionEvent): Boolean = tap.onTouchEvent(event) || super.onTouchEvent(event)
-
-    private fun pointAt(center: GeoPoint, px: Float, py: Float): GeoPoint {
-        val mPerPx = AREA_METERS_PER_DP / density
-        return GeoPoint(center.lat - py * mPerPx / M_PER_DEG, center.lng + px * mPerPx / (M_PER_DEG * cos(center.lat * PI / 180.0)))
-    }
-
     private companion object {
-        const val M_PER_DEG = 111_320.0
+        /** Geseran di bawah ini dianggap pembulatan kamera, bukan pilihan pengguna. */
+        const val MIN_SHIFT_M = 1.0
 
         /** Ikon panah ke arah area yang di luar peta (watch-areas.jsx `south_west`). */
         fun directionIcon(bearing: Double): String =
             arrayOf("north", "north_east", "east", "south_east", "south", "south_west", "west", "north_west")[(((bearing % 360 + 360) % 360 + 22.5) / 45.0).toInt() % 8]
-
-        @Suppress("unused") fun near(a: Double, b: Double) = abs(a - b) < 1e-9
     }
 }

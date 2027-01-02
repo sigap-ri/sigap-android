@@ -26,7 +26,7 @@ fun View.bindNotification(
 ) {
     val ctx = this.context
     // Belum dibaca = rona brand-100 + titik + tebal (brand-50 nyaris tak terlihat di atas kertas).
-    setBackgroundColor(if (unread) ctx.sigapColor(R.color.sigap_brand_100) else Color.TRANSPARENT)
+    setBackgroundColor(if (unread) ctx.sigapColor(R.color.sigap_brand_50) else Color.TRANSPARENT)
     findViewById<CategoryGlyphView>(R.id.sigap_notif_glyph).apply {
         isVisible = category != null
         if (category != null) bind(category, status)

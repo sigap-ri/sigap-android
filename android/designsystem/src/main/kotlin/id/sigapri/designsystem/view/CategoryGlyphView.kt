@@ -17,7 +17,7 @@ import id.sigapri.designsystem.model.StatusKey
 import kotlin.math.max
 
 /**
- * Ikon kategori bergaya status: gambar berwarna di ubin squircle rona kejadian. Status dibedakan lewat GAYA, bukan warna:
+ * Ikon kategori bergaya status: gambar berwarna di ubin squircle netral. Status dibedakan lewat GAYA, bukan warna:
  * Berlangsung = penuh · Belum terkonfirmasi = garis · Mereda = pudar 50% · Selesai = abu.
  * Dekoratif — label kategori tetap ada di sebelahnya.
  * XML: `app:category="flood"`, `app:status="active"`, ukuran = lebar view (default 40dp).
@@ -63,21 +63,14 @@ class CategoryGlyphView @JvmOverloads constructor(
         val sizeDp = size / resources.displayMetrics.density
         val outline = status == StatusKey.SingleReport
         val resolved = status == StatusKey.Resolved
-        val cc = category.colorRes
         val borderW = dp(max(1.5f, sizeDp / 24f))
 
         squirclePath(path, RectF(borderW / 2, borderW / 2, size - borderW / 2, size - borderW / 2), (size - borderW) * GLYPH_RADIUS)
-        fillPaint.color = context.sigapColor(
-            when {
-                outline -> R.color.sigap_surface_card
-                resolved -> R.color.sigap_paper_2
-                else -> cc.soft
-            },
-        )
+        fillPaint.color = context.sigapColor(if (outline) R.color.sigap_surface_card else R.color.sigap_paper_2)
         canvas.drawPath(path, fillPaint)
         if (outline) {
             strokePaint.strokeWidth = borderW
-            strokePaint.color = context.sigapColor(cc.color)
+            strokePaint.color = context.sigapColor(R.color.sigap_line_strong)
             canvas.drawPath(path, strokePaint)
         }
 

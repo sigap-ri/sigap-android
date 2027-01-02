@@ -112,6 +112,9 @@ interface ReportBackend {
     /** Unggah satu foto. Idempoten per (reportId, position); [photoId] = `media_id` di sigap-be. */
     suspend fun uploadPhoto(reportId: String, photoId: String, position: Int, bytes: ByteArray, onProgress: suspend (Float) -> Unit)
 
+    /** Hapus satu foto laporan sendiri dari server. */
+    suspend fun deletePhoto(reportId: String, photoId: String)
+
     suspend fun reportStatus(ids: List<String>): List<ReportStatusResult>
 
     /** Laporan milik sendiri yang sudah ada di server (dipakai mengisi "Laporan Saya" di perangkat baru / mock). */

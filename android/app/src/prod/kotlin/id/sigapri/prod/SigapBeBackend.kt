@@ -215,6 +215,8 @@ class SigapBeBackend(
         onProgress(1f)
     }
 
+    override suspend fun deletePhoto(reportId: String, photoId: String) = clients.call { api.deleteMedia(reportId, photoId) }.close()
+
     /** Halaman `GET /api/me/reports` dibaca sampai [done] atau habis. */
     private suspend fun readMyReports(done: (List<MyReportDto>) -> Boolean = { false }): List<MyReportDto> {
         val all = mutableListOf<MyReportDto>()

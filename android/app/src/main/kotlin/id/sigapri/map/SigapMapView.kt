@@ -10,6 +10,7 @@ import android.widget.FrameLayout
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import id.sigapri.core.model.GeoPoint
+import id.sigapri.designsystem.R as DsR
 import id.sigapri.designsystem.map.MapCamera
 import id.sigapri.designsystem.model.CategoryKey
 import id.sigapri.designsystem.view.ClusterPinView
@@ -17,6 +18,7 @@ import id.sigapri.designsystem.view.MapPinView
 import id.sigapri.designsystem.view.PinGroupPx
 import id.sigapri.designsystem.view.UserDotView
 import id.sigapri.designsystem.view.clusterPoints
+import id.sigapri.designsystem.view.sigapColor
 import org.maplibre.android.MapLibre
 import org.maplibre.android.camera.CameraPosition
 import org.maplibre.android.camera.CameraUpdateFactory
@@ -58,6 +60,8 @@ class SigapMapView @JvmOverloads constructor(context: Context, attrs: AttributeS
     var onCameraMoved: (MapCamera, Double) -> Unit = { _, _ -> }
     /** Dipanggil saat kamera berhenti bergerak (mis. pemilih lokasi manual). */
     var onCameraIdle: (MapCamera) -> Unit = {}
+    /** Ketuk peta di luar pin. */
+    var onTap: (GeoPoint) -> Unit = {}
 
     /** Kamera terakhir yang dilaporkan peta. */
     var camera: MapCamera = MapCamera(-6.1754, 106.8272, MapCamera.DEFAULT_ZOOM)
@@ -69,6 +73,7 @@ class SigapMapView @JvmOverloads constructor(context: Context, attrs: AttributeS
         clipChildren = false
         MapLibre.getInstance(context.applicationContext)
         val options = MapLibreMapOptions.createFromAttributes(context).textureMode(true)
+            .foregroundLoadColor(context.sigapColor(DsR.color.sigap_map_land)) // bawaan MapLibre krem
         mapView = MapView(context, options).apply { onCreate(Bundle()) }
         addView(mapView, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
         addView(overlay, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
@@ -86,6 +91,7 @@ class SigapMapView @JvmOverloads constructor(context: Context, attrs: AttributeS
             m.cameraPosition = CameraPosition.Builder().target(LatLng(camera.lat, camera.lng)).zoom(camera.zoom).bearing(0.0).tilt(0.0).build()
             m.addOnCameraMoveListener { reportCamera(m) }
             m.addOnCameraIdleListener { reportCamera(m); onCameraIdle(camera) }
+            m.addOnMapClickListener { onTap(GeoPoint(it.latitude, it.longitude)); false }
             map = m
             setInteractive(interactive)
             applyStyle()
@@ -167,6 +173,7 @@ class SigapMapView @JvmOverloads constructor(context: Context, attrs: AttributeS
     }
 
     private fun applyStyle() {
+        val m = map ?: return // belum siap: getMapAsync memanggil ulang
         val dark = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
         val uri = "asset://map/" + when {
             muted && dark -> "style-offline-gelap.json"
@@ -176,7 +183,7 @@ class SigapMapView @JvmOverloads constructor(context: Context, attrs: AttributeS
         }
         if (uri == styleUri) return
         styleUri = uri
-        map?.setStyle(Style.Builder().fromUri(uri))
+        m.setStyle(Style.Builder().fromUri(uri))
     }
 
     private fun layoutOverlay() {
@@ -200,7 +207,7 @@ class SigapMapView @JvmOverloads constructor(context: Context, attrs: AttributeS
         groups.forEach { g ->
             if (g.isCluster) {
                 val v = ClusterPinView(context).apply {
-                    bind(g.items.size, g.items.map { it.category }.distinct())
+                    bind(g.items.size)
                     setOnClickListener { onClusterClick(g.items) }
                 }
                 val s = (56 * density).toInt()

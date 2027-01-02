@@ -221,6 +221,28 @@ class OutboxTest {
     }
 
     @Test
+    fun hapusFoto_antreCukupLokal_terunggahLewatServer_offlineTidakHilang() = runTest {
+        val id = env.repository.submit(draft(photos = listOf(env.jpeg("f.jpg").path, env.jpeg("g.jpg").path)))
+        env.runSend(id)
+        val (queued, uploaded) = env.dao.photosOf(id).map { it.id }
+        assertEquals(Result.success(), env.runPhoto(uploaded))
+
+        // Masih antre: terhapus walau offline, dan job unggahnya dibatalkan.
+        env.network.set(NetworkCondition.OFFLINE)
+        assertTrue(env.repository.deletePhoto(queued).isSuccess)
+        assertFalse("report-photo-$queued" in env.enqueued)
+
+        // Sudah di server: offline = gagal dan foto tetap terdaftar.
+        assertTrue(env.repository.deletePhoto(uploaded).isFailure)
+        assertEquals(listOf(uploaded), env.dao.photosOf(id).map { it.id })
+
+        env.network.set(NetworkCondition.ONLINE)
+        assertTrue(env.repository.deletePhoto(uploaded).isSuccess)
+        assertTrue(env.dao.photosOf(id).isEmpty())
+        assertTrue(env.backend.uploadedPhotos.isEmpty())
+    }
+
+    @Test
     fun laporanDitolakServer_alasannyaTampilDiLaporanSaya() = runTest {
         val id = env.repository.submit(draft())
         val rejecting = object : ReportBackend by env.backend {

@@ -4,5 +4,5 @@
     android:width="15.00dp" android:height="24dp"
     android:viewportWidth="40.00" android:viewportHeight="64">
     <path android:pathData="M19 9.5A11.25 11.25 0 0 0 19 32H21A11.25 11.25 0 0 1 21 54.5H9" android:strokeColor="@color/sigap_logo_pin" android:strokeWidth="10" android:strokeLineCap="round" />
-    <path android:fillColor="#FF6A13" android:pathData="M27 9.5a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" />
+    <path android:fillColor="@color/sigap_logo_pin" android:pathData="M27 9.5a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" />
 </vector>

@@ -1,8 +1,8 @@
 /**
  * Port dari design/components/brand/Logo.jsx.
  */
-// Logo sigapRI (2026-12-30, Keputusan #42): huruf S dari dua busur + titik sinyal oranye; wordmark Inter ExtraBold
-// dengan titik "i" oranye. Kobalt --logo-pin di atas terang, putih di atas gelap.
+// Logo sigapRI (2026-12-30, Keputusan #42): huruf S dari dua busur + titik; wordmark Inter ExtraBold
+// satu warna (Keputusan #43). Biru --logo-pin di atas terang, putih di atas gelap.
 export interface LogoProps {
   variant?: 'full' | 'stacked' | 'mark' | 'wordmark' | 'appIcon';
   onDark?: boolean;
@@ -10,7 +10,6 @@ export interface LogoProps {
   tagline?: boolean;
 }
 
-const SIGNAL = '#FF6A13';
 const ON_DARK = '#FFFFFF';
 const MARK_W = 40;
 const MARK_H = 64;
@@ -25,7 +24,7 @@ function Mark({ color, height }: { color: string; height: number }) {
   return (
     <svg viewBox={`0 0 ${MARK_W} ${MARK_H}`} width={height * MARK_W / MARK_H} height={height} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }}>
       <path d={MARK_PATH} fill="none" stroke={color} strokeWidth={10} strokeLinecap="round"></path>
-      <circle cx={33} cy={9.5} r={6} fill={SIGNAL}></circle>
+      <circle cx={33} cy={9.5} r={6} fill={color}></circle>
     </svg>
   );
 }
@@ -34,7 +33,7 @@ function Word({ color, height }: { color: string; height: number }) {
   return (
     <svg viewBox={`0 -42 ${WORD_W} ${WORD_H}`} width={height * WORD_W / WORD_H} height={height} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }}>
       <path d={WORD_PATH} fill={color}></path>
-      <circle cx={33.50} cy={-35.8} r={5.7} fill={SIGNAL}></circle>
+      <circle cx={33.50} cy={-35.8} r={5.7} fill={color}></circle>
     </svg>
   );
 }

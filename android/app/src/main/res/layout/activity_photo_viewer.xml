@@ -40,6 +40,17 @@
             android:textAppearance="@style/TextAppearance.Sigap.TitleS"
             android:textColor="@color/sigap_camera_foreground" />
 
+        <!-- Hanya foto milik sendiri. -->
+        <id.sigapri.designsystem.view.SigapButton
+            android:id="@+id/viewer_delete"
+            style="@style/Widget.Sigap.IconButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/photo_delete"
+            android:visibility="gone"
+            app:iconTint="@color/sigap_camera_foreground"
+            app:symbol="delete" />
+
         <id.sigapri.designsystem.view.SigapButton
             android:id="@+id/viewer_flag"
             style="@style/Widget.Sigap.IconButton"

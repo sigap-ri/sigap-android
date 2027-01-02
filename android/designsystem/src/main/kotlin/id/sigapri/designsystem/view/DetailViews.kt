@@ -311,6 +311,23 @@ class MediaTileView @JvmOverloads constructor(context: Context, attrs: Attribute
 
     private var imageShown = false
 
+    /** Tombol silang di pojok (foto draf di form Lapor): area sentuh 48, lingkaran gelap 28. */
+    fun setOnRemove(description: String, onRemove: () -> Unit) {
+        addView(
+            SigapIconView(context).apply {
+                icon = "close"
+                setIconSizePx(dpi(18f))
+                gravity = Gravity.CENTER
+                setTextColor(context.sigapColor(R.color.sigap_on_overlay))
+                background = android.graphics.drawable.InsetDrawable(context.roundedBg(context.sigapColor(R.color.sigap_overlay_strong)), dpi(14f), dpi(6f), dpi(6f), dpi(14f))
+                contentDescription = description
+                importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
+                setOnClickListener { onRemove() }
+            },
+            LayoutParams(dpi(48f), dpi(48f), Gravity.TOP or Gravity.END),
+        )
+    }
+
     private fun render(show: Boolean) {
         val hidden = sensitive && !show
         sensitiveBox.isVisible = hidden

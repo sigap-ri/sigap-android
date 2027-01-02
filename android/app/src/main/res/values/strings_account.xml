@@ -24,7 +24,7 @@
     <string name="areas_edit_new">Tambah area</string>
     <string name="areas_edit_title">Ubah area</string>
     <string name="areas_hint_current">Mengikuti lokasimu</string>
-    <string name="areas_hint_pick">Ketuk peta untuk pindah titik</string>
+    <string name="areas_hint_pick">Geser peta untuk pindah titik</string>
     <string name="areas_current_note">Diperbarui hanya saat aplikasi dibuka.</string>
     <string name="areas_name">Nama area</string>
     <string name="areas_name_placeholder">Contoh: Sekolah anak</string>

@@ -206,6 +206,10 @@ open class OutboxScheduler(private val workManager: () -> WorkManager) {
         )
     }
 
+    open fun cancelPhoto(photoId: String) {
+        workManager().cancelUniqueWork("report-photo-$photoId")
+    }
+
     open fun enqueueStatus(reportId: String) {
         workManager().enqueueUniqueWork(
             "report-status-$reportId",

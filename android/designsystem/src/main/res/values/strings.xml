@@ -178,4 +178,5 @@
     <string name="sigap_camera_shutter">Ambil foto</string>
     <string name="sigap_camera_switch">Ganti kamera</string>
     <string name="sigap_camera_preview">Pratinjau kamera</string>
+    <string name="sigap_photo_delete">Hapus %1$s</string>
 </resources>

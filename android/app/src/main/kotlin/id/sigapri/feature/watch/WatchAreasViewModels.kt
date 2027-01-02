@@ -9,7 +9,9 @@ import id.sigapri.core.data.geo.Geo
 import id.sigapri.core.data.remote.UserBackend
 import id.sigapri.core.data.remote.WatchAreaRules
 import id.sigapri.core.location.LocationProvider
+import id.sigapri.core.location.PlaceResolver
 import id.sigapri.core.model.GeoPoint
+import id.sigapri.core.model.SearchResult
 import id.sigapri.core.model.WatchArea
 import id.sigapri.core.model.WatchAreaKind
 import id.sigapri.core.platform.IdGenerator
@@ -19,11 +21,16 @@ import id.sigapri.feature.home.UiMessage
 import id.sigapri.feature.home.failureMessage
 import java.time.Instant
 import javax.inject.Inject
+import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -112,6 +119,7 @@ class WatchAreaEditViewModel @Inject constructor(
     private val users: UserBackend,
     location: LocationProvider,
     private val ids: IdGenerator,
+    private val places: PlaceResolver,
 ) : ViewModel() {
     // Extra Intent (S3); tanpa id = tambah area.
     private val areaId: String? = savedState.get<String>(ARG_ID)
@@ -130,7 +138,27 @@ class WatchAreaEditViewModel @Inject constructor(
     private val _messages = Channel<UiMessage>(Channel.BUFFERED)
     val messages: Flow<UiMessage> = _messages.receiveAsFlow()
 
+    /** Alamat yang baru diketik; kosong = tidak ada pencarian berjalan. */
+    private val query = MutableStateFlow("")
+    private val _suggestions = MutableStateFlow<List<SearchResult>>(emptyList())
+    val suggestions: StateFlow<List<SearchResult>> = _suggestions.asStateFlow()
+    /** Alamat yang diisi aplikasi (bukan ketikan): boleh diganti saat peta digeser. */
+    private var filledAddress = ""
+    private var resolving: Job? = null
+
     init {
+        viewModelScope.launch {
+            @OptIn(FlowPreview::class)
+            query.debounce(ADDRESS_DEBOUNCE).collectLatest { q ->
+                val found = if (q.trim().length < ADDRESS_MIN) emptyList()
+                else runCatching { users.searchPlaces(q.trim(), start) }.getOrDefault(emptyList()).filter { it.center != null }.take(MAX_SUGGESTIONS)
+                // Ketikan dibatalkan (peta digeser / saran dipilih) selama pencarian: hasil lama tidak memindahkan peta.
+                if (query.value != q) return@collectLatest
+                _suggestions.value = found
+                // Hasil teratas langsung ditampilkan di peta; saran lain bisa dipilih dari daftar.
+                found.firstOrNull()?.center?.let(::moveCenter)
+            }
+        }
         viewModelScope.launch {
             val list = runCatching { users.watchAreas() }.getOrDefault(emptyList())
             _others.value = list
@@ -144,9 +172,44 @@ class WatchAreaEditViewModel @Inject constructor(
 
     private fun edit(change: (WatchArea) -> WatchArea) = _draft.update { d -> d?.copy(area = change(d.area)) }
     fun setName(v: String) = edit { it.copy(name = v) }
-    fun setAddress(v: String) = edit { it.copy(address = v) }
+    fun setAddress(v: String) {
+        // Pengisian dari kode (alamat awal, saran) memicu callback yang sama dengan ketikan.
+        if (v == _draft.value?.area?.address.orEmpty()) return
+        edit { it.copy(address = v) }
+        query.value = v
+    }
+
+    /** Saran alamat dipilih: peta pindah dan alamatnya dipakai. */
+    fun choose(r: SearchResult) {
+        stopSearch()
+        filledAddress = listOf(r.name, r.adminHierarchy).filter { it.isNotBlank() }.joinToString(", ")
+        edit { it.copy(address = filledAddress) }
+        r.center?.let(::moveCenter)
+    }
+
+    private fun stopSearch() {
+        query.value = ""
+        _suggestions.value = emptyList()
+    }
+
+    private fun moveCenter(p: GeoPoint) = edit { if (it.kind == WatchAreaKind.CURRENT) it else it.copy(center = p) }
+
     fun setRadius(m: Int) = edit { it.copy(radiusM = m.coerceIn(WatchAreaRules.MIN_RADIUS_M, WatchAreaRules.MAX_RADIUS_M)) }
-    fun pick(p: GeoPoint) = edit { if (it.kind == WatchAreaKind.CURRENT) it else it.copy(center = p) }
+
+    /** Titik dipilih di peta; alamat yang masih kosong atau isian aplikasi ikut diperbarui. */
+    fun pick(p: GeoPoint) {
+        stopSearch()
+        moveCenter(p)
+        resolving?.cancel()
+        resolving = viewModelScope.launch {
+            val place = places.placeAt(p)
+            val current = _draft.value?.area?.address.orEmpty()
+            if (current.isNotBlank() && current != filledAddress) return@launch
+            // Nama jalan tidak ketemu → kosong, bukan alamat titik sebelumnya.
+            filledAddress = listOfNotNull(place?.street, place?.area).joinToString(", ")
+            edit { it.copy(address = filledAddress) }
+        }
+    }
 
     fun save() {
         val d = _draft.value ?: return
@@ -172,5 +235,8 @@ class WatchAreaEditViewModel @Inject constructor(
     companion object {
         const val ARG_ID = "area_id"
         const val ARG_NEW = "area_new"
+        private const val ADDRESS_MIN = 3
+        private const val MAX_SUGGESTIONS = 3
+        private val ADDRESS_DEBOUNCE = 400.milliseconds
     }
 }

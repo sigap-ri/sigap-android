@@ -21,31 +21,26 @@ import kotlin.math.roundToInt
 
 /**
  * Data kartu "Laporan Saya" untuk satu laporan outbox. Kategori yang tampil =
- * pilihan PELAPOR; penyesuaian sistem tampil sebagai catatan. Semua foto terunggah → satu baris ringkas "N foto" (V84).
+ * pilihan PELAPOR; penyesuaian sistem tampil sebagai catatan. Satu baris per foto supaya masing-masing bisa dihapus.
  */
 fun Context.ownReportCard(report: OwnReport, now: Instant, highlight: Boolean = report.syncState == ReportSyncState.QUEUED): MyReportCardData {
     val reportedAt = SigapFormat.dayClock(report.reportedAt, now)
     val sentAt = report.receivedAt?.let { if (sameDay(it, report.reportedAt)) SigapFormat.clock(it) else SigapFormat.dayClock(it, now) }
-    val photos = report.photos
-    val collapse = photos.isNotEmpty() && photos.all { it.state == PhotoUploadState.DONE }
-    val media = if (collapse) {
-        listOf(UploadItem(getString(R.string.reports_photos_done, photos.size), state = UploadState.Done))
-    } else {
-        photos.map { p ->
-            val state = when (p.state) {
-                PhotoUploadState.WAITING -> UploadState.Waiting
-                PhotoUploadState.UPLOADING -> UploadState.Uploading
-                PhotoUploadState.RETRYING -> UploadState.Retrying
-                PhotoUploadState.DONE -> UploadState.Done
-            }
-            val total = p.bytesTotal?.let(::kb)
-            val size = when {
-                total == null -> null
-                p.state == PhotoUploadState.UPLOADING -> getString(R.string.reports_size_progress, kb(p.bytesUploaded ?: 0), total)
-                else -> getString(R.string.reports_size_kb, total)
-            }
-            UploadItem(p.name, state = state, progress = p.progress, sizeText = size)
+    // Satu baris per foto, termasuk yang sudah terunggah: tiap foto punya tombol hapus.
+    val media = report.photos.map { p ->
+        val state = when (p.state) {
+            PhotoUploadState.WAITING -> UploadState.Waiting
+            PhotoUploadState.UPLOADING -> UploadState.Uploading
+            PhotoUploadState.RETRYING -> UploadState.Retrying
+            PhotoUploadState.DONE -> UploadState.Done
         }
+        val total = p.bytesTotal?.let(::kb)
+        val size = when (p.state) {
+            PhotoUploadState.DONE -> null
+            PhotoUploadState.UPLOADING -> total?.let { getString(R.string.reports_size_progress, kb(p.bytesUploaded ?: 0), it) }
+            else -> total?.let { getString(R.string.reports_size_kb, it) }
+        }
+        UploadItem(p.name, state = state, progress = p.progress, sizeText = size, id = p.id)
     }
     val moderation = report.moderation?.let { m ->
         when (m.state) {

@@ -365,6 +365,11 @@ class FakeBackend(
         gate(Phase.AFTER)
     }
 
+    override suspend fun deletePhoto(reportId: String, photoId: String) {
+        gate(Phase.BEFORE)
+        mutex.withLock { uploadedPhotos.entries.removeAll { it.value.photoId == photoId } }
+    }
+
     override suspend fun reportStatus(ids: List<String>): List<ReportStatusResult> {
         gate(Phase.BEFORE)
         return mutex.withLock { ids.mapNotNull { id -> serverReports[id]?.let { statusOf(it) } } }

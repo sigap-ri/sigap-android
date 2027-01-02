@@ -70,26 +70,13 @@ fun Context.roundedBg(
     }
 }
 
-/** Warna kategori (resource): isi, teks ≥ 4,5:1, lembut, ikon di atas isi. */
-data class CategoryColorRes(@ColorRes val color: Int, @ColorRes val ink: Int, @ColorRes val soft: Int, @ColorRes val on: Int)
-
-val CategoryKey.colorRes: CategoryColorRes
-    get() = when (this) {
-        CategoryKey.Fire -> CategoryColorRes(R.color.sigap_cat_fire, R.color.sigap_cat_fire_ink, R.color.sigap_cat_fire_soft, R.color.sigap_cat_fire_on)
-        CategoryKey.Flood -> CategoryColorRes(R.color.sigap_cat_flood, R.color.sigap_cat_flood_ink, R.color.sigap_cat_flood_soft, R.color.sigap_cat_flood_on)
-        CategoryKey.Road -> CategoryColorRes(R.color.sigap_cat_road, R.color.sigap_cat_road_ink, R.color.sigap_cat_road_soft, R.color.sigap_cat_road_on)
-        CategoryKey.Landslide -> CategoryColorRes(R.color.sigap_cat_slide, R.color.sigap_cat_slide_ink, R.color.sigap_cat_slide_soft, R.color.sigap_cat_slide_on)
-        CategoryKey.Other -> CategoryColorRes(R.color.sigap_cat_other, R.color.sigap_cat_other_ink, R.color.sigap_cat_other_soft, R.color.sigap_cat_other_on)
-    }
-
-/** Blok rona kejadian + gambarnya di kanan bawah (sampul kartu Feed). Selesai = abu. */
+/** Blok netral + gambar kejadian di kanan bawah (sampul kartu Feed). Selesai = abu. */
 fun Context.categoryBlock(category: CategoryKey, status: StatusKey, artDp: Float): Drawable {
     val resolved = status == StatusKey.Resolved
     val art = ContextCompat.getDrawable(this, category.art)!!.mutate().apply {
         if (resolved) colorFilter = ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0f) })
     }
-    val fill = sigapColor(if (resolved) R.color.sigap_paper_2 else category.colorRes.soft)
-    return LayerDrawable(arrayOf(roundedBg(fill, 0f), art)).apply {
+    return LayerDrawable(arrayOf(roundedBg(sigapColor(R.color.sigap_paper_2), 0f), art)).apply {
         setLayerGravity(1, Gravity.END or Gravity.BOTTOM)
         setLayerSize(1, dpi(artDp), dpi(artDp))
         setLayerInsetEnd(1, dpi(16f))

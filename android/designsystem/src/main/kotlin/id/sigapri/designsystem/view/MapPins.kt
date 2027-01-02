@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
+import android.graphics.DashPathEffect
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
@@ -49,8 +50,8 @@ private class Caption(private val view: View) {
 }
 
 /**
- * Pin satu kejadian (MapPin.jsx): kotak 48×52 dp, ujung di (24, 52). Gaya = status: penuh (Berlangsung), outline +
- * label "Belum terkonfirmasi", pudar 50% (Mereda), abu (Selesai). Badge jumlah bila > 1, caption di bawah ujung.
+ * Pin satu kejadian: gelembung putih berekor di kedua tema, kotak 48×52 dp, ujung di (24, 52). Gaya = status: cincin
+ * biru (Berlangsung), cincin putus-putus + label "Belum terkonfirmasi", pudar 50% (Mereda), abu (Selesai). Badge jumlah bila > 1, caption di bawah ujung.
  */
 class MapPinView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs) {
     var category: CategoryKey = CategoryKey.Flood
@@ -66,13 +67,13 @@ class MapPinView @JvmOverloads constructor(context: Context, attrs: AttributeSet
 
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
-    private val disc = Paint(Paint.ANTI_ALIAS_FLAG)
     private val grayscale = ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0f) })
     private val badgeBg = Paint(Paint.ANTI_ALIAS_FLAG)
     private val badgeRing = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val badgeText = context.interPaint(700, 12f)
     private val caption = Caption(this)
-    private val drop = Path()
+    private val bubble = Path()
+    private val tail = Path()
 
     init {
         isClickable = true
@@ -99,45 +100,28 @@ class MapPinView @JvmOverloads constructor(context: Context, attrs: AttributeSet
 
     override fun onDraw(canvas: Canvas) {
         val c = context
-        val cc = category.colorRes
         val outline = status == StatusKey.SingleReport
         val resolved = status == StatusKey.Resolved
         val bodyAlpha = if (status == StatusKey.Monitoring) 127 else 255
 
         canvas.saveLayerAlpha(-dp(12f), -dp(12f), width + dp(12f), height + dp(12f), bodyAlpha)
-        // Tetes 40×40 di (4, 2), sudut kiri-bawah tajam, diputar −45° di pusatnya → ujung menghadap bawah.
-        val s = dp(40f)
-        val ox = dp(4f)
-        val oy = dp(2f)
-        drop.reset()
-        val r = s / 2
-        drop.moveTo(ox, oy + r)
-        drop.arcTo(RectF(ox, oy, ox + s, oy + s), 180f, 180f)
-        drop.arcTo(RectF(ox, oy, ox + s, oy + s), 0f, 90f)
-        drop.lineTo(ox, oy + s)
-        drop.close()
-        canvas.save()
-        canvas.rotate(-45f, ox + r, oy + r)
-        val base = when {
-            outline -> c.sigapColor(R.color.sigap_white)
-            resolved -> c.sigapColor(R.color.sigap_cat_resolved)
-            else -> c.sigapColor(cc.color)
-        }
-        fill.color = base
-        fill.setShadowLayer(dp(if (pinSelected) 8f else 3f), 0f, dp(if (pinSelected) 6f else 2f), if (pinSelected) 0x2E000000 else 0x29000000)
-        canvas.drawPath(drop, fill)
-        stroke.strokeWidth = dp(if (outline) 3f else 2f)
-        stroke.color = if (outline) c.sigapColor(cc.color) else c.sigapColor(R.color.sigap_pin_ring)
-        canvas.drawPath(drop, stroke)
-        canvas.restore()
+        val cx = width / 2f
+        val cy = dp(22f)
+        CategoryGlyphView.squirclePath(bubble, RectF(dp(3f), dp(1f), dp(45f), dp(43f)), dp(14f))
+        tail.reset()
+        tail.moveTo(cx - dp(8f), dp(41f))
+        tail.quadTo(cx - dp(3f), dp(44f), cx, height.toFloat() - dp(1f))
+        tail.quadTo(cx + dp(3f), dp(44f), cx + dp(8f), dp(41f))
+        tail.close()
+        bubble.op(tail, Path.Op.UNION)
+        fill.color = c.sigapColor(R.color.sigap_on_block)
+        fill.setShadowLayer(dp(if (pinSelected) 8f else 4f), 0f, dp(if (pinSelected) 6f else 2f), 0x3D000000)
+        canvas.drawPath(bubble, fill)
+        stroke.strokeWidth = dp(2.5f)
+        stroke.color = c.sigapColor(if (outline || resolved) R.color.sigap_cat_resolved else R.color.sigap_brand_800)
+        stroke.pathEffect = if (outline) DashPathEffect(floatArrayOf(dp(5f), dp(3.5f)), 0f) else null
+        canvas.drawPath(bubble, stroke)
 
-        // Cakram putih 32 + gambar kejadian.
-        val cx = ox + r
-        val cy = oy + r
-        if (!outline) {
-            disc.color = c.sigapColor(R.color.sigap_on_block)
-            canvas.drawCircle(cx, cy, dp(16f), disc)
-        }
         ContextCompat.getDrawable(c, category.art)?.mutate()?.let { art ->
             val half = dp(12f)
             art.setBounds((cx - half).toInt(), (cy - half).toInt(), (cx + half).toInt(), (cy + half).toInt())
@@ -152,12 +136,12 @@ class MapPinView @JvmOverloads constructor(context: Context, attrs: AttributeSet
             val h = dp(24f)
             val right = width + dp(6f)
             val rect = RectF(right - w, -dp(6f), right, -dp(6f) + h)
-            badgeBg.color = c.sigapColor(R.color.sigap_block)
+            badgeBg.color = c.sigapColor(R.color.sigap_surface_inverse)
             canvas.drawRoundRect(rect, h / 2, h / 2, badgeBg)
             badgeRing.strokeWidth = dp(2f)
             badgeRing.color = c.sigapColor(R.color.sigap_pin_ring)
             canvas.drawRoundRect(rect, h / 2, h / 2, badgeRing)
-            badgeText.color = c.sigapColor(R.color.sigap_on_block)
+            badgeText.color = c.sigapColor(R.color.sigap_text_on_inverse)
             val fm = badgeText.fontMetrics
             canvas.drawText(txt, rect.centerX(), rect.centerY() - (fm.ascent + fm.descent) / 2, badgeText)
         }
@@ -165,21 +149,18 @@ class MapPinView @JvmOverloads constructor(context: Context, attrs: AttributeSet
     }
 }
 
-/** Kelompok kejadian bertumpuk (ClusterPin.jsx): kotak 56, lingkaran 48 aksi + jumlah + hingga 3 titik kategori. */
+/** Kelompok kejadian bertumpuk: kotak 56, lingkaran biru 48 + jumlah. */
 class ClusterPinView(context: Context) : View(context) {
     private var count = 0
-    private var categories: List<CategoryKey> = emptyList()
     private val circle = Paint(Paint.ANTI_ALIAS_FLAG)
     private val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
-    private val text = context.interPaint(700, 17f)
-    private val dot = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val text = context.interPaint(700, 18f)
     private val caption = Caption(this)
 
     init { isClickable = true }
 
-    fun bind(count: Int, categories: List<CategoryKey>) {
+    fun bind(count: Int) {
         this.count = count
-        this.categories = categories.take(3)
         contentDescription = context.getString(R.string.sigap_cluster_description, count)
         invalidate()
     }
@@ -190,32 +171,15 @@ class ClusterPinView(context: Context) : View(context) {
         val c = context
         val cx = width / 2f
         val cy = height / 2f
-        circle.color = c.sigapColor(R.color.sigap_block)
-        circle.setShadowLayer(dp(3f), 0f, dp(2f), 0x29000000)
+        circle.color = c.sigapColor(R.color.sigap_brand_800)
+        circle.setShadowLayer(dp(4f), 0f, dp(2f), 0x3D000000)
         canvas.drawCircle(cx, cy, dp(24f), circle)
-        ring.strokeWidth = dp(2.5f)
+        ring.strokeWidth = dp(3f)
         ring.color = c.sigapColor(R.color.sigap_pin_ring)
-        canvas.drawCircle(cx, cy, dp(24f) - dp(1.25f), ring)
-        text.color = c.sigapColor(R.color.sigap_on_block)
-        val dotsH = if (categories.isEmpty()) 0f else dp(7f)
+        canvas.drawCircle(cx, cy, dp(24f) - dp(1.5f), ring)
+        text.color = c.sigapColor(R.color.sigap_on_action)
         val fm = text.fontMetrics
-        val textH = dp(18f)
-        val top = cy - (textH + dotsH) / 2
-        canvas.drawText(count.toString(), cx, top + textH / 2 - (fm.ascent + fm.descent) / 2, text)
-        val dotR = dp(3f)
-        val total = categories.size * dp(6f) + (categories.size - 1).coerceAtLeast(0) * dp(2f)
-        var x = cx - total / 2 + dotR
-        val y = top + textH + dp(1f) + dotR
-        categories.forEach { k ->
-            dot.style = Paint.Style.FILL
-            dot.color = c.sigapColor(k.colorRes.color)
-            canvas.drawCircle(x, y, dotR, dot)
-            dot.style = Paint.Style.STROKE
-            dot.strokeWidth = dp(1f)
-            dot.color = c.sigapColor(R.color.sigap_cluster_dot_ring)
-            canvas.drawCircle(x, y, dotR - dp(0.5f), dot)
-            x += dp(8f)
-        }
+        canvas.drawText(count.toString(), cx, cy - (fm.ascent + fm.descent) / 2, text)
         caption.draw(canvas, c.getString(R.string.sigap_cluster_caption, count), cx, dp(54f))
     }
 }

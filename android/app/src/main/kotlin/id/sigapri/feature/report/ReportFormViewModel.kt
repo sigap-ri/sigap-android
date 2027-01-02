@@ -225,6 +225,11 @@ class ReportFormViewModel @Inject constructor(
         if (room > 0) update { it.copy(photos = it.photos + photos.take(room)) }
     }
 
+    fun removePhoto(photo: FormPhoto) {
+        update { it.copy(photos = it.photos - photo) }
+        viewModelScope.launch { staging.discard(listOf(photo.path)) }
+    }
+
     /** Form ditutup tanpa mengirim: foto draf dihapus dari penyimpanan. */
     fun discardDraft() {
         if (savedState.get<String>(KEY_SUBMITTED) != null) return

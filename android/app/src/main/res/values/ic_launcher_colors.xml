@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ikon aplikasi: kobalt (token logo-tile) + putih (logo-tile-ink). -->
+<!-- Ikon aplikasi: biru (token logo-tile) + putih (logo-tile-ink). -->
 <resources>
-    <color name="ic_launcher_background">#1B3FD6</color>
+    <color name="ic_launcher_background">#0B5CE6</color>
     <color name="ic_launcher_mark">#FFFFFF</color>
 </resources>

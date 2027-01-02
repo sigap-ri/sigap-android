@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lonceng notifikasi (BellView). -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <id.sigapri.designsystem.view.SigapButton
+        android:id="@+id/sigap_search_bell"
+        style="@style/Widget.Sigap.IconButton.Surface"
+        app:symbol="notifications" />
+</merge>

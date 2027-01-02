@@ -14,6 +14,7 @@ import retrofit2.Call
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.Multipart
 import retrofit2.http.PATCH
@@ -65,6 +66,7 @@ interface SigapBeApi {
     @PUT("api/reports/{id}/vote") suspend fun voteReport(@Path("id") id: String, @Body body: VoteBody): retrofit2.Response<ResponseBody>
     @Multipart @POST("api/reports") suspend fun createReport(@Part parts: List<MultipartBody.Part>): retrofit2.Response<Envelope<CreatedReportDto>>
     @Multipart @POST("api/reports/{id}/media") suspend fun addMedia(@Path("id") id: String, @Part parts: List<MultipartBody.Part>): retrofit2.Response<ResponseBody>
+    @DELETE("api/reports/{id}/media/{media_id}") suspend fun deleteMedia(@Path("id") id: String, @Path("media_id") mediaId: String): retrofit2.Response<ResponseBody>
 
     @GET("api/reports/{id}/comments") suspend fun comments(@Path("id") reportId: String, @Query("sort") sort: String, @Query("limit") limit: Int): retrofit2.Response<PageEnvelope<CommentDto>>
     @POST("api/reports/{id}/comments") suspend fun postComment(@Path("id") reportId: String, @Body body: CommentBody): retrofit2.Response<Envelope<CreatedCommentDto>>

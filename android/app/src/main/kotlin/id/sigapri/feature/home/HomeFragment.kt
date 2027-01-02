@@ -6,6 +6,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
@@ -32,6 +33,7 @@ import id.sigapri.designsystem.view.EmptyStateView
 import id.sigapri.designsystem.view.FeedCardData
 import id.sigapri.designsystem.view.HomeToggleView
 import id.sigapri.designsystem.view.OfflineBannerView
+import id.sigapri.designsystem.view.BellView
 import id.sigapri.designsystem.view.SearchBarView
 import id.sigapri.designsystem.view.SigapButton
 import id.sigapri.designsystem.view.SigapNav
@@ -277,11 +279,8 @@ class HomeFragment : Fragment(R.layout.fragment_home), TabFragment {
     // ---------------- Bagian atas ----------------
 
     private fun setupTop(v: View) {
-        listOf(v.findViewById<SearchBarView>(R.id.home_search), v.findViewById(R.id.home_feed_search)).forEachIndexed { i, s ->
-            s.setFloating(i == 0)
-            s.setOnSearch { startActivity(Screens.search(requireContext())) }
-            s.setOnBell { startActivity(Screens.notifications(requireContext())) }
-        }
+        listOf(R.id.home_search, R.id.home_feed_search).forEach { v.findViewById<SearchBarView>(it).setOnSearch { startActivity(Screens.search(requireContext())) } }
+        listOf(R.id.home_bell, R.id.home_feed_bell).forEach { v.findViewById<BellView>(it).setOnBell { startActivity(Screens.notifications(requireContext())) } }
         listOf(v.findViewById<HomeToggleView>(R.id.home_toggle), v.findViewById(R.id.home_feed_toggle)).forEachIndexed { i, t ->
             t.setFloating(i == 0)
             t.setMode(mode)
@@ -331,18 +330,9 @@ class HomeFragment : Fragment(R.layout.fragment_home), TabFragment {
         val h = root.height.takeIf { it > 0 } ?: return
         val s = state ?: return
         val navArea = dim(DsR.dimen.sigap_layout_bottom_nav_height) + navInset
-        val loading = s.phase == HomePhase.Loading
-        val showToggle = s.online && s.phase == HomePhase.Ready
-        val shift = if (showToggle) dim(DsR.dimen.sigap_layout_sheet_toggle_shift) else 0
-        val head = root.findViewById<View>(R.id.home_sheet_head).height
-        // Baris pertama = kepala kelompok + kejadian pertama (keduanya harus terlihat utuh saat peek).
-        val list = root.findViewById<RecyclerView>(R.id.home_list)
-        val firstRow = (0 until minOf(2, list.childCount)).sumOf { list.getChildAt(it).height }
-        // Peek menampilkan kepala sheet + baris pertama UTUH di atas kapsul navigasi (V88).
-        val firstVisible = if (head > 0 && firstRow > 0) head + firstRow + dim(DsR.dimen.sigap_layout_sheet_handle_zone) else 0
-        val peekVisible = if (loading) dim(DsR.dimen.sigap_layout_sheet_state_loading) else maxOf(dim(DsR.dimen.sigap_layout_sheet_peek) - shift, firstVisible)
-        behavior.peekHeight = navArea + peekVisible
-        val half = navArea + dim(DsR.dimen.sigap_layout_sheet_half) - shift
+        // Peek = pegangan + bilah cari + judul; peta yang jadi isi utama. Daftar dibuka dengan menarik sheet.
+        behavior.peekHeight = navArea + maxOf(dim(DsR.dimen.sigap_layout_sheet_peek), root.findViewById<View>(R.id.home_sheet_head).bottom - dim(DsR.dimen.sigap_space_2))
+        val half = navArea + dim(DsR.dimen.sigap_layout_sheet_half)
         behavior.halfExpandedRatio = (half.toFloat() / h).coerceIn(0.05f, 0.95f)
         behavior.expandedOffset = statusTop + dim(DsR.dimen.sigap_layout_sheet_full_top)
         // Isi bergulir sampai di atas kapsul navigasi.
@@ -404,7 +394,7 @@ class HomeFragment : Fragment(R.layout.fragment_home), TabFragment {
         }
         val fabFeed = v.findViewById<ExtendedFloatingActionButton>(R.id.home_feed_fab)
         // Keputusan #34: tombol Lapor tidak boleh menutupi kartu terakhir & tombol Komentar. Padding bawah daftar =
-        // posisi FAB + tingginya; FAB menyusut jadi ikon saat menggulir ke bawah dan melebar lagi saat ke atas.
+        // posisi FAB + tingginya.
         fun padFeedBelowFab() {
             val lp = fabFeed.layoutParams as android.widget.FrameLayout.LayoutParams
             val bottom = lp.bottomMargin + fabFeed.height + dim(DsR.dimen.sigap_space_3)
@@ -417,12 +407,6 @@ class HomeFragment : Fragment(R.layout.fragment_home), TabFragment {
             insets
         }
         fabFeed.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> padFeedBelowFab() }
-        feed.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-            override fun onScrolled(rv: RecyclerView, dx: Int, dy: Int) {
-                if (dy > FAB_SHRINK_DY && fabFeed.isExtended) fabFeed.shrink()
-                else if ((dy < -FAB_SHRINK_DY || !rv.canScrollVertically(-1)) && !fabFeed.isExtended) fabFeed.extend()
-            }
-        })
     }
 
     // ---------------- Render ----------------
@@ -451,7 +435,7 @@ class HomeFragment : Fragment(R.layout.fragment_home), TabFragment {
         // Pusatkan ke pengguna sekali saat lokasi pertama kali diketahui.
         s.user?.point?.let { p -> if (!centered) { map.setCamera(MapCamera(p.lat, p.lng, MapCamera.DEFAULT_ZOOM)); centered = true } }
 
-        // Bagian atas: banner offline menggantikan bilah cari; pengalih hanya saat siap.
+        // Bagian atas: banner offline menggantikan pengalih + lonceng; pengalih hanya saat siap.
         v.findViewById<OfflineBannerView>(R.id.home_offline).apply {
             isVisible = offline
             if (offline) bind(
@@ -461,9 +445,10 @@ class HomeFragment : Fragment(R.layout.fragment_home), TabFragment {
             )
         }
         v.findViewById<View>(R.id.home_search).isVisible = !offline
-        v.findViewById<SearchBarView>(R.id.home_search).setUnread(s.unread)
-        v.findViewById<SearchBarView>(R.id.home_feed_search).setUnread(s.unread)
-        v.findViewById<View>(R.id.home_toggle).isVisible = showToggle
+        v.findViewById<View>(R.id.home_top_row).isVisible = !offline
+        v.findViewById<BellView>(R.id.home_bell).setUnread(s.unread)
+        v.findViewById<BellView>(R.id.home_feed_bell).setUnread(s.unread)
+        v.findViewById<View>(R.id.home_toggle).isInvisible = !showToggle
 
         // Peta: prioritas jangkar cluster = Berlangsung, lalu jumlah laporan terbanyak.
         map.setMuted(offline || error)
@@ -634,8 +619,6 @@ class HomeFragment : Fragment(R.layout.fragment_home), TabFragment {
         const val LIST_RADIUS_WIDE_M = 5_000.0
         /** "Saya melihat ini" hanya dalam radius 500 m (CLAUDE.md » Angka ambang). */
         const val CORROBORATION_RADIUS_M = 500.0
-        /** Ambang gulir (px) sebelum FAB Feed menyusut/melebar — mencegah berkedip saat jari bergetar. */
-        private const val FAB_SHRINK_DY = 8
         const val ARG_FOCUS_LAT = "focus_lat"
         const val ARG_FOCUS_LNG = "focus_lng"
         const val ARG_FOCUS_INCIDENT = "focus_incident"

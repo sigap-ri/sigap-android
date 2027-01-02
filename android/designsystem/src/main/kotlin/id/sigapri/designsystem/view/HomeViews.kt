@@ -26,47 +26,48 @@ import id.sigapri.designsystem.model.StatusKey
  * [T2] mirip: compound view = LinearLayout/FrameLayout + layout XML (MATERI_MTS.md S4).
  */
 
-/** Bilah cari (SearchBar): ketuk bidang → Pencarian; lonceng + badge jumlah belum dibaca. */
+/** Bilah cari: ketuk → Pencarian. */
 class SearchBarView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : LinearLayout(context, attrs) {
-    private val field: View
-    private val bell: SigapButton
-    private var badge: BadgeDrawable? = null
-
     init {
         orientation = HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
         minimumHeight = resources.getDimensionPixelSize(R.dimen.sigap_layout_search_bar_height)
-        background = context.getDrawable(R.drawable.sigap_bg_glass_pill)
-        setPaddingRelative(dpi(4f), 0, dpi(4f), 0)
+        background = context.roundedBg(context.sigapColor(R.color.sigap_paper_2))
         LayoutInflater.from(context).inflate(R.layout.sigap_view_search_bar, this, true)
-        field = findViewById(R.id.sigap_search_field)
+    }
+
+    fun setOnSearch(onSearch: () -> Unit) = findViewById<View>(R.id.sigap_search_field).setOnClickListener { onSearch() }
+}
+
+/** Lonceng bulat di samping pengalih Peta/Feed + badge jumlah belum dibaca. */
+class BellView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : FrameLayout(context, attrs) {
+    private val bell: SigapButton
+    private var badge: BadgeDrawable? = null
+
+    init {
+        clipChildren = false
+        LayoutInflater.from(context).inflate(R.layout.sigap_view_bell, this, true)
         bell = findViewById(R.id.sigap_search_bell)
         setUnread(0)
     }
 
-    /** [floating] = di atas peta (bayangan elev-2); di Feed tanpa bayangan (Keputusan #11). */
-    fun setFloating(floating: Boolean) { elevation = if (floating) dp(4f) else 0f }
-
-    fun setOnSearch(onSearch: () -> Unit) = field.setOnClickListener { onSearch() }
     fun setOnBell(onBell: () -> Unit) = bell.setOnClickListener { onBell() }
 
     @OptIn(ExperimentalBadgeUtils::class)
     fun setUnread(unread: Int) {
         bell.contentDescription = if (unread > 0) context.getString(R.string.sigap_notifications_unread, unread)
         else context.getString(R.string.sigap_notifications)
-        val frame = findViewById<FrameLayout>(R.id.sigap_search_bell_frame)
         badge?.let { BadgeUtils.detachBadgeDrawable(it, bell) }
         badge = null
         if (unread > 0) {
-            // Badge 16dp brand-800 + cincin 1,5dp putih, angka 12sp tebal (IconButton.kt; 10px sumber dinaikkan ke 12sp).
             val b = BadgeDrawable.create(context).apply {
                 number = unread
                 backgroundColor = context.sigapColor(R.color.sigap_signal)
                 badgeTextColor = context.sigapColor(R.color.sigap_on_signal)
-                horizontalOffset = dpi(14f)
-                verticalOffset = dpi(14f)
+                horizontalOffset = dpi(10f)
+                verticalOffset = dpi(10f)
             }
-            bell.post { BadgeUtils.attachBadgeDrawable(b, bell, frame) }
+            bell.post { BadgeUtils.attachBadgeDrawable(b, bell, this) }
             badge = b
         }
     }

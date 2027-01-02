@@ -34,6 +34,7 @@ import id.sigapri.designsystem.view.SigapSheetFragment
 import id.sigapri.designsystem.view.SigapTextArea
 import id.sigapri.designsystem.view.bindMyReportCard
 import id.sigapri.designsystem.view.sigapSnackbar
+import id.sigapri.ui.confirmDeletePhoto
 import id.sigapri.ui.main.Screens
 import id.sigapri.ui.main.TabFragment
 import kotlinx.coroutines.launch
@@ -62,6 +63,7 @@ class MyReportsFragment : Fragment(R.layout.fragment_my_reports), TabFragment {
             onDispute = { startActivity(Screens.incident(requireContext(), it, categorySheet = true)) },
             onModerationInfo = { startActivity(Screens.rules(requireContext())) },
             onAppeal = { id -> AppealSheet.of(id).show(childFragmentManager, AppealSheet.TAG) },
+            onDeletePhoto = { id -> requireContext().confirmDeletePhoto { vm.deletePhoto(id) } },
         )
         val list = view.findViewById<RecyclerView>(R.id.reports_list)
         list.layoutManager = LinearLayoutManager(requireContext())
@@ -195,6 +197,7 @@ class ReportsAdapter(
     private val onDispute: (String) -> Unit,
     private val onModerationInfo: () -> Unit,
     private val onAppeal: (String) -> Unit,
+    private val onDeletePhoto: (String) -> Unit,
 ) : ListAdapter<ReportRow, ReportsAdapter.Holder>(DIFF) {
     class Holder(view: View) : RecyclerView.ViewHolder(view)
 
@@ -222,6 +225,7 @@ class ReportsAdapter(
                 onDisputeCategory = { row.incidentId?.let(onDispute) },
                 onModerationInfo = onModerationInfo,
                 onAppeal = { onAppeal(row.id) },
+                onDeletePhoto = onDeletePhoto,
             )
         }
     }

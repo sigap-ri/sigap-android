@@ -24,40 +24,34 @@ import id.sigapri.designsystem.model.OtherSubtype
  * label-m di bawah. Terpilih = brand-50 + garis 2dp brand-800 (label brand-800). Tinggi min 80, radius-lg.
  */
 class CategoryTileView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : LinearLayout(context, attrs), Checkable {
-    private val art = ImageView(context)
-    private val label = context.sigapText(R.style.TextAppearance_Sigap_LabelM, R.color.sigap_ink_1).apply { gravity = Gravity.CENTER }
+    private val art = ImageView(context).apply { scaleType = ImageView.ScaleType.FIT_CENTER }
+    private val label = context.sigapText(R.style.TextAppearance_Sigap_LabelL, R.color.sigap_ink_1).apply { gravity = Gravity.CENTER }
     private var checked = false
-    private var tone: CategoryColorRes? = null
 
     init {
         orientation = VERTICAL
-        gravity = Gravity.CENTER
-        minimumHeight = dpi(80f)
-        setPadding(dpi(6f), dpi(10f), dpi(6f), dpi(10f))
+        gravity = Gravity.CENTER_HORIZONTAL
+        setPadding(dpi(4f), dpi(8f), dpi(4f), dpi(8f))
         isClickable = true
         isFocusable = true
         foreground = context.getDrawable(R.drawable.sigap_ripple_md)
-        addView(art, LayoutParams(dpi(44f), dpi(44f)))
-        addView(label, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { topMargin = dpi(6f) })
+        addView(art, LayoutParams(dpi(72f), dpi(72f)))
+        addView(label, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { topMargin = dpi(8f) })
         art.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         render()
     }
 
     fun bind(category: CategoryKey) {
         art.setImageDrawable(ContextCompat.getDrawable(context, category.art))
-        art.layoutParams = LayoutParams(dpi(44f), dpi(44f))
-        (label.layoutParams as LayoutParams).topMargin = dpi(8f)
+        art.setPadding(dpi(15f), dpi(15f), dpi(15f), dpi(15f))
         label.setText(category.labelRes)
-        tone = category.colorRes
-        render()
     }
 
     fun bind(subtype: OtherSubtype) {
         art.setImageDrawable(ContextCompat.getDrawable(context, subtype.art))
-        art.layoutParams = LayoutParams(dpi(36f), dpi(36f))
-        (label.layoutParams as LayoutParams).topMargin = dpi(6f)
+        art.layoutParams = LayoutParams(dpi(60f), dpi(60f))
+        art.setPadding(dpi(13f), dpi(13f), dpi(13f), dpi(13f))
         label.setText(subtype.labelRes)
-        render()
     }
 
     override fun setChecked(checked: Boolean) { this.checked = checked; render() }
@@ -72,14 +66,12 @@ class CategoryTileView @JvmOverloads constructor(context: Context, attrs: Attrib
     }
 
     private fun render() {
-        val r = context.resources.getDimension(R.dimen.sigap_radius_lg)
-        val fill = tone?.color ?: R.color.sigap_brand_800
-        // Terpilih = rona + garis tebal warna kejadian; gambar tetap sama agar mudah dikenali.
-        background = context.roundedBg(
-            context.sigapColor(if (checked) tone?.soft ?: R.color.sigap_brand_100 else R.color.sigap_surface_card), r,
-            context.sigapColor(if (checked) fill else R.color.sigap_card_border), dpi(if (checked) 2f else 1f),
+        // Terpilih = gelembung biru muda + cincin biru; gambar tetap sama agar mudah dikenali.
+        art.background = context.roundedBg(
+            context.sigapColor(if (checked) R.color.sigap_brand_100 else R.color.sigap_surface_card),
+            stroke = context.sigapColor(if (checked) R.color.sigap_brand_800 else R.color.sigap_card_border), strokePx = dpi(if (checked) 3f else 1f),
         )
-        label.setTextColor(context.sigapColor(if (checked) tone?.ink ?: R.color.sigap_brand_800 else R.color.sigap_ink_1))
+        label.setTextColor(context.sigapColor(if (checked) R.color.sigap_brand_800 else R.color.sigap_ink_1))
     }
 }
 

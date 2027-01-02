@@ -68,6 +68,11 @@ class MyReportsViewModel @Inject constructor(
         return ok
     }
 
+    fun deletePhoto(photoId: String) = viewModelScope.launch {
+        val ok = reports.deletePhoto(photoId).isSuccess
+        _messages.emit(UiMessage(if (ok) R.string.photo_deleted else R.string.photo_delete_failed))
+    }
+
     companion object {
         /** Alasan banding minimal 10 karakter (my-reports.jsx); maks 400 = `android:maxLength` di sheet_appeal.xml. */
         const val APPEAL_MIN = 10

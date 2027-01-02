@@ -188,8 +188,9 @@ class ReportFormActivity : AppCompatActivity() {
             val row = findViewById<LinearLayout>(R.id.form_photos)
             while (row.childCount > 1) row.removeViewAt(1)
             val size = resources.getDimensionPixelSize(DsR.dimen.sigap_layout_form_media_tile)
-            photos.forEach { p ->
+            photos.forEachIndexed { i, p ->
                 val tile = MediaTileView(this).apply { bind(false, false, SigapFormat.clock(p.capturedAt), revealByDefault = true, onOpen = null) }
+                tile.setOnRemove(getString(DsR.string.sigap_photo_delete, getString(R.string.form_photo_name, i + 1))) { vm.removePhoto(p) }
                 row.addView(tile, LinearLayout.LayoutParams(size, size))
                 if (File(p.path).exists()) tile.showImage(File(p.path))
             }

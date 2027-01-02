@@ -16,6 +16,8 @@ data class UploadItem(
     val state: UploadState = UploadState.Waiting,
     val progress: Float = 0f,
     val sizeText: String? = null,
+    /** Id foto untuk tombol hapus; null = baris tanpa tombol. */
+    val id: String? = null,
 )
 
 /** Catatan "Kategori disesuaikan sistem" yang menempel di kartu laporan terkait. */

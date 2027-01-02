@@ -52,6 +52,7 @@ fun View.bindMyReportCard(
     onDisputeCategory: () -> Unit,
     onModerationInfo: () -> Unit,
     onAppeal: () -> Unit,
+    onDeletePhoto: ((String) -> Unit)? = null,
 ) {
     val ctx = context
     val sep = ctx.getString(R.string.sigap_meta_separator)
@@ -147,13 +148,13 @@ fun View.bindMyReportCard(
     media.removeAllViews()
     d.media.forEach { item ->
         val row = LayoutInflater.from(ctx).inflate(R.layout.sigap_item_upload, media, false)
-        row.bindUpload(item)
+        row.bindUpload(item, onDeletePhoto)
         media.addView(row)
     }
 }
 
 /** Isi `sigap_item_upload` (UploadProgress). */
-fun View.bindUpload(item: UploadItem) {
+fun View.bindUpload(item: UploadItem, onDelete: ((String) -> Unit)? = null) {
     val ctx = context
     val pct = (item.progress.coerceIn(0f, 1f) * 100).roundToInt()
     val (icon, color, text) = when (item.state) {
@@ -181,4 +182,10 @@ fun View.bindUpload(item: UploadItem) {
         setProgressCompat(pct, true)
     }
     findViewById<TextView>(R.id.sigap_upload_size).apply { this.text = item.sizeText; isVisible = item.sizeText != null }
+    findViewById<View>(R.id.sigap_upload_delete).apply {
+        val id = item.id
+        isVisible = id != null && onDelete != null
+        contentDescription = ctx.getString(R.string.sigap_photo_delete, item.name)
+        setOnClickListener { if (id != null) onDelete?.invoke(id) }
+    }
 }

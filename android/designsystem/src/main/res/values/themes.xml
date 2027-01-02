@@ -6,6 +6,11 @@
   dengan AppCompatDelegate.setDefaultNightMode (pola S6).
 -->
 <resources>
+    <!-- Dialog konfirmasi: latar kartu, bukan abu. -->
+    <style name="ThemeOverlay.Sigap.AlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurfaceContainerHigh">@color/sigap_surface_card</item>
+    </style>
+
     <style name="Theme.Sigap.Base" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Aksi: merah bata logo satu-satunya warna aksi. -->
         <item name="colorPrimary">@color/sigap_action_primary</item>
@@ -74,6 +79,7 @@
         <item name="chipStyle">@style/Widget.Sigap.Chip</item>
         <item name="materialSwitchStyle">@style/Widget.Sigap.Switch</item>
         <item name="sigapSliderStyle">@style/Widget.Sigap.Slider</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Sigap.AlertDialog</item>
         <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Sigap.BottomSheetDialog</item>
         <!-- Jendela: edge-to-edge, latar kertas -->
         <item name="android:windowBackground">@color/sigap_surface_app</item>

@@ -1,32 +1,32 @@
 :root{
-/* Brand — biru kobalt (2026-12-30, Keputusan #42; menggantikan merah bata). --brand-800 = warna aksi. */
---brand-950:#0A1A66;--brand-900:#1530A8;--brand-800:#1B3FD6;--brand-700:#2A4FE6;--brand-600:#3F63F2;--brand-200:#B8C7FB;--brand-100:#DFE7FE;--brand-50:#EFF3FF;
-/* Neutrals — kertas biru dingin, kartu putih, tinta navy. */
---paper:#F1F4FB;--paper-2:#E4E9F5;--paper-3:#CFD7EA;--white:#FFFFFF;
---ink-1:#0E1638;--ink-2:#3F4865;--ink-3:#5B6483;--ink-disabled:#8F98B3;
---line:#E1E7F3;--line-strong:#C5CEE3;
-/* Map categories — always paired with icon + label */
---cat-fire:#D42A24;--cat-fire-ink:#B01F1A;--cat-fire-soft:#FCE5E3;--cat-fire-on:#FFFFFF;
---cat-flood:#0B72A8;--cat-flood-ink:#075E8B;--cat-flood-soft:#DDF0FA;--cat-flood-on:#FFFFFF;
---cat-road:#FFB800;--cat-road-ink:#6B4E00;--cat-road-soft:#FFF1CC;--cat-road-on:#2B1D00;
---cat-slide:#8A5226;--cat-slide-ink:#6E3F1B;--cat-slide-soft:#F5E8DD;--cat-slide-on:#FFFFFF;
---cat-other:#6741C4;--cat-other-ink:#5632A8;--cat-other-soft:#ECE6FB;--cat-other-on:#FFFFFF;
---cat-resolved:#6B7390;
+/* Brand — satu biru untuk semua aksi, termasuk Lapor (2027-01-02, Keputusan #43; oranye dihapus). --brand-800 = warna aksi. */
+--brand-950:#062A6B;--brand-900:#084EC4;--brand-800:#0B5CE6;--brand-700:#2670EE;--brand-600:#4385F4;--brand-200:#BAD3FD;--brand-100:#E1ECFF;--brand-50:#F0F6FF;
+/* Neutrals — abu-abu tanpa rona, kartu putih, tinta hitam. */
+--paper:#F4F5F7;--paper-2:#E9EBEF;--paper-3:#D5D8DE;--white:#FFFFFF;
+--ink-1:#0D0E10;--ink-2:#44474D;--ink-3:#5F636B;--ink-disabled:#9A9DA5;
+--line:#E4E6EA;--line-strong:#C7CAD1;
+/* Map categories — always paired with icon + label. Warnanya hanya di dalam ikon; latar & teks netral. */
+--cat-fire:#D42A24;--cat-fire-ink:var(--ink-1);--cat-fire-soft:var(--paper-2);--cat-fire-on:#FFFFFF;
+--cat-flood:#0B72A8;--cat-flood-ink:var(--ink-1);--cat-flood-soft:var(--paper-2);--cat-flood-on:#FFFFFF;
+--cat-road:#FFB800;--cat-road-ink:var(--ink-1);--cat-road-soft:var(--paper-2);--cat-road-on:#2B1D00;
+--cat-slide:#8A5226;--cat-slide-ink:var(--ink-1);--cat-slide-soft:var(--paper-2);--cat-slide-on:#FFFFFF;
+--cat-other:#6741C4;--cat-other-ink:var(--ink-1);--cat-other-soft:var(--paper-2);--cat-other-on:#FFFFFF;
+--cat-resolved:#6E727A;
 /* Semantic */
---success:#1D7043;--success-soft:#E2F1E8;--error:#B3261E;--error-soft:#F9DEDC;
---user-location:#1F5FD1;
+--success:var(--brand-800);--success-soft:var(--brand-100);--error:#B3261E;--error-soft:#F9DEDC;
+--user-location:#0B5CE6;
 /* Map base — gaya Apple Maps 3D (2026-12-02): air & taman berwarna, jalan putih berjenjang, bangunan timbul mulai zoom 16.
    Tanpa kuning/oranye di jalan — warna itu milik pin kategori. */
---map-land:#E8ECF4;--map-block:#E8ECF4;--map-park:#C4E5BF;--map-water:#9CCFF5;--map-road:#FFFFFF;--map-road-casing:#D3DAE7;--map-label:#4F5875;
---map-building:#DDE3EE;--map-building-top:#EAEEF6;--map-building-side:#CCD4E2;--map-waterway:#5FB0EA;--map-water-label:#1F64A8;
---map-road-major-casing:#B4BED2;--map-motorway-casing:#9FAAB6;--map-rail:#B3B3AE;--map-label-strong:#262F4F;--map-school:#E4E1F2;--map-hospital:#F2E1E5;
+--map-land:#ECEEF1;--map-block:#ECEEF1;--map-park:#D6E8D3;--map-water:#A9D3F5;--map-road:#FFFFFF;--map-road-casing:#D5D8DE;--map-label:#55585F;
+--map-building:#E0E2E7;--map-building-top:#EDEFF2;--map-building-side:#D0D3D9;--map-waterway:#7DBBEE;--map-water-label:#1F64A8;
+--map-road-major-casing:#BDC1C9;--map-motorway-casing:#A6AAB2;--map-rail:#B6B8BC;--map-label-strong:#2B2D31;--map-school:#E6E7EB;--map-hospital:#EBE5E7;
 /* Semantic aliases.
    PENTING: var() di dalam deklarasi custom property dihitung di tempat ia DIDEKLARASIKAN (:root),
    bukan di tempat dipakai. Karena itu setiap alias di bawah HARUS diulang di blok [data-theme="dark"],
    kalau tidak ia akan tetap memakai nilai mode terang. */
---surface-app:var(--paper);--surface-card:var(--white);--surface-sunken:var(--paper-2);--surface-inverse:#1B3FD6;
+--surface-app:var(--paper);--surface-card:var(--white);--surface-sunken:var(--paper-2);--surface-inverse:#15171A;
 --surface-official:var(--brand-50);--border-official:var(--brand-100);--surface-ai:var(--white);--border-ai:var(--line-strong);
---text-primary:var(--ink-1);--text-secondary:var(--ink-2);--text-tertiary:var(--ink-3);--text-on-primary:#FFFFFF;--text-brand:var(--brand-800);--text-on-inverse:#FFFFFF;--text-on-inverse-muted:#D5DEFF;
+--text-primary:var(--ink-1);--text-secondary:var(--ink-2);--text-tertiary:var(--ink-3);--text-on-primary:#FFFFFF;--text-brand:var(--brand-800);--text-on-inverse:#FFFFFF;--text-on-inverse-muted:#C9CBD0;
 --action-primary:var(--brand-800);--action-primary-pressed:var(--brand-900);--action-tonal:var(--brand-100);
 --border-default:var(--line);--border-strong:var(--line-strong);
 /* Ink di atas permukaan biru aksi (tombol terisi, FAB, badge Resmi, chip Berlangsung).
@@ -35,9 +35,9 @@
 /* Cincin di sekeliling pin peta + overlay gelap di atas media */
 --pin-ring:#FFFFFF;--overlay-strong:rgba(0,0,0,.72);
 /* Snackbar & banner inverse */
---snackbar-bg:#0E1638;--snackbar-fg:#FFFFFF;--snackbar-action:#FF9A5C;
-/* Logo sigapRI (2026-12-30): huruf S + titik sinyal oranye (#FF6A13, tetap di semua tema). */
---logo-pin:#1B3FD6;--logo-tile:#1B3FD6;--logo-tile-ink:#FFFFFF;
+--snackbar-bg:#15171A;--snackbar-fg:#FFFFFF;--snackbar-action:#7FB2FF;
+/* Logo sigapRI (2026-12-30): huruf S + titik, satu warna. */
+--logo-pin:#0B5CE6;--logo-tile:#0B5CE6;--logo-tile-ink:#FFFFFF;
 --scrim:rgba(0,0,0,0.40);
 /* Kaca (Liquid Glass, gaya Apple 2026-12-02): lapisan navigasi & kontrol yang melayang di atas konten. tint = kontrol
    tipis (sangat bening), tint-thick = sheet & navigasi (teks panjang tetap terbaca), fallback = Android < 12 / tanpa
@@ -47,35 +47,33 @@
 --state-hover:0.08; /* @kind other */
 }
 
-/* Mode gelap — memetakan ulang token dasar; komponen tidak perlu diubah.
+/* Mode gelap — hitam penuh (layar OLED), kartu abu sangat gelap; memetakan ulang token dasar, komponen tidak perlu diubah.
    Hanya untuk pemakaian malam; belum divalidasi dengan pengguna. */
 [data-theme="dark"]{
---paper:#0A0F24;--paper-2:#1E2748;--paper-3:#2C3760;--white:#141B38;
---brand-950:#050A20;--brand-900:#7089F5;
---ink-1:#F2F5FF;--ink-2:#C6CEE8;--ink-3:#98A3C7;--ink-disabled:#5D688F;
---line:#232D52;--line-strong:#3B4878;
---brand-800:#8FA6FF;--brand-700:#A3B6FF;--brand-600:#B7C6FF;--brand-200:#2C3C86;--brand-100:#1D2A66;--brand-50:#151F4B;
---map-land:#121933;--map-block:#121933;--map-park:#17342B;--map-water:#0D335C;--map-road:#2C365C;--map-road-casing:#1A2242;--map-label:#98A3C7;
---map-building:#1B2446;--map-building-top:#232D54;--map-building-side:#151C38;--map-waterway:#2F7FC4;--map-water-label:#7DB9EE;
---map-road-major-casing:#46527F;--map-motorway-casing:#5C6773;--map-rail:#3C3D42;--map-label-strong:#D3DAF0;--map-school:#221F2E;--map-hospital:#2B1D22;
+--paper:#000000;--paper-2:#1D1F22;--paper-3:#2C2F34;--white:#121315;
+--brand-950:#04122B;--brand-900:#3A7FE8;
+--ink-1:#FFFFFF;--ink-2:#C9CBD0;--ink-3:#9A9DA5;--ink-disabled:#5F636B;
+--line:#222428;--line-strong:#3A3D43;
+--brand-800:#4D94FF;--brand-700:#6AA5FF;--brand-600:#86B6FF;--brand-200:#1B3E78;--brand-100:#0D2347;--brand-50:#0A182F;
+--map-land:#0A0A0B;--map-block:#0A0A0B;--map-park:#0D1A12;--map-water:#0A2038;--map-road:#2A2C30;--map-road-casing:#17181B;--map-label:#9A9DA5;
+--map-building:#151619;--map-building-top:#1C1E21;--map-building-side:#101113;--map-waterway:#1D4E7E;--map-water-label:#7DB9EE;
+--map-road-major-casing:#45484E;--map-motorway-casing:#5A5D64;--map-rail:#33353A;--map-label-strong:#E3E5E9;--map-school:#151519;--map-hospital:#1B1416;
 --cat-road-on:#2B1D00;
-/* Warna isi kategori dipertahankan agar pin tetap dikenali; hanya versi TEKS (-ink)
-   dan versi lembut (-soft) yang dibalik supaya kontras di latar gelap tetap lolos. */
---cat-fire-ink:#FF9C96;--cat-flood-ink:#6CC4F0;--cat-road-ink:#FFCF4D;--cat-slide-ink:#DDAA7F;--cat-other-ink:#BBA5F7;
---cat-fire-soft:#3A1A22;--cat-flood-soft:#0F2C48;--cat-road-soft:#33290F;--cat-slide-soft:#2E2226;--cat-other-soft:#261F4E;
---success:#6BC191;--success-soft:#13281D;--error:#F2A19B;--error-soft:#2C1514;
---user-location:#6AA0F0;
+--cat-fire-ink:var(--ink-1);--cat-flood-ink:var(--ink-1);--cat-road-ink:var(--ink-1);--cat-slide-ink:var(--ink-1);--cat-other-ink:var(--ink-1);
+--cat-fire-soft:var(--paper-2);--cat-flood-soft:var(--paper-2);--cat-road-soft:var(--paper-2);--cat-slide-soft:var(--paper-2);--cat-other-soft:var(--paper-2);
+--success:var(--brand-800);--success-soft:var(--brand-100);--error:#F2A19B;--error-soft:#2C1514;
+--user-location:#4D94FF;
 --on-action:#000000;
---pin-ring:#141B38;--overlay-strong:rgba(0,0,0,.72);
---snackbar-bg:#2C3760;--snackbar-fg:#F2F5FF;--snackbar-action:#FF9A5C;
---logo-pin:#8FA6FF;--logo-tile:#1B3FD6;--logo-tile-ink:#FFFFFF;
+--pin-ring:#FFFFFF;--overlay-strong:rgba(0,0,0,.72);
+--snackbar-bg:#2A2C31;--snackbar-fg:#FFFFFF;--snackbar-action:#8FBBFF;
+--logo-pin:#4D94FF;--logo-tile:#0B5CE6;--logo-tile-ink:#FFFFFF;
 --text-on-primary:#000000;
 --scrim:rgba(0,0,0,.58);
---glass-tint:rgba(20,27,56,.20);--glass-tint-thick:rgba(20,27,56,.86);--glass-fallback:#141B38;--glass-hairline:rgba(255,255,255,.06);
+--glass-tint:rgba(18,19,21,.20);--glass-tint-thick:rgba(18,19,21,.90);--glass-fallback:#121315;--glass-hairline:rgba(255,255,255,.08);
 /* Alias diulang — lihat catatan di :root */
---surface-app:var(--paper);--surface-card:var(--white);--surface-sunken:var(--paper-2);--surface-inverse:#2C3760;
+--surface-app:var(--paper);--surface-card:var(--white);--surface-sunken:var(--paper-2);--surface-inverse:#26282D;
 --surface-official:var(--brand-50);--border-official:var(--brand-100);--surface-ai:var(--white);--border-ai:var(--line-strong);
---text-primary:var(--ink-1);--text-secondary:var(--ink-2);--text-tertiary:var(--ink-3);--text-brand:var(--brand-800);--text-on-inverse:#FFFFFF;--text-on-inverse-muted:#C6CEE8;
+--text-primary:var(--ink-1);--text-secondary:var(--ink-2);--text-tertiary:var(--ink-3);--text-brand:var(--brand-800);--text-on-inverse:#FFFFFF;--text-on-inverse-muted:#C9CBD0;
 --action-primary:var(--brand-800);--action-primary-pressed:var(--brand-900);--action-tonal:var(--brand-100);
 --border-default:var(--line);--border-strong:var(--line-strong);
 }

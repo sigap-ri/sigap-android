@@ -219,6 +219,7 @@
     <string name="form_story_placeholder">Contoh: air selutut di depan pasar</string>
     <string name="form_story_helper">Yang kamu lihat langsung.</string>
     <string name="form_section_photo">Foto</string>
+    <string name="form_photo_name">Foto %1$d</string>
     <string name="form_photo_hint">%1$d/3</string>
     <string name="form_photo_privacy">Hindari wajah korban atau anak.</string>
     <string name="form_photo_estimate">± %1$s MB · dikompres otomatis</string>
@@ -246,6 +247,11 @@
     <string name="saved_back_to_map">Ke peta</string>
 
     <!-- Laporan Saya (my-reports.jsx, empty-states.jsx, data-2.js) -->
+    <string name="photo_delete">Hapus foto</string>
+    <string name="photo_delete_title">Hapus foto ini?</string>
+    <string name="photo_delete_body">Foto ikut hilang dari kejadian dan tidak bisa dikembalikan. Laporanmu tetap ada.</string>
+    <string name="photo_deleted">Foto dihapus</string>
+    <string name="photo_delete_failed">Foto belum terhapus. Cek internetmu, lalu coba lagi.</string>
     <string name="reports_title">Laporan Saya</string>
     <!-- Tab penyaring Laporan Saya (V86). Bukan dari design. -->
     <string name="reports_filter_all">Semua</string>
@@ -255,7 +261,6 @@
     <string name="reports_processing">Diproses</string>
     <string name="reports_done">Selesai</string>
     <string name="reports_count">%1$d laporan</string>
-    <string name="reports_photos_done">%1$d foto</string>
     <string name="reports_size_kb">%1$d KB</string>
     <string name="reports_size_progress">%1$d dari %2$d KB</string>
     <string name="reports_empty_title">Belum ada laporan</string>

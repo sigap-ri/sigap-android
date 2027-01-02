@@ -87,6 +87,7 @@ class OutboxEnv(backendConfig: FakeBackend.Config = FakeBackend.Config(uploadSte
 class RecordingScheduler(private val log: MutableList<String>) : OutboxScheduler({ error("WorkManager tidak dipakai di uji ini") }) {
     override fun enqueueSend(reportId: String) { log += "report-text-$reportId" }
     override fun enqueuePhoto(photoId: String, wifiOnly: Boolean, bytes: Long) { log += "report-photo-$photoId" }
+    override fun cancelPhoto(photoId: String) { log -= "report-photo-$photoId" }
     override fun enqueueStatus(reportId: String) { log += "report-status-$reportId" }
 }
 
